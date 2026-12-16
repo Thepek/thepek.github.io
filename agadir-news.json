@@ -1,1 +1,59 @@
-{"updated":null,"items":[]}
+{
+  "updated": "2026-12-16T17:15:00Z",
+  "items": [
+    {
+      "date": "2026-12-16",
+      "source": "Premium Travel News",
+      "url": "https://premiumtravelnews.com/2026/12/16/crt-agadir-souss-massa-et-lonmt-organisent-la-golf-cup-agadir-souss-massa-15-16-decembre-2026/",
+      "title_pl": "Golf Cup w Agadirze",
+      "title_en": "Agadir Golf Cup",
+      "summary_pl": "Regionalna rada turystyki i ONMT organizują turniej golfowy 15–16 grudnia.",
+      "summary_en": "The regional tourism council and ONMT are organising a golf tournament on 15–16 December."
+    },
+    {
+      "date": "2026-12-14",
+      "source": "Azul Agadir",
+      "url": "https://azul-agadir.com/fr/news/6b2001e0493479c6711a8e7d",
+      "title_pl": "Talweekend 2026 – sztuka uliczna",
+      "title_en": "Talweekend 2026 – street arts",
+      "summary_pl": "16 grudnia kończy się festiwal w Talborjt, obejmujący muzykę, cyrk i wystawy.",
+      "summary_en": "The Talborjt festival featuring music, circus and exhibitions concludes on 16 December."
+    },
+    {
+      "date": "2026-12-15",
+      "source": "Azul Agadir",
+      "url": "https://azul-agadir.com/fr/news/6b215b8b493479c6711a8e8c",
+      "title_pl": "Miesiąc fotografii",
+      "title_en": "Photography Month",
+      "summary_pl": "Od 15 grudnia do 15 stycznia wystawy i warsztaty w ośmiu miastach regionu.",
+      "summary_en": "Exhibitions and workshops take place across eight regional towns from 15 December to 15 January."
+    },
+    {
+      "date": "2026-12-16",
+      "source": "Agadirna – kalendarz / calendar",
+      "url": "https://www.agadirna.ma/",
+      "title_pl": "Kino Sahara: wydarzenia filmowe",
+      "title_en": "Cinéma Sahara: film events",
+      "summary_pl": "Kalendarz zapowiada bezpłatne wydarzenia filmowe 18–20 grudnia w Talborjt.",
+      "summary_en": "The calendar lists free film events in Talborjt on 18–20 December."
+    },
+    {
+      "date": "2026-12-16",
+      "source": "Agadirna – kalendarz / calendar",
+      "url": "https://www.agadirna.ma/",
+      "title_pl": "Jarmark przy promenadzie",
+      "title_en": "Christmas market on the promenade",
+      "summary_pl": "Kalendarz zapowiada jarmark w centrum informacji turystycznej do 20 grudnia, z bezpłatnym wstępem.",
+      "summary_en": "The calendar lists a free-entry market at the tourist information centre until 20 December."
+    },
+    {
+      "date": "2026-12-16",
+      "source": "Waze – mapa / map",
+      "url": "https://www.waze.com/live-map",
+      "title_pl": "Ruch drogowy – brak potwierdzonych komunikatów",
+      "title_en": "Traffic – no verified notices",
+      "summary_pl": "Nie potwierdzono aktualnych zamknięć ulic w sprawdzonych źródłach. Nie oznacza to braku korków; sprawdź mapę na żywo.",
+      "summary_en": "No current road closures were verified in the sources checked. This does not mean traffic is clear; consult the live map."
+    }
+  ]
+}
