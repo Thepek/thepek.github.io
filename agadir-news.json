@@ -1,23 +1,41 @@
 {
-  "updated": "2026-12-16T17:15:00Z",
+  "updated": "2026-12-16T23:56:46Z",
   "items": [
     {
       "date": "2026-12-16",
-      "source": "Premium Travel News",
-      "url": "https://premiumtravelnews.com/2026/12/16/crt-agadir-souss-massa-et-lonmt-organisent-la-golf-cup-agadir-souss-massa-15-16-decembre-2026/",
-      "title_pl": "Golf Cup w Agadirze",
-      "title_en": "Agadir Golf Cup",
-      "summary_pl": "Regionalna rada turystyki i ONMT organizują turniej golfowy 15–16 grudnia.",
-      "summary_en": "The regional tourism council and ONMT are organising a golf tournament on 15–16 December."
+      "source": "Sabah Agadir / DGM",
+      "url": "https://sabahagadir.ma/502785.html",
+      "title_pl": "Uwaga: deszcz i możliwe burze od nocy 16/17 grudnia",
+      "title_en": "Caution: rain and possible thunderstorms overnight 16–17 December",
+      "summary_pl": "Według prognozy DGM cytowanej przez lokalne media opady mogą objąć obszar od Agadiru po Tanger. 17 grudnia w Atlasie możliwe silniejsze opady i śnieg powyżej 2000 m. Zachowaj ostrożność na drogach górskich; nie potwierdzono pomarańczowego alertu dla Agadiru.",
+      "summary_en": "Local media citing DGM forecast rain from Agadir to Tangier. Heavier rain and snow above 2,000 m are possible in the Atlas on 17 December. Take care on mountain roads; no orange alert for Agadir was confirmed."
     },
     {
-      "date": "2026-12-14",
+      "date": "2026-12-09",
+      "source": "Le360 / Al Akhbar",
+      "url": "https://le360-le-360-francais-prod.web.arc-cdn.net/societe/agadir-un-axe-strategique-ferme-apres-un-glissement-de-terrain-a-sidi-youssef_AFMDNUBEHJG33CE4X2I4LB7ZMI/",
+      "title_pl": "Souk El Had – Sidi Youssef: zgłoszone zamknięcie drogi",
+      "title_en": "Souk El Had – Sidi Youssef: reported road closure",
+      "summary_pl": "9 grudnia informowano o zamknięciu odcinka przy parkingu po osunięciu gruntu. Nie potwierdzono, czy droga została ponownie otwarta; sprawdź lokalne oznakowanie.",
+      "summary_en": "A road section near the car park was reported closed on 9 December following a landslide. Reopening has not been confirmed; check local signs."
+    },
+    {
+      "date": "2026-12-16",
       "source": "Azul Agadir",
-      "url": "https://azul-agadir.com/fr/news/6b2001e0493479c6711a8e7d",
-      "title_pl": "Talweekend 2026 – sztuka uliczna",
-      "title_en": "Talweekend 2026 – street arts",
-      "summary_pl": "16 grudnia kończy się festiwal w Talborjt, obejmujący muzykę, cyrk i wystawy.",
-      "summary_en": "The Talborjt festival featuring music, circus and exhibitions concludes on 16 December."
+      "url": "https://azul-agadir.com/",
+      "title_pl": "Agadir przygotowuje mobilną jednostkę policji",
+      "title_en": "Agadir prepares mobile police response unit",
+      "summary_pl": "Lokalny portal informuje o przygotowaniu mobilnej jednostki szybkiego reagowania powiązanej z numerem alarmowym 19.",
+      "summary_en": "The local outlet reports preparations for a mobile rapid-response police unit linked to emergency number 19."
+    },
+    {
+      "date": "2026-12-16",
+      "source": "MCG24",
+      "url": "https://www.mcg24.com/244469",
+      "title_pl": "Zmiana władz miejskich Agadiru",
+      "title_en": "Agadir municipal leadership change",
+      "summary_pl": "Według lokalnych doniesień po rezygnacji Akhannoucha jedynym kandydatem na przewodniczącego rady miejskiej jest Boudrika. Wynik wyborów nie został tu potwierdzony.",
+      "summary_en": "Local reporting says Boudrika is the sole candidate for municipal council president following Akhannouch's resignation. The election outcome has not been confirmed here."
     },
     {
       "date": "2026-12-15",
@@ -45,15 +63,6 @@
       "title_en": "Christmas market on the promenade",
       "summary_pl": "Kalendarz zapowiada jarmark w centrum informacji turystycznej do 20 grudnia, z bezpłatnym wstępem.",
       "summary_en": "The calendar lists a free-entry market at the tourist information centre until 20 December."
-    },
-    {
-      "date": "2026-12-16",
-      "source": "Waze – mapa / map",
-      "url": "https://www.waze.com/live-map",
-      "title_pl": "Ruch drogowy – brak potwierdzonych komunikatów",
-      "title_en": "Traffic – no verified notices",
-      "summary_pl": "Nie potwierdzono aktualnych zamknięć ulic w sprawdzonych źródłach. Nie oznacza to braku korków; sprawdź mapę na żywo.",
-      "summary_en": "No current road closures were verified in the sources checked. This does not mean traffic is clear; consult the live map."
     }
   ]
 }
