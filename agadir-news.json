@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-17T11:55:42Z",
+  "updated": "2026-12-17T14:04:47Z",
   "items": [
     {
       "date": "2026-12-17",
-      "source": "H24Info / MAP / DGM",
-      "url": "https://h24info.ma/maroc/meteo-quel-temps-fera-ce-jeudi-17-decembre/",
+      "source": "Le Matin / DGM",
+      "url": "https://lematin.ma/regions/meteo-baisse-sensible-des-temperatures-et-retour-des-pluies-au-maroc/381504",
       "title_pl": "Atlas: śnieg i silniejsze opady; w Souss słaby deszcz",
       "title_en": "Atlas: snow and heavier rain; light rain in Souss",
       "summary_pl": "Prognoza DGM na 17 grudnia przewiduje śnieg powyżej 2000 m w Atlasie Wysokim, miejscami silniejsze opady i przymrozki. W Souss możliwy słaby deszcz. Wcześniej zgłoszonego pomarańczowego alertu na wieczór nie udało się niezależnie potwierdzić: publiczna mapa DGM nadal pokazuje 16 grudnia. Przed podróżą sprawdź aktualne ostrzeżenia i stan dróg.",
@@ -27,6 +27,15 @@
       "title_en": "Souk El Had – Sidi Youssef: reported road closure",
       "summary_pl": "9 grudnia informowano o zamknięciu odcinka przy parkingu po osunięciu gruntu. Nie potwierdzono, czy droga została ponownie otwarta; sprawdź lokalne oznakowanie. Ponowna kontrola 17 grudnia nie potwierdziła zmiany.",
       "summary_en": "A road section near the car park was reported closed on 9 December following a landslide. Reopening has not been confirmed; check local signs. A further check on 17 December found no confirmed change."
+    },
+    {
+      "date": "2026-12-16",
+      "source": "Agadir24",
+      "url": "https://agadir24.info/%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D8%B1-%D9%84%D8%AD%D9%88%D9%85-%D9%85%D8%AC%D9%87%D9%88%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%AF%D8%B1-%D9%88%D8%AE%D8%B7%D8%B1-%D8%B5%D8%AD%D9%8A-%D9%8A%D8%AF%D8%A7.html",
+      "title_pl": "Taghazout: obawy o higienę ulicznego jedzenia",
+      "title_en": "Taghazout: street food hygiene concerns",
+      "summary_pl": "Lokalne media opisują obawy dotyczące pochodzenia i chłodzenia mięsa w niektórych mobilnych punktach gastronomicznych oraz apele o kontrole. Nie jest to oficjalny alert sanitarny ani potwierdzenie zatrucia. Wybieraj punkty przestrzegające zasad higieny.",
+      "summary_en": "Local media report concerns about meat sourcing and refrigeration at some mobile food stalls and calls for inspections. This is not an official health alert or a confirmed poisoning incident. Choose vendors with good hygiene practices."
     },
     {
       "date": "2026-12-16",
@@ -81,15 +90,6 @@
       "title_en": "Souss Star young talents festival",
       "summary_pl": "19–26 grudnia w Inezgane, w teatrze Tifaouine i sali wielofunkcyjnej. Wstęp bezpłatny według kalendarza.",
       "summary_en": "19–26 December in Inezgane at Tifaouine municipal theatre and the multipurpose hall. Listed as free admission."
-    },
-    {
-      "date": "2026-12-14",
-      "source": "Agadir Info / organizator",
-      "url": "https://agadirinfo.ma/136829.html",
-      "title_pl": "Aourir: obchody amazighskiego Nowego Roku",
-      "title_en": "Aourir: Amazigh New Year celebrations",
-      "summary_pl": "Lokalne stowarzyszenie zapowiada 14. doroczne spotkanie kulturalne 15–17 stycznia 2027, z występami i prezentacją dziedzictwa regionu.",
-      "summary_en": "A local association announces its 14th annual cultural gathering on 15–17 January 2027, featuring performances and regional heritage."
     }
   ]
 }
