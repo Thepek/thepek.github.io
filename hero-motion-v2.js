@@ -6,7 +6,10 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const dataSaver = navigator.connection?.saveData === true;
   const video = document.createElement('video');
-  if (!video.canPlayType('video/mp4; codecs="avc1.64001F"')) return;
+  const variants = [['webm', 'video/webm; codecs="vp9"'], ['mp4', 'video/mp4; codecs="avc1.64001F"']]
+    .filter(([, type]) => video.canPlayType(type));
+  if (!variants.length) return;
+  let variant = 0;
   const toggle = document.createElement('button');
   toggle.type = 'button';
   toggle.className = 'guide-hero-toggle';
@@ -39,7 +42,7 @@
     if (pending || !video.paused || failed) return;
     if (!loaded) {
       // This query opts out of the existing service worker cache for video Range requests.
-      video.src = './images/oko-na-maroko-intro-v1.mp4?revision-check=video';
+      video.src = './images/oko-na-maroko-intro-v1.' + variants[variant][0] + '?revision-check=video';
       loaded = true;
     }
     pending = true;
@@ -56,6 +59,12 @@
     failed = true;
     header.classList.remove('is-playing-frame');
     label();
+    if (variant + 1 < variants.length) {
+      variant++;
+      failed = loaded = false;
+      pending = false;
+      update();
+    }
   });
   toggle.addEventListener('click', () => {
     manualChoice = video.paused;
