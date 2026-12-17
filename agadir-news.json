@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T17:55:16Z",
+  "updated": "2026-12-17T20:03:02Z",
   "items": [
     {
       "date": "2026-12-17",
@@ -58,7 +58,7 @@
     {
       "date": "2026-12-15",
       "source": "Azul Agadir",
-      "url": "https://azul-agadir.com/news",
+      "url": "https://azul-agadir.com/",
       "title_pl": "Miesiąc fotografii",
       "title_en": "Photography Month",
       "summary_pl": "Wystawy, warsztaty i plenery fotograficzne w ośmiu miastach regionu od 15 grudnia do 15 stycznia 2027.",
@@ -76,11 +76,11 @@
     {
       "date": "2026-12-16",
       "source": "Agadirna – kalendarz / calendar",
-      "url": "https://www.agadirna.ma/",
+      "url": "https://www.agadirna.ma/evenement/marche-de-noel-au-centre-d-information-touristique-d-agadir",
       "title_pl": "Jarmark przy promenadzie",
       "title_en": "Christmas market on the promenade",
-      "summary_pl": "Kalendarz zapowiada jarmark w centrum informacji turystycznej do 20 grudnia, z bezpłatnym wstępem.",
-      "summary_en": "The calendar lists a free-entry market at the tourist information centre until 20 December."
+      "summary_pl": "Jarmark w centrum informacji turystycznej na Corniche trwa do 20 grudnia. Kalendarz podaje godziny 10:00–00:00 i bezpłatny wstęp; lokalni wystawcy oferują rękodzieło i regionalne specjały.",
+      "summary_en": "The market at the Corniche tourist information centre runs until 20 December. The calendar lists 10:00–00:00 and free admission; local vendors offer crafts and regional specialities."
     },
     {
       "date": "2026-12-17",
