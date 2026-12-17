@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-17T20:03:02Z",
+  "updated": "2026-12-17T22:04:43Z",
   "items": [
     {
       "date": "2026-12-17",
-      "source": "DGM / Lesinfos",
+      "source": "DGM / H24Info (MAP)",
       "url": "https://www.marocmeteo.ma/fr/vigilance/generale",
       "title_pl": "Atlas: pomarańczowy alert deszczowy i śniegowy; żółty alert w części Souss-Massa",
       "title_en": "Atlas: orange rain and snow warning; yellow alert in parts of Souss-Massa",
@@ -39,8 +39,8 @@
     },
     {
       "date": "2026-12-16",
-      "source": "Journal24 / DGSN",
-      "url": "https://fr.journal24.ma/2026/12/16/agadir-la-dgsn-renforce-le-dispositif-securitaire-avec-une-nouvelle-unite-mobile-de-la-police-de-secours/",
+      "source": "Le360 / DGSN",
+      "url": "https://fr.le360.ma/societe/agadir-se-dote-dune-unite-mobile-de-police-de-secours-des-ce-mardi_64X4QUYVHJBG5PT2DJYSZHXYR4/",
       "title_pl": "Agadir uruchomił mobilną jednostkę policji",
       "title_en": "Agadir launches mobile police response unit",
       "summary_pl": "DGSN potwierdziła uruchomienie UMPS, która ma usprawnić interwencje w dzielnicach mieszkalnych, handlowych i turystycznych.",
@@ -58,7 +58,7 @@
     {
       "date": "2026-12-15",
       "source": "Azul Agadir",
-      "url": "https://azul-agadir.com/",
+      "url": "https://azul-agadir.com/news",
       "title_pl": "Miesiąc fotografii",
       "title_en": "Photography Month",
       "summary_pl": "Wystawy, warsztaty i plenery fotograficzne w ośmiu miastach regionu od 15 grudnia do 15 stycznia 2027.",
@@ -84,12 +84,12 @@
     },
     {
       "date": "2026-12-17",
-      "source": "Agadirna",
-      "url": "https://www.agadirna.ma/",
-      "title_pl": "Souss Star – festiwal młodych talentów",
-      "title_en": "Souss Star young talents festival",
-      "summary_pl": "19–26 grudnia w Inezgane, w teatrze Tifaouine i sali wielofunkcyjnej. Wstęp bezpłatny według kalendarza.",
-      "summary_en": "19–26 December in Inezgane at Tifaouine municipal theatre and the multipurpose hall. Listed as free admission."
+      "source": "Azul Agadir / SDR Tourisme Souss-Massa",
+      "url": "https://azul-agadir.com/evenements",
+      "title_pl": "Agadir Oufella: dni języka arabskiego",
+      "title_en": "Agadir Oufella: Arabic language days",
+      "summary_pl": "18–20 grudnia w kasbie odbędzie się wystawa kaligrafii i bezpłatne popołudniowe warsztaty wymagające rezerwacji: contact@agadir-oufella.ma lub WhatsApp +212 6 08 50 50 88.",
+      "summary_en": "From 18 to 20 December the Kasbah hosts a calligraphy exhibition and free afternoon workshops requiring booking: contact@agadir-oufella.ma or WhatsApp +212 6 08 50 50 88."
     }
   ]
 }
