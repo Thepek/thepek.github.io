@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T01:55:17Z",
+  "updated": "2026-12-17T04:00:00Z",
   "items": [
     {
       "date": "2026-12-16",
@@ -12,12 +12,12 @@
     },
     {
       "date": "2026-12-16",
-      "source": "Sabah Agadir / DGM",
-      "url": "https://sabahagadir.ma/502785.html",
-      "title_pl": "Uwaga: deszcz i możliwe burze od nocy 16/17 grudnia",
-      "title_en": "Caution: rain and possible thunderstorms overnight 16–17 December",
-      "summary_pl": "Według prognozy DGM cytowanej przez lokalne media opady mogą objąć obszar od Agadiru po Tanger. 17 grudnia w Atlasie możliwe silniejsze opady i śnieg powyżej 2000 m. Zachowaj ostrożność na drogach górskich; nie potwierdzono pomarańczowego alertu dla Agadiru.",
-      "summary_en": "Local media citing DGM forecast rain from Agadir to Tangier. Heavier rain and snow above 2,000 m are possible in the Atlas on 17 December. Take care on mountain roads; no orange alert for Agadir was confirmed."
+      "source": "Agadir24 / SRM Souss-Massa",
+      "url": "https://agadir24.info/%D8%A7%D8%B6%D8%B7%D8%B1%D8%A7%D8%A8-%D9%88%D8%A7%D9%86%D9%82%D8%B7%D8%A7%D8%B9-%D9%85%D8%B1%D8%AA%D9%82%D8%A8-%D9%84%D9%84%D9%85%D8%A7%D8%A1-%D8%A7%D9%84%D8%B5%D8%A7%D9%84%D8%AD-%D9%84%D9%84%D8%B4.html",
+      "title_pl": "Aït Melloul: możliwe przerwy w dostawie wody",
+      "title_en": "Aït Melloul: possible water supply interruptions",
+      "summary_pl": "17 grudnia od 23:00 czasu lokalnego planowane są sześciogodzinne prace sieciowe w rejonach Admine, Chouhada, Al Mostakbal i Aït Oujerrar. Komunikat zawiera rozbieżność dotyczącą daty zakończenia; dostawy będą przywracane stopniowo.",
+      "summary_en": "Six hours of network works are scheduled from 23:00 local time on 17 December in Admine, Chouhada, Al Mostakbal and Aït Oujerrar. The notice contains an inconsistency about the end date; supply will resume gradually."
     },
     {
       "date": "2026-12-09",
@@ -36,15 +36,6 @@
       "title_en": "Agadir launches mobile police response unit",
       "summary_pl": "DGSN potwierdziła uruchomienie UMPS, która ma usprawnić interwencje w dzielnicach mieszkalnych, handlowych i turystycznych.",
       "summary_en": "DGSN confirmed the launch of UMPS to improve emergency response in residential, commercial and tourist areas."
-    },
-    {
-      "date": "2026-12-16",
-      "source": "MCG24",
-      "url": "https://www.mcg24.com/244469",
-      "title_pl": "Zmiana władz miejskich Agadiru",
-      "title_en": "Agadir municipal leadership change",
-      "summary_pl": "Według lokalnych doniesień po rezygnacji Akhannoucha jedynym kandydatem na przewodniczącego rady miejskiej jest Boudrika. Wynik wyborów nie został tu potwierdzony.",
-      "summary_en": "Local reporting says Boudrika is the sole candidate for municipal council president following Akhannouch's resignation. The election outcome has not been confirmed here."
     },
     {
       "date": "2026-12-15",
@@ -90,6 +81,15 @@
       "title_en": "Children’s festival in Bensergao",
       "summary_pl": "27 grudnia od 14:00 w kompleksie kulturalnym Oudadene; wstęp bezpłatny według kalendarza.",
       "summary_en": "27 December from 14:00 at Oudadene cultural complex; listed as free admission."
+    },
+    {
+      "date": "2026-12-14",
+      "source": "Agadir Info / organizator",
+      "url": "https://agadirinfo.ma/136829.html",
+      "title_pl": "Aourir: obchody amazighskiego Nowego Roku",
+      "title_en": "Aourir: Amazigh New Year celebrations",
+      "summary_pl": "Lokalne stowarzyszenie zapowiada 14. doroczne spotkanie kulturalne 15–17 stycznia 2027, z występami i prezentacją dziedzictwa regionu.",
+      "summary_en": "A local association announces its 14th annual cultural gathering on 15–17 January 2027, featuring performances and regional heritage."
     }
   ]
 }
