@@ -1,6 +1,15 @@
 {
-  "updated": "2026-12-16T23:56:46Z",
+  "updated": "2026-12-17T01:55:17Z",
   "items": [
+    {
+      "date": "2026-12-16",
+      "source": "Agadir24 / MAP / DGM",
+      "url": "https://agadir24.info/%D9%86%D8%B4%D8%B1%D8%A9-%D8%A5%D9%86%D8%B0%D8%A7%D8%B1%D9%8A%D8%A9-%D8%A8%D8%B1%D8%AA%D9%82%D8%A7%D9%84%D9%8A%D8%A9-%D8%AA%D8%B3%D8%A7%D9%82%D8%B7%D8%A7%D8%AA-%D8%AB%D9%84%D8%AC%D9%8A%D8%A9-%D9%85-2.html",
+      "title_pl": "Pomarańczowy alert śniegowy w Atlasie – poza Agadirem",
+      "title_en": "Orange snow warning in the Atlas – outside Agadir",
+      "summary_pl": "Biuletyn DGM 241/2026: 8–12 cm śniegu na wysokości od 2000 m w prowincjach Al Haouz, Azilal, Béni Mellal i Midelt od 17 grudnia 18:00 do 18 grudnia 06:00 czasu marokańskiego. Alert nie obejmuje Agadiru. Sprawdź warunki przed podróżą w góry.",
+      "summary_en": "DGM bulletin 241/2026 forecasts 8–12 cm of snow at elevations of 2,000 m and above in Al Haouz, Azilal, Béni Mellal and Midelt from 18:00 on 17 December to 06:00 on 18 December, Moroccan time. Agadir is not covered. Check conditions before mountain travel."
+    },
     {
       "date": "2026-12-16",
       "source": "Sabah Agadir / DGM",
@@ -21,12 +30,12 @@
     },
     {
       "date": "2026-12-16",
-      "source": "Azul Agadir",
-      "url": "https://azul-agadir.com/",
-      "title_pl": "Agadir przygotowuje mobilną jednostkę policji",
-      "title_en": "Agadir prepares mobile police response unit",
-      "summary_pl": "Lokalny portal informuje o przygotowaniu mobilnej jednostki szybkiego reagowania powiązanej z numerem alarmowym 19.",
-      "summary_en": "The local outlet reports preparations for a mobile rapid-response police unit linked to emergency number 19."
+      "source": "H24info / DGSN",
+      "url": "https://h24info.ma/maroc/societe/agadir-la-dgsn-lance-une-unite-mobile-de-la-police-de-secours-video/",
+      "title_pl": "Agadir uruchomił mobilną jednostkę policji",
+      "title_en": "Agadir launches mobile police response unit",
+      "summary_pl": "DGSN potwierdziła uruchomienie UMPS, która ma usprawnić interwencje w dzielnicach mieszkalnych, handlowych i turystycznych.",
+      "summary_en": "DGSN confirmed the launch of UMPS to improve emergency response in residential, commercial and tourist areas."
     },
     {
       "date": "2026-12-16",
@@ -40,16 +49,16 @@
     {
       "date": "2026-12-15",
       "source": "Azul Agadir",
-      "url": "https://azul-agadir.com/fr/news/6b215b8b493479c6711a8e8c",
+      "url": "https://azul-agadir.com/evenements",
       "title_pl": "Miesiąc fotografii",
       "title_en": "Photography Month",
-      "summary_pl": "Od 15 grudnia do 15 stycznia wystawy i warsztaty w ośmiu miastach regionu.",
-      "summary_en": "Exhibitions and workshops take place across eight regional towns from 15 December to 15 January."
+      "summary_pl": "Wystawy i warsztaty w regionie od 15 grudnia do 15 stycznia 2027.",
+      "summary_en": "Regional exhibitions and workshops run from 15 December to 15 January 2027."
     },
     {
       "date": "2026-12-16",
       "source": "Agadirna – kalendarz / calendar",
-      "url": "https://www.agadirna.ma/",
+      "url": "https://www.agadirna.ma/evenement/journees-cinematographiques-des-droits-de-l-homme-du-cine-club-nour-eddine-sail",
       "title_pl": "Kino Sahara: wydarzenia filmowe",
       "title_en": "Cinéma Sahara: film events",
       "summary_pl": "Kalendarz zapowiada bezpłatne wydarzenia filmowe 18–20 grudnia w Talborjt.",
@@ -63,6 +72,24 @@
       "title_en": "Christmas market on the promenade",
       "summary_pl": "Kalendarz zapowiada jarmark w centrum informacji turystycznej do 20 grudnia, z bezpłatnym wstępem.",
       "summary_en": "The calendar lists a free-entry market at the tourist information centre until 20 December."
+    },
+    {
+      "date": "2026-12-17",
+      "source": "Agadirna",
+      "url": "https://www.agadirna.ma/",
+      "title_pl": "Souss Star – festiwal młodych talentów",
+      "title_en": "Souss Star young talents festival",
+      "summary_pl": "19–26 grudnia w Inezgane, w teatrze Tifaouine i sali wielofunkcyjnej. Wstęp bezpłatny według kalendarza.",
+      "summary_en": "19–26 December in Inezgane at Tifaouine municipal theatre and the multipurpose hall. Listed as free admission."
+    },
+    {
+      "date": "2026-12-17",
+      "source": "Agadirna",
+      "url": "https://www.agadirna.ma/",
+      "title_pl": "Festiwal dziecięcy w Bensergao",
+      "title_en": "Children’s festival in Bensergao",
+      "summary_pl": "27 grudnia od 14:00 w kompleksie kulturalnym Oudadene; wstęp bezpłatny według kalendarza.",
+      "summary_en": "27 December from 14:00 at Oudadene cultural complex; listed as free admission."
     }
   ]
 }
