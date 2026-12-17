@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-17T10:03:00Z",
+  "updated": "2026-12-17T11:55:42Z",
   "items": [
     {
-      "date": "2026-12-16",
-      "source": "Fes News / DGM",
-      "url": "https://fesnews.media/323983/morocco-orange-snow-alert-midelt-beni-mellal-azilal-al-haouz-december-2026/",
-      "title_pl": "Pomarańczowy alert śniegowy w Atlasie – poza Agadirem",
-      "title_en": "Orange snow warning in the Atlas – outside Agadir",
-      "summary_pl": "Biuletyn DGM 241/2026: 8–12 cm śniegu na wysokości od 2000 m w prowincjach Al Haouz, Azilal, Béni Mellal i Midelt od 17 grudnia 18:00 do 18 grudnia 06:00 czasu marokańskiego. Alert nie obejmuje Agadiru. Sprawdź warunki przed podróżą w góry. Prognoza DGM przytoczona przez Médias24 również przewiduje śnieg w wysokim Atlasie; aktualna mapa alertów DGM nadal pokazuje 16 grudnia, więc nie potwierdza niezależnie statusu biuletynu.",
-      "summary_en": "DGM bulletin 241/2026 forecasts 8–12 cm of snow at elevations of 2,000 m and above in Al Haouz, Azilal, Béni Mellal and Midelt from 18:00 on 17 December to 06:00 on 18 December, Moroccan time. Agadir is not covered. Check conditions before mountain travel. The DGM forecast reported by Médias24 also predicts snow in the High Atlas; the official warning map still displays 16 December, so it does not independently confirm the bulletin status."
+      "date": "2026-12-17",
+      "source": "H24Info / MAP / DGM",
+      "url": "https://h24info.ma/maroc/meteo-quel-temps-fera-ce-jeudi-17-decembre/",
+      "title_pl": "Atlas: śnieg i silniejsze opady; w Souss słaby deszcz",
+      "title_en": "Atlas: snow and heavier rain; light rain in Souss",
+      "summary_pl": "Prognoza DGM na 17 grudnia przewiduje śnieg powyżej 2000 m w Atlasie Wysokim, miejscami silniejsze opady i przymrozki. W Souss możliwy słaby deszcz. Wcześniej zgłoszonego pomarańczowego alertu na wieczór nie udało się niezależnie potwierdzić: publiczna mapa DGM nadal pokazuje 16 grudnia. Przed podróżą sprawdź aktualne ostrzeżenia i stan dróg.",
+      "summary_en": "The DGM forecast for 17 December predicts snow above 2,000 m in the High Atlas, locally heavier rainfall and frost. Light rain is possible in Souss. The previously reported evening orange warning could not be independently confirmed: the public DGM map still shows 16 December. Check current warnings and road conditions before travelling."
     },
     {
       "date": "2026-12-16",
@@ -30,8 +30,8 @@
     },
     {
       "date": "2026-12-16",
-      "source": "H24info / DGSN",
-      "url": "https://h24info.ma/maroc/societe/agadir-la-dgsn-lance-une-unite-mobile-de-la-police-de-secours-video/",
+      "source": "Journal24 / DGSN",
+      "url": "https://fr.journal24.ma/2026/12/16/agadir-la-dgsn-renforce-le-dispositif-securitaire-avec-une-nouvelle-unite-mobile-de-la-police-de-secours/",
       "title_pl": "Agadir uruchomił mobilną jednostkę policji",
       "title_en": "Agadir launches mobile police response unit",
       "summary_pl": "DGSN potwierdziła uruchomienie UMPS, która ma usprawnić interwencje w dzielnicach mieszkalnych, handlowych i turystycznych.",
