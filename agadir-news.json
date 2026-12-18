@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T13:55:19Z",
+  "updated": "2026-12-18T15:56:52Z",
   "items": [
     {
       "date": "2026-12-18",
@@ -16,8 +16,17 @@
       "url": "https://www.marocmeteo.ma/fr/vigilance/marine",
       "title_pl": "18 grudnia: żółty alert morski w okolicach Agadiru",
       "title_en": "18 December: yellow coastal warning around Agadir",
-      "summary_pl": "Mapa DGM wydana 17 grudnia o 09:24, ważna na 18 grudnia, wskazuje żółty poziom dla odcinków Cap Ghir–Agadir i Agadir–Aglou. Zachowaj ostrożność nad morzem. Nowszego biuletynu nie udało się potwierdzić; dynamiczna mapa lądowa nie udostępniła danych.",
-      "summary_en": "The DGM map issued on 17 December at 09:24, valid for 18 December, lists Cap Ghir–Agadir and Agadir–Aglou at yellow vigilance. Exercise caution near the sea. A newer bulletin could not be confirmed; the dynamic land warning map did not expose data."
+      "summary_pl": "Mapa DGM wydana 17 grudnia o 09:24, ważna na 18 grudnia, wskazuje żółty poziom dla odcinków Cap Ghir–Agadir i Agadir–Aglou. Zachowaj ostrożność nad morzem.",
+      "summary_en": "The DGM map issued on 17 December at 09:24, valid for 18 December, lists Cap Ghir–Agadir and Agadir–Aglou at yellow vigilance. Exercise caution near the sea."
+    },
+    {
+      "date": "2026-12-18",
+      "source": "DGM – Vigilance générale",
+      "url": "https://www.marocmeteo.ma/fr/vigilance/generale",
+      "title_pl": "Żółty alert lądowy: prowincja Taroudant",
+      "title_en": "Yellow land weather warning: Taroudant province",
+      "summary_pl": "Biuletyn DGM z 18 grudnia, godz. 09:57, obejmuje Taroudant i 15 innych prowincji żółtym poziomem ostrzeżenia. Biuletyn dotyczy silnego wiatru i chłodu; dostępny wykaz nie przypisuje konkretnego zjawiska do każdej prowincji. Sprawdź aktualną mapę przed podróżą w góry.",
+      "summary_en": "The DGM bulletin issued on 18 December at 09:57 lists Taroudant and 15 other provinces under yellow vigilance. The bulletin covers strong winds and cold; the available list does not identify the specific hazard for each province. Check the latest map before mountain travel."
     },
     {
       "date": "2026-12-09",
@@ -52,17 +61,8 @@
       "url": "https://ar.sport.le360.ma/football/botola/RTNCHVXSNJCTRFGK4XIKBL6A34/",
       "title_pl": "Hassania Agadir: niedzielny mecz przeniesiony do Casablanki",
       "title_en": "Hassania Agadir: Sunday match moved to Casablanca",
-      "summary_pl": "Według dwóch mediów mecz z COD Meknès 20 grudnia o 16:00 czasu lokalnego odbędzie się na stadionie Moulay Rachid bez publiczności, z powodu remontu stadionu w Agadirze i względów bezpieczeństwa. Nie planuj wyjazdu na stadion Adrar.",
-      "summary_en": "Two media outlets report that the match against COD Meknès on 20 December at 16:00 local time will be played behind closed doors at Moulay Rachid stadium due to renovation work in Agadir and security considerations. Do not plan a visit to Adrar stadium for this match."
-    },
-    {
-      "date": "2026-12-18",
-      "source": "Forum régional de la jeunesse – programme",
-      "url": "https://www.youthagadir.com/",
-      "title_pl": "Regionalne forum młodzieży w Agadirze i Taghazout",
-      "title_en": "Regional youth forum in Agadir and Taghazout",
-      "summary_pl": "Organizator zapowiada forum 18–20 grudnia, z otwarciem w sali Ibrahim Radi w Agadirze i dalszym programem w Taghazout. Szczegóły i rejestracja na stronie wydarzenia.",
-      "summary_en": "The organiser lists a youth forum on 18–20 December, opening at Ibrahim Radi hall in Agadir, with further activities in Taghazout. Programme and registration are on the event website."
+      "summary_pl": "Według dwóch mediów mecz z COD Meknès 20 grudnia o 16:00 czasu lokalnego odbędzie się na stadionie Moulay Rachid bez publiczności, z powodu remontu stadionu w Agadirze i względów bezpieczeństwa. Nie planuj wyjazdu na stadion Adrar. Agadir24 z 17 grudnia potwierdza zestawienie drużyn, lecz nie potwierdza miejsca spotkania.",
+      "summary_en": "Two media outlets report that the match against COD Meknès on 20 December at 16:00 local time will be played behind closed doors at Moulay Rachid stadium due to renovation work in Agadir and security considerations. Do not plan a visit to Adrar stadium for this match. Agadir24 on 17 December confirms the fixture but does not confirm the venue."
     },
     {
       "date": "2026-12-16",
@@ -75,12 +75,12 @@
     },
     {
       "date": "2026-12-16",
-      "source": "Agadirna – kalendarz / calendar",
-      "url": "https://www.agadirna.ma/evenement/marche-de-noel-au-centre-d-information-touristique-d-agadir",
+      "source": "SDRT Souss-Massa",
+      "url": "https://fr.linkedin.com/posts/sdrt-soussmassa_sdrtourismesoussmassa-march%C3%A9deno%C3%ABl-artisanatlocal-activity-7536469836600659969-LFT4",
       "title_pl": "Jarmark przy promenadzie",
       "title_en": "Christmas market on the promenade",
-      "summary_pl": "Jarmark w centrum informacji turystycznej na Corniche trwa do 20 grudnia. Kalendarz podaje godziny 10:00–00:00 i bezpłatny wstęp; lokalni wystawcy oferują rękodzieło i regionalne specjały.",
-      "summary_en": "The market at the Corniche tourist information centre runs until 20 December. The calendar lists 10:00–00:00 and free admission; local vendors offer crafts and regional specialities."
+      "summary_pl": "Organizator potwierdza jarmark od 10 do 20 grudnia w centrum informacji turystycznej na Corniche, od 10:00, z ponad dziesięcioma wystawcami rękodzieła i lokalnych specjałów. Godziny zamknięcia nie podano.",
+      "summary_en": "The organiser confirms the market from 10 to 20 December at the Corniche tourist information centre, opening at 10:00, with more than ten craft and local food exhibitors. Closing time is not specified."
     },
     {
       "date": "2026-12-17",
