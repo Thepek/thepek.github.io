@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T04:03:25.012Z",
+  "updated": "2026-12-18T06:05:06Z",
   "items": [
     {
       "date": "2026-12-17",
@@ -11,13 +11,13 @@
       "summary_en": "DGM warns of dangerous seas from the night of 19–20 December along the Larache–Tarfaya coastline, including Agadir. Gradual improvement is expected from Monday afternoon, 21 December. Avoid swimming, rocks and breakwaters; follow local restrictions. Further bulletins are expected."
     },
     {
-      "date": "2026-12-17",
-      "source": "DGM / H24Info (MAP)",
-      "url": "https://www.marocmeteo.ma/fr/vigilance/generale",
-      "title_pl": "Atlas: pomarańczowy alert deszczowy i śniegowy; żółty alert w części Souss-Massa",
-      "title_en": "Atlas: orange rain and snow warning; yellow alert in parts of Souss-Massa",
-      "summary_pl": "Oficjalna mapa DGM z 17 grudnia, 11:09, potwierdza pomarańczowy alert. W Al Haouz i Azilal prognozowane jest 30–40 mm deszczu od 15:00 do 06:00 18 grudnia; w tych prowincjach oraz Midelt i Béni Mellal 8–12 cm śniegu powyżej 2000 m od 18:00 do 06:00. Godziny lokalne. Żółty poziom obejmuje m.in. Taroudant, Tata, Tiznit i Sidi Ifni. Agadir nie figuruje na liście. Sprawdź warunki przed podróżą. Prognoza DGM na 18 grudnia przewiduje również rozproszone przelotne opady w Souss; nowszego biuletynu alarmowego nie potwierdzono. Prognoza na piątek wskazuje wzburzone do silnie wzburzonego morze między Cap Spartel a Tan Tan; w Agadirze 10–18°C. Źródło prognozy: Medias24/DGM z 17 grudnia. Ponowny odczyt mapy 18 grudnia nie udostępnił danych dynamicznych; nie potwierdzono przedłużenia alertu.",
-      "summary_en": "The official DGM map issued on 17 December at 11:09 confirms an orange warning. Al Haouz and Azilal expect 30–40 mm of rain from 15:00 until 06:00 on 18 December; these provinces plus Midelt and Béni Mellal expect 8–12 cm of snow above 2,000 m from 18:00 until 06:00. Times are local. Yellow vigilance includes Taroudant, Tata, Tiznit and Sidi Ifni. Agadir is not listed. Check conditions before travelling. The DGM forecast for 18 December also expects scattered showers in Souss; no newer warning bulletin was confirmed. Friday's forecast indicates rough to very rough seas between Cap Spartel and Tan Tan, and 10–18°C in Agadir. Forecast source: Medias24/DGM, 17 December. The map's dynamic data was unavailable on rechecking on 18 December; no extension was confirmed."
+      "date": "2026-12-18",
+      "source": "DGM – Vigilance marine",
+      "url": "https://www.marocmeteo.ma/fr/vigilance/marine",
+      "title_pl": "18 grudnia: żółty alert morski w okolicach Agadiru",
+      "title_en": "18 December: yellow coastal warning around Agadir",
+      "summary_pl": "Mapa DGM opublikowana 17 grudnia o 09:24, ważna na piątek 18 grudnia, obejmuje żółtym poziomem odcinki Cap Ghir–Agadir i Agadir–Aglou. Zachowaj ostrożność nad morzem. To osobny komunikat od weekendowego ostrzeżenia o falach 4–7 m. Wcześniejszy pomarańczowy alert w Atlasie wygasł zgodnie z podanym terminem; nie potwierdzono przedłużenia, ponieważ mapa lądowa nie udostępniła aktualnych danych.",
+      "summary_en": "The DGM map issued on 17 December at 09:24, valid for Friday 18 December, lists Cap Ghir–Agadir and Agadir–Aglou at yellow vigilance. Exercise caution near the sea. This is separate from the weekend 4–7 m wave warning. The earlier orange Atlas warning reached its stated expiry; no extension was confirmed because the land vigilance map did not expose current data."
     },
     {
       "date": "2026-12-09",
@@ -25,8 +25,8 @@
       "url": "https://le360-le-360-francais-prod.web.arc-cdn.net/societe/agadir-un-axe-strategique-ferme-apres-un-glissement-de-terrain-a-sidi-youssef_AFMDNUBEHJG33CE4X2I4LB7ZMI/",
       "title_pl": "Souk El Had – Sidi Youssef: zgłoszone zamknięcie drogi",
       "title_en": "Souk El Had – Sidi Youssef: reported road closure",
-      "summary_pl": "9 grudnia informowano o zamknięciu odcinka przy parkingu po osunięciu gruntu. Nie potwierdzono, czy droga została ponownie otwarta; sprawdź lokalne oznakowanie. Ponowna kontrola 18 grudnia nie potwierdziła zmiany.",
-      "summary_en": "A road section near the car park was reported closed on 9 December following a landslide. Reopening has not been confirmed; check local signs. A further check on 18 December found no confirmed change."
+      "summary_pl": "9 grudnia informowano o zamknięciu odcinka przy parkingu po osunięciu gruntu. Do 18 grudnia nie potwierdzono ponownego otwarcia; sprawdź lokalne oznakowanie. Brak nowych potwierdzonych komunikatów nie oznacza braku utrudnień.",
+      "summary_en": "A road section near the car park was reported closed on 9 December following a landslide. Reopening had not been confirmed by 18 December; check local signs. A lack of new confirmed reports does not mean roads are clear."
     },
     {
       "date": "2026-12-17",
