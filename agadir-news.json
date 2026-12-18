@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-18T06:05:06Z",
+  "updated": "2026-12-18T07:58:02Z",
   "items": [
     {
       "date": "2026-12-17",
-      "source": "DGM / MAP / 2M",
-      "url": "https://www.maroc24.com/fr/204992-vagues-dangereuses-de-4-a-7-metres-samedi-et-dimanche-sur-les-cotes-atlantiques-entre-larache-et-tarfaya-dgm/",
+      "source": "DGM / Le Matin",
+      "url": "https://lematin.ma/regions/des-vagues-dangereuses-attendues-entre-larache-et-tarfaya-ce-week-end/381724",
       "title_pl": "UWAGA: niebezpieczne fale 4–7 m na wybrzeżu, również w Agadirze",
       "title_en": "WARNING: dangerous 4–7 m waves along the coast, including Agadir",
       "summary_pl": "DGM ostrzega przed silnym falowaniem od nocy 19/20 grudnia na wybrzeżu między Larache a Tarfaya, obejmującym Agadir. Stopniowa poprawa od poniedziałku 21 grudnia po południu. Unikaj kąpieli, skał i falochronów; przestrzegaj lokalnych zakazów. Kolejne biuletyny mają doprecyzować sytuację.",
@@ -16,8 +16,8 @@
       "url": "https://www.marocmeteo.ma/fr/vigilance/marine",
       "title_pl": "18 grudnia: żółty alert morski w okolicach Agadiru",
       "title_en": "18 December: yellow coastal warning around Agadir",
-      "summary_pl": "Mapa DGM opublikowana 17 grudnia o 09:24, ważna na piątek 18 grudnia, obejmuje żółtym poziomem odcinki Cap Ghir–Agadir i Agadir–Aglou. Zachowaj ostrożność nad morzem. To osobny komunikat od weekendowego ostrzeżenia o falach 4–7 m. Wcześniejszy pomarańczowy alert w Atlasie wygasł zgodnie z podanym terminem; nie potwierdzono przedłużenia, ponieważ mapa lądowa nie udostępniła aktualnych danych.",
-      "summary_en": "The DGM map issued on 17 December at 09:24, valid for Friday 18 December, lists Cap Ghir–Agadir and Agadir–Aglou at yellow vigilance. Exercise caution near the sea. This is separate from the weekend 4–7 m wave warning. The earlier orange Atlas warning reached its stated expiry; no extension was confirmed because the land vigilance map did not expose current data."
+      "summary_pl": "Mapa DGM wydana 17 grudnia o 09:24, ważna na 18 grudnia, wskazuje żółty poziom dla odcinków Cap Ghir–Agadir i Agadir–Aglou. Zachowaj ostrożność nad morzem. Nowszego biuletynu nie udało się potwierdzić; dynamiczna mapa lądowa nie udostępniła danych.",
+      "summary_en": "The DGM map issued on 17 December at 09:24, valid for 18 December, lists Cap Ghir–Agadir and Agadir–Aglou at yellow vigilance. Exercise caution near the sea. A newer bulletin could not be confirmed; the dynamic land warning map did not expose data."
     },
     {
       "date": "2026-12-09",
@@ -56,13 +56,13 @@
       "summary_en": "Two media outlets report that the match against COD Meknès on 20 December at 16:00 local time will be played behind closed doors at Moulay Rachid stadium due to renovation work in Agadir and security considerations. Do not plan a visit to Adrar stadium for this match."
     },
     {
-      "date": "2026-12-15",
-      "source": "Azul Agadir",
-      "url": "https://azul-agadir.com/news",
-      "title_pl": "Miesiąc fotografii",
-      "title_en": "Photography Month",
-      "summary_pl": "Wystawy, warsztaty i plenery fotograficzne w ośmiu miastach regionu od 15 grudnia do 15 stycznia 2027.",
-      "summary_en": "Exhibitions, workshops and photo outings in eight regional cities from 15 December to 15 January 2027."
+      "date": "2026-12-18",
+      "source": "Forum régional de la jeunesse – programme",
+      "url": "https://www.youthagadir.com/",
+      "title_pl": "Regionalne forum młodzieży w Agadirze i Taghazout",
+      "title_en": "Regional youth forum in Agadir and Taghazout",
+      "summary_pl": "Organizator zapowiada forum 18–20 grudnia, z otwarciem w sali Ibrahim Radi w Agadirze i dalszym programem w Taghazout. Szczegóły i rejestracja na stronie wydarzenia.",
+      "summary_en": "The organiser lists a youth forum on 18–20 December, opening at Ibrahim Radi hall in Agadir, with further activities in Taghazout. Programme and registration are on the event website."
     },
     {
       "date": "2026-12-16",
