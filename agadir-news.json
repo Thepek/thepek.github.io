@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T18:02:56Z",
+  "updated": "2026-12-18T21:59:00Z",
   "items": [
     {
       "date": "2026-12-18",
@@ -12,21 +12,12 @@
     },
     {
       "date": "2026-12-18",
-      "source": "DGM – Vigilance marine",
-      "url": "https://www.marocmeteo.ma/fr/vigilance/marine",
-      "title_pl": "18 grudnia: żółty alert morski w okolicach Agadiru",
-      "title_en": "18 December: yellow coastal warning around Agadir",
-      "summary_pl": "Mapa DGM wydana 17 grudnia o 09:24, ważna na 18 grudnia, wskazuje żółty poziom dla odcinków Cap Ghir–Agadir i Agadir–Aglou. Zachowaj ostrożność nad morzem.",
-      "summary_en": "The DGM map issued on 17 December at 09:24, valid for 18 December, lists Cap Ghir–Agadir and Agadir–Aglou at yellow vigilance. Exercise caution near the sea."
-    },
-    {
-      "date": "2026-12-18",
-      "source": "DGM – Vigilance générale",
-      "url": "https://www.marocmeteo.ma/fr/vigilance/generale",
-      "title_pl": "Żółty alert lądowy: prowincja Taroudant",
-      "title_en": "Yellow land weather warning: Taroudant province",
-      "summary_pl": "Biuletyn DGM z 18 grudnia, godz. 09:57, obejmuje Taroudant i 15 innych prowincji żółtym poziomem ostrzeżenia. Biuletyn dotyczy silnego wiatru i chłodu; dostępny wykaz nie przypisuje konkretnego zjawiska do każdej prowincji. Sprawdź aktualną mapę przed podróżą w góry.",
-      "summary_en": "The DGM bulletin issued on 18 December at 09:57 lists Taroudant and 15 other provinces under yellow vigilance. The bulletin covers strong winds and cold; the available list does not identify the specific hazard for each province. Check the latest map before mountain travel."
+      "source": "DGM / Médias24",
+      "url": "https://medias24.com/2026/12/18/chutes-de-neige-et-fortes-rafales-de-vent-dans-plusieurs-provinces-ce-dimanche-1804817/",
+      "title_pl": "20 grudnia: pomarańczowy alert w Atlasie",
+      "title_en": "20 December: orange weather warning in the Atlas",
+      "summary_pl": "DGM prognozuje śnieg powyżej 1800 m oraz porywy wiatru 75–85 km/h, m.in. w prowincji Ouarzazate. Alert nie obejmuje bezpośrednio Agadiru. Przed podróżą w góry sprawdź komunikaty drogowe.",
+      "summary_en": "DGM forecasts snow above 1,800 m and gusts of 75–85 km/h, including in Ouarzazate province. The warning does not directly cover Agadir. Check road advisories before mountain travel."
     },
     {
       "date": "2026-12-09",
@@ -39,8 +30,8 @@
     },
     {
       "date": "2026-12-18",
-      "source": "Azul Agadir",
-      "url": "https://azul-agadir.com/evenements",
+      "source": "RDTR / ACPA",
+      "url": "https://rdtr.ma/2026/12/02/mois-de-la-photographie-souss-massa-2026/",
       "title_pl": "19 grudnia: warsztaty fotograficzne w Agadirze",
       "title_en": "19 December: photography workshop in Agadir",
       "summary_pl": "O 15:00 warsztaty prowadzone przez Bouayada Imnachena w kompleksie rozwoju osobistego i innowacji w Hay Mohammadi, w ramach miesiąca fotografii Souss-Massa. Cena nie została podana.",
@@ -67,7 +58,7 @@
     {
       "date": "2026-12-16",
       "source": "Agadirna / Azul Agadir",
-      "url": "https://azul-agadir.com/evenements",
+      "url": "https://www.agadirna.ma/evenement/journees-cinematographiques-des-droits-de-l-homme-du-cine-club-nour-eddine-sail",
       "title_pl": "Kino Sahara: trzy dni filmów i historii kina",
       "title_en": "Cinéma Sahara: three days of films and cinema history",
       "summary_pl": "18–20 grudnia w kinie Sahara w Talborjt pokazy filmowe codziennie o 18:00. W sobotę 19 grudnia o 16:00 dyskusja o książce poświęconej historii kina w Agadirze; także wystawa plakatów filmowych.",
@@ -90,6 +81,15 @@
       "title_en": "Agadir Oufella: Arabic language days",
       "summary_pl": "18–20 grudnia w kasbie odbędzie się wystawa kaligrafii i bezpłatne popołudniowe warsztaty wymagające rezerwacji: contact@agadir-oufella.ma lub WhatsApp +212 6 08 50 50 88.",
       "summary_en": "From 18 to 20 December the Kasbah hosts a calligraphy exhibition and free afternoon workshops requiring booking: contact@agadir-oufella.ma or WhatsApp +212 6 08 50 50 88."
+    },
+    {
+      "date": "2026-12-18",
+      "source": "Azul Agadir",
+      "url": "https://azul-agadir.com/evenements",
+      "title_pl": "19 grudnia: koncerty w Medinie i Théâtre de Verdure",
+      "title_en": "19 December: concerts at the Medina and Théâtre de Verdure",
+      "summary_pl": "Od 19:00 Fehd Benchemsi & The Lallas w Medinie Polizzi (150–300 MAD) oraz ElGrandeToto i BigKid w Théâtre de Verdure (200–550 MAD). Sprawdź dostępność biletów u organizatora.",
+      "summary_en": "From 7 pm, Fehd Benchemsi & The Lallas at Medina Polizzi (150–300 MAD), and ElGrandeToto and BigKid at Théâtre de Verdure (200–550 MAD). Check ticket availability with the organiser."
     }
   ]
 }
