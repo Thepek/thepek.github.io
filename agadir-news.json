@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-18T10:03:00Z",
+  "updated": "2026-12-18T12:02:00Z",
   "items": [
     {
-      "date": "2026-12-17",
-      "source": "DGM / Le Matin",
-      "url": "https://lematin.ma/regions/des-vagues-dangereuses-attendues-entre-larache-et-tarfaya-ce-week-end/381724",
+      "date": "2026-12-18",
+      "source": "DGM / MAP / LeSiteinfo",
+      "url": "https://www.lesiteinfo.com/maroc/689232-alerte-meteo-au-maroc-des-vagues-dangereuses-attendues-ce-weekend.html",
       "title_pl": "UWAGA: niebezpieczne fale 4–7 m na wybrzeżu, również w Agadirze",
       "title_en": "WARNING: dangerous 4–7 m waves along the coast, including Agadir",
       "summary_pl": "DGM ostrzega przed silnym falowaniem od nocy 19/20 grudnia na wybrzeżu między Larache a Tarfaya, obejmującym Agadir. Stopniowa poprawa od poniedziałku 21 grudnia po południu. Unikaj kąpieli, skał i falochronów; przestrzegaj lokalnych zakazów. Kolejne biuletyny mają doprecyzować sytuację.",
@@ -39,12 +39,12 @@
     },
     {
       "date": "2026-12-16",
-      "source": "Journal24 / DGSN",
-      "url": "https://fr.journal24.ma/2026/12/16/agadir-la-dgsn-renforce-le-dispositif-securitaire-avec-une-nouvelle-unite-mobile-de-la-police-de-secours/",
+      "source": "Azul Agadir / DGSN",
+      "url": "https://azul-agadir.com/news/6b22abbd493479c6711a8e94",
       "title_pl": "Agadir uruchomił mobilną jednostkę policji",
       "title_en": "Agadir launches mobile police response unit",
-      "summary_pl": "DGSN potwierdziła uruchomienie UMPS, która ma usprawnić interwencje w dzielnicach mieszkalnych, handlowych i turystycznych.",
-      "summary_en": "DGSN confirmed the launch of UMPS to improve emergency response in residential, commercial and tourist areas."
+      "summary_pl": "DGSN potwierdziła uruchomienie UMPS, która ma usprawnić interwencje w dzielnicach mieszkalnych, handlowych i turystycznych. Jednostka działa całodobowo i jest powiązana z numerem alarmowym 19.",
+      "summary_en": "DGSN confirmed the launch of UMPS to improve emergency response in residential, commercial and tourist areas. The unit operates around the clock and is linked to emergency number 19."
     },
     {
       "date": "2026-12-16",
