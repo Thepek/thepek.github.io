@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T00:03:00Z",
+  "updated": "2026-12-18T01:56:06Z",
   "items": [
     {
       "date": "2026-12-17",
@@ -7,8 +7,8 @@
       "url": "https://www.marocmeteo.ma/fr/vigilance/generale",
       "title_pl": "Atlas: pomarańczowy alert deszczowy i śniegowy; żółty alert w części Souss-Massa",
       "title_en": "Atlas: orange rain and snow warning; yellow alert in parts of Souss-Massa",
-      "summary_pl": "Oficjalna mapa DGM z 17 grudnia, 11:09, potwierdza pomarańczowy alert. W Al Haouz i Azilal prognozowane jest 30–40 mm deszczu od 15:00 do 06:00 18 grudnia; w tych prowincjach oraz Midelt i Béni Mellal 8–12 cm śniegu powyżej 2000 m od 18:00 do 06:00. Godziny lokalne. Żółty poziom obejmuje m.in. Taroudant, Tata, Tiznit i Sidi Ifni. Agadir nie figuruje na liście. Sprawdź warunki przed podróżą. Prognoza DGM na 18 grudnia przewiduje również rozproszone przelotne opady w Souss; nowszego biuletynu alarmowego nie potwierdzono.",
-      "summary_en": "The official DGM map issued on 17 December at 11:09 confirms an orange warning. Al Haouz and Azilal expect 30–40 mm of rain from 15:00 until 06:00 on 18 December; these provinces plus Midelt and Béni Mellal expect 8–12 cm of snow above 2,000 m from 18:00 until 06:00. Times are local. Yellow vigilance includes Taroudant, Tata, Tiznit and Sidi Ifni. Agadir is not listed. Check conditions before travelling. The DGM forecast for 18 December also expects scattered showers in Souss; no newer warning bulletin was confirmed."
+      "summary_pl": "Oficjalna mapa DGM z 17 grudnia, 11:09, potwierdza pomarańczowy alert. W Al Haouz i Azilal prognozowane jest 30–40 mm deszczu od 15:00 do 06:00 18 grudnia; w tych prowincjach oraz Midelt i Béni Mellal 8–12 cm śniegu powyżej 2000 m od 18:00 do 06:00. Godziny lokalne. Żółty poziom obejmuje m.in. Taroudant, Tata, Tiznit i Sidi Ifni. Agadir nie figuruje na liście. Sprawdź warunki przed podróżą. Prognoza DGM na 18 grudnia przewiduje również rozproszone przelotne opady w Souss; nowszego biuletynu alarmowego nie potwierdzono. Prognoza na piątek wskazuje wzburzone do silnie wzburzonego morze między Cap Spartel a Tan Tan; w Agadirze 10–18°C. Źródło prognozy: Medias24/DGM z 17 grudnia.",
+      "summary_en": "The official DGM map issued on 17 December at 11:09 confirms an orange warning. Al Haouz and Azilal expect 30–40 mm of rain from 15:00 until 06:00 on 18 December; these provinces plus Midelt and Béni Mellal expect 8–12 cm of snow above 2,000 m from 18:00 until 06:00. Times are local. Yellow vigilance includes Taroudant, Tata, Tiznit and Sidi Ifni. Agadir is not listed. Check conditions before travelling. The DGM forecast for 18 December also expects scattered showers in Souss; no newer warning bulletin was confirmed. Friday's forecast indicates rough to very rough seas between Cap Spartel and Tan Tan, and 10–18°C in Agadir. Forecast source: Medias24/DGM, 17 December."
     },
     {
       "date": "2026-12-16",
@@ -30,12 +30,12 @@
     },
     {
       "date": "2026-12-17",
-      "source": "Azul Agadir",
-      "url": "https://azul-agadir.com/news",
-      "title_pl": "Agadir: inwestycja w obwodnicę portową",
-      "title_en": "Agadir: port bypass investment",
-      "summary_pl": "Lokalny portal informuje o przyznaniu kontraktu na pierwszy, około pięciokilometrowy odcinek północno-wschodniej obwodnicy prowadzącej do portu, o wartości około 216 mln MAD. Nie jest to komunikat o zamknięciu drogi.",
-      "summary_en": "Local media report a contract worth around MAD 216 million for the first, approximately five-kilometre section of the northeastern bypass leading to the port. This is not a road closure notice."
+      "source": "Agadirna",
+      "url": "https://agadirna.ma/",
+      "title_pl": "Agadir: bezpłatny spektakl amazigh Mamas",
+      "title_en": "Agadir: free Amazigh theatre performance Mamas",
+      "summary_pl": "Kalendarz lokalny zapowiada spektakl zespołu Atelier Wafa Agadir w centrum kultury Noujoum Souss 18 grudnia o 19:00. Wstęp bezpłatny według kalendarza.",
+      "summary_en": "The local calendar lists a performance by Atelier Wafa Agadir at Noujoum Souss cultural centre on 18 December at 19:00. Admission is listed as free."
     },
     {
       "date": "2026-12-16",
