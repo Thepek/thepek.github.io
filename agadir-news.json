@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-18T12:02:00Z",
+  "updated": "2026-12-18T13:55:19Z",
   "items": [
     {
       "date": "2026-12-18",
-      "source": "DGM / MAP / LeSiteinfo",
-      "url": "https://www.lesiteinfo.com/maroc/689232-alerte-meteo-au-maroc-des-vagues-dangereuses-attendues-ce-weekend.html",
+      "source": "DGM / Médias24",
+      "url": "https://medias24.com/2026/12/18/des-vagues-de-7-metres-pourraient-frapper-le-littoral-atlantique-des-samedi-soir-1804721/",
       "title_pl": "UWAGA: niebezpieczne fale 4–7 m na wybrzeżu, również w Agadirze",
       "title_en": "WARNING: dangerous 4–7 m waves along the coast, including Agadir",
-      "summary_pl": "DGM ostrzega przed silnym falowaniem od nocy 19/20 grudnia na wybrzeżu między Larache a Tarfaya, obejmującym Agadir. Stopniowa poprawa od poniedziałku 21 grudnia po południu. Unikaj kąpieli, skał i falochronów; przestrzegaj lokalnych zakazów. Kolejne biuletyny mają doprecyzować sytuację.",
-      "summary_en": "DGM warns of dangerous seas from the night of 19–20 December along the Larache–Tarfaya coastline, including Agadir. Gradual improvement is expected from Monday afternoon, 21 December. Avoid swimming, rocks and breakwaters; follow local restrictions. Further bulletins are expected."
+      "summary_pl": "DGM ostrzega przed silnym falowaniem od nocy 19/20 grudnia na wybrzeżu między Larache a Tarfaya, obejmującym Agadir. Stopniowa poprawa od poniedziałku 21 grudnia po południu. Unikaj kąpieli, skał i falochronów; przestrzegaj lokalnych zakazów. Kolejne biuletyny mają doprecyzować sytuację. Wysokość 4–7 m oznacza wysokość znaczącą; pojedyncze fale mogą być wyższe.",
+      "summary_en": "DGM warns of dangerous seas from the night of 19–20 December along the Larache–Tarfaya coastline, including Agadir. Gradual improvement is expected from Monday afternoon, 21 December. Avoid swimming, rocks and breakwaters; follow local restrictions. Further bulletins are expected. The 4–7 m figure is significant wave height; individual waves may be higher."
     },
     {
       "date": "2026-12-18",
@@ -31,7 +31,7 @@
     {
       "date": "2026-12-17",
       "source": "Agadirna",
-      "url": "https://agadirna.ma/",
+      "url": "https://www.agadirna.ma/evenement/piece-de-theatre-amazighe-mamas-par-l-atelier-wafa-agadir-awa-theatre-au-centre-culturel-noujoum-souss",
       "title_pl": "Agadir: bezpłatny spektakl amazigh Mamas",
       "title_en": "Agadir: free Amazigh theatre performance Mamas",
       "summary_pl": "Kalendarz lokalny zapowiada spektakl zespołu Atelier Wafa Agadir w centrum kultury Noujoum Souss 18 grudnia o 19:00. Wstęp bezpłatny według kalendarza.",
@@ -39,8 +39,8 @@
     },
     {
       "date": "2026-12-16",
-      "source": "Azul Agadir / DGSN",
-      "url": "https://azul-agadir.com/news/6b22abbd493479c6711a8e94",
+      "source": "Le360 / DGSN",
+      "url": "https://fr.le360.ma/societe/agadir-se-dote-dune-unite-mobile-de-police-de-secours-des-ce-mardi_64X4QUYVHJBG5PT2DJYSZHXYR4/",
       "title_pl": "Agadir uruchomił mobilną jednostkę policji",
       "title_en": "Agadir launches mobile police response unit",
       "summary_pl": "DGSN potwierdziła uruchomienie UMPS, która ma usprawnić interwencje w dzielnicach mieszkalnych, handlowych i turystycznych. Jednostka działa całodobowo i jest powiązana z numerem alarmowym 19.",
@@ -67,11 +67,11 @@
     {
       "date": "2026-12-16",
       "source": "Agadirna / Azul Agadir",
-      "url": "https://azul-agadir.com/news/6b1ef22a493479c6711a8e76",
+      "url": "https://azul-agadir.com/evenements",
       "title_pl": "Kino Sahara: trzy dni filmów i historii kina",
       "title_en": "Cinéma Sahara: three days of films and cinema history",
-      "summary_pl": "18–20 grudnia w Talborjt klub filmowy Nour-Eddine Saïl organizuje bezpłatne pokazy trzech marokańskich filmów i prezentację książki o historii kina w Agadirze. Kalendarz Agadirna podaje rozpoczęcie o 18:00.",
-      "summary_en": "On 18–20 December in Talborjt, the Nour-Eddine Saïl film club hosts free screenings of three Moroccan films and a book presentation on Agadir’s cinema history. Agadirna lists a start time of 18:00."
+      "summary_pl": "18–20 grudnia w kinie Sahara w Talborjt pokazy filmowe codziennie o 18:00. W sobotę 19 grudnia o 16:00 dyskusja o książce poświęconej historii kina w Agadirze; także wystawa plakatów filmowych.",
+      "summary_en": "Film screenings at Cinéma Sahara in Talborjt on 18–20 December at 18:00 each day. On Saturday 19 December at 16:00, a discussion of a book on Agadir’s cinema history; also a film poster exhibition."
     },
     {
       "date": "2026-12-16",
