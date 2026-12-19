@@ -5,37 +5,44 @@
       "hi": 140,
       "checked": "2026-12-19",
       "source": "https://danialand.com/en/cable-car/",
-      "label": "Kolejka w obie strony, taryfa standardowa"
+      "label": "Kolejka w obie strony, taryfa standardowa",
+      "labelEn": "Return cable car ticket, standard fare"
     },
     "meals": {
       "lo": 90,
       "hi": 170,
-      "label": "Posiłki i napoje, pełny dzień"
+      "label": "Posiłki i napoje, pełny dzień",
+      "labelEn": "Meals and drinks, full day"
     },
     "light": {
       "lo": 45,
       "hi": 85,
-      "label": "Posiłek i napoje, dzień lotu"
+      "label": "Posiłek i napoje, dzień lotu",
+      "labelEn": "Meal and drinks, travel day"
     },
     "transfer": {
       "lo": 180,
       "hi": 300,
-      "label": "Transfer AGA ↔ hotel, za kurs dla grupy"
+      "label": "Transfer AGA ↔ hotel, za kurs dla grupy",
+      "labelEn": "AGA ↔ hotel transfer, per journey for the group"
     },
     "car": {
       "lo": 450,
       "hi": 650,
-      "label": "Wynajem, za dobę dla grupy"
+      "label": "Wynajem, za dobę dla grupy",
+      "labelEn": "Car hire, group cost per day"
     },
     "fuel": {
       "lo": 80,
       "hi": 170,
-      "label": "Paliwo dla grupy, dzień poza miastem"
+      "label": "Paliwo dla grupy, dzień poza miastem",
+      "labelEn": "Fuel for the group, out-of-town day"
     },
     "taxi": {
       "lo": 30,
       "hi": 80,
-      "label": "Przejazdy po mieście, rezerwa dla grupy"
+      "label": "Przejazdy po mieście, rezerwa dla grupy",
+      "labelEn": "City taxi allowance for the group"
     }
   }
 }
