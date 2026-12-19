@@ -7,6 +7,7 @@ const englishDescriptions=[
  "Experimental OpenRTX port with FM, M17 and D‑STAR.",
  "DM32-nxdn-p25: Lyra XE1POC’s RadioFoundry-based firmware with YSF, D‑STAR, P25 and NXDN.",
  "W5ADH’s fork of Lyra. FM, DMR, P25, NXDN and experimental YSF; its own themes, flasher and codeplug editor.",
+ "Sarah Rose’s experimental RadioFoundry-based firmware. FM with CTCSS, APRS and tools for digital modes. Its own web flasher.",
  "RadioFoundry derivative with FM, DMR, P25 and NXDN and its own CPS.",
  "RadioFoundry fork with its own codeplug editor. Not the same project as DDM32 Plus.",
  "Experimental RadioFoundry derivative for several models, including the DM‑32UV.",
