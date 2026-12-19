@@ -66,11 +66,11 @@ function draw(){
   row.dataset.cat=cat;
   const gh=repo?"https://github.com/"+repo:"";
   const heading=el("h3");
-  const project=link(web||gh,name);project.className="project-button";
-  const emblem=el("img","project-emblem");emblem.alt="";emblem.width=34;emblem.height=34;emblem.decoding="async";
+  const project=link(web||gh,"");project.className="project-button";
+  const emblem=el("img","project-emblem");emblem.alt="";emblem.width=64;emblem.height=64;emblem.decoding="async";
   if(logoFiles[repo])emblem.addEventListener("error",()=>{emblem.src="brands/radio.svg"},{once:true});
   emblem.src="brands/"+(logoFiles[repo]||"radio.svg");
-  project.prepend(emblem);heading.append(project);
+  project.append(emblem,el("span","project-title",name));heading.append(project);
   details.append(el("span","badge",tr(cat)),heading,el("p","",lang==="en"?englishDescriptions[catalogueIndex.get(x)]:desc));
   if(gh)links.append(link(gh,tr("repoLink")));
   if(web)links.append(link(web,(lang==="en"?enLinks[webLabel]:webLabel)||tr("site")));

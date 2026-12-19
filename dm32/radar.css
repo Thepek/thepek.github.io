@@ -39,3 +39,18 @@
 .cps-badge{font:650 .79rem/1.4 var(--mono);color:var(--category-ink,var(--accent))}
 .cps-panel p,.cps-links a{font-size:.85rem}
 .cps-links{margin-top:.26rem}
+
+/* Firmware card headings: larger marks and names without cropping logos. */
+#rows .row h3{font-size:clamp(1.375rem,2.1vw,1.75rem);line-height:1.18;margin:0 0 9px}
+.project-button{justify-content:flex-start;gap:14px;max-width:100%;padding:6px 14px 6px 6px}
+.project-emblem{width:64px;height:64px}
+.project-title{min-width:0;overflow-wrap:anywhere}
+@media(max-width:650px){
+ .project-button{gap:10px;padding:5px 10px 5px 5px}
+ .project-emblem{width:52px;height:52px}
+}
+@media(max-width:500px){
+ #catalog .colheads,#rows .row{grid-template-columns:minmax(0,1fr)}
+ #catalog .colheads span:last-child{display:none}
+ #rows .release{border-top:1px dashed var(--category-line,var(--line));text-align:left;padding-top:8px}
+}
