@@ -14,17 +14,17 @@
 <label class="wide" id="customWrap" hidden>Wpisz dokładną nazwę i adres hotelu albo współrzędne z mapy <input id="custom" maxlength="150" placeholder="Nazwa, ulica, Agadir lub 30.40, -9.59"></label></div></fieldset>
 <fieldset><legend>4 · Podział pełnych dni</legend><div class="grid"><label>Dni na zwiedzanie Agadiru (puste = wszystkie pozostałe) <input id="cityDays" type="number" inputmode="numeric" min="0" max="28"></label><label>Dni na wycieczki poza Agadir <input id="outDays" type="number" inputmode="numeric" min="0" max="28" value="0" required></label><label>Jak chcesz wyjeżdżać poza miasto? <select id="style"><option value="car">Wynajętym autem</option><option value="tour">Gotowe wycieczki z organizatorem</option></select></label><label id="rentalWrap">Dni wynajmu auta <input id="rental" type="number" inputmode="numeric" min="0" max="28" value="0" required></label><label>Transport po mieście <select id="mode"><option value="walking">Głównie pieszo</option><option value="mixed">Pieszo i taksówką</option><option value="taxi">Głównie taksówką</option></select></label></div><small>Suma dni w mieście i poza nim nie może przekroczyć pełnych dni pobytu. Reszta zostanie wolna. Dni przylotu i powrotu liczymy osobno.</small></fieldset>
 <fieldset><legend>5 · Co jest priorytetem na wyjeździe?</legend><label><select id="priority" aria-label="Co jest priorytetem na wyjeździe?"><option value="food">Jedzenie</option><option value="active">Aktywne zwiedzanie</option><option value="local">Lokalna oferta turystyczna</option><option value="chill">Chill</option></select></label><small>Priorytet zmienia propozycje i ich kolejność. Liczba dni w mieście, poza nim i wolnych zostaje taka, jak ustawisz.</small></fieldset>
-<fieldset><legend>6 · Dodatkowe koszty na miejscu (opcjonalnie)</legend><div class="grid"><label>Gotowe wycieczki dla całej grupy (MAD)<input id="tourCost" type="number" min="0" max="1000000" step="0.01"></label><label>Inne wydatki na miejscu dla grupy, np. SIM lub parking (MAD)<input id="localExtra" type="number" min="0" max="1000000" step="0.01"></label></div><small>Wpisz tylko wydatki na miejscu w Agadirze i na wycieczkach. Pustych pól nie doliczamy.</small></fieldset>
+<fieldset><legend>6 · Styl zwiedzania (opcjonalnie)</legend><div class="grid"><label>Tempo dnia<select id="pace"><option value="normal">Umiarkowane</option><option value="slow">Spokojne – jeden główny przystanek</option><option value="full">Intensywne – z dodatkowym przystankiem</option></select></label><label>Preferowana godzina startu (czas w Agadirze)<input id="dayStart" type="time" value="09:30"></label><label>Co najchętniej zjesz?<select id="foodStyle"><option value="any">Kuchnia marokańska, bez preferencji</option><option value="fish">Ryby i owoce morza</option><option value="meat">Grill, różno i mięsny tadżin</option><option value="veg">Dania wegetariańskie</option></select></label><label>Limit budżetu dla całej grupy (MAD)<input id="targetCost" type="number" min="0" max="1000000" step="0.01"></label><label class="check wide"><input id="breakfast" type="checkbox">Śniadanie jest w cenie hotelu</label></div><small>Te odpowiedzi zmieniają sugerowane przystanki i szacunki posiłków. Godziny gotowych wycieczek ustala organizator.</small></fieldset><fieldset><legend>7 · Dodatkowe koszty na miejscu (opcjonalnie)</legend><div class="grid"><label>Gotowe wycieczki dla całej grupy (MAD)<input id="tourCost" type="number" min="0" max="1000000" step="0.01"></label><label>Inne wydatki na miejscu dla grupy, np. SIM lub parking (MAD)<input id="localExtra" type="number" min="0" max="1000000" step="0.01"></label></div><small>Wpisz tylko wydatki na miejscu w Agadirze i na wycieczkach. Pustych pól nie doliczamy.</small></fieldset>
 <div class="actions"><button class="primary" type="submit">Ułóż mój plan</button><button id="example" type="button">Wczytaj przykład</button><button id="clear" type="button">Wyczyść dane</button></div>
 <p id="error" class="error" role="alert"></p>
-</form><section id="result" class="results" hidden aria-labelledby="resultTitle"><div class="panel"><h2 id="resultTitle" tabindex="-1">Twój plan podróży</h2><p id="summary"></p><p id="stamp" class="muted"></p><div class="actions"><button id="print" type="button">Drukuj / zapisz PDF</button></div></div><section id="ground" class="panel budget" hidden><h2>Dojazd na lotnisko i powrót do domu</h2><div id="groundRoutes" class="day-links"></div><div id="groundText"></div><div class="actions"><button id="calculateGround" type="button">Policz dojazd</button></div><p class="muted">Po kliknięciu wysyłamy nazwę miasta do <a href="https://open-meteo.com/en/docs/geocoding-api">Open-Meteo</a> i współrzędne punktów do <a href="https://routing.openstreetmap.de/about.html">FOSSGIS / OSRM</a>. Godziny lotów zostają w przeglądarce. Dane: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://www.openstreetmap.org/fixthemap">Zgłoś błąd mapy</a>.</p></section><div id="days" class="days"></div><section class="panel budget" aria-labelledby="budgetTitle"><h2 id="budgetTitle">Podsumowanie finansowe</h2><p class="muted">Nie liczymy lotów, ubezpieczenia, noclegów ani dojazdu do lotniska w kraju wylotu. Budżet obejmuje pobyt od wyjścia z lotniska w Agadirze do powrotu na nie.</p><p id="total"></p><p id="known" class="muted"></p><p id="allCosts" class="cash-total"></p><p id="ignored" class="muted"></p><div id="fxTotals"></div><p class="muted">Szacunki nie są ofertami na Twój termin. Przy większej grupie transfer może wymagać kilku aut.</p><h3>Dzień po dniu</h3><table class="money-table"><thead><tr><th scope="col">Dzień</th><th scope="col">Plan</th><th scope="col">Koszt grupy (MAD)</th></tr></thead><tbody id="dayMoney"></tbody></table><p class="muted">Auto i transfery są już w kosztach dziennych. Dodatkowe wydatki na miejscu doliczamy osobno.</p><ul id="rates"></ul><p id="priceMessage" class="muted"></p></section></section>
+</form><section id="result" class="results" hidden aria-labelledby="resultTitle"><div class="panel"><h2 id="resultTitle" tabindex="-1">Twój plan podróży</h2><p id="summary"></p><p id="stamp" class="muted"></p><div class="actions"><button id="print" type="button">Drukuj / zapisz PDF</button></div></div><section id="ground" class="panel budget" hidden><h2>Dojazd na lotnisko i powrót do domu</h2><div id="groundRoutes" class="day-links"></div><div id="groundText"></div><div class="actions"><button id="calculateGround" type="button">Policz dojazd</button></div><p class="muted">Po kliknięciu wysyłamy nazwę miasta do <a href="https://open-meteo.com/en/docs/geocoding-api">Open-Meteo</a> i współrzędne punktów do <a href="https://routing.openstreetmap.de/about.html">FOSSGIS / OSRM</a>. Godziny lotów zostają w przeglądarce. Dane: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://www.openstreetmap.org/fixthemap">Zgłoś błąd mapy</a>.</p></section><div id="days" class="days"></div><section class="panel budget" aria-labelledby="budgetTitle"><h2 id="budgetTitle">Podsumowanie finansowe</h2><p class="muted">Nie liczymy lotów, ubezpieczenia, noclegów ani dojazdu do lotniska w kraju wylotu. Budżet obejmuje pobyt od wyjścia z lotniska w Agadirze do powrotu na nie.</p><p id="total"></p><p id="known" class="muted"></p><p id="allCosts" class="cash-total"></p><p id="limitResult" class="muted"></p><p id="ignored" class="muted"></p><div id="fxTotals"></div><p class="muted">Szacunki nie są ofertami na Twój termin. Przy większej grupie transfer może wymagać kilku aut.</p><h3>Dzień po dniu</h3><table class="money-table"><thead><tr><th scope="col">Dzień</th><th scope="col">Plan</th><th scope="col">Koszt grupy (MAD)</th></tr></thead><tbody id="dayMoney"></tbody></table><p class="muted">Auto i transfery są już w kosztach dziennych. Dodatkowe wydatki na miejscu doliczamy osobno.</p><ul id="rates"></ul><p id="priceMessage" class="muted"></p></section></section>
 <footer>Dane planu zapisują się tylko w tej przeglądarce. Nie wpisuj tu kodów rezerwacji. Trasy otwierają się w Google Maps dopiero po kliknięciu.</footer></main>
 <script>
 'use strict';
-const $=id=>document.getElementById(id), key='agadir-planner-preview73b9-v1', names=['depart','returnAirport','start','end','arrive','leave','hotel','custom','people','rental','mode','cityDays','outDays','style','priority','homeCity','homeCountry','departTime','ukLanding','landingDate','airBuffer','roadBuffer','landingBuffer','tourCost','localExtra'];
+const $=id=>document.getElementById(id), key='agadir-planner-preview73b9-v1', names=['depart','returnAirport','start','end','arrive','leave','hotel','custom','people','rental','mode','cityDays','outDays','style','priority','homeCity','homeCountry','departTime','ukLanding','landingDate','airBuffer','roadBuffer','landingBuffer','tourCost','localExtra','pace','dayStart','foodStyle','targetCost','breakfast'];
 const hotels={sables:'Sables d’Or Appart & Hotel, Agadir',iberostar:'Iberostar Waves Founty Beach, Agadir',kenzi:'Kenzi Europa, Agadir'};
 const priorities={"food":"Jedzenie","active":"Aktywne zwiedzanie","local":"Lokalna oferta turystyczna","chill":"Chill"};
-const places={airport:'Agadir Al Massira Airport',beach:'Plage d’Agadir',souk:'Souk El Had, Agadir',fish:'Ihchach Fish, Agadir',cable:'Téléphérique d’Agadir, station de départ',medina:'La Médina d’Agadir Coco Polizzi',marina:'Marina d’Agadir',aghroud:'30.6013,-9.7774',tamri:'30.708125,-9.855923',tiguert:'30.6278,-9.8346',taroudant:'Taroudant, Morocco',tifnit:'Tifnit, Morocco',ouaddar:'Happy Calamar, Imi Ouaddar'};
+const places={airport:'Agadir Al Massira Airport',beach:'Plage d’Agadir',souk:'Souk El Had, Agadir',fish:'Ihchach Fish, Agadir',cable:'Téléphérique d’Agadir, station de départ',medina:'La Médina d’Agadir Coco Polizzi',marina:'Marina d’Agadir',aghroud:'30.6013,-9.7774',tamri:'30.708125,-9.855923',tiguert:'30.6278,-9.8346',taroudant:'Taroudant, Morocco',tifnit:'Tifnit, Morocco',plateau:'Plateau d’Or, Haut Founty, Agadir',taghazout:'Taghazout, Morocco',ouaddar:'Happy Calamar, Imi Ouaddar'};
 const format=new Intl.DateTimeFormat('pl-PL',{dateStyle:'long',timeZone:'Europe/Warsaw'});
 const tripDate=new Intl.DateTimeFormat('pl-PL',{weekday:'short',day:'numeric',month:'long',timeZone:'UTC'});
 const number=new Intl.NumberFormat('pl-PL',{maximumFractionDigits:0});
@@ -51,6 +51,8 @@ function makePlan(o){
  ['Medina i spacer nad oceanem','Zacznij w Medinie Coco Polizzi, na koniec złap oddech na promenadzie.',['medina','beach']],
  ['Luz nad Atlantykiem','Długi spacer w swoim tempie albo kawa i patrzenie na ocean.',['beach','marina']]
  ];
+ const foodRoute={fish:["Targ i smaki Atlantyku","Zacznij na suku i poszukaj smażonych sardynek albo innych świeżych ryb.",['souk','fish']],meat:["Od suku do pieczonego mięsa","Po spacerze po suku rozejrzyj się za kurczakiem z różna albo tadżinem mięsnym.",['souk','plateau']],veg:["Wegetariański spacer po suku","Spróbuj pieczywa z pieca, oliwek i marokańskich sałatek. Zapytaj, czy potrawy nie są na mięsnym bulionie.",['souk']]};
+ if(Object.hasOwn(foodRoute,o.foodStyle))cityRoutes[0]=foodRoute[o.foodStyle];
  const carRoutes=[
  ['Operacja Total Chill: Aghroud','Dzika plaża i przerwa na rybę lub kalmary w Imi Ouaddar.',['aghroud','ouaddar']],
  ['Taroudant','Mury i targ, z przerwą na obiad.',['taroudant']],
@@ -71,7 +73,7 @@ function makePlan(o){
  }[priority];
  const frontCity=cityDays>0&&(priority==='food'||priority==='local'||outDays===0)?1:0;
  const rentalOffset=Math.min(frontCity,Math.max(0,full-rental));
- let ci=0,co=0;const units={meals:0,light:0,transfer:0,car:rental,fuel:0,cable:0,taxi:0},days=[];
+ let ci=0,co=0;const units={meals:0,mealsBreakfast:0,light:0,transfer:0,car:rental,fuel:0,cable:0,taxi:0},days=[];
  for(let i=0;i<n;i++){
  const prev={...units};const date=new Date(Date.parse(o.start)+i*86400000), car=i>rentalOffset&&i<=rentalOffset+rental&&i<n-1;let entry={date,car,mode:'driving'};
  if(i===0||i===n-1){
@@ -80,13 +82,19 @@ function makePlan(o){
    entry.blurb=i===0?'Zaplanuj transfer i zostaw zapas czasu po przylocie.':'Zostaw zapas na dojazd i odprawę. Bez dalekiej wycieczki.';
    entry.links=[];if(i===0)entry.links.push([places.airport,hotel,[],'driving','Lotnisko → hotel']);if(i===n-1)entry.links.push([hotel,places.airport,[],'driving','Hotel → lotnisko']);
  }else{
-   units.meals+=people;
+   units[o.breakfast?'mealsBreakfast':'meals']+=people;
    const groupOut=i>frontCity&&i<=frontCity+outDays;
    const collection=o.style==='tour'?paid:carRoutes, outRank=o.style==='tour'?rank.tour:rank.car;
    const selected=groupOut?collection[outRank[co++%outRank.length]]:i<=outDays+cityDays?cityRoutes[rank.city[ci++%rank.city.length]]:null;
    if(selected){
-      const [title,blurb,ids,offer]=selected;
+      const [title,blurb,stops,offer]=selected;
+      let ids=[...stops];
+      if(!offer&&o.pace==='slow'){ids=ids.slice(0,1)}
+      if(!offer&&o.pace==='full'){const more=groupOut?(ids.includes('aghroud')||ids.includes('tamri')?'taghazout':null):ids.includes('beach')?'marina':'beach';if(more&&!ids.includes(more))ids.push(more)}
+      entry.start=offer?'':o.dayStart;
       entry.title=title;entry.blurb=blurb+(offer?" Sprawdź cenę, dostępność i odbiór spod hotelu na swój termin.":'');entry.offer=offer;
+      if(!offer&&o.pace==='slow'&&ids.length<stops.length)entry.blurb+=' '+"Krótsza trasa obejmuje jeden główny przystanek.";
+      if(!offer&&ids.length>stops.length)entry.blurb+=" Dodatkowy przystanek, jeśli zostanie czas.";
       if(groupOut&&car)units.fuel++;
       if(ids.includes('cable'))units.cable+=people;
       const first=places[ids[0]],rest=ids.slice(1).map(x=>places[x]);
@@ -97,14 +105,14 @@ function makePlan(o){
       if(offer)entry.links=[];
    }else{entry.title='Dzień bez planu';entry.blurb='Zostaw miejsce na odpoczynek i spontaniczne pomysły.';entry.links=[]}
  }entry.units=Object.fromEntries(Object.entries(units).map(([k,v])=>[k,v-prev[k]]));if(car){entry.units.car=1}days.push(entry);
- }return{n,hotel,people,rental,days,units,cityDays,outDays,priority,free:full-cityDays-outDays,bookings:['tourCost','localExtra'].map(k=>o[k]&&Number.isFinite(Number(o[k]))?Number(o[k]):null)};
+ }return{n,hotel,people,rental,days,units,cityDays,outDays,priority,free:full-cityDays-outDays,target:o.targetCost&&Number.isFinite(Number(o.targetCost))?Number(o.targetCost):null,bookings:['tourCost','localExtra'].map(k=>o[k]&&Number.isFinite(Number(o[k]))?Number(o[k]):null)};
 }
 function node(tag,value,cls){const el=document.createElement(tag);if(value)el.textContent=value;if(cls)el.className=cls;return el}
 function mapLink([origin,destination,via,mode,label]){const p=new URLSearchParams({api:'1',origin,destination,travelmode:mode});if(via.length)p.set('waypoints',via.join('|'));const a=node('a',label+' ↗');a.href='https://www.google.com/maps/dir/?'+p;a.target='_blank';a.rel='noopener noreferrer';return a}
 function fillPlan(o,p){
  $('summary').textContent=o.depart+' → Agadir (AGA) → '+(o.returnAirport.trim()||o.depart)+' · '+p.hotel+' · '+p.n+' dni / '+(p.n-1)+' nocy · '+p.people+' os. · auto: '+p.rental+' dni.'+(o.arrive?' Przylot do AGA: '+o.arrive+'.':'')+(o.leave?' Wylot z AGA: '+o.leave+'.':'');
  $('summary').append(node('p',p.cityDays+" miasto"+' · '+p.outDays+" poza miastem"+' · '+p.free+" wolne"+'.','muted'));$('summary').append(node('p',"Priorytet: "+priorities[p.priority]+'.','muted'));$('stamp').textContent='Plan wygenerowano: '+format.format(new Date())+'. Dystans i czas konkretnej trasy wyświetla Google Maps po otwarciu.';
- $('days').replaceChildren(...p.days.map(d=>{const a=node('article'),nav=node('div',null,'day-links');a.append(node('p',tripDate.format(d.date)+(d.offer?" · z organizatorem":d.car?' · dzień z autem':''),'day-label'),node('h3',d.title),node('p',d.blurb,'muted'));for(const link of d.links)nav.append(mapLink(link));if(d.offer){const a=node('a',"Sprawdź ofertę organizatora ↗");a.href=d.offer;a.target='_blank';a.rel='noopener noreferrer';nav.append(a)}a.append(nav);return a}));
+ $('days').replaceChildren(...p.days.map(d=>{const a=node('article'),nav=node('div',null,'day-links');a.append(node('p',tripDate.format(d.date)+(d.offer?" · z organizatorem":d.car?' · dzień z autem':''),'day-label'),node('h3',d.title),node('p',d.blurb,'muted'));if(d.start)a.append(node('p',"Proponowany start: "+d.start,'muted'));for(const link of d.links)nav.append(mapLink(link));if(d.offer){const a=node('a',"Sprawdź ofertę organizatora ↗");a.href=d.offer;a.target='_blank';a.rel='noopener noreferrer';nav.append(a)}a.append(nav);return a}));
  $('result').hidden=false;showGround(o);
 }
 const labels=["Gotowe wycieczki","Inne wydatki na miejscu"];
@@ -123,6 +131,7 @@ function fillPrices(plan,data){
  $('known').textContent=included.length?"Koszty z rezerwacji"+': '+labels.flatMap((l,i)=>plan.bookings[i]===null?[]:[l+' '+number.format(plan.bookings[i])+' MAD']).join(' · ')+'. '+"Kwoty wpisane przez Ciebie, bez weryfikacji przez przewodnik.":'';
  $('ignored').textContent=missed.length?"Poza sumą (nie podano kwoty): "+missed.join(', ')+'.':'';
  $('allCosts').textContent="Razem ujęte w planie"+': '+range(lo+known,hi+known)+' MAD '+"dla grupy"+' · '+range((lo+known)/plan.people,(hi+known)/plan.people)+' MAD '+"na osobę"+(missing?' *':'')+'.';
+ $('limitResult').textContent=plan.target===null?'':"Limit: "+number.format(plan.target)+' MAD · '+(lo+known>plan.target?" nawet dolny szacunek przekracza Twój limit.":hi+known>plan.target?" górny szacunek przekracza Twój limit.":" ujęte w planie szacunki mieszczą się w limicie.");
  const rows=plan.days.map(d=>{let from=0,to=0;for(const [k,n] of Object.entries(d.units)){if(n&&data.rates[k]){from+=n*data.rates[k].lo;to+=n*data.rates[k].hi}}
  const tr=node('tr');tr.append(node('td',tripDate.format(d.date)),node('td',d.title),node('td',range(from,to)));return tr});
  $('dayMoney').replaceChildren(...rows);
@@ -145,7 +154,7 @@ async function generate(move){
  const id=++request,o=fields();$('error').textContent='';
  try{const p=makePlan(o);fillPlan(o,p);try{localStorage.setItem(key,JSON.stringify(o))}catch{}
   if(move)$('resultTitle').focus();
-  $('total').textContent='Pobieram tabelę budżetu…';$('rates').replaceChildren();$('dayMoney').replaceChildren();$('fxTotals').replaceChildren();for(const k of ['known','ignored','allCosts','priceMessage'])$(k).textContent='';
+  $('total').textContent='Pobieram tabelę budżetu…';$('rates').replaceChildren();$('dayMoney').replaceChildren();$('fxTotals').replaceChildren();for(const k of ['known','ignored','allCosts','limitResult','priceMessage'])$(k).textContent='';
   try{const response=await fetch('./ceny.json',{cache:'no-store',signal:AbortSignal.timeout(8000)});if(!response.ok)throw Error('ceny');const data=await response.json();if(id===request){const amounts=fillPrices(p,data);void fillFx(id,amounts,p.people)}}catch{if(id===request)$('total').textContent='Nie udało się pobrać tabeli cen. Trasy i plan nadal są dostępne.'}
  }catch(e){$('result').hidden=true;$('error').textContent=e.message}
 }
@@ -196,7 +205,7 @@ $('calculateGround').onclick=async()=>{
 };
 
 $('trip').addEventListener('input',sync);$('trip').addEventListener('submit',e=>{e.preventDefault();generate(true)});
-$('example').onclick=()=>{set({depart:'Manchester (MAN)',returnAirport:'',homeCity:'Doncaster',homeCountry:'GB',departTime:'07:15',ukLanding:'22:40',landingDate:'',airBuffer:'150',roadBuffer:'30',landingBuffer:'45',start:'2027-03-12',end:'2027-03-17',arrive:'11:15',leave:'18:35',hotel:'sables',custom:'',people:'3',rental:'3',mode:'mixed',cityDays:'1',outDays:'3',style:'car',priority:'food',tourCost:'',localExtra:''});generate(true)};
+$('example').onclick=()=>{set({depart:'Manchester (MAN)',returnAirport:'',homeCity:'Doncaster',homeCountry:'GB',departTime:'07:15',ukLanding:'22:40',landingDate:'',airBuffer:'150',roadBuffer:'30',landingBuffer:'45',start:'2027-03-12',end:'2027-03-17',arrive:'11:15',leave:'18:35',hotel:'sables',custom:'',people:'3',rental:'3',mode:'mixed',cityDays:'1',outDays:'3',style:'car',priority:'food',tourCost:'',localExtra:'',pace:'normal',dayStart:'09:30',foodStyle:'any',targetCost:'',breakfast:true});generate(true)};
 $('clear').onclick=()=>{request++;$('trip').reset();try{localStorage.removeItem(key)}catch{}$('result').hidden=true;$('error').textContent='';sync();$('depart').focus()};
 $('print').onclick=()=>window.print();
 sync();try{const saved=localStorage.getItem(key);if(saved){set(JSON.parse(saved));generate(false)}}catch{}

@@ -43,6 +43,12 @@
       "hi": 80,
       "label": "Przejazdy po mieście, rezerwa dla grupy",
       "labelEn": "City taxi allowance for the group"
+    },
+    "mealsBreakfast": {
+      "lo": 70,
+      "hi": 145,
+      "label": "Obiad, lekka kolacja i napoje (śniadanie w hotelu)",
+      "labelEn": "Lunch, light dinner and drinks (hotel breakfast included)"
     }
   }
 }
