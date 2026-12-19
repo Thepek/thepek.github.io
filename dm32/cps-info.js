@@ -1,0 +1,184 @@
+const cpsInfo={
+ "RadioFoundry": [
+  "desktop",
+  "qdmr (Windows, macOS, Linux); oficjalny edytor WWW też dostępny. qdmr może wymagać dodatkowej konfiguracji.",
+  "qdmr (Windows, macOS, Linux); official web editor also available. qdmr may need extra setup.",
+  "https://github.com/RadioFoundry/RadioFoundry/blob/main/docs/user/04-programming.md",
+  "https://radiofoundry.org/codeplug/index.html"
+ ],
+ "OpenDMR": [
+  "local",
+  "Pobierz opendmr-cps.html z wydań i otwórz w przeglądarce.",
+  "Download opendmr-cps.html from Releases and open it in a browser.",
+  "https://github.com/va3bpf/OpenDMR/releases/latest"
+ ],
+ "WaveX DM‑32": [
+  "local",
+  "WaveX Channel Manager: plik HTML do pobrania. Pełny WaveX CPS dostępny też online.",
+  "Download the WaveX Channel Manager HTML file. The full WaveX CPS is also available online.",
+  "https://wavexradio.com/dm32/manager",
+  "https://wavexradio.com/dm32/cps"
+ ],
+ "Open25-DM32": [
+  "legacy",
+  "Classic CPS był dostępny online; projekt Classic jest oznaczony jako wycofany. Używaj CPS dobranego do konkretnego wydania.",
+  "Classic CPS was web-based; Classic is marked retired. Match the CPS to the specific release.",
+  "https://github.com/tylerwatt12/Open25-DM32",
+  "https://kd8zmm.com/open25-dm32/classic-cps/"
+ ],
+ "DM32-M17": [
+  "unknown",
+  "Nie znaleziono osobnego edytora CPS dla tej wersji M17.",
+  "No separate CPS verified for this M17 build.",
+  "https://github.com/radiosification/dm32-m17"
+ ],
+ "OpenRTX-DM32UV": [
+  "unknown",
+  "Nie potwierdzono edytora dla tego portu DM‑32UV.",
+  "No editor verified for this DM‑32UV port.",
+  "https://github.com/LW1EXU/OpenRTX-DM32UV"
+ ],
+ "Lyra / NXDN-P25-DM32": [
+  "local",
+  "dm32-codeplug-editor.zip z wydania firmware: rozpakuj i uruchom w Chrome/Edge przez localhost. Wersja WWW też dostępna.",
+  "Download dm32-codeplug-editor.zip from the matching firmware release and run it on localhost in Chrome/Edge. Web version also available.",
+  "https://github.com/donttellmeimcute/DM32-nxdn-p25#editor-de-codeplug-dm-32uv-y-dm-36",
+  "https://donttellmeimcute.github.io/dm32-web-cps-flasher/en/codeplug/"
+ ],
+ "Capsule": [
+  "local",
+  "Edytor WWW; kopię strony W5ADH można uruchomić lokalnie przez localhost. Nie potwierdzono osobnego instalatora.",
+  "Web editor; the W5ADH site can also run on localhost. No standalone installer verified.",
+  "https://github.com/w5adh/w5adh-flasher#hosting",
+  "https://w5adh.github.io/w5adh-flasher/en/codeplug/index.html"
+ ],
+ "DM32Mayhem": [
+  "unknown",
+  "Potwierdzono flasher, ale nie dedykowany edytor Codeplug.",
+  "A flasher is confirmed, but not a dedicated Codeplug editor.",
+  "https://dm32mayhem.com/"
+ ],
+ "RadioWorks": [
+  "desktop",
+  "Własny program CPS: Windows (instalator lub portable) i macOS.",
+  "Dedicated CPS for Windows (installer or portable) and macOS.",
+  "https://github.com/w2wfp/radioworks/releases/latest"
+ ],
+ "DM32Plus": [
+  "local",
+  "Portable CPS na Windows 10/11 x64: Start CPS.cmd otwiera edytor lokalnie w przeglądarce, bez instalowania Pythona.",
+  "Portable CPS for Windows 10/11 x64: Start CPS.cmd opens the editor locally in a browser, with no Python installation.",
+  "https://github.com/gjdothard/DM32Plus/tree/main/tools/offline_cps",
+  "https://cps.pplan.net/"
+ ],
+ "Crucible": [
+  "web",
+  "Codeplug Editor jest opisany w informacjach o wydaniach; nie potwierdzono pakietu offline dla tego forka.",
+  "A Codeplug Editor is documented in release notes; no offline package verified for this fork.",
+  "https://github.com/wc8mi/crucible/releases"
+ ],
+ "DM32Eternal": [
+  "local",
+  "DM32Eternal Studio: pojedynczy plik HTML z wydania, działa offline w Chrome/Edge.",
+  "DM32Eternal Studio: a single HTML file from Releases, works offline in Chrome/Edge.",
+  "https://github.com/MightyFall08/DM32Eternal/releases/latest"
+ ],
+ "DDM32 Plus": [
+  "unknown",
+  "Jest instalator programatora na Windows; nie potwierdzono, że zawiera pełny edytor Codeplug.",
+  "A Windows programmer installer exists, but a full Codeplug editor was not verified.",
+  "https://github.com/d0ukan/DDM32-Plus/blob/main/README.en.md"
+ ],
+ "Blue Angel": [
+  "local",
+  "Mini_Media.html z paczki wydania edytuje kanały, strefy i kontakty w przeglądarce.",
+  "Mini_Media.html in the release package edits channels, zones and contacts in a browser.",
+  "https://github.com/SamHrabovsky/DM32UV-Blue-Angel/releases/latest"
+ ],
+ "EasyDV": [
+  "web",
+  "Zakładka Codeplug na stronie projektu; nie potwierdzono gotowego pakietu offline.",
+  "Use the Codeplug tab on the project website; no ready-to-use offline package verified.",
+  "https://alpineradiowaves.github.io/EasyDV/#codeplug"
+ ],
+ "DM32-M6OER": [
+  "unknown",
+  "RadioLink nie jest edytorem Codeplug; osobnego CPS nie potwierdzono.",
+  "RadioLink is not a Codeplug editor; no separate CPS verified.",
+  "https://github.com/vipersq/DM32-M6OER"
+ ],
+ "DM32-Multimode": [
+  "local",
+  "DM32 Studio: działa online albo lokalnie z repozytorium przez serwer Pythona.",
+  "DM32 Studio: use the hosted page or run it locally from the repository with a Python server.",
+  "https://github.com/Speexvocon/DM32-Studio#start-locally",
+  "https://speexvocon.github.io/DM32-Studio/"
+ ],
+ "OpenDM32 / OpenGD77": [
+  "web",
+  "OpenGD77 Web CPS opisuje obsługę DM‑32/UV008. Nie potwierdzono instalatora zgodnego z tym konkretnym portem.",
+  "OpenGD77 Web CPS lists DM‑32/UV008 support. A desktop installer for this exact port was not verified.",
+  "https://www.grid.radio/opengd77/"
+ ],
+ "DM32-NK": [
+  "web",
+  "Autor odsyła do edytora WWW Lyry. Nie potwierdzono zgodnego pakietu offline dla tej wersji.",
+  "The author links to Lyra’s web editor. An offline bundle matched to this build was not verified.",
+  "https://donttellmeimcute.github.io/dm32-web-cps-flasher/en/codeplug/"
+ ],
+ "HK6B V03E": [
+  "source",
+  "Autor udostępnia pliki własnego edytora WWW; nie potwierdzono gotowego pakietu ani adresu działającego edytora dla tego wydania.",
+  "The author provides web-editor source; no packaged editor or live editor URL verified for this release.",
+  "https://github.com/thediex/HK6B-RadioFoundry-DM32UV/tree/main/cps-web"
+ ],
+ "RadioFoundryC4FM": [
+  "web",
+  "README odsyła do edytora WWW RadioFoundry; zgodność wersji offline z tym buildem niepotwierdzona.",
+  "The README links to RadioFoundry’s web editor; offline compatibility with this build is unverified.",
+  "https://radiofoundry.org/codeplug/index.html"
+ ],
+ "RadioFoundry Sat": [
+  "web",
+  "README odsyła do edytora WWW RadioFoundry; osobnego pakietu dla tej wersji nie potwierdzono.",
+  "The README links to RadioFoundry’s web editor; no separate package verified for this build.",
+  "https://radiofoundry.org/codeplug/index.html"
+ ],
+ "DM32‑ZH": [
+  "web",
+  "README odsyła do edytora WWW RadioFoundry; osobnego pakietu dla tego wariantu nie potwierdzono.",
+  "The README links to RadioFoundry’s web editor; no separate package verified for this variant.",
+  "https://radiofoundry.org/codeplug/index.html"
+ ],
+ "RadioFoundry Chinese": [
+  "unknown",
+  "W wydaniach są firmware, fonty i instrukcje; nie potwierdzono osobnego edytora dla tego wariantu.",
+  "Releases include firmware, fonts and manuals; no separate editor verified for this variant.",
+  "https://github.com/tallboyzt/RadioFoundry-chinese/releases"
+ ],
+ "Kraken": [
+  "unknown",
+  "Patcher zachowuje codeplug; osobnego edytora nie potwierdzono.",
+  "The patcher preserves the codeplug; no dedicated editor verified.",
+  "https://github.com/awkaplan/dm32uv-kraken"
+ ],
+ "MM9PDY": [
+  "web",
+  "Codeplug Studio obsługuje DM‑32UV. Nie potwierdzono osobnego instalatora na komputer; część ustawień wymaga oryginalnego CPS.",
+  "Codeplug Studio supports the DM‑32UV. No separate desktop installer verified; some settings need the original CPS.",
+  "https://codeplug.mm9pdy.net",
+  "https://github.com/pskillen/codeplug-studio"
+ ],
+ "JaPatcher": [
+  "unknown",
+  "JaPatcher zmienia firmware, nie kanały. Nie potwierdzono osobnego edytora Codeplug dla tej łatki.",
+  "JaPatcher changes firmware, not channels. No separate editor verified for this patch.",
+  "https://github.com/ja2izu/DM32UV-JaPatcher"
+ ],
+ "Archiwum M7OCM": [
+  "desktop",
+  "Archiwum instalatorów fabrycznego Baofeng CPS na Windows. Dobierz wersję do fabrycznego firmware.",
+  "Windows installers for the factory Baofeng CPS. Match the version to your stock firmware.",
+  "https://github.com/M7OCM/DM-32UV/tree/CPS"
+ ]
+};

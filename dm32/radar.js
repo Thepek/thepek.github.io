@@ -52,6 +52,10 @@ function itemFor(repo,tag,date,kind){
 function isNew(item){
  return lastVisit>0 && ["release","preview","siteRelease"].includes(item?.kind) && Date.parse(item.date)>lastVisit;
 }
+const cpsCopy={
+ pl:{title:"Codeplug / CPS",desktop:"Program na komputer",local:"Przeglądarka offline",web:"Potwierdzona wersja WWW",source:"Pliki źródłowe",legacy:"Starszy CPS",unknown:"Niepotwierdzony",info:"Szczegóły CPS",open:"Otwórz edytor lub dokumentację",legend:"Program na komputer i lokalny edytor w przeglądarce to dwie różne rzeczy. „Potwierdzona wersja WWW” oznacza, że nie wskazano zgodnego pakietu offline. Flasher nie jest edytorem kanałów."},
+ en:{title:"Codeplug / CPS",desktop:"Desktop software",local:"Offline in browser",web:"Web version verified",source:"Source files",legacy:"Legacy CPS",unknown:"Unverified",info:"CPS details",open:"Open editor or documentation",legend:"Desktop software and a local browser editor are listed separately. “Web version verified” means no matching offline package is listed. A flasher is not a channel editor."}
+};
 function draw(){
  const term=norm($("#search").value.trim());
  const selected=catalog.filter(x=>(active==="all"||x[2]===active)&&norm(x.slice(0,4).join(" ")+" "+englishDescriptions[catalogueIndex.get(x)]).includes(term));
@@ -73,6 +77,16 @@ function draw(){
   if(flasher)links.append(link(flasher,lang==="en"?"Web flasher":"Flasher WWW"));
   if(gh&&web!==gh+"/releases"&&!["source","repo","commit","manifest"].includes(kind))links.append(link(gh+"/releases",tr("releases")));
   details.append(links);
+  const cps=cpsInfo[name];
+  if(cps){
+    const labels=cpsCopy[lang], panel=el("div","cps-panel");
+    const header=el("div","cps-head");
+    header.append(el("strong","",labels.title),el("span","cps-badge",labels[cps[0]]));
+    const urls=el("div","links cps-links");urls.append(link(cps[3],labels.info));
+    if(cps[4])urls.append(link(cps[4],labels.open));
+    panel.append(header,el("p","",cps[lang==="en"?2:1]),urls);
+    details.append(panel);
+  }
   const item=itemFor(repo,tag,date,kind);
   if(item&&isoDate(item.date)){
    const time=el("time","date",format(item.date));time.dateTime=item.date;
@@ -100,6 +114,7 @@ function applyLanguage(){
  for(const button of document.querySelectorAll("[data-lang]"))button.setAttribute("aria-pressed",String(button.dataset.lang===lang));
  $("#search").placeholder=tr("search")+"…";$("#search").setAttribute("aria-label",tr("search"));
  $("#filters").setAttribute("aria-label",tr("filters"));
+ $("#cps-legend").textContent=cpsCopy[lang].legend;
  draw();renderStatus();
 }
 for(const b of document.querySelectorAll("[data-lang]"))b.addEventListener("click",()=>{lang=b.dataset.lang;setLocal("dm32-language",lang);applyLanguage();});
