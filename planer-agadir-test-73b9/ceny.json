@@ -1,0 +1,41 @@
+{
+  "rates": {
+    "cable": {
+      "lo": 140,
+      "hi": 140,
+      "checked": "2026-12-19",
+      "source": "https://danialand.com/en/cable-car/",
+      "label": "Kolejka w obie strony, taryfa standardowa"
+    },
+    "meals": {
+      "lo": 90,
+      "hi": 170,
+      "label": "Posiłki i napoje, pełny dzień"
+    },
+    "light": {
+      "lo": 45,
+      "hi": 85,
+      "label": "Posiłek i napoje, dzień lotu"
+    },
+    "transfer": {
+      "lo": 180,
+      "hi": 300,
+      "label": "Transfer AGA ↔ hotel, za kurs dla grupy"
+    },
+    "car": {
+      "lo": 450,
+      "hi": 650,
+      "label": "Wynajem, za dobę dla grupy"
+    },
+    "fuel": {
+      "lo": 80,
+      "hi": 170,
+      "label": "Paliwo dla grupy, dzień poza miastem"
+    },
+    "taxi": {
+      "lo": 30,
+      "hi": 80,
+      "label": "Przejazdy po mieście, rezerwa dla grupy"
+    }
+  }
+}
