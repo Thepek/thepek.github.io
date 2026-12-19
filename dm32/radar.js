@@ -1,5 +1,10 @@
 "use strict";
-const categories={all:"Wszystko",base:"Główne projekty",fork:"Odmiany",lab:"Eksperymenty",stock:"Łatki i fabryczne"};
+const locale={
+ pl:{skip:"Przejdź do katalogu",catalogKicker:"KATALOG FIRMWARE · DM‑32UV",lead:"Alternatywne oprogramowanie do cyfrowego Baofenga DM‑32UV. Znajdź projekt, sprawdź wydanie i przejdź prosto do źródła.",index:"INDEKS PROJEKTÓW",catalog:"Katalog",refresh:"Aktualizuj",project:"PROJEKT / OPIS",last:"OSTATNIE WYDANIE",before:"Przed wgraniem",backup:"Kopia kalibracji i eksport codepluga to dwie różne rzeczy. Przed wgraniem sprawdź rewizję radia, szczególnie 01.050 / NRFB. Katalog nie hostuje ani nie instaluje firmware.",explain:"Data wydania to data publikacji na GitHubie, kiedy źródło ją udostępnia. Zmiana kodu to nie wydanie. Brak daty nie wyklucza wydań poza GitHubem.",credit:"Niezależny katalog społecznościowy · Znaki należą do autorów projektów",search:"Szukaj projektu lub trybu",filters:"Kategorie projektów",all:"Wszystko",base:"Główne projekty",fork:"Odmiany",lab:"Eksperymenty",stock:"Łatki i fabryczne",repoLink:"Repozytorium GitHub",site:"Strona projektu",releases:"Wydania",history:"Historia zmian",release:"GitHub Release",preview:"GitHub · wydanie testowe",commit:"Zmiana kodu, nie wydanie",seed:"Data z ostatniego przeglądu",commitEmpty:"Sprawdź oficjalny instalator.",external:"Data w wątku autora.",repo:"Sprawdź pliki w repozytorium.",multi:"Wydania dotyczą kilku modeli.",source:"Projekt źródłowy.",none:"Brak datowanego wydania na GitHubie.",noDate:"Brak potwierdzonej daty.",empty:"Brak wyników w tej kategorii. Zmień hasło lub wybierz Wszystko.",fresh:"NOWE OD OSTATNIEJ WIZYTY",first:"Pierwsza wizyta w tej przeglądarce. Nowe wydania oznaczę przy kolejnych wizytach.",visit:"Poprzednia wizyta",newCount:"Projekty z nowym wydaniem",incomplete:"Część źródeł nie odpowiedziała, więc wynik może być niepełny.",checking:"Sprawdzam publiczne wydania na GitHubie…",retry:"Spróbuj ponownie za chwilę.",items:"pozycji",lastCheck:"Ostatnie sprawdzenie GitHuba",noCheck:"GitHub jeszcze niesprawdzony w tej przeglądarce",snapshot:"Daty z przeglądu",fail:"Niedostępne źródła",keep:"Zachowano poprzednie dane.",verified:"Sprawdzono źródła"},
+ en:{skip:"Skip to catalog",catalogKicker:"FIRMWARE CATALOG · DM‑32UV",lead:"Alternative firmware for the digital Baofeng DM‑32UV. Find a project, check its latest release and go straight to the source.",index:"PROJECT INDEX",catalog:"Catalog",refresh:"Update",project:"PROJECT / DESCRIPTION",last:"LATEST RELEASE",before:"Before flashing",backup:"A calibration backup and a codeplug export are different things. Check your hardware revision before flashing, especially 01.050 / NRFB. This catalog does not host or install firmware.",explain:"Release dates come from GitHub when available. A code change is not a release. A missing date does not rule out releases published elsewhere.",credit:"Independent community catalog · Project marks belong to their respective authors",search:"Search projects or modes",filters:"Project categories",all:"All",base:"Main projects",fork:"Forks",lab:"Experiments",stock:"Patches and stock",repoLink:"GitHub repository",site:"Project website",releases:"Releases",history:"Commit history",release:"GitHub Release",preview:"GitHub · pre-release",commit:"Code change, not a release",seed:"Date from the last review",commitEmpty:"See the official installer.",external:"See the author’s forum thread.",repo:"See the repository files.",multi:"Releases cover several models.",source:"Source-only project.",none:"No dated GitHub release.",noDate:"No confirmed date.",empty:"No results in this category. Change your search or select All.",fresh:"NEW SINCE LAST VISIT",first:"This is your first visit in this browser. New releases will be marked on future visits.",visit:"Previous visit",newCount:"Projects with a new release",incomplete:"Some sources did not respond, so this result may be incomplete.",checking:"Checking public releases on GitHub…",retry:"Try again shortly.",items:"entries",lastCheck:"Last GitHub check",noCheck:"GitHub has not been checked in this browser",snapshot:"Release snapshot",fail:"Unavailable sources",keep:"Kept the last known data.",verified:"Sources checked"}
+};
+const enLinks={"Oficjalny instalator":"Official installer","Strona wydań":"Release page","Instalator i CPS":"Installer and CPS","Wątek autora":"Author’s forum thread","Pliki dla modeli":"Files by model","Patcher":"Patcher"};
+const groups=["all","base","fork","lab","stock"];
 const logoFiles={
  "RadioFoundry/RadioFoundry":"radiofoundry.svg",
  "uv32-wavex/wavex-dm32":"wavex.png",
@@ -14,30 +19,44 @@ const logoFiles={
  "awkaplan/dm32uv-kraken":"kraken.svg"
 };
 const cacheKey="dm32-radar-release-v1";
+function getLocal(k){try{return localStorage.getItem(k)}catch{return null}}
+function setLocal(k,v){try{localStorage.setItem(k,v)}catch{}}
+let lang=getLocal("dm32-language")==="en"?"en":"pl";
+const tr=k=>locale[lang][k]||k;
+const entered=Date.now(), previous=Number(getLocal("dm32-last-visit-v1"));
+const lastVisit=Number.isFinite(previous)&&previous>0&&previous<entered?previous:0;
+setLocal("dm32-last-visit-v1",String(entered));
+const snapshot=typeof bundledReleases!=="undefined"?bundledReleases:{values:{}};
+
 const $=s=>document.querySelector(s);
 const el=(name,cls,value)=>{const e=document.createElement(name);if(cls)e.className=cls;if(value)e.textContent=value;return e};
 function link(url,label){const a=el("a","",label);const u=new URL(url);if(!["http:","https:"].includes(u.protocol))throw Error("URL");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";return a}
 const isoDate=d=>typeof d==="string" && /^\d{4}-\d{2}-\d{2}(?:$|T)/.test(d) && !Number.isNaN(Date.parse(d));
-const format=d=>new Intl.DateTimeFormat("pl-PL",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"}).format(new Date(d));
-const when=d=>new Intl.DateTimeFormat("pl-PL",{dateStyle:"short",timeStyle:"short"}).format(new Date(d));
+const format=d=>new Intl.DateTimeFormat(lang==="en"?"en-GB":"pl-PL",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"}).format(new Date(d));
+const when=d=>new Intl.DateTimeFormat(lang==="en"?"en-GB":"pl-PL",{dateStyle:"short",timeStyle:"short"}).format(new Date(d));
 const safe=(s)=>typeof s==="string" ? s.slice(0,95):"";
 function getCache(){try{return JSON.parse(localStorage.getItem(cacheKey)||"{}")||{}}catch{return {}}}
 function putCache(){try{localStorage.setItem(cacheKey,JSON.stringify(cache))}catch{}}
 let cache=getCache();if(!cache.values||typeof cache.values!=="object")cache.values={};
 let active="all";
 const live=catalog.filter(x=>x[1]&&!["external","repo","multi"].includes(x[8]));
-const fallback={
- commit:"Sprawdź oficjalny instalator.",
- external:"Data w wątku autora.",
- repo:"Sprawdź pliki w repozytorium.",
- multi:"Wydania dotyczą kilku modeli.",
- source:"Projekt źródłowy.",
-};
+const fallback={commit:"commitEmpty",external:"external",repo:"repo",multi:"multi",source:"source"};
+const catalogueIndex=new Map(catalog.map((x,i)=>[x,i]));
+const norm=s=>s.toLocaleLowerCase(lang).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l").replace(/[‐‑–—]/g,"-");
+function itemFor(repo,tag,date){
+ const stored=cache.values[repo], bundled=snapshot.values?.[repo];
+ const point=[stored,bundled].filter(v=>v&&isoDate(v.date)).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))[0];
+ return point||(isoDate(date)?{date,tag,kind:"seed"}:stored||bundled);
+}
+function isNew(item){
+ return lastVisit>0 && ["release","preview"].includes(item?.kind) && Date.parse(item.date)>lastVisit;
+}
 function draw(){
- const term=$("#search").value.trim().toLocaleLowerCase("pl").replace(/[‐‑–—]/g,"-");
- const selected=catalog.filter(x=>(active==="all"||x[2]===active)&&x.slice(0,4).join(" ").toLocaleLowerCase("pl").replace(/[‐‑–—]/g,"-").includes(term));
+ const term=norm($("#search").value.trim());
+ const selected=catalog.filter(x=>(active==="all"||x[2]===active)&&norm(x.slice(0,4).join(" ")+" "+englishDescriptions[catalogueIndex.get(x)]).includes(term));
  const frag=document.createDocumentFragment();
- for(const [name,repo,cat,desc,web,webLabel,tag,date,kind] of selected){
+ for(const x of selected){
+  const [name,repo,cat,desc,web,webLabel,tag,date,kind]=x;
   const row=el("article","row"), details=el("div"), links=el("div","links"), rel=el("div","release");
   const gh=repo?"https://github.com/"+repo:"";
   const heading=el("h3");
@@ -46,34 +65,42 @@ function draw(){
   if(logoFiles[repo])emblem.addEventListener("error",()=>{emblem.src="brands/radio.svg"},{once:true});
   emblem.src="brands/"+(logoFiles[repo]||"radio.svg");
   project.prepend(emblem);heading.append(project);
-  details.append(el("span","badge",categories[cat]),heading,el("p","",desc));
-  if(gh)links.append(link(gh,"Repozytorium GitHub"));
-  if(web)links.append(link(web,webLabel||"Strona projektu"));
-  if(gh&&!["source","repo","commit"].includes(kind))links.append(link(gh+"/releases","Wydania"));
+  details.append(el("span","badge",tr(cat)),heading,el("p","",lang==="en"?englishDescriptions[catalogueIndex.get(x)]:desc));
+  if(gh)links.append(link(gh,tr("repoLink")));
+  if(web)links.append(link(web,(lang==="en"?enLinks[webLabel]:webLabel)||tr("site")));
+  if(gh&&web!==gh+"/releases"&&!["source","repo","commit"].includes(kind))links.append(link(gh+"/releases",tr("releases")));
   details.append(links);
-  let item=cache.values[repo];
-  if((!item||item.kind==="none")&&isoDate(date))item={date,tag,kind:"seed"};
+  const item=itemFor(repo,tag,date);
   if(item&&isoDate(item.date)){
    const time=el("time","date",format(item.date));time.dateTime=item.date;
    rel.append(time);
    if(item.tag)rel.append(el("span","ver",safe(item.tag)));
-   const labels={release:"GitHub Release",preview:"GitHub · wydanie testowe",commit:"Zmiana kodu, nie wydanie",seed:"Data z ostatniego przeglądu"};
-   rel.append(el("small","",labels[item.kind]||""));
-   if(item.kind==="commit")rel.append(link(gh+"/commits","Historia zmian"));
+   rel.append(el("small","",tr(item.kind)));
+   if(item.kind==="commit")rel.append(link(gh+"/commits",tr("history")));
+   if(isNew(item))rel.append(el("span","new-release",tr("fresh")));
   }else{
-   rel.append(el("span","date","—"),el("small","",fallback[kind]||(item?.kind==="none"?"Brak datowanego wydania na GitHubie.":"Brak potwierdzonej daty.")));
+   rel.append(el("span","date","—"),el("small","",tr(fallback[kind]||(item?.kind==="none"?"none":"noDate"))));
   }
   row.append(details,rel);frag.append(row);
  }
- if(!selected.length)frag.append(el("p","empty","Brak wyników w tej kategorii. Zmień wyszukiwane hasło lub wybierz Wszystko."));
+ if(!selected.length)frag.append(el("p","empty",tr("empty")));
  $("#rows").replaceChildren(frag);
- for(const b of $("#filters").children)b.setAttribute("aria-pressed",String(b.dataset.cat===active));
+ for(const b of $("#filters").children){b.textContent=tr(b.dataset.cat);b.setAttribute("aria-pressed",String(b.dataset.cat===active));}
 }
-for(const [key,label] of Object.entries(categories)){
- const b=el("button","",label);b.type="button";b.dataset.cat=key;b.addEventListener("click",()=>{active=key;draw()});$("#filters").append(b);
+for(const key of groups){
+ const b=el("button","",tr(key));b.type="button";b.dataset.cat=key;b.addEventListener("click",()=>{active=key;draw()});$("#filters").append(b);
 }
 $("#search").addEventListener("input",draw);
-function github(path){return fetch("https://api.github.com/repos/"+path,{headers:{Accept:"application/vnd.github+json"},signal:AbortSignal.timeout(8000)}).then(async r=>{if(!r.ok)throw Error(String(r.status));return r.json()})}
+function applyLanguage(){
+ document.documentElement.lang=lang;
+ for(const node of document.querySelectorAll("[data-copy]"))node.textContent=tr(node.dataset.copy);
+ for(const button of document.querySelectorAll("[data-lang]"))button.setAttribute("aria-pressed",String(button.dataset.lang===lang));
+ $("#search").placeholder=tr("search")+"…";$("#search").setAttribute("aria-label",tr("search"));
+ $("#filters").setAttribute("aria-label",tr("filters"));
+ draw();renderStatus();
+}
+for(const b of document.querySelectorAll("[data-lang]"))b.addEventListener("click",()=>{lang=b.dataset.lang;setLocal("dm32-language",lang);applyLanguage();});
+function github(path){return fetch("https://api.github.com/repos/"+path,{headers:{Accept:"application/vnd.github+json"},signal:AbortSignal.timeout(8000)}).then(async r=>{if(!r.ok){const e=Error(String(r.status));e.rateLimited=r.status===429||(r.status===403&&r.headers.get("x-ratelimit-remaining")==="0");throw e;}return r.json()})}
 function chooseRelease(list){
  if(!Array.isArray(list))throw Error("release response");
  return list.filter(x=>!x.draft&&isoDate(x.published_at)).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at))[0];
@@ -88,26 +115,34 @@ async function check(x){
  }
  return {kind:"none"};
 }
-let busy=false;
+let busy=false, lastManual=0, cooldown=false;
 function message(){
- if(!cache.at)return catalog.length+" pozycji · brak ostatniego sprawdzenia";
- return catalog.length+" pozycji · GitHub: "+when(cache.at)+(cache.failed?" · niedostępne źródła: "+cache.failed+" (zachowano poprzednie dane)":" · źródła sprawdzone");
+ const total=catalog.length+" "+tr("items");
+ if(!cache.at)return total+" · "+(isoDate(snapshot.at)?tr("snapshot")+": "+when(snapshot.at):tr("noCheck"));
+ return total+" · "+tr("lastCheck")+": "+when(cache.at)+" · "+(cache.failed?tr("fail")+": "+cache.failed+"/"+live.length+". "+tr("keep"):tr("verified"));
+}
+function renderStatus(){
+ $("#status").textContent=busy?tr("checking"):message()+(cooldown?" "+tr("retry"):"");
+ const v=$("#visit");v.hidden=false;
+ const newest=catalog.filter(([_,repo,,,,,tag,date])=>isNew(itemFor(repo,tag,date))).length;
+ v.textContent=lastVisit?tr("visit")+": "+when(lastVisit)+" · "+tr("newCount")+": "+newest+(cache.failed?" · "+tr("incomplete"):""):tr("first");
 }
 async function refresh(force=false){
  if(busy)return;
- if(!force && cache.at && Date.now()-cache.at<(cache.failed?15*60e3:2*3600e3))return;
- if(force&&cache.at&&Date.now()-cache.at<45e3){$("#status").textContent=message()+" · sprawdzono przed chwilą";return}
- busy=true;$("#refresh").disabled=true;$("#status").textContent="Sprawdzam publiczne wydania na GitHubie…";
- let next=0,failed=0;const seen=Object.create(null);
- await Promise.all(Array.from({length:5},async()=>{
+ if(!force&&((cache.at&&Date.now()-cache.at<(cache.failed?15*60e3:2*3600e3))||(!cache.at&&isoDate(snapshot.at)&&Date.now()-Date.parse(snapshot.at)<2*3600e3)))return;
+ if(force&&lastManual&&Date.now()-lastManual<16000){cooldown=true;renderStatus();return;}
+ if(force)lastManual=Date.now();
+ cooldown=false;busy=true;$("#refresh").disabled=true;renderStatus();
+ let next=0,failed=0,limited=false;const seen=Object.create(null);
+ await Promise.all(Array.from({length:4},async()=>{
   while(next<live.length){
    const x=live[next++];
-   try{seen[x[1]]=await check(x)}catch{failed++}
+   if(limited){failed++;continue;}
+   try{seen[x[1]]=await check(x)}catch(err){failed++;if(err.rateLimited)limited=true;}
   }
  }));
  cache={at:Date.now(),failed,values:{...cache.values,...seen}};putCache();
- busy=false;$("#refresh").disabled=false;$("#status").textContent=message();draw();
+ busy=false;$("#refresh").disabled=false;draw();renderStatus();
 }
 $("#refresh").addEventListener("click",()=>refresh(true));
-draw();$("#status").textContent=message();refresh();
-
+applyLanguage();refresh();
