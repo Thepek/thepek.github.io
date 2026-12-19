@@ -1,4 +1,5 @@
 const cpsInfo={
+ "MM ComTech (KE0TSE)": ["web","Potwierdzony własny edytor WWW. DM‑32UV deklaruje obsługę protokołu qdmr; nie znaleziono osobnego instalatora CPS od MM ComTech.","A separate web editor is verified. DM‑32UV lists support for the qdmr protocol; no dedicated MM ComTech desktop installer was found.","https://ke0tse.github.io/RadioFoundry/radios/dm32.html","https://ke0tse.github.io/RadioFoundry/codeplug/index.html"],
  "RadioFoundry": [
   "desktop",
   "qdmr (Windows, macOS, Linux); oficjalny edytor WWW też dostępny. qdmr może wymagać dodatkowej konfiguracji.",

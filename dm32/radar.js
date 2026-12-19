@@ -47,7 +47,7 @@ const norm=s=>s.toLocaleLowerCase(lang).normalize("NFD").replace(/[\u0300-\u036f
 function itemFor(repo,tag,date,kind){
  const stored=cache.values[repo], bundled=snapshot.values?.[repo];
  const point=[stored,bundled].filter(v=>v&&isoDate(v.date)).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))[0];
- return point||(isoDate(date)?{date,tag,kind:kind==="manifest"?"siteRelease":"seed"}:stored||bundled);
+ return point||(isoDate(date)?{date,tag,kind:kind==="manifest"?"siteRelease":kind==="commit"?"commit":"seed"}:stored||bundled);
 }
 function isNew(item){
  return lastVisit>0 && ["release","preview","siteRelease"].includes(item?.kind) && Date.parse(item.date)>lastVisit;
