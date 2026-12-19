@@ -1,6 +1,7 @@
 (()=>{
   'use strict';
-  const en=()=>document.documentElement.lang.startsWith('en');
+  const lang=()=>document.documentElement.lang.slice(0,2);
+  const t=(pl,en,ro)=>lang()==='ro'?ro:lang()==='en'?en:pl;
   const alias=()=>{if(location.hash==='#morocco-radio-tile')history.replaceState(history.state,'','#morocco-live')};
   alias(); window.addEventListener('popstate',alias);window.addEventListener('hashchange',alias);
   const surf=(name,slug)=>({name,credit:'Surfline / Surfing Taghazout',src:'https://www.surfingtaghazout.com/cam.php?stream='+encodeURIComponent('https://hls.cdn-surfline.com/ireland/'+slug+'/playlist.m3u8')});
@@ -33,29 +34,29 @@
   }
   function language(){
     if(!layout)return;
-    const english=en();
-    if(homeLang===english)return;
-    homeLang=english;
-    layout.summary.textContent=english?'📻 Morocco Live':'📻 Maroko Live';
-    layout.heading.textContent=english?'Live cameras':'Kamery na żywo';
-    layout.label.textContent=english?'Choose a camera':'Wybierz kamerę';
-    layout.retry.textContent=english?'Reload camera':'Odśwież kamerę';
-    if(player)player.title=(english?'Camera: ':'Kamera: ')+cameras[choice].name;
+    const languageCode=lang();
+    if(homeLang===languageCode)return;
+    homeLang=languageCode;
+    layout.summary.textContent=t("📻 Maroko Live","📻 Morocco Live","📻 Maroc în direct");
+    layout.heading.textContent=t("Kamery na żywo","Live cameras","Camere în direct");
+    layout.label.textContent=t("Wybierz kamerę","Choose a camera","Alege o cameră");
+    layout.retry.textContent=t("Odśwież kamerę","Reload camera","Reîncarcă fluxul");
+    if(player)player.title=(t("Kamera: ","Camera: ","Cameră: "))+cameras[choice].name;
     describe();
   }
   function describe(){
     if(!layout)return;
     const c=cameras[choice];
-    const detail=c.refresh?(en()?' · periodically refreshed image':' · obraz okresowo odświeżany'):'';
-    layout.credit.textContent=(en()?'Source: ':'Źródło: ')+c.credit+detail;
-    layout.notice.textContent=status==='error'?(en()?'This camera is unavailable. Reload it or choose another.':'Kamera niedostępna. Odśwież ją lub wybierz inną.'):status==='loading'?(en()?'Connecting to the camera…':'Łączenie z kamerą…'):'';
+    const detail=c.refresh?(t(" · obraz okresowo odświeżany"," · periodically refreshed image"," · imagine actualizată periodic")):'';
+    layout.credit.textContent=(t("Źródło: ","Source: ","Sursă: "))+c.credit+detail;
+    layout.notice.textContent=status==='error'?(t("Kamera niedostępna. Odśwież ją lub wybierz inną.","This camera is unavailable. Reload it or choose another.","Această cameră nu este disponibilă. Reîncarcă fluxul sau alege altă cameră.")):status==='loading'?(t("Łączenie z kamerą…","Connecting to the camera…","Se conectează la cameră…")):'';
     layout.notice.hidden=!layout.notice.textContent;
   }
   async function show(){
     clear(); if(!layout?.tile.open)return;
     const token=generation;
     const c=cameras[choice];
-    const title=(en()?'Camera: ':'Kamera: ')+c.name;
+    const title=(t("Kamera: ","Camera: ","Cameră: "))+c.name;
     if(c.frame){
       const iframe=document.createElement('iframe');
       iframe.title=title;iframe.allow='autoplay; fullscreen; picture-in-picture';iframe.allowFullscreen=true;

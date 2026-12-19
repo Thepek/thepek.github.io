@@ -1,6 +1,7 @@
 (() => {
   const scenes = {"group-0":["A1","Podróż zaczyna się nad Atlantykiem","The journey starts on the Atlantic"],"group-1":["D6","Chwila odpoczynku przed kolejnym wyjściem","A moment to recharge before heading out"],"group-2":["C2","Agadir najlepiej poznawać krok po kroku","Explore Agadir one street at a time"],"group-3":["C6","Przy marokańskim stole","Around a Moroccan table"],"logistyka":["E1","Poranek w drodze do Agadiru","A morning on the way to Agadir"],"pakowanie":["A2","Mały plecak na dużą podróż","A small bag for a big trip"],"przylot":["A3","Pierwsze palmy po wyjściu z lotniska","The first palms outside the airport"],"taxi":["A4","Czerwone petit taxi na ulicach Agadiru","A red petit taxi on the streets of Agadir"],"drogi":["A5","Wysoki Atlas widziany z drogi","The High Atlas from the road"],"noc":["A6","Agadir i Atlantyk po zmroku","Agadir and the Atlantic after dark"],"zakupy":["B1","Półki i stragany pełne lokalnych smaków","Shelves and stalls full of local flavours"],"delivery":["B3","Kolacja z dostawą pod drzwi","Dinner delivered to the door"],"finanse":["B4","Budżet podróży przy szklance miętowej herbaty","The trip budget over a glass of mint tea"],"almanach":["B5","Po sąsiedzku: mały sklep i apteka","Around the corner: a small shop and pharmacy"],"slownik":["B6","Kilka słów wystarczy, żeby zacząć rozmowę","A few words are enough to start a conversation"],"events":["C1","Muzyka i spotkania pod gołym niebem","Music and gatherings in the open air"],"do2":["C3","Nad Atlantykiem poza miastem","The Atlantic coast beyond town"],"do3":["C4","Górskie wsie i tarasy Atlasu","Mountain villages and terraces of the Atlas"],"kebab":["C5","Pachnące przyprawami mięso w ciepłym chlebku","Spiced grilled meat wrapped in warm flatbread"],"radio":["D1","Krótkofalarska chwila na tarasie","A moment of amateur radio on the terrace"],"sos":["D2","Podręczne rzeczy na wypadek kłopotów","A few essentials in case something goes wrong"],"morocco-live":["D3","Fale Atlantyku w obrazie i dźwięku","The Atlantic in pictures and sound"],"agadir-news-tile":["D4","Wiadomości z miasta przy stoliku w kawiarni","City news at a café table"],"plandnia":["D5","Mapa, notatki i plan na cały dzień","A map, notes and a plan for the day"],"agadir":["E2","Widok na Agadir i jego zatokę","Looking out over Agadir and its bay"],"aktywnosc":["E3","Na pieszym szlaku ponad oceanem","On a walking trail above the ocean"],"lokale":["E4","Świeży chleb z lokalnej piekarni","Fresh bread from a neighbourhood bakery"],"roadtrips":["E6","Postój z widokiem w górach Atlas","A scenic stop in the Atlas Mountains"]};
   const grocery = {"dinner":["B2","Coś lekkiego do zjedzenia z hotelowego aneksu","A light bite from the hotel kitchenette"],"snacks":["E5","Marokańskie przekąski do wspólnego spróbowania","Moroccan snacks to try together"]};
+  const ro = {"A1":"Călătoria începe pe malul Atlanticului","D6":"O pauză înainte de următoarea ieșire","C2":"Descoperă Agadirul stradă cu stradă","C6":"La o masă marocană","E1":"O dimineață în drum spre Agadir","A2":"Un rucsac mic pentru o călătorie mare","A3":"Primii palmieri la ieșirea din aeroport","A4":"Un petit taxi roșu pe străzile Agadirului","A5":"Munții Atlasul Înalt, văzuți de pe șosea","A6":"Agadir și Atlanticul după lăsarea întunericului","B1":"Rafturi și tarabe pline de arome locale","B2":"O gustare ușoară pregătită în chicineta hotelului","B3":"Cina livrată la ușă","B4":"Bugetul călătoriei, la un pahar de ceai de mentă","B5":"După colț: un magazin mic și o farmacie","B6":"Câteva cuvinte sunt de ajuns ca să intri în vorbă","C1":"Muzică și întâlniri în aer liber","C3":"Coasta Atlanticului dincolo de oraș","C4":"Sate de munte și versanți terasați în Atlas","C5":"Carne la grătar condimentată, în lipie caldă","D1":"Un moment de radioamatorism pe terasă","D2":"Câteva lucruri utile în caz de nevoie","D3":"Atlanticul în imagini și sunet","D4":"Știrile orașului, la o masă de cafenea","D5":"Hartă, notițe și un plan pentru toată ziua","E2":"Priveliște asupra Agadirului și a golfului său","E3":"Pe o potecă, deasupra oceanului","E4":"Pâine proaspătă de la brutăria de cartier","E5":"Gustări marocane de încercat împreună","E6":"O oprire cu priveliște în Munții Atlas"};
   const main = document.querySelector('main');
   if (!main) return;
   const css = '[data-guide-illustration]';
@@ -8,7 +9,7 @@
     if (!info) return;
     const [id, pl, en] = info;
     const english = document.documentElement.lang.startsWith('en');
-    const caption = english ? 'Illustration · ' + en : 'Ilustracja · ' + pl;
+    const caption = document.documentElement.lang.startsWith('ro') ? 'Ilustrație · ' + ro[id] : english ? 'Illustration · ' + en : 'Ilustracja · ' + pl;
     let fig = owner.querySelector(':scope > ' + css + '[data-guide-illustration="' + id + '"]');
     if (!fig) {
       fig = document.createElement('figure');
@@ -47,12 +48,11 @@
       make(node,scenes[key], ['sos','morocco-live','agadir-news-tile'].includes(key) ? null : ':scope > h2');
       if (key === 'zakupy') {
         const panels = node.querySelectorAll('article.grocery-panel');
-        for (const panel of panels) {
-          const heading = panel.querySelector(':scope > h3');
-          if (!heading) continue;
-          const title = heading.textContent.trim();
-          if (/kolacj|dinner/i.test(title) && !/koszyk|basket/i.test(title)) make(panel,grocery.dinner,heading);
-          if (/przekąsk|snacks|czego nie kupujesz/i.test(title) && !/koszyk|basket/i.test(title)) make(panel,grocery.snacks,heading);
+        // Attach to the dinner and snack cards, regardless of caption language.
+        for (const [index, info] of [[4,grocery.dinner],[6,grocery.snacks]]) {
+          const panel = panels[index];
+          const heading = panel?.querySelector(':scope > h3');
+          if (heading) make(panel,info,heading);
         }
       }
     }
