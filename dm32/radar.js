@@ -59,6 +59,7 @@ function draw(){
  for(const x of selected){
   const [name,repo,cat,desc,web,webLabel,tag,date,kind,flasher]=x;
   const row=el("article","row"), details=el("div"), links=el("div","links"), rel=el("div","release");
+  row.dataset.cat=cat;
   const gh=repo?"https://github.com/"+repo:"";
   const heading=el("h3");
   const project=link(web||gh,name);project.className="project-button";

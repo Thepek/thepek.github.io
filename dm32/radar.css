@@ -20,3 +20,15 @@
  .hero-art .hero-radio{object-fit:contain}
  .hero .signal{inset:auto 0 0;width:100%;height:275px;opacity:.33}
 }
+
+/* Dark category colors for entries and matching filter buttons. */
+#catalog [data-cat="base"]{--category-bg:#12271d;--category-hover:#193629;--category-line:#406a53;--category-ink:#a4e8bf}
+#catalog [data-cat="fork"]{--category-bg:#142437;--category-hover:#1b314b;--category-line:#405f86;--category-ink:#a8cdfc}
+#catalog [data-cat="lab"]{--category-bg:#261a34;--category-hover:#352447;--category-line:#684e83;--category-ink:#d9bcf8}
+#catalog [data-cat="stock"]{--category-bg:#302317;--category-hover:#412f20;--category-line:#795a39;--category-ink:#f3c895}
+#rows .row[data-cat]{background:var(--category-bg,var(--panel));box-shadow:inset 3px 0 0 var(--category-line,var(--line));}
+#rows .row[data-cat]:is(:hover,:focus-within){background:var(--category-hover,var(--panel));}
+#rows .row[data-cat] .badge{color:var(--category-ink,var(--muted));}
+#filters button[data-cat]:not([data-cat="all"]){background:var(--category-bg);border-color:var(--category-line);color:var(--category-ink);}
+#filters button[data-cat]:not([data-cat="all"]):is(:hover,[aria-pressed="true"]){background:var(--category-hover);border-color:var(--category-ink);}
+#filters button[data-cat]:not([data-cat="all"])[aria-pressed="true"]{box-shadow:inset 0 -2px 0 var(--category-ink);}
