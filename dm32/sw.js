@@ -1,10 +1,10 @@
 "use strict";
 const ROOT=new URL("./",self.registration.scope);
-const CACHE="dm32-radar-offline-v2";
+const CACHE="dm32-radar-offline-v3";
 const assets=[
-  "./","index.html","radar.css?v=4","catalog.js","english.js","radar.js?v=2","pwa.js?v=1",
+  "./","index.html","radar.css?v=4","catalog.js?v=2","english.js?v=2","radar.js?v=3","pwa.js?v=1",
   "mark.svg","baofeng-dm32-portrait.webp","manifest.webmanifest","dm32-icon-192.png","dm32-icon-512.png","dm32-icon-180.png",
-  ...["crucible.png","ddm32.png","eternal.svg","hk6b.svg","kraken.svg","lyra.png","m6oer.png","open25.svg","radio.svg","radiofoundry.svg","radioworks.png","wavex.png"].map(x=>"brands/"+x)
+  ...["capsule.svg","crucible.png","ddm32.png","eternal.svg","hk6b.svg","kraken.svg","lyra.png","m6oer.png","open25.svg","radio.svg","radiofoundry.svg","radioworks.png","wavex.png"].map(x=>"brands/"+x)
 ].map(p=>new URL(p,ROOT).href);
 const precache=new Set(assets);
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(assets)).then(()=>self.skipWaiting())));

@@ -3,13 +3,14 @@ const locale={
  pl:{skip:"Przejdź do katalogu",catalogKicker:"KATALOG FIRMWARE · DM‑32UV",lead:"Alternatywne oprogramowanie do cyfrowego Baofenga DM‑32UV. Znajdź projekt, sprawdź wydanie i przejdź prosto do źródła.",index:"INDEKS PROJEKTÓW",catalog:"Katalog",refresh:"Aktualizuj",project:"PROJEKT / OPIS",last:"OSTATNIE WYDANIE",before:"Przed wgraniem",backup:"Kopia kalibracji i eksport codepluga to dwie różne rzeczy. Przed wgraniem sprawdź rewizję radia, szczególnie 01.050 / NRFB. Katalog nie hostuje ani nie instaluje firmware.",explain:"Data wydania to data publikacji na GitHubie, kiedy źródło ją udostępnia. Zmiana kodu to nie wydanie. Brak daty nie wyklucza wydań poza GitHubem.",credit:"Niezależny katalog społecznościowy · Znaki należą do autorów projektów",search:"Szukaj projektu lub trybu",filters:"Kategorie projektów",all:"Wszystko",base:"Główne projekty",fork:"Odmiany",lab:"Eksperymenty",stock:"Łatki i fabryczne",repoLink:"Repozytorium GitHub",site:"Strona projektu",releases:"Wydania",history:"Historia zmian",release:"GitHub Release",preview:"GitHub · wydanie testowe",commit:"Zmiana kodu, nie wydanie",seed:"Data z ostatniego przeglądu",commitEmpty:"Sprawdź oficjalny instalator.",external:"Data w wątku autora.",repo:"Sprawdź pliki w repozytorium.",multi:"Wydania dotyczą kilku modeli.",source:"Projekt źródłowy.",none:"Brak datowanego wydania na GitHubie.",noDate:"Brak potwierdzonej daty.",empty:"Brak wyników w tej kategorii. Zmień hasło lub wybierz Wszystko.",fresh:"NOWE OD OSTATNIEJ WIZYTY",first:"Pierwsza wizyta w tej przeglądarce. Nowe wydania oznaczę przy kolejnych wizytach.",visit:"Poprzednia wizyta",newCount:"Projekty z nowym wydaniem",incomplete:"Część źródeł nie odpowiedziała, więc wynik może być niepełny.",checking:"Sprawdzam publiczne wydania na GitHubie…",retry:"Spróbuj ponownie za chwilę.",items:"pozycji",lastCheck:"Ostatnie sprawdzenie GitHuba",noCheck:"GitHub jeszcze niesprawdzony w tej przeglądarce",snapshot:"Daty z przeglądu",fail:"Niedostępne źródła",keep:"Zachowano poprzednie dane.",verified:"Sprawdzono źródła"},
  en:{skip:"Skip to catalog",catalogKicker:"FIRMWARE CATALOG · DM‑32UV",lead:"Alternative firmware for the digital Baofeng DM‑32UV. Find a project, check its latest release and go straight to the source.",index:"PROJECT INDEX",catalog:"Catalog",refresh:"Update",project:"PROJECT / DESCRIPTION",last:"LATEST RELEASE",before:"Before flashing",backup:"A calibration backup and a codeplug export are different things. Check your hardware revision before flashing, especially 01.050 / NRFB. This catalog does not host or install firmware.",explain:"Release dates come from GitHub when available. A code change is not a release. A missing date does not rule out releases published elsewhere.",credit:"Independent community catalog · Project marks belong to their respective authors",search:"Search projects or modes",filters:"Project categories",all:"All",base:"Main projects",fork:"Forks",lab:"Experiments",stock:"Patches and stock",repoLink:"GitHub repository",site:"Project website",releases:"Releases",history:"Commit history",release:"GitHub Release",preview:"GitHub · pre-release",commit:"Code change, not a release",seed:"Date from the last review",commitEmpty:"See the official installer.",external:"See the author’s forum thread.",repo:"See the repository files.",multi:"Releases cover several models.",source:"Source-only project.",none:"No dated GitHub release.",noDate:"No confirmed date.",empty:"No results in this category. Change your search or select All.",fresh:"NEW SINCE LAST VISIT",first:"This is your first visit in this browser. New releases will be marked on future visits.",visit:"Previous visit",newCount:"Projects with a new release",incomplete:"Some sources did not respond, so this result may be incomplete.",checking:"Checking public releases on GitHub…",retry:"Try again shortly.",items:"entries",lastCheck:"Last GitHub check",noCheck:"GitHub has not been checked in this browser",snapshot:"Release snapshot",fail:"Unavailable sources",keep:"Kept the last known data.",verified:"Sources checked"}
 };
-const enLinks={"Oficjalny instalator":"Official installer","Strona wydań":"Release page","Instalator i CPS":"Installer and CPS","Wątek autora":"Author’s forum thread","Pliki dla modeli":"Files by model","Patcher":"Patcher"};
+const enLinks={"Strona i CPS":"Website and CPS","Flasher Capsule":"Capsule flasher","Oficjalny instalator":"Official installer","Strona wydań":"Release page","Instalator i CPS":"Installer and CPS","Wątek autora":"Author’s forum thread","Pliki dla modeli":"Files by model","Patcher":"Patcher"};
 const groups=["all","base","fork","lab","stock"];
 const logoFiles={
  "RadioFoundry/RadioFoundry":"radiofoundry.svg",
  "uv32-wavex/wavex-dm32":"wavex.png",
  "tylerwatt12/Open25-DM32":"open25.svg",
  "donttellmeimcute/DM32-nxdn-p25":"lyra.png",
+ "w5adh/W5ADH-2":"capsule.svg",
  "w2wfp/radioworks":"radioworks.png",
  "wc8mi/crucible":"crucible.png",
  "MightyFall08/DM32Eternal":"eternal.svg",
@@ -56,7 +57,7 @@ function draw(){
  const selected=catalog.filter(x=>(active==="all"||x[2]===active)&&norm(x.slice(0,4).join(" ")+" "+englishDescriptions[catalogueIndex.get(x)]).includes(term));
  const frag=document.createDocumentFragment();
  for(const x of selected){
-  const [name,repo,cat,desc,web,webLabel,tag,date,kind]=x;
+  const [name,repo,cat,desc,web,webLabel,tag,date,kind,flasher]=x;
   const row=el("article","row"), details=el("div"), links=el("div","links"), rel=el("div","release");
   const gh=repo?"https://github.com/"+repo:"";
   const heading=el("h3");
@@ -68,6 +69,7 @@ function draw(){
   details.append(el("span","badge",tr(cat)),heading,el("p","",lang==="en"?englishDescriptions[catalogueIndex.get(x)]:desc));
   if(gh)links.append(link(gh,tr("repoLink")));
   if(web)links.append(link(web,(lang==="en"?enLinks[webLabel]:webLabel)||tr("site")));
+  if(flasher)links.append(link(flasher,lang==="en"?"Lyra flasher":"Flasher Lyry"));
   if(gh&&web!==gh+"/releases"&&!["source","repo","commit"].includes(kind))links.append(link(gh+"/releases",tr("releases")));
   details.append(links);
   const item=itemFor(repo,tag,date);
