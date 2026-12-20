@@ -117,6 +117,31 @@
       if (count) count.textContent = String(grid.querySelectorAll(':scope > article').length);
     }
     const grocery = main.querySelector('section[data-chapter="zakupy"]');
+
+    if (grocery && grocery.querySelector('#grocery-pack-prices')?.dataset.language !== lang) {
+      grocery.querySelector('#grocery-pack-prices')?.remove();
+      const rows = [[["Coca-Cola","Coca-Cola","Coca-Cola"],"2 l",11,"https://www.aswakdelivery.com/agadir/produit/coca-cola-2l/","Aswak Assalam"],[["Chipsy Leader Chips chili","Leader Chips chilli crisps","Chipsuri Leader Chips cu chili"],"90 g",10.95,"https://www.aswakdelivery.com/agadir/produit/chips-chili-90g-leader-chips/","Aswak Assalam"],[["Chipsy Lay’s solone","Lay’s salted crisps","Chipsuri Lay’s cu sare"],"97 g",17.5,"https://www.aswakdelivery.com/agadir/produit/chips-au-sel-97g-lays-2/","Aswak Assalam"],[["Kefir naturalny Jaouda","Jaouda plain kefir","Chefir natural Jaouda"],"320 g",9.9,"https://glovoapp.com/en/ma/agadir/stores/carrefour-market-agd-global?content=produits-laitiers-oeufs-sc.34223180%2Fyaourts-a-boire-laits-aromatises-c.34223054","Carrefour Market / Glovo"],[["Wędlina z indyka Sahel (luncheon)","Sahel turkey luncheon meat","Mezel de curcan Sahel (luncheon)"],"350 g",13.5,"https://www.aswakdelivery.com/agadir/produit/luncheon-de-dinde-350g-sahel/","Aswak Assalam"],[["Wędlina z kurczaka Dindy (luncheon)","Dindy chicken luncheon meat","Mezel de pui Dindy (luncheon)"],"600 g",23.5,"https://www.aswakdelivery.com/agadir/produit/luncheon-de-poulet-600g-dindy/","Aswak Assalam"],[["Szynka z indyka wędzona Dindy, krojona na ladzie","Dindy smoked turkey ham, sliced at the deli counter","Șuncă afumată de curcan Dindy, feliată la tejghea"],"100 g",12.4,"https://glovoapp.com/en/ma/agadir/stores/carrefour-market-agd-global?content=charcuterie-sc.34126413%252Fcharcuterie-a-la-coupe-c.34126073","Carrefour Market / Glovo"]];
+      const copy = {"pl":["Cola, chipsy, kefir i wędliny","Produkt","Opakowanie / porcja","Cena w MAD","Źródło","Przykładowe ceny online w Agadirze (grudzień 2026), bez kosztów dostawy. Ceny dotyczą całych opakowań, poza wyraźnie oznaczoną porcją krojoną na ladzie. Coca-Cola 2 l widnieje w katalogu, ale dostępność nie jest potwierdzona."],"en":["Cola, crisps, kefir and deli meats","Product","Pack / portion","Price in MAD","Source","Sample online prices in Agadir (December 2026), excluding delivery. Prices are for whole packs except for the marked deli-counter portion. Coca-Cola 2 L is listed, but stock is unconfirmed."],"ro":["Cola, chipsuri, chefir și mezeluri","Produs","Ambalaj / porție","Preț în MAD","Sursă","Exemple de prețuri online în Agadir (decembrie 2026), fără transport. Prețurile sunt pentru ambalaje întregi, cu excepția porției indicate, feliate la tejghea. Coca-Cola la 2 l apare în catalog, dar stocul nu este confirmat."]};
+      const labels = copy[lang] || copy.pl;
+      const langIndex = ({pl:0,en:1,ro:2})[lang] ?? 0;
+      const panel = e('article',null,'grocery-panel');
+      panel.id = 'grocery-pack-prices'; panel.dataset.kind = 'zakupy'; panel.dataset.language = lang;
+      const heading = e('h3',labels[0]); heading.id = 'grocery-pack-heading';
+      const table = e('table',null,'grocery-table'); table.setAttribute('aria-labelledby',heading.id);
+      const thead = e('thead'), header = e('tr');
+      for (const label of [labels[1],labels[3]]) { const th = e('th',label); th.scope = 'col'; header.append(th); }
+      thead.append(header);
+      const body = e('tbody'), fmt = new Intl.NumberFormat(({en:'en-GB',ro:'ro-RO',pl:'pl-PL'})[lang] || 'pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2});
+      for (const [name,pack,amount,url,shop] of rows) {
+        const row = e('tr'), product = e('th',name[langIndex]); product.scope = 'row'; product.append(e('small',pack));
+        const price = e('td'), source = link(url,fmt.format(amount)); source.title = shop;
+        price.append(source); row.append(product,price); body.append(row);
+      }
+      table.append(thead,body);
+      panel.append(heading,e('p',labels[5]),table);
+      const tobacco = grocery.querySelector('#grocery-cigarette-prices');
+      if (tobacco) tobacco.before(panel); else grocery.append(panel);
+    }
     if (grocery && grocery.querySelector('#grocery-cigarette-prices')?.dataset.language !== lang) {
       grocery.querySelector('#grocery-cigarette-prices')?.remove();
       const panel = e('article',null,'grocery-panel');
