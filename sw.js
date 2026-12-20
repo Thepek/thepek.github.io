@@ -1,4 +1,4 @@
-// Refresh the offline guide with the coffee chapter.
+// Refresh the offline guide with the expanded coffee and tea chapter.
 const CACHE='maroko-pwa-v5';const ROOT=new URL('./',self.location).href;
 const NEWS_URL=new URL('agadir-news.json',ROOT);
 const isNews=u=>u.origin===NEWS_URL.origin&&u.pathname===NEWS_URL.pathname;
