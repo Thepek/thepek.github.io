@@ -1,3 +1,4 @@
+// Refresh the cached guide script with the almanac and price update.
 const CACHE='maroko-pwa-v5';const ROOT=new URL('./',self.location).href;
 const NEWS_URL=new URL('agadir-news.json',ROOT);
 const isNews=u=>u.origin===NEWS_URL.origin&&u.pathname===NEWS_URL.pathname;

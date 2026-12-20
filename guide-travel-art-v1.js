@@ -70,3 +70,81 @@
   main.addEventListener('click',queue);
   queue();
 })();
+
+
+/* Local almanac and grocery price reference. */
+(() => {
+  const main = document.querySelector('main');
+  if (!main) return;
+  const title = 'Débit Pilote Tabacs & Journaux';
+  const address = '65 Avenue Hassan II, Agadir';
+  const bulletin = 'https://www.sgg.gov.ma/BO/FR/2873/2026/BO_7470_fr.pdf#page=18';
+  const listing = 'https://www.telecontact.ma/annonceur/debit-pilote/3045104/agadir.php';
+  const place = 'ChIJf5N5oem3sw0R0SuUw5Kqtms';
+  const route = 'https://www.google.com/maps/dir/?api=1&origin=30.40046%2C-9.59577&destination=' + encodeURIComponent(title + ', ' + address) + '&destination_place_id=' + place + '&travelmode=walking';
+  const waze = 'https://www.waze.com/live-map/directions/ma/souss-massa/agadir/debit-pilote-tabacs-and-journaux?to=place.' + place;
+  const priceRows = [['LD Classic',28],['Fortuna Red',29],['Marquise Classic',30],['Casa',31],['Camel Filters',36],['Marlboro Red KS',39.5]];
+  const words = {
+    pl: ['Punkt tytoniowy','Specjalistyczny punkt sprzedaży tytoniu i prasy. Dostępność konkretnej marki i godziny sprawdź przed wizytą.','Trasa piesza Google Maps','Wizytówka punktu','Papierosy: ceny za paczkę','Marka i wariant','MAD / paczka','Przykładowe ceny detaliczne z marokańskiego dziennika urzędowego (od 1 stycznia 2026). To nie jest cennik konkretnego sklepu ani gwarancja ceny na marzec 2027.','Dziennik urzędowy nr 7470, s. 18','Nie każdy spożywczak sprzedaje tytoń. Punkt Débit Pilote znajdziesz w Lokalnym almanachu.'],
+    en: ['Tobacconist','A specialist tobacco and news shop. Check opening hours and brand availability before visiting.','Google Maps walking directions','Business listing','Cigarettes: prices per pack','Brand and variant','MAD / pack','Selected retail prices from Morocco’s official gazette (effective 1 January 2026). These are not prices from a specific shop or a guarantee for March 2027.','Official Gazette No. 7470, p. 18','Not every grocery shop sells tobacco. See the local almanac for Débit Pilote.'],
+    ro: ['Magazin de tutun','Magazin specializat în tutun și presă. Verifică programul și disponibilitatea mărcii înainte de vizită.','Traseu pietonal în Google Maps','Fișa magazinului','Țigări: prețuri pe pachet','Marcă și variantă','MAD / pachet','Exemple de prețuri cu amănuntul din buletinul oficial al Marocului (în vigoare de la 1 ianuarie 2026). Nu sunt prețurile unui anumit magazin și nu sunt garantate pentru martie 2027.','Buletinul Oficial nr. 7470, p. 18','Nu toate magazinele alimentare vând tutun. Găsești Débit Pilote în almanahul local.']
+  };
+  function e(tag, value, cls) {
+    const node = document.createElement(tag);
+    if (value != null) node.textContent = value;
+    if (cls) node.className = cls;
+    return node;
+  }
+  function link(url, label) {
+    const node = e('a', label);
+    node.href = url; node.target = '_blank'; node.rel = 'noopener noreferrer';
+    return node;
+  }
+  function render() {
+    const lang = document.documentElement.lang.slice(0,2);
+    const t = words[lang] || words.pl;
+    const almanac = main.querySelector('section[data-chapter="almanach"]');
+    const grid = almanac?.querySelector('.chapter-grid');
+    if (grid && grid.querySelector('#almanach-debit-pilote')?.dataset.language !== lang) {
+      grid.querySelector('#almanach-debit-pilote')?.remove();
+      const card = e('article');
+      card.id = 'almanach-debit-pilote'; card.dataset.kind = 'almanach'; card.dataset.language = lang;
+      const links = e('div', null, 'links');
+      links.append(link(route,t[2]), link(waze,'Waze'), link(listing,t[3]));
+      card.append(e('small',t[0]),e('h2',title),e('div','📍 ' + address,'address'),e('p',t[1]),links);
+      grid.append(card);
+      const count = almanac.querySelector('.chapter-title span');
+      if (count) count.textContent = String(grid.querySelectorAll(':scope > article').length);
+    }
+    const grocery = main.querySelector('section[data-chapter="zakupy"]');
+    if (grocery && grocery.querySelector('#grocery-cigarette-prices')?.dataset.language !== lang) {
+      grocery.querySelector('#grocery-cigarette-prices')?.remove();
+      const panel = e('article',null,'grocery-panel');
+      panel.id = 'grocery-cigarette-prices'; panel.dataset.kind = 'zakupy'; panel.dataset.language = lang;
+      const heading = e('h3',t[4]); heading.id = 'grocery-cigarette-heading';
+      const table = e('table',null,'grocery-table'); table.setAttribute('aria-labelledby',heading.id);
+      const thead = e('thead'), header = e('tr');
+      for (const label of [t[5],t[6]]) { const th = e('th',label); th.scope = 'col'; header.append(th); }
+      thead.append(header);
+      const body = e('tbody'), fmt = new Intl.NumberFormat(({en:'en-GB',ro:'ro-RO',pl:'pl-PL'})[lang] || 'pl-PL',{maximumFractionDigits:2,minimumFractionDigits:2});
+      for (const [label,amount] of priceRows) {
+        const row = e('tr'), name = e('th',label); name.scope = 'row';
+        row.append(name,e('td',fmt.format(amount))); body.append(row);
+      }
+      table.append(thead,body);
+      const source = e('p'); source.append(link(bulletin,t[8]));
+      panel.append(heading,e('p',t[7]),table,source,e('p',t[9]));
+      grocery.append(panel);
+    }
+  }
+  let pending = false;
+  function queue() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => { pending = false; render(); });
+  }
+  const observer = new MutationObserver(queue);
+  observer.observe(main,{childList:true,subtree:true});
+  observer.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  queue();
+})();
