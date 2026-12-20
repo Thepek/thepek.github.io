@@ -116,6 +116,32 @@
       const count = almanac.querySelector('.chapter-title span');
       if (count) count.textContent = String(grid.querySelectorAll(':scope > article').length);
     }
+
+    const food = main.querySelector('section[data-chapter="lokale"]');
+    const foodGrid = food?.querySelector('.chapter-grid');
+    if (foodGrid && foodGrid.querySelector('#rzeznik-z-grillem')?.dataset.language !== lang) {
+      foodGrid.querySelector('#rzeznik-z-grillem')?.remove();
+      const local = {"pl":["Boucherie & Grillades","Rzeźnik z grillem: wybierz mięso z lady","W niektórych sklepach mięsnych w Agadirze możesz wskazać mięso z lady i poprosić, żeby ugrillowano je na miejscu. Nie każdy sklep mięsny oferuje tę usługę. Przed zamówieniem zapytaj, czy grillowanie i dodatki są w cenie.","Tu zacząłbym: klienci opisują wybór mięsa z lady i grillowanie na miejscu, z pieczywem i warzywami.","Druga opcja: klienci opisują grillowanie na miejscu. Zapytaj przy ladzie o dostępne mięso.","Opinie klientów","Jak zapytać po francusku?","Czy mogę wybrać mięso i ugrillujecie je tutaj? Czy grillowanie jest w cenie?"],"en":["Boucherie & Grillades","Choose your meat and have it grilled","At some Agadir butcher shops, you can pick meat from the counter and ask for it to be grilled on site. Not every butcher offers this. Ask whether grilling and sides are included before ordering.","Start here: customers describe choosing meat at the counter and having it grilled on site, with bread and vegetables.","Another option: customers report on-site grilling. Ask at the counter what meat is available.","Customer reviews","How to ask in French","Can I choose the meat and have you grill it here? Is grilling included in the price?"],"ro":["Boucherie & Grillades","Alegi carnea, măcelarul o pune pe grătar","La unele măcelării din Agadir poți alege carnea de la tejghea și cere să fie gătită la grătar pe loc. Nu toate măcelăriile oferă acest serviciu. Înainte de a comanda, întreabă dacă gătitul și garniturile sunt incluse în preț.","Aș începe aici: clienții spun că au ales carnea de la tejghea și au primit-o gătită pe loc, cu pâine și legume.","O altă opțiune: clienții menționează grătarul la fața locului. Întreabă la tejghea ce carne au.","Recenziile clienților","Cum întrebi în franceză?","Pot să aleg carnea și să mi-o gătiți aici la grătar? Gătitul este inclus în preț?"]};
+      const [tag,title,intro,first,second,reviews,phrase,translation] = local[lang] || local.pl;
+      const card = e('article');
+      card.id = 'rzeznik-z-grillem'; card.dataset.kind = 'lokale'; card.dataset.language = lang;
+      card.append(e('small',tag),e('h2',title),e('p',intro));
+      const places = [["Carne alla brace","CC59+7G4, Rue Oued Ziz, Agadir","https://bizniz.ma/en/businessMorocco/agadir/butcher-shop/carne-alla-brace-agadir-souss-massa-27672","https://www.waze.com/live-map/directions/ma/souss-massa/agadir/carne-alla-brace?to=place.ChIJB6s-uZi3sw0RuOMBTBO4SCI"],["Boucherie de ville","59 Rue d’Oujda, Agadir","https://fr.restaurantguru.com/Boucherie-de-ville-Agadir",null]];
+      for (const [i,[label,address,source,navigation]] of places.entries()) {
+        const block = e('div',null,'info-section'), links = e('div',null,'links');
+        links.append(link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(label+', '+address),'Google Maps'));
+        if (navigation) links.append(link(navigation,'Waze'));
+        links.append(link(source,reviews));
+        block.append(e('h3',label),e('div','📍 '+address,'address'),e('p',i ? second : first),links);
+        card.append(block);
+      }
+      const tip = e('div',null,'info-section'), french = e('p','Je peux choisir la viande et vous la grillez ici ? La cuisson est comprise dans le prix ?');
+      french.lang = 'fr';
+      tip.append(e('h3',phrase),french,e('p',translation));
+      card.append(tip); foodGrid.prepend(card);
+      const count = food.querySelector('.chapter-title span');
+      if (count) count.textContent = String(foodGrid.querySelectorAll(':scope > article').length);
+    }
     const grocery = main.querySelector('section[data-chapter="zakupy"]');
 
     if (grocery && grocery.querySelector('#grocery-pack-prices')?.dataset.language !== lang) {
