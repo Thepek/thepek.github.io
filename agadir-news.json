@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-21T09:59:04Z",
+  "updated": "2026-12-21T12:05:02Z",
   "items": [
     {
       "date": "2026-12-21",
-      "source": "IPMA",
-      "url": "https://www.ipma.pt/pt/maritima/boletins/",
+      "source": "Météo-France / WMO / IPMA",
+      "url": "https://wwmiws.wmo.int/index.php/metareas/bulletinset/2/html",
       "title_pl": "Silne falowanie na pełnym morzu – Agadir",
       "title_en": "Heavy offshore seas – Agadir",
       "title_ro": "Valuri puternice în larg – Agadir",
-      "summary_pl": "Oficjalny biuletyn IPMA ważny do 18:00 UTC 21 grudnia przewiduje fale 6–7 m, malejące do 4–5 m, oraz wiatr NE 6–7 Bft, słabnący do 5–6 Bft. Unikaj kąpieli i falochronów. Aktualny kolor alertu przybrzeżnego DGM pozostaje niepotwierdzony.",
-      "summary_en": "The official IPMA bulletin valid until 18:00 UTC on 21 December forecasts waves of 6–7 m decreasing to 4–5 m, and NE winds force 6–7 Beaufort easing to 5–6. Avoid swimming and breakwaters. The current DGM coastal alert colour remains unconfirmed.",
-      "summary_ro": "Buletinul oficial IPMA, valabil până la 18:00 UTC pe 21 decembrie, prevede valuri de 6–7 m, în scădere la 4–5 m, și vânt NE de forța 6–7 Beaufort, în scădere la 5–6. Evită scăldatul și digurile. Culoarea actuală a avertizării costiere DGM rămâne neconfirmată."
+      "summary_pl": "Météo-France w ostrzeżeniu nr 514 z 21 grudnia, 08:45 UTC, przewiduje na pełnym morzu wiatr N/NE 8 Bft, porywy i wysokie, krzyżujące się fale do 15:00 UTC. IPMA prognozuje fale 5–6 m, malejące do 3,5–4,5 m, do 06:00 UTC 22 grudnia (https://www.ipma.pt/pt/maritima/boletins/fq.jsp). Unikaj kąpieli i falochronów; kolor alertu przybrzeżnego DGM niepotwierdzony.",
+      "summary_en": "Météo-France warning 514 issued on 21 December at 08:45 UTC forecasts offshore N/NE winds force 8 Beaufort, gusts and high, cross seas until 15:00 UTC. IPMA forecasts waves of 5–6 m decreasing to 3.5–4.5 m until 06:00 UTC on 22 December (https://www.ipma.pt/pt/maritima/boletins/fq.jsp). Avoid swimming and breakwaters; DGM coastal alert colour is unconfirmed.",
+      "summary_ro": "Avertizarea Météo-France nr. 514 din 21 decembrie, ora 08:45 UTC, prevede în larg vânt N/NE de forța 8 Beaufort, rafale și valuri înalte, încrucișate, până la 15:00 UTC. IPMA prevede valuri de 5–6 m, în scădere la 3,5–4,5 m, până la 06:00 UTC pe 22 decembrie (https://www.ipma.pt/pt/maritima/boletins/fq.jsp). Evită scăldatul și digurile; culoarea avertizării costiere DGM nu este confirmată."
     },
     {
       "date": "2026-12-19",
@@ -36,14 +36,14 @@
     },
     {
       "date": "2026-12-20",
-      "source": "Agadir24",
-      "url": "https://agadir24.info/%D9%81%D9%88%D8%B6%D9%89-%D8%A7%D9%84%D9%83%D9%88%D8%A7%D8%AF-%D8%A8%D8%AA%D8%BA%D8%A7%D8%B2%D9%88%D8%AA-%D8%B4%D9%85%D8%A7%D9%84-%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D8%B1-%D9%85%D8%B7%D8%A7%D9%84.html",
-      "title_pl": "Taghazout: skargi na przejazdy quadów",
-      "title_en": "Taghazout: complaints about quad bike tours",
-      "title_ro": "Taghazout: plângeri privind excursiile cu ATV-uri",
-      "summary_pl": "Osiem lokalnych stowarzyszeń złożyło skargi do władz i żandarmerii w związku z niekontrolowanymi przejazdami quadów w rejonie Teska Oudrar. Nie potwierdzono wprowadzenia zakazu przejazdów.",
-      "summary_en": "Eight local associations filed complaints with authorities and the gendarmerie over uncontrolled quad bike tours around Teska Oudrar. No ban on such tours has been confirmed.",
-      "summary_ro": "Opt asociații locale au depus plângeri la autorități și jandarmerie privind excursiile necontrolate cu ATV-uri în zona Teska Oudrar. Nu a fost confirmată introducerea unei interdicții pentru aceste excursii."
+      "source": "Agadir24 / SRM Souss-Massa",
+      "url": "https://agadir24.info/%D8%AA%D9%8A%D8%B2%D9%86%D9%8A%D8%AA-%D8%A7%D9%86%D9%82%D8%B7%D8%A7%D8%B9-%D9%85%D8%A8%D8%B1%D9%85%D8%AC-%D9%84%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1-%D8%A8%D8%B9%D8%AF%D8%AF-%D9%85%D9%86-%D8%A7.html",
+      "title_pl": "Tiznit: planowane przerwy w dostawie prądu",
+      "title_en": "Tiznit: scheduled power outages",
+      "title_ro": "Tiznit: întreruperi programate ale energiei electrice",
+      "summary_pl": "Według Agadir24 regionalny dostawca zapowiedział prace 21–23 grudnia: 21 i 22 grudnia 09:00–14:00, 23 grudnia 08:00–14:00 czasu lokalnego, w wybranych osiedlach. Zasilanie może wrócić wcześniej bez ostrzeżenia. Szczegóły w komunikacie.",
+      "summary_en": "According to Agadir24, the regional utility announced maintenance on 21–23 December: 09:00–14:00 on 21 and 22 December, 08:00–14:00 on 23 December, local time, in selected neighbourhoods. Power may return early without warning. See the notice for details.",
+      "summary_ro": "Potrivit Agadir24, furnizorul regional a anunțat lucrări între 21 și 23 decembrie: 09:00–14:00 pe 21 și 22 decembrie, 08:00–14:00 pe 23 decembrie, ora locală, în anumite cartiere. Alimentarea poate fi reluată mai devreme fără avertizare. Detalii în comunicat."
     },
     {
       "date": "2026-12-09",
@@ -51,10 +51,10 @@
       "url": "https://le360-le-360-francais-prod.web.arc-cdn.net/societe/agadir-un-axe-strategique-ferme-apres-un-glissement-de-terrain-a-sidi-youssef_AFMDNUBEHJG33CE4X2I4LB7ZMI/",
       "title_pl": "Souk El Had – Sidi Youssef: zgłoszone zamknięcie drogi",
       "title_en": "Souk El Had – Sidi Youssef: reported road closure",
-      "summary_pl": "9 grudnia informowano o zamknięciu odcinka przy parkingu po osunięciu gruntu. Do 19 grudnia nie potwierdzono ponownego otwarcia; sprawdź lokalne oznakowanie. Brak nowych potwierdzonych komunikatów nie oznacza braku utrudnień.",
-      "summary_en": "A road section near the car park was reported closed on 9 December following a landslide. Reopening had not been confirmed by 19 December; check local signs. A lack of new confirmed reports does not mean roads are clear.",
+      "summary_pl": "9 grudnia informowano o zamknięciu odcinka przy parkingu po osunięciu gruntu. Do 21 grudnia nie potwierdzono ponownego otwarcia; sprawdź lokalne oznakowanie. Brak nowych potwierdzonych komunikatów nie oznacza braku utrudnień.",
+      "summary_en": "A road section near the car park was reported closed on 9 December following a landslide. Reopening had not been confirmed by 21 December; check local signs. A lack of new confirmed reports does not mean roads are clear.",
       "title_ro": "Souk El Had – Sidi Youssef: tronson de drum semnalat ca închis",
-      "summary_ro": "La 9 decembrie s-a semnalat închiderea unui tronson din apropierea parcării, în urma unei alunecări de teren. Redeschiderea nu fusese confirmată până la 19 decembrie; urmărește indicatoarele locale. Absența unor știri noi confirmate nu înseamnă că drumul este practicabil."
+      "summary_ro": "La 9 decembrie s-a semnalat închiderea unui tronson din apropierea parcării, în urma unei alunecări de teren. Redeschiderea nu fusese confirmată până la 21 decembrie; urmărește indicatoarele locale. Absența unor știri noi confirmate nu înseamnă că drumul este practicabil."
     },
     {
       "date": "2026-12-18",
