@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-21T07:58:19Z",
+  "updated": "2026-12-21T09:59:04Z",
   "items": [
     {
       "date": "2026-12-21",
-      "source": "IPMA / WMO WWMIWS (SeaLagom)",
-      "url": "https://www.sealagom.com/metarea/2/",
-      "title_pl": "Ostrzeżenie morskie do 22 grudnia",
-      "title_en": "Marine warning through 22 December",
-      "summary_pl": "Biuletyn IPMA z 21 grudnia, ważny do 06:00 UTC 22 grudnia, ostrzega przed silnym falowaniem na pełnym morzu w strefie Agadir: fale 5–6 m, stopniowo malejące do 3,5–4,5 m, wiatr NE 5–7 Bft. Aktualnego koloru alertu przybrzeżnego DGM nie udało się potwierdzić. Unikaj kąpieli i falochronów.",
-      "summary_en": "The IPMA bulletin of 21 December, valid until 06:00 UTC on 22 December, warns of heavy offshore seas in the Agadir zone: waves of 5–6 m gradually decreasing to 3.5–4.5 m, NE winds force 5–7 Beaufort. The current DGM coastal alert colour could not be confirmed. Avoid swimming and breakwaters.",
-      "title_ro": "Avertizare maritimă până la 22 decembrie",
-      "summary_ro": "Buletinul IPMA din 21 decembrie, valabil până la 06:00 UTC pe 22 decembrie, avertizează asupra valurilor puternice în larg în zona Agadir: valuri de 5–6 m, în scădere treptată la 3,5–4,5 m, vânt NE de forța 5–7 Beaufort. Culoarea actuală a avertizării costiere DGM nu a putut fi confirmată. Evită scăldatul și digurile."
+      "source": "IPMA",
+      "url": "https://www.ipma.pt/pt/maritima/boletins/",
+      "title_pl": "Silne falowanie na pełnym morzu – Agadir",
+      "title_en": "Heavy offshore seas – Agadir",
+      "title_ro": "Valuri puternice în larg – Agadir",
+      "summary_pl": "Oficjalny biuletyn IPMA ważny do 18:00 UTC 21 grudnia przewiduje fale 6–7 m, malejące do 4–5 m, oraz wiatr NE 6–7 Bft, słabnący do 5–6 Bft. Unikaj kąpieli i falochronów. Aktualny kolor alertu przybrzeżnego DGM pozostaje niepotwierdzony.",
+      "summary_en": "The official IPMA bulletin valid until 18:00 UTC on 21 December forecasts waves of 6–7 m decreasing to 4–5 m, and NE winds force 6–7 Beaufort easing to 5–6. Avoid swimming and breakwaters. The current DGM coastal alert colour remains unconfirmed.",
+      "summary_ro": "Buletinul oficial IPMA, valabil până la 18:00 UTC pe 21 decembrie, prevede valuri de 6–7 m, în scădere la 4–5 m, și vânt NE de forța 6–7 Beaufort, în scădere la 5–6. Evită scăldatul și digurile. Culoarea actuală a avertizării costiere DGM rămâne neconfirmată."
     },
     {
       "date": "2026-12-19",
@@ -33,6 +33,17 @@
       "summary_pl": "DGM wymienia Taroudant wśród 25 prowincji objętych żółtym alertem na 21 grudnia. Biuletyn dotyczy silnego wiatru i chłodu; nie ustalono, które z tych zjawisk przypisano konkretnie Taroudant.",
       "summary_en": "DGM lists Taroudant among 25 provinces under yellow alert on 21 December. The bulletin covers strong winds and cold; which of these hazards applies specifically to Taroudant could not be established.",
       "summary_ro": "DGM include Taroudant printre cele 25 de provincii aflate sub cod galben pe 21 decembrie. Buletinul vizează vântul puternic și frigul; nu s-a putut stabili care dintre aceste fenomene se aplică în mod specific provinciei Taroudant."
+    },
+    {
+      "date": "2026-12-20",
+      "source": "Agadir24",
+      "url": "https://agadir24.info/%D9%81%D9%88%D8%B6%D9%89-%D8%A7%D9%84%D9%83%D9%88%D8%A7%D8%AF-%D8%A8%D8%AA%D8%BA%D8%A7%D8%B2%D9%88%D8%AA-%D8%B4%D9%85%D8%A7%D9%84-%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D8%B1-%D9%85%D8%B7%D8%A7%D9%84.html",
+      "title_pl": "Taghazout: skargi na przejazdy quadów",
+      "title_en": "Taghazout: complaints about quad bike tours",
+      "title_ro": "Taghazout: plângeri privind excursiile cu ATV-uri",
+      "summary_pl": "Osiem lokalnych stowarzyszeń złożyło skargi do władz i żandarmerii w związku z niekontrolowanymi przejazdami quadów w rejonie Teska Oudrar. Nie potwierdzono wprowadzenia zakazu przejazdów.",
+      "summary_en": "Eight local associations filed complaints with authorities and the gendarmerie over uncontrolled quad bike tours around Teska Oudrar. No ban on such tours has been confirmed.",
+      "summary_ro": "Opt asociații locale au depus plângeri la autorități și jandarmerie privind excursiile necontrolate cu ATV-uri în zona Teska Oudrar. Nu a fost confirmată introducerea unei interdicții pentru aceste excursii."
     },
     {
       "date": "2026-12-09",
@@ -77,17 +88,6 @@
       "summary_pl": "Od 20 do 27 grudnia 2026, w godzinach 10:00–19:00, Cultura Founty w Agadirze organizuje wystawę kaligrafii z udziałem Khalida Isbissiego. Cena wstępu nie została podana.",
       "summary_en": "From 20 to 27 December 2026, 10:00–19:00, Cultura Founty in Agadir hosts a calligraphy exhibition featuring Khalid Isbissi. Admission price has not been specified.",
       "summary_ro": "Între 20 și 27 decembrie 2026, între orele 10:00 și 19:00, Cultura Founty din Agadir găzduiește o expoziție de caligrafie cu participarea lui Khalid Isbissi. Prețul de intrare nu a fost precizat."
-    },
-    {
-      "date": "2026-12-19",
-      "source": "Azul Agadir",
-      "url": "https://azul-agadir.com/evenements",
-      "title_pl": "Bezpłatna wystawa Floating Cities do 28 grudnia",
-      "title_en": "Free Floating Cities exhibition until 28 December",
-      "title_ro": "Expoziția gratuită Floating Cities până la 28 decembrie",
-      "summary_pl": "Institut français d’Agadir, Rue de l’Entraide, Talborjt: wystawa łącząca haft, rzeczywistość rozszerzoną i poezję dźwiękową trwa do 28 grudnia 2026. Wstęp wolny.",
-      "summary_en": "Institut français d’Agadir, Rue de l’Entraide, Talborjt: an exhibition combining embroidery, augmented reality and sound poetry runs until 28 December 2026. Free admission.",
-      "summary_ro": "Institut français d’Agadir, Rue de l’Entraide, Talborjt: expoziția care combină broderia, realitatea augmentată și poezia sonoră durează până la 28 decembrie 2026. Intrare liberă."
     },
     {
       "date": "2026-12-20",
