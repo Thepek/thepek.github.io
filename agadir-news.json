@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-21T00:02:36Z",
+  "updated": "2026-12-21T03:57:46Z",
   "items": [
     {
       "date": "2026-12-21",
-      "source": "DGM / AEMET / IPMA / Agadir24",
-      "url": "https://www.marocmeteo.ma/fr/vigilance/marine",
+      "source": "IPMA / AEMET / DGM",
+      "url": "https://www.ipma.pt/pt/maritima/boletins/fq.jsp",
       "title_pl": "Niebezpieczne falowanie: ostrzeżenia na 21 grudnia",
       "title_en": "Dangerous swell: warnings for 21 December",
-      "summary_pl": "DGM prognozuje na 21 grudnia bardzo wzburzone morze między Larache a Tarfayą (https://www.medi1news.com/fr/article/420311.html). Czerwony alert z 20 grudnia nie został ponownie potwierdzony na 21 grudnia. IPMA przewiduje na pełnym morzu fale 5–7 m i lokalnie wiatr 8 Bft do 06:00 UTC. AEMET przewiduje stopniowy spadek fal z 5–7 do 4–5 m do 08:00 UTC (https://www.aemet.es/en/eltiempo/prediccion/maritima?area=atl1&opc1=1&opc3=1&zona=9118_Agadir_N). Unikaj kąpieli, skał i falochronów. https://www.ipma.pt/pt/maritima/boletins/fq.jsp?var=md65",
-      "summary_en": "DGM forecasts very rough to high seas between Larache and Tarfaya on 21 December (https://www.medi1news.com/fr/article/420311.html). The red alert of 20 December has not been reconfirmed for 21 December. IPMA forecasts offshore waves of 5–7 m and locally force 8 winds until 06:00 UTC. AEMET forecasts swell gradually decreasing from 5–7 to 4–5 m by 08:00 UTC (https://www.aemet.es/en/eltiempo/prediccion/maritima?area=atl1&opc1=1&opc3=1&zona=9118_Agadir_N). Avoid swimming, rocks and breakwaters. https://www.ipma.pt/pt/maritima/boletins/fq.jsp?var=md65",
+      "summary_pl": "Biuletyn IPMA ważny do 18:00 UTC 21 grudnia przewiduje na pełnym morzu fale 6–7 m, malejące do 4–5 m, oraz lokalnie wiatr 7–8 Bft do wczesnego rana. AEMET ostrzega przed wiatrem 8 Bft w południowo-wschodniej części strefy do 06:00 UTC. Nie potwierdzono przedłużenia czerwonego alertu DGM z 20 grudnia. Unikaj kąpieli, skał i falochronów.",
+      "summary_en": "The IPMA bulletin valid until 18:00 UTC on 21 December forecasts offshore waves of 6–7 m decreasing to 4–5 m, and locally force 7–8 winds until early morning. AEMET warns of force 8 winds in the southeastern part of the zone until 06:00 UTC. Extension of the DGM red alert of 20 December has not been confirmed. Avoid swimming, rocks and breakwaters.",
       "title_ro": "Hulă periculoasă: avertizări pentru 21 decembrie",
-      "summary_ro": "DGM prognozează mare foarte agitată între Larache și Tarfaya pe 21 decembrie (https://www.medi1news.com/fr/article/420311.html). Codul roșu din 20 decembrie nu a fost reconfirmat pentru 21 decembrie. IPMA prognozează în larg valuri de 5–7 m și local vânt de forța 8 Beaufort până la 06:00 UTC. AEMET prognozează scăderea treptată a hulei de la 5–7 la 4–5 m până la 08:00 UTC (https://www.aemet.es/en/eltiempo/prediccion/maritima?area=atl1&opc1=1&opc3=1&zona=9118_Agadir_N). Evită scăldatul, stâncile și digurile. https://www.ipma.pt/pt/maritima/boletins/fq.jsp?var=md65"
+      "summary_ro": "Buletinul IPMA valabil până la ora 18:00 UTC pe 21 decembrie prognozează în larg valuri de 6–7 m, în scădere la 4–5 m, și local vânt de forța 7–8 Beaufort până dimineața devreme. AEMET avertizează asupra vântului de forța 8 Beaufort în sud-estul zonei până la 06:00 UTC. Prelungirea codului roșu DGM din 20 decembrie nu a fost confirmată. Evită scăldatul, stâncile și digurile."
     },
     {
       "date": "2026-12-19",
@@ -58,14 +58,14 @@
     },
     {
       "date": "2026-12-20",
-      "source": "DNE Africa",
-      "url": "https://africa.dailynewsegypt.com/botola-pro-hassania-agadir-meknes/",
+      "source": "Elbotola / DNE Africa",
+      "url": "https://www.elbotola.com/en/analytics/match/17777858",
       "title_pl": "Hassania Agadir wygrywa 2:1",
       "title_en": "Hassania Agadir win 2–1",
-      "summary_pl": "Według DNE Africa Hassania pokonała lidera COD Meknès 2:1 w 11. kolejce Botola Pro 20 grudnia. Niezależnego potwierdzenia wyniku jeszcze nie uzyskano.",
-      "summary_en": "According to DNE Africa, Hassania beat leaders COD Meknès 2–1 in round 11 of Botola Pro on 20 December. Independent confirmation of the result is still pending.",
+      "summary_pl": "Elbotola i DNE Africa potwierdzają zwycięstwo Hassanii nad COD Meknès 2:1 w 11. kolejce Botola Pro 20 grudnia.",
+      "summary_en": "Elbotola and DNE Africa confirm Hassania's 2–1 victory over COD Meknès in round 11 of Botola Pro on 20 December.",
       "title_ro": "Hassania Agadir câștigă cu 2–1",
-      "summary_ro": "Potrivit DNE Africa, Hassania a învins liderul COD Meknès cu 2–1 în etapa a 11-a din Botola Pro, pe 20 decembrie. Rezultatul nu a fost încă confirmat independent."
+      "summary_ro": "Elbotola și DNE Africa confirmă victoria echipei Hassania cu 2–1 împotriva COD Meknès în etapa a 11-a din Botola Pro, pe 20 decembrie."
     },
     {
       "date": "2026-12-20",
