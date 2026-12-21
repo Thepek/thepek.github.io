@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-21T12:05:02Z",
+  "updated": "2026-12-21T15:56:11Z",
   "items": [
     {
       "date": "2026-12-21",
-      "source": "Météo-France / WMO / IPMA",
-      "url": "https://wwmiws.wmo.int/index.php/metareas/bulletinset/2/html",
-      "title_pl": "Silne falowanie na pełnym morzu – Agadir",
-      "title_en": "Heavy offshore seas – Agadir",
-      "title_ro": "Valuri puternice în larg – Agadir",
-      "summary_pl": "Météo-France w ostrzeżeniu nr 514 z 21 grudnia, 08:45 UTC, przewiduje na pełnym morzu wiatr N/NE 8 Bft, porywy i wysokie, krzyżujące się fale do 15:00 UTC. IPMA prognozuje fale 5–6 m, malejące do 3,5–4,5 m, do 06:00 UTC 22 grudnia (https://www.ipma.pt/pt/maritima/boletins/fq.jsp). Unikaj kąpieli i falochronów; kolor alertu przybrzeżnego DGM niepotwierdzony.",
-      "summary_en": "Météo-France warning 514 issued on 21 December at 08:45 UTC forecasts offshore N/NE winds force 8 Beaufort, gusts and high, cross seas until 15:00 UTC. IPMA forecasts waves of 5–6 m decreasing to 3.5–4.5 m until 06:00 UTC on 22 December (https://www.ipma.pt/pt/maritima/boletins/fq.jsp). Avoid swimming and breakwaters; DGM coastal alert colour is unconfirmed.",
-      "summary_ro": "Avertizarea Météo-France nr. 514 din 21 decembrie, ora 08:45 UTC, prevede în larg vânt N/NE de forța 8 Beaufort, rafale și valuri înalte, încrucișate, până la 15:00 UTC. IPMA prevede valuri de 5–6 m, în scădere la 3,5–4,5 m, până la 06:00 UTC pe 22 decembrie (https://www.ipma.pt/pt/maritima/boletins/fq.jsp). Evită scăldatul și digurile; culoarea avertizării costiere DGM nu este confirmată."
+      "source": "DGM",
+      "url": "https://marocmeteo.ma/fr/vigilance/marine",
+      "title_pl": "Pomarańczowy alert morski – Agadir",
+      "title_en": "Orange marine alert – Agadir",
+      "title_ro": "Cod portocaliu maritim – Agadir",
+      "summary_pl": "DGM w komunikacie z 21 grudnia o 08:37 potwierdza pomarańczowy alert na 21 grudnia dla odcinków Cap Ghir–Agadir i Agadir–Aglou. Biuletyn obejmuje niebezpieczne falowanie i silny wiatr; unikaj kąpieli i falochronów.",
+      "summary_en": "In its 21 December bulletin issued at 08:37, DGM confirms an orange alert for 21 December along Cap Ghir–Agadir and Agadir–Aglou. The bulletin covers dangerous swell and strong winds; avoid swimming and breakwaters.",
+      "summary_ro": "În buletinul din 21 decembrie, emis la 08:37, DGM confirmă codul portocaliu pentru 21 decembrie pe sectoarele Cap Ghir–Agadir și Agadir–Aglou. Buletinul vizează hula periculoasă și vântul puternic; evită scăldatul și digurile."
     },
     {
       "date": "2026-12-19",
@@ -41,9 +41,9 @@
       "title_pl": "Tiznit: planowane przerwy w dostawie prądu",
       "title_en": "Tiznit: scheduled power outages",
       "title_ro": "Tiznit: întreruperi programate ale energiei electrice",
-      "summary_pl": "Według Agadir24 regionalny dostawca zapowiedział prace 21–23 grudnia: 21 i 22 grudnia 09:00–14:00, 23 grudnia 08:00–14:00 czasu lokalnego, w wybranych osiedlach. Zasilanie może wrócić wcześniej bez ostrzeżenia. Szczegóły w komunikacie.",
-      "summary_en": "According to Agadir24, the regional utility announced maintenance on 21–23 December: 09:00–14:00 on 21 and 22 December, 08:00–14:00 on 23 December, local time, in selected neighbourhoods. Power may return early without warning. See the notice for details.",
-      "summary_ro": "Potrivit Agadir24, furnizorul regional a anunțat lucrări între 21 și 23 decembrie: 09:00–14:00 pe 21 și 22 decembrie, 08:00–14:00 pe 23 decembrie, ora locală, în anumite cartiere. Alimentarea poate fi reluată mai devreme fără avertizare. Detalii în comunicat."
+      "summary_pl": "Według Agadir24 regionalny dostawca zapowiedział dalsze prace 22 grudnia 09:00–14:00 i 23 grudnia 08:00–14:00 czasu lokalnego, w wybranych osiedlach. Zasilanie może wrócić wcześniej bez ostrzeżenia.",
+      "summary_en": "According to Agadir24, the regional utility scheduled further maintenance on 22 December 09:00–14:00 and 23 December 08:00–14:00 local time in selected neighbourhoods. Power may return early without warning.",
+      "summary_ro": "Potrivit Agadir24, furnizorul regional a programat lucrări suplimentare pe 22 decembrie între 09:00 și 14:00 și pe 23 decembrie între 08:00 și 14:00, ora locală, în anumite cartiere. Alimentarea poate fi reluată mai devreme fără avertizare."
     },
     {
       "date": "2026-12-09",
