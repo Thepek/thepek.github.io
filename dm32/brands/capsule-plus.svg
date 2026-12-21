@@ -1,0 +1,53 @@
+<!-- Source: https://github.com/w5adh/capsule-plus-flasher/blob/main/static/img/icon.svg
+MIT License
+
+Copyright (c) 2026 The RadioFoundry Authors
+Copyright (c) 2026 lyra XE1POC (modifications: the DM-32UV-only Open25-DM32 P25/NXDN site)
+Copyright (c) 2026 W5ADH (modifications: the Capsule Flasher)
+Copyright (c) 2026 Capsule+ (W5ADH) (modifications: the Capsule+ Flasher)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Capsule+ app icon: the Capsule radio in the Capsule+ HUD colors, inside the start-up screen's ring -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="70%">
+      <stop offset="0" stop-color="#0d2d48"/><stop offset="1" stop-color="#040d18"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g fill="none" stroke-linecap="round">
+    <!-- tick ring -->
+    <circle cx="256" cy="256" r="178" stroke="#3fd0ee" stroke-width="10" stroke-dasharray="3 15.6" opacity=".55"/>
+    <!-- amber arc and cyan ring, as on the radio's start-up screen -->
+    <circle cx="256" cy="256" r="156" stroke="#12384c" stroke-width="20"/>
+    <path d="M 127.6 333.5 A 150 150 0 1 1 384.4 333.5" stroke="#ffa21f" stroke-width="20" transform="rotate(0 256 256)" pathLength="100" stroke-dasharray="70 100"/>
+    <circle cx="256" cy="256" r="132" stroke="#3fd0ee" stroke-width="4"/>
+  </g>
+  <circle cx="256" cy="256" r="126" fill="#061422"/>
+  <!-- the radio: amber antenna, a pill body with a bright edge, the top filled, two grille lines -->
+  <rect x="210" y="122" width="18" height="74" rx="9" fill="#ffa21f"/>
+  <rect x="200" y="166" width="112" height="210" rx="56" fill="#0a2236" stroke="#9bf1ff" stroke-width="11"/>
+  <path d="M 205.5 222 A 50.5 50.5 0 0 1 306.5 222 L 306.5 262 L 205.5 262 Z" fill="#3fd0ee"/>
+  <rect x="226" y="296" width="60" height="10" rx="5" fill="#3fd0ee"/>
+  <rect x="226" y="318" width="60" height="10" rx="5" fill="#3fd0ee"/>
+  <!-- the plus -->
+  <g fill="#ffa21f"><rect x="338" y="352" width="56" height="16" rx="5"/><rect x="358" y="332" width="16" height="56" rx="5"/></g>
+</svg>

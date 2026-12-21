@@ -53,6 +53,7 @@ const cpsInfo={
   "https://github.com/w5adh/w5adh-flasher#hosting",
   "https://w5adh.github.io/w5adh-flasher/en/codeplug/index.html"
  ],
+ "Capsule+": ["web","Własny edytor kanałów, stref i kontaktów w przeglądarce. Nie potwierdzono osobnego instalatora na komputer.","Dedicated browser editor for channels, zones and contacts. No standalone desktop installer verified.","https://github.com/w5adh/capsule-plus-flasher#readme","https://w5adh.github.io/capsule-plus-flasher/codeplug/index.html"],
  "DM32Mayhem": [
   "unknown",
   "Potwierdzono flasher, ale nie dedykowany edytor Codeplug.",

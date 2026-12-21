@@ -11,6 +11,7 @@ const logoFiles={
  "tylerwatt12/Open25-DM32":"open25.svg",
  "donttellmeimcute/DM32-nxdn-p25":"lyra.png",
  "w5adh/W5ADH-2":"capsule.svg",
+ "w5adh/CAPSULE-PLUS":"capsule-plus.svg",
  "w2wfp/radioworks":"radioworks.png",
  "wc8mi/crucible":"crucible.png",
  "MightyFall08/DM32Eternal":"eternal.svg",
