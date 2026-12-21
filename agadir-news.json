@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T15:56:11Z",
+  "updated": "2026-12-21T17:59:40Z",
   "items": [
     {
       "date": "2026-12-21",
@@ -8,9 +8,9 @@
       "title_pl": "Pomarańczowy alert morski – Agadir",
       "title_en": "Orange marine alert – Agadir",
       "title_ro": "Cod portocaliu maritim – Agadir",
-      "summary_pl": "DGM w komunikacie z 21 grudnia o 08:37 potwierdza pomarańczowy alert na 21 grudnia dla odcinków Cap Ghir–Agadir i Agadir–Aglou. Biuletyn obejmuje niebezpieczne falowanie i silny wiatr; unikaj kąpieli i falochronów.",
-      "summary_en": "In its 21 December bulletin issued at 08:37, DGM confirms an orange alert for 21 December along Cap Ghir–Agadir and Agadir–Aglou. The bulletin covers dangerous swell and strong winds; avoid swimming and breakwaters.",
-      "summary_ro": "În buletinul din 21 decembrie, emis la 08:37, DGM confirmă codul portocaliu pentru 21 decembrie pe sectoarele Cap Ghir–Agadir și Agadir–Aglou. Buletinul vizează hula periculoasă și vântul puternic; evită scăldatul și digurile."
+      "summary_pl": "DGM w komunikacie z 21 grudnia o 08:37 potwierdza pomarańczowy alert na 21 grudnia dla odcinków Cap Ghir–Agadir i Agadir–Aglou. Biuletyn krajowy obejmuje niebezpieczne falowanie i silny wiatr; nie ustalono osobno poziomu ostrzeżenia wiatrowego dla tych odcinków. Unikaj kąpieli i falochronów.",
+      "summary_en": "DGM's 21 December bulletin issued at 08:37 confirms an orange alert for 21 December along Cap Ghir–Agadir and Agadir–Aglou. The national bulletin covers dangerous swell and strong winds; the separate wind alert level for these stretches could not be established. Avoid swimming and breakwaters.",
+      "summary_ro": "Buletinul DGM din 21 decembrie, emis la 08:37, confirmă codul portocaliu pentru 21 decembrie pe sectoarele Cap Ghir–Agadir și Agadir–Aglou. Buletinul național vizează hula periculoasă și vântul puternic; nivelul separat al avertizării de vânt pentru aceste sectoare nu a putut fi stabilit. Evită scăldatul și digurile."
     },
     {
       "date": "2026-12-19",
@@ -41,9 +41,9 @@
       "title_pl": "Tiznit: planowane przerwy w dostawie prądu",
       "title_en": "Tiznit: scheduled power outages",
       "title_ro": "Tiznit: întreruperi programate ale energiei electrice",
-      "summary_pl": "Według Agadir24 regionalny dostawca zapowiedział dalsze prace 22 grudnia 09:00–14:00 i 23 grudnia 08:00–14:00 czasu lokalnego, w wybranych osiedlach. Zasilanie może wrócić wcześniej bez ostrzeżenia.",
-      "summary_en": "According to Agadir24, the regional utility scheduled further maintenance on 22 December 09:00–14:00 and 23 December 08:00–14:00 local time in selected neighbourhoods. Power may return early without warning.",
-      "summary_ro": "Potrivit Agadir24, furnizorul regional a programat lucrări suplimentare pe 22 decembrie între 09:00 și 14:00 și pe 23 decembrie între 08:00 și 14:00, ora locală, în anumite cartiere. Alimentarea poate fi reluată mai devreme fără avertizare."
+      "summary_pl": "Według Agadir24 prace 22 grudnia 09:00–14:00 obejmą Al Ouyoun 1, Sajid i Al Bassatine, a 23 grudnia 08:00–14:00 Sidi Maarouf, Al Izdihar, Riad Souss i At Tacharak (czas lokalny). Zasilanie może wrócić wcześniej bez ostrzeżenia.",
+      "summary_en": "According to Agadir24, maintenance on 22 December 09:00–14:00 affects Al Ouyoun 1, Sajid and Al Bassatine, and on 23 December 08:00–14:00 Sidi Maarouf, Al Izdihar, Riad Souss and At Tacharak (local time). Power may return early without warning.",
+      "summary_ro": "Potrivit Agadir24, lucrările din 22 decembrie, 09:00–14:00, afectează Al Ouyoun 1, Sajid și Al Bassatine, iar cele din 23 decembrie, 08:00–14:00, Sidi Maarouf, Al Izdihar, Riad Souss și At Tacharak (ora locală). Alimentarea poate fi reluată mai devreme fără avertizare."
     },
     {
       "date": "2026-12-09",
