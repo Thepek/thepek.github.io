@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T17:59:40Z",
+  "updated": "2026-12-21T20:00:43Z",
   "items": [
     {
       "date": "2026-12-21",
@@ -25,14 +25,14 @@
     },
     {
       "date": "2026-12-21",
-      "source": "DGM",
-      "url": "https://marocmeteo.ma/fr/vigilance/generale",
-      "title_pl": "Żółty alert pogodowy w prowincji Taroudant",
-      "title_en": "Yellow weather alert in Taroudant province",
-      "title_ro": "Cod galben meteorologic în provincia Taroudant",
-      "summary_pl": "DGM wymienia Taroudant wśród 25 prowincji objętych żółtym alertem na 21 grudnia. Biuletyn dotyczy silnego wiatru i chłodu; nie ustalono, które z tych zjawisk przypisano konkretnie Taroudant.",
-      "summary_en": "DGM lists Taroudant among 25 provinces under yellow alert on 21 December. The bulletin covers strong winds and cold; which of these hazards applies specifically to Taroudant could not be established.",
-      "summary_ro": "DGM include Taroudant printre cele 25 de provincii aflate sub cod galben pe 21 decembrie. Buletinul vizează vântul puternic și frigul; nu s-a putut stabili care dintre aceste fenomene se aplică în mod specific provinciei Taroudant."
+      "source": "AEMET",
+      "url": "https://www.aemet.es/en/eltiempo/prediccion/maritima?area=atl1&opc1=1&opc3=1&zona=9118_Agadir_N",
+      "title_pl": "Agadir: wysokie fale na pełnym morzu do 22 grudnia",
+      "title_en": "Agadir: high offshore swell until 22 December",
+      "title_ro": "Agadir: hulă în larg până la 22 decembrie",
+      "summary_pl": "Prognoza AEMET do 22 grudnia 08:00 UTC: wiatr NE 6–7 stopni Beauforta, malejące falowanie z NW 3–5 m. Brak osobnego ostrzeżenia AEMET nie unieważnia przybrzeżnego alertu DGM.",
+      "summary_en": "AEMET forecast until 22 December 08:00 UTC: NE winds Beaufort 6–7, decreasing NW swell of 3–5 m. The absence of a separate AEMET warning does not cancel the DGM coastal alert.",
+      "summary_ro": "Prognoza AEMET până la 22 decembrie, 08:00 UTC: vânt din NE de 6–7 grade Beaufort, hulă din NV de 3–5 m, în scădere. Absența unei avertizări AEMET separate nu anulează alerta de coastă DGM."
     },
     {
       "date": "2026-12-20",
@@ -55,6 +55,17 @@
       "summary_en": "A road section near the car park was reported closed on 9 December following a landslide. Reopening had not been confirmed by 21 December; check local signs. A lack of new confirmed reports does not mean roads are clear.",
       "title_ro": "Souk El Had – Sidi Youssef: tronson de drum semnalat ca închis",
       "summary_ro": "La 9 decembrie s-a semnalat închiderea unui tronson din apropierea parcării, în urma unei alunecări de teren. Redeschiderea nu fusese confirmată până la 21 decembrie; urmărește indicatoarele locale. Absența unor știri noi confirmate nu înseamnă că drumul este practicabil."
+    },
+    {
+      "date": "2026-12-21",
+      "source": "Agadir Info",
+      "url": "https://agadirinfo.ma/",
+      "title_pl": "Agadir: nowy przewodniczący rady miejskiej",
+      "title_en": "Agadir: new municipal council president",
+      "title_ro": "Agadir: noul președinte al consiliului municipal",
+      "summary_pl": "Agadir Info informuje, że 21 grudnia Mustafa Boudraqa został wybrany na następcę Aziza Akhannoucha, uzyskując 46 głosów; 3 osoby głosowały przeciw, a 4 wstrzymały się.",
+      "summary_en": "Agadir Info reports that on 21 December Mustafa Boudraqa was elected to succeed Aziz Akhannouch with 46 votes; 3 voted against and 4 abstained.",
+      "summary_ro": "Agadir Info relatează că la 21 decembrie Mustafa Boudraqa a fost ales succesorul lui Aziz Akhannouch cu 46 de voturi; 3 au votat împotrivă și 4 s-au abținut."
     },
     {
       "date": "2026-12-18",
@@ -99,17 +110,6 @@
       "summary_pl": "25–27 grudnia, 10:00–18:00, Izba Handlu Souss-Massa, Avenue Hassan II. Wstęp bezpłatny z imiennym identyfikatorem uzyskanym online na https://sidiim.com.",
       "summary_en": "25–27 December, 10:00–18:00, Souss-Massa Chamber of Commerce, Avenue Hassan II. Free entry with a named badge obtained online at https://sidiim.com.",
       "summary_ro": "25–27 decembrie, 10:00–18:00, Camera de Comerț Souss-Massa, Avenue Hassan II. Intrare gratuită cu ecuson nominal obținut online la https://sidiim.com."
-    },
-    {
-      "date": "2026-12-20",
-      "source": "Azul Agadir",
-      "url": "https://azul-agadir.com/evenements",
-      "title_pl": "Teatr amazigh: Ighoud w kinie Sahara",
-      "title_en": "Amazigh theatre: Ighoud at Cinéma Sahara",
-      "title_ro": "Teatru amazigh: Ighoud la Cinéma Sahara",
-      "summary_pl": "26 grudnia o 19:30 w kinie Sahara w Talborjt zaplanowano spektakl Ighoud. Bilety od 70 MAD.",
-      "summary_en": "The play Ighoud is scheduled for 26 December at 19:30 at Cinéma Sahara in Talborjt. Tickets from 70 MAD.",
-      "summary_ro": "Spectacolul Ighoud este programat pe 26 decembrie la 19:30, la Cinéma Sahara din Talborjt. Bilete de la 70 MAD."
     }
   ]
 }
