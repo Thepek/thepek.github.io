@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-22T03:58:23Z",
+  "updated": "2026-12-22T06:00:51Z",
   "items": [
     {
-      "date": "2026-12-21",
-      "source": "MAP / DGM",
-      "url": "https://www.maroc24.com/fr/205045-previsions-meteorologiques-pour-mardi-22-decembre-2026/",
-      "title_pl": "Souss: silne porywy wiatru i wzburzone morze 22 grudnia",
-      "title_en": "Souss: strong gusts and rough seas on 22 December",
-      "title_ro": "Souss: rafale puternice și mare agitată pe 22 decembrie",
-      "summary_pl": "DGM prognozuje na 22 grudnia dość silne porywy na środkowym i południowym wybrzeżu, miejscami pył, a w Souss nocną mżawkę lub zamglenia. Morze między Casablanką a Tarfayą silnie lub bardzo silnie wzburzone. Nie potwierdzono przedłużenia pomarańczowego alertu z 21 grudnia. AEMET prognozuje na pełnym morzu wiatr NE 6–7 Bft i falę martwą około 3 m, malejącą, do 22 grudnia 20:00 UTC.",
-      "summary_en": "For 22 December DGM forecasts fairly strong gusts on the central and southern coast, local blowing dust, and overnight drizzle or mist in Souss. Seas between Casablanca and Tarfaya will be rough to very rough. Extension of the 21 December orange alert has not been confirmed. AEMET forecasts offshore NE winds of force 6–7 and swell around 3 m, decreasing, until 22 December 20:00 UTC.",
-      "summary_ro": "Pentru 22 decembrie, DGM prognozează rafale destul de puternice pe coasta centrală și sudică, praf ridicat de vânt pe alocuri și burniță sau ceață nocturnă în Souss. Marea între Casablanca și Tarfaya va fi agitată până la foarte agitată. Prelungirea alertei portocalii din 21 decembrie nu a fost confirmată. AEMET prognozează în larg vânt din NE de forța 6–7 și hulă de aproximativ 3 m, în scădere, până la 22 decembrie, ora 20:00 UTC."
+      "date": "2026-12-22",
+      "source": "DGM / AEMET",
+      "url": "https://www.marocmeteo.ma/fr/vigilance/marine",
+      "title_pl": "Pomarańczowy alert morski dla Agadiru 22 grudnia",
+      "title_en": "Orange marine alert for Agadir on 22 December",
+      "title_ro": "Alertă marină portocalie pentru Agadir pe 22 decembrie",
+      "summary_pl": "DGM potwierdza pomarańczowy alert na 22 grudnia dla odcinków Cap Ghir–Agadir i Agadir–Aglou. Komunikat wydano 21 grudnia o 08:51. Unikaj kąpieli i niebezpiecznych odcinków wybrzeża. AEMET prognozuje na pełnym morzu wiatr NE 6–7 Bft i malejącą falę martwą około 3 m do 22 grudnia 20:00 UTC.",
+      "summary_en": "DGM confirms an orange alert for 22 December covering Cap Ghir–Agadir and Agadir–Aglou. The bulletin was issued on 21 December at 08:51. Avoid swimming and hazardous coastal sections. AEMET forecasts offshore NE winds of force 6–7 and decreasing swell around 3 m until 22 December 20:00 UTC.",
+      "summary_ro": "DGM confirmă alerta portocalie pentru 22 decembrie pe sectoarele Cap Ghir–Agadir și Agadir–Aglou. Buletinul a fost emis pe 21 decembrie la ora 08:51. Evitați înotul și sectoarele periculoase ale litoralului. AEMET prognozează în larg vânt din NE de forța 6–7 și hulă în scădere de aproximativ 3 m până la 22 decembrie, ora 20:00 UTC."
     },
     {
       "date": "2026-12-21",
@@ -57,26 +57,26 @@
       "summary_ro": "La 9 decembrie s-a semnalat închiderea unui tronson din apropierea parcării, în urma unei alunecări de teren. Redeschiderea nu fusese confirmată până la 22 decembrie; urmărește indicatoarele locale. Absența unor știri noi confirmate nu înseamnă că drumul este practicabil."
     },
     {
-      "date": "2026-12-21",
-      "source": "Agadir Info",
-      "url": "https://agadirinfo.ma/",
-      "title_pl": "Agadir: nowy przewodniczący rady miejskiej",
-      "title_en": "Agadir: new municipal council president",
-      "title_ro": "Agadir: noul președinte al consiliului municipal",
-      "summary_pl": "Agadir Info informuje, że 21 grudnia Mustafa Boudraqa został wybrany na następcę Aziza Akhannoucha, uzyskując 46 głosów; 3 osoby głosowały przeciw, a 4 wstrzymały się.",
-      "summary_en": "Agadir Info reports that on 21 December Mustafa Boudraqa was elected to succeed Aziz Akhannouch with 46 votes; 3 voted against and 4 abstained.",
-      "summary_ro": "Agadir Info relatează că la 21 decembrie Mustafa Boudraqa a fost ales succesorul lui Aziz Akhannouch cu 46 de voturi; 3 au votat împotrivă și 4 s-au abținut."
+      "date": "2026-12-22",
+      "source": "Azul Agadir / Institut français",
+      "url": "https://azul-agadir.com/evenements",
+      "title_pl": "Kino Sahara: francuska komedia dziś o 19:00",
+      "title_en": "Cinéma Sahara: French comedy today at 19:00",
+      "title_ro": "Cinéma Sahara: comedie franceză astăzi la 19:00",
+      "summary_pl": "22 grudnia o 19:00 w kinie Sahara w Talborjt pokaz filmu Mariage au goût d’orange. Film po francusku, 115 minut, od 16 lat. Wstęp wyłącznie dla członków Institut français d’Agadir.",
+      "summary_en": "On 22 December at 19:00, Cinéma Sahara in Talborjt screens Mariage au goût d’orange. In French, 115 minutes, ages 16 and over. Admission restricted to members of Institut français d’Agadir.",
+      "summary_ro": "Pe 22 decembrie, la ora 19:00, Cinéma Sahara din Talborjt proiectează filmul Mariage au goût d’orange. În franceză, 115 minute, de la 16 ani. Acces exclusiv pentru membrii Institut français d’Agadir."
     },
     {
       "date": "2026-12-18",
       "source": "Azul Agadir / ACPA",
-      "url": "https://azul-agadir.com/evenements",
+      "url": "https://azul-agadir.com/fr/news/6b215b8b493479c6711a8e8c",
       "title_pl": "Miesiąc fotografii Souss-Massa do 15 stycznia",
       "title_en": "Souss-Massa Photography Month until 15 January",
-      "summary_pl": "Od 15 grudnia do 15 stycznia 2027 ACPA organizuje wystawy, spotkania i warsztaty w Agadirze i innych miastach regionu. W Jardin Olhão od 19 grudnia prezentowana jest wystawa trzech fotografów: Mohameda Taghzouta, Houssaina Torka i Bouayada Imounachena. Nie podano daty zakończenia. Od 21 grudnia do 15 stycznia zapowiedziano także wystawę Houcine'a Boumayli w centrum informacji turystycznej na Corniche. 26 grudnia w Tafraout odbędzie się wystawa „Regard de l’instant”.",
-      "summary_en": "From 15 December to 15 January 2027, ACPA organises exhibitions, talks and workshops in Agadir and other regional towns. From 19 December, Jardin Olhão hosts an exhibition by three photographers: Mohamed Taghzout, Houssain Tork and Bouayad Imounachen. No closing date is specified. An exhibition by Houcine Boumayla is also scheduled at the Corniche tourist information centre from 21 December to 15 January. On 26 December Tafraout hosts the exhibition “Regard de l’instant”.",
+      "summary_pl": "Od 15 grudnia 2026 do 15 stycznia 2027 klub fotografii Agadiru organizuje wystawy, spotkania i warsztaty w ośmiu miastach regionu: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout i Tata.",
+      "summary_en": "From 15 December 2026 to 15 January 2027, the Agadir photography club organises exhibitions, meetings and workshops in eight regional towns: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout and Tata.",
       "title_ro": "Luna Fotografiei din Souss-Massa până la 15 ianuarie",
-      "summary_ro": "Între 15 decembrie și 15 ianuarie 2027, ACPA organizează expoziții, întâlniri și ateliere în Agadir și în alte orașe din regiune. Din 19 decembrie, Jardin Olhão găzduiește o expoziție a trei fotografi: Mohamed Taghzout, Houssain Tork și Bouayad Imounachen. Data încheierii nu este precizată. În perioada 21 decembrie–15 ianuarie este programată și o expoziție a lui Houcine Boumayla la centrul de informare turistică de pe Corniche. La 26 decembrie, Tafraout găzduiește expoziția „Regard de l’instant”."
+      "summary_ro": "Între 15 decembrie 2026 și 15 ianuarie 2027, clubul de fotografie din Agadir organizează expoziții, întâlniri și ateliere în opt orașe din regiune: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout și Tata."
     },
     {
       "date": "2026-12-20",
