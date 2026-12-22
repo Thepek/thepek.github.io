@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-21T21:55:42Z",
+  "updated": "2026-12-22T00:00:25Z",
   "items": [
     {
       "date": "2026-12-21",
-      "source": "DGM",
-      "url": "https://marocmeteo.ma/fr/vigilance/marine",
-      "title_pl": "Pomarańczowy alert morski – Agadir",
-      "title_en": "Orange marine alert – Agadir",
-      "title_ro": "Cod portocaliu maritim – Agadir",
-      "summary_pl": "DGM w komunikacie z 21 grudnia o 08:37 potwierdza pomarańczowy alert na 21 grudnia dla odcinków Cap Ghir–Agadir i Agadir–Aglou. Biuletyn krajowy obejmuje niebezpieczne falowanie i silny wiatr; nie ustalono osobno poziomu ostrzeżenia wiatrowego dla tych odcinków. Unikaj kąpieli i falochronów.",
-      "summary_en": "DGM's 21 December bulletin issued at 08:37 confirms an orange alert for 21 December along Cap Ghir–Agadir and Agadir–Aglou. The national bulletin covers dangerous swell and strong winds; the separate wind alert level for these stretches could not be established. Avoid swimming and breakwaters.",
-      "summary_ro": "Buletinul DGM din 21 decembrie, emis la 08:37, confirmă codul portocaliu pentru 21 decembrie pe sectoarele Cap Ghir–Agadir și Agadir–Aglou. Buletinul național vizează hula periculoasă și vântul puternic; nivelul separat al avertizării de vânt pentru aceste sectoare nu a putut fi stabilit. Evită scăldatul și digurile."
+      "source": "Agadir24 / SRM Souss-Massa",
+      "url": "https://agadir24.info/%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%AC%D9%87%D9%88%D9%8A%D8%A9-%D9%85%D8%AA%D8%B9%D8%AF%D8%AF%D8%A9-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%B3%D9%88%D8%B3-%D9%85%D8%A7-105.html",
+      "title_pl": "Takadirt Naabado: możliwa przerwa w dostawie wody",
+      "title_en": "Takadirt Naabado: possible water outage",
+      "title_ro": "Takadirt Naabado: posibilă întrerupere a alimentării cu apă",
+      "summary_pl": "W prefekturze Agadir Ida-Outanane zaplanowano prace sieci wodociągowej od 22 grudnia 23:00 do 23 grudnia 05:00 czasu lokalnego. Możliwe zakłócenia lub brak wody pitnej przez 6 godzin. Operator zaleca przygotowanie zapasu; dostawy będą przywracane stopniowo.",
+      "summary_en": "Water network maintenance in Agadir Ida-Outanane prefecture is scheduled from 22 December 23:00 to 23 December 05:00 local time. Drinking water may be disrupted or unavailable for 6 hours. The operator advises preparing supplies; service will resume gradually.",
+      "summary_ro": "Lucrările la rețeaua de apă din prefectura Agadir Ida-Outanane sunt programate din 22 decembrie, ora 23:00, până în 23 decembrie, ora 05:00, ora locală. Alimentarea cu apă potabilă poate fi perturbată sau întreruptă timp de 6 ore. Operatorul recomandă pregătirea unei rezerve; alimentarea va fi reluată treptat."
     },
     {
       "date": "2026-12-19",
@@ -30,9 +30,9 @@
       "title_pl": "Agadir: wysokie fale na pełnym morzu do 22 grudnia",
       "title_en": "Agadir: high offshore swell until 22 December",
       "title_ro": "Agadir: hulă în larg până la 22 decembrie",
-      "summary_pl": "Prognoza AEMET do 22 grudnia 08:00 UTC: wiatr NE 6–7 stopni Beauforta, malejące falowanie z NW 3–5 m. Brak osobnego ostrzeżenia AEMET nie unieważnia przybrzeżnego alertu DGM. DGM przewiduje na 22 grudnia w Souss nocne niskie chmury, mżawkę lub zamglenia.",
-      "summary_en": "AEMET forecast until 22 December 08:00 UTC: NE winds Beaufort 6–7, decreasing NW swell of 3–5 m. The absence of a separate AEMET warning does not cancel the DGM coastal alert. DGM forecasts overnight low cloud, drizzle or mist in Souss for 22 December.",
-      "summary_ro": "Prognoza AEMET până la 22 decembrie, 08:00 UTC: vânt din NE de 6–7 grade Beaufort, hulă din NV de 3–5 m, în scădere. Absența unei avertizări AEMET separate nu anulează alerta de coastă DGM. DGM prognozează pentru 22 decembrie în Souss nori joși nocturni, burniță sau ceață."
+      "summary_pl": "Prognoza AEMET do 22 grudnia 08:00 UTC: wiatr NE 6–7 stopni Beauforta, malejące falowanie z NW 3–5 m. Alert przybrzeżny DGM z 21 grudnia wygasł; nie potwierdzono jego przedłużenia. DGM przewiduje na 22 grudnia w Souss nocne niskie chmury, mżawkę lub zamglenia.",
+      "summary_en": "AEMET forecast until 22 December 08:00 UTC: NE winds Beaufort 6–7, decreasing NW swell of 3–5 m. The DGM coastal alert for 21 December expired; an extension has not been confirmed. DGM forecasts overnight low cloud, drizzle or mist in Souss for 22 December.",
+      "summary_ro": "Prognoza AEMET până la 22 decembrie, 08:00 UTC: vânt din NE de 6–7 grade Beaufort, hulă din NV de 3–5 m, în scădere. Alerta de coastă DGM pentru 21 decembrie a expirat; prelungirea nu a fost confirmată. DGM prognozează pentru 22 decembrie în Souss nori joși nocturni, burniță sau ceață."
     },
     {
       "date": "2026-12-20",
