@@ -1,6 +1,17 @@
 {
-  "updated": "2026-12-22T00:00:25Z",
+  "updated": "2026-12-22T02:01:37Z",
   "items": [
+    {
+      "date": "2026-12-21",
+      "source": "MAP / DGM",
+      "url": "https://www.maroc24.com/fr/205045-previsions-meteorologiques-pour-mardi-22-decembre-2026/",
+      "title_pl": "Souss: silne porywy wiatru i wzburzone morze 22 grudnia",
+      "title_en": "Souss: strong gusts and rough seas on 22 December",
+      "title_ro": "Souss: rafale puternice și mare agitată pe 22 decembrie",
+      "summary_pl": "DGM prognozuje na 22 grudnia dość silne porywy na środkowym i południowym wybrzeżu, miejscami pył, a w Souss nocną mżawkę lub zamglenia. Morze między Casablanką a Tarfayą silnie lub bardzo silnie wzburzone. Nie potwierdzono przedłużenia pomarańczowego alertu z 21 grudnia.",
+      "summary_en": "For 22 December DGM forecasts fairly strong gusts on the central and southern coast, local blowing dust, and overnight drizzle or mist in Souss. Seas between Casablanca and Tarfaya will be rough to very rough. Extension of the 21 December orange alert has not been confirmed.",
+      "summary_ro": "Pentru 22 decembrie, DGM prognozează rafale destul de puternice pe coasta centrală și sudică, praf ridicat de vânt pe alocuri și burniță sau ceață nocturnă în Souss. Marea între Casablanca și Tarfaya va fi agitată până la foarte agitată. Prelungirea alertei portocalii din 21 decembrie nu a fost confirmată."
+    },
     {
       "date": "2026-12-21",
       "source": "Agadir24 / SRM Souss-Massa",
@@ -22,17 +33,6 @@
       "summary_pl": "Agadir24 informuje, że 18 grudnia wieczorem na plaży Aghzdis w gminie Imsouane dwie dziewczęta zginęły wskutek osunięcia skał na namiot. Służby zabezpieczyły miejsce zdarzenia i wszczęto dochodzenie. Unikaj biwakowania pod klifami. Nie potwierdzono zamknięcia całej plaży.",
       "summary_en": "Agadir24 reports that on the evening of 18 December two girls died when rocks fell onto their tent at Aghzdis beach in Imsouane municipality. Emergency services secured the scene and an investigation was opened. Avoid camping beneath cliffs. Closure of the entire beach has not been confirmed.",
       "summary_ro": "Agadir24 relatează că în seara de 18 decembrie două fete au murit după ce stânci au căzut peste cortul lor pe plaja Aghzdis, în comuna Imsouane. Echipele de intervenție au securizat locul și a fost deschisă o anchetă. Evită camparea sub faleze. Închiderea întregii plaje nu a fost confirmată."
-    },
-    {
-      "date": "2026-12-21",
-      "source": "AEMET",
-      "url": "https://www.aemet.es/en/eltiempo/prediccion/maritima?area=atl1&opc1=1&opc3=1&zona=9118_Agadir_N",
-      "title_pl": "Agadir: wysokie fale na pełnym morzu do 22 grudnia",
-      "title_en": "Agadir: high offshore swell until 22 December",
-      "title_ro": "Agadir: hulă în larg până la 22 decembrie",
-      "summary_pl": "Prognoza AEMET do 22 grudnia 08:00 UTC: wiatr NE 6–7 stopni Beauforta, malejące falowanie z NW 3–5 m. Alert przybrzeżny DGM z 21 grudnia wygasł; nie potwierdzono jego przedłużenia. DGM przewiduje na 22 grudnia w Souss nocne niskie chmury, mżawkę lub zamglenia.",
-      "summary_en": "AEMET forecast until 22 December 08:00 UTC: NE winds Beaufort 6–7, decreasing NW swell of 3–5 m. The DGM coastal alert for 21 December expired; an extension has not been confirmed. DGM forecasts overnight low cloud, drizzle or mist in Souss for 22 December.",
-      "summary_ro": "Prognoza AEMET până la 22 decembrie, 08:00 UTC: vânt din NE de 6–7 grade Beaufort, hulă din NV de 3–5 m, în scădere. Alerta de coastă DGM pentru 21 decembrie a expirat; prelungirea nu a fost confirmată. DGM prognozează pentru 22 decembrie în Souss nori joși nocturni, burniță sau ceață."
     },
     {
       "date": "2026-12-20",
