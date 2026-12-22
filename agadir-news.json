@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-22T08:00:24Z",
+  "updated": "2026-12-22T09:57:38Z",
   "items": [
     {
       "date": "2026-12-22",
-      "source": "DGM / AEMET",
+      "source": "DGM",
       "url": "https://www.marocmeteo.ma/fr/vigilance/marine",
       "title_pl": "Pomarańczowy alert morski dla Agadiru 22 grudnia",
       "title_en": "Orange marine alert for Agadir on 22 December",
       "title_ro": "Alertă marină portocalie pentru Agadir pe 22 decembrie",
-      "summary_pl": "DGM potwierdza pomarańczowy alert na 22 grudnia dla odcinków Cap Ghir–Agadir i Agadir–Aglou. Komunikat wydano 21 grudnia o 08:51. Unikaj kąpieli i niebezpiecznych odcinków wybrzeża. AEMET prognozuje na pełnym morzu wiatr NE 6–7 Bft i malejącą falę martwą około 3 m do 22 grudnia 20:00 UTC. AEMET nie wydała osobnego ostrzeżenia dla pełnego morza; nie unieważnia to alertu przybrzeżnego DGM.",
-      "summary_en": "DGM confirms an orange alert for 22 December covering Cap Ghir–Agadir and Agadir–Aglou. The bulletin was issued on 21 December at 08:51. Avoid swimming and hazardous coastal sections. AEMET forecasts offshore NE winds of force 6–7 and decreasing swell around 3 m until 22 December 20:00 UTC. AEMET has no separate offshore warning; this does not cancel the DGM coastal alert.",
-      "summary_ro": "DGM confirmă alerta portocalie pentru 22 decembrie pe sectoarele Cap Ghir–Agadir și Agadir–Aglou. Buletinul a fost emis pe 21 decembrie la ora 08:51. Evitați înotul și sectoarele periculoase ale litoralului. AEMET prognozează în larg vânt din NE de forța 6–7 și hulă în scădere de aproximativ 3 m până la 22 decembrie, ora 20:00 UTC. AEMET nu a emis o avertizare separată pentru larg; aceasta nu anulează alerta costieră DGM."
+      "summary_pl": "DGM potwierdza pomarańczowy alert na 22 grudnia dla odcinków Cap Ghir–Agadir i Agadir–Aglou. Komunikat wydano 21 grudnia o 08:51. Unikaj kąpieli i niebezpiecznych odcinków wybrzeża.",
+      "summary_en": "DGM confirms an orange alert for 22 December covering Cap Ghir–Agadir and Agadir–Aglou. The bulletin was issued on 21 December at 08:51. Avoid swimming and hazardous coastal sections.",
+      "summary_ro": "DGM confirmă alerta portocalie pentru 22 decembrie pe sectoarele Cap Ghir–Agadir și Agadir–Aglou. Buletinul a fost emis pe 21 decembrie la ora 08:51. Evitați înotul și sectoarele periculoase ale litoralului."
     },
     {
       "date": "2026-12-21",
@@ -70,13 +70,13 @@
     {
       "date": "2026-12-18",
       "source": "Azul Agadir / ACPA",
-      "url": "https://azul-agadir.com/fr/news/6b215b8b493479c6711a8e8c",
+      "url": "https://azul-agadir.com/evenements",
       "title_pl": "Miesiąc fotografii Souss-Massa do 15 stycznia",
       "title_en": "Souss-Massa Photography Month until 15 January",
-      "summary_pl": "Od 15 grudnia 2026 do 15 stycznia 2027 klub fotografii Agadiru organizuje wystawy, spotkania i warsztaty w ośmiu miastach regionu: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout i Tata.",
-      "summary_en": "From 15 December 2026 to 15 January 2027, the Agadir photography club organises exhibitions, meetings and workshops in eight regional towns: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout and Tata.",
+      "summary_pl": "Od 15 grudnia 2026 do 15 stycznia 2027 klub fotografii Agadiru organizuje wystawy, spotkania i warsztaty w ośmiu miastach regionu: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout i Tata. W centrum informacji turystycznej na Corniche trwa wystawa Houcine’a Boumayli od 21 grudnia do 15 stycznia.",
+      "summary_en": "From 15 December 2026 to 15 January 2027, the Agadir photography club organises exhibitions, meetings and workshops in eight regional towns: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout and Tata. Houcine Boumayla’s exhibition runs at the Corniche Tourist Information Centre from 21 December to 15 January.",
       "title_ro": "Luna Fotografiei din Souss-Massa până la 15 ianuarie",
-      "summary_ro": "Între 15 decembrie 2026 și 15 ianuarie 2027, clubul de fotografie din Agadir organizează expoziții, întâlniri și ateliere în opt orașe din regiune: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout și Tata."
+      "summary_ro": "Între 15 decembrie 2026 și 15 ianuarie 2027, clubul de fotografie din Agadir organizează expoziții, întâlniri și ateliere în opt orașe din regiune: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout și Tata. Expoziția lui Houcine Boumayla are loc la Centrul de Informare Turistică de pe Corniche, între 21 decembrie și 15 ianuarie."
     },
     {
       "date": "2026-12-20",
