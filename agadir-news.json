@@ -1,27 +1,16 @@
 {
-  "updated": "2026-12-23T20:02:11Z",
+  "updated": "2026-12-23T23:56:30Z",
   "items": [
     {
       "date": "2026-12-23",
       "source": "DGM",
       "url": "https://www.marocmeteo.ma/fr/vigilance/marine",
-      "title_pl": "Pomarańczowy alert morski Cap Ghir–Agadir",
-      "title_en": "Orange marine alert Cap Ghir–Agadir",
-      "title_ro": "Alertă maritimă portocalie Cap Ghir–Agadir",
-      "summary_pl": "Komunikat DGM z 22 grudnia, godz. 09:43, obowiązujący 23 grudnia: pomarańczowy alert dla Cap Ghir–Agadir z powodu silnego wiatru; żółty dla Agadir–Aglou. Unikaj niebezpiecznych miejsc na wybrzeżu i sprawdzaj aktualizacje. Wieczorem nie udało się ponownie odczytać dynamicznej mapy DGM.",
-      "summary_en": "DGM bulletin issued on 22 December at 09:43, valid on 23 December: orange alert for Cap Ghir–Agadir due to strong winds; yellow for Agadir–Aglou. Avoid hazardous coastal areas and check updates. The dynamic DGM map could not be rechecked this evening.",
-      "summary_ro": "Buletinul DGM emis pe 22 decembrie la ora 09:43, valabil pe 23 decembrie: alertă portocalie pentru Cap Ghir–Agadir din cauza vântului puternic; galbenă pentru Agadir–Aglou. Evitați zonele periculoase de pe litoral și verificați actualizările. Harta dinamică DGM nu a putut fi reverificată în această seară."
-    },
-    {
-      "date": "2026-12-23",
-      "source": "DGM",
-      "url": "https://marocmeteo.ma/ar/vigilance/generale",
-      "title_pl": "Żółty alert pogodowy dla Agadir-Ida-Ou-Tanane",
-      "title_en": "Yellow weather alert for Agadir-Ida-Ou-Tanane",
-      "title_ro": "Alertă meteo galbenă pentru Agadir-Ida-Ou-Tanane",
-      "summary_pl": "Biuletyn DGM z 23 grudnia, godz. 14:10, nadal obejmuje Agadir-Ida-Ou-Tanane żółtym alertem. Prognoza dla Souss przewiduje silniejsze porywy wiatru. Zachowaj ostrożność. Wieczorna aktualizacja mapy nie została zweryfikowana.",
-      "summary_en": "The DGM bulletin issued on 23 December at 14:10 still lists Agadir-Ida-Ou-Tanane under yellow alert. Stronger wind gusts are forecast for Souss. Exercise caution. The evening map update has not been verified.",
-      "summary_ro": "Buletinul DGM emis pe 23 decembrie la ora 14:10 menține provincia Agadir-Ida-Ou-Tanane sub alertă galbenă. Pentru Souss sunt prognozate rafale mai puternice. Fiți prudenți. Actualizarea de seară a hărții nu a fost verificată."
+      "title_pl": "Wybrzeże: sprawdź najnowsze ostrzeżenia DGM",
+      "title_en": "Coast: check the latest DGM warnings",
+      "title_ro": "Litoral: verificați cele mai recente avertizări DGM",
+      "summary_pl": "Nie udało się odczytać aktualnych poziomów alertów na dynamicznej mapie DGM. Ostrzeżenia morskie na 23 grudnia nie potwierdzają sytuacji na 24 grudnia. Przed wyjściem nad morze sprawdź oficjalną mapę.",
+      "summary_en": "Current alert levels could not be retrieved from the dynamic DGM map. Marine warnings for 23 December do not establish conditions for 24 December. Check the official map before visiting the coast.",
+      "summary_ro": "Nivelurile actuale de alertă nu au putut fi citite de pe harta dinamică DGM. Avertizările maritime pentru 23 decembrie nu confirmă situația pentru 24 decembrie. Verificați harta oficială înainte de a merge pe litoral."
     },
     {
       "date": "2026-12-22",
@@ -47,14 +36,25 @@
     },
     {
       "date": "2026-12-23",
+      "source": "7NewsM",
+      "url": "https://en.7news.ma/souss-massa-investment-projects-industry-tourism/",
+      "title_pl": "Souss-Massa: zatwierdzono projekty inwestycyjne warte 71,2 mld MAD",
+      "title_en": "Souss-Massa: MAD 71.2 billion in investment projects approved",
+      "title_ro": "Souss-Massa: proiecte de investiții aprobate în valoare de 71,2 miliarde MAD",
+      "summary_pl": "Według danych regionalnej komisji od 2022 r. zatwierdzono 1751 projektów. Kwoty i przewidywane miejsca pracy nie oznaczają zakończonych inwestycji.",
+      "summary_en": "Regional commission figures show 1,751 projects approved since 2022. Investment amounts and projected jobs do not represent completed projects.",
+      "summary_ro": "Datele comisiei regionale indică 1.751 de proiecte aprobate din 2022. Valorile investițiilor și locurile de muncă estimate nu reprezintă proiecte finalizate."
+    },
+    {
+      "date": "2026-12-23",
       "source": "Sport News Africa",
       "url": "https://sportnewsafrica.com/calendrier/botola-pro/",
-      "title_pl": "Amal Tiznit: mecz w Rabacie zaplanowany na 20:00 UTC",
-      "title_en": "Amal Tiznit: Rabat match scheduled for 20:00 UTC",
-      "title_ro": "Amal Tiznit: meci la Rabat programat la 20:00 UTC",
-      "summary_pl": "23 grudnia o 20:00 UTC (21:00 czasu marokańskiego) zaplanowano mecz FAR Rabat – Amal Tiznit w 11. kolejce Botola Pro. Wynik nie jest jeszcze potwierdzony.",
-      "summary_en": "FAR Rabat vs Amal Tiznit is scheduled for 23 December at 20:00 UTC (21:00 Moroccan time) in round 11 of Botola Pro. The result is not yet confirmed.",
-      "summary_ro": "Meciul FAR Rabat – Amal Tiznit este programat pe 23 decembrie la ora 20:00 UTC (21:00 ora Marocului), în etapa a 11-a din Botola Pro. Rezultatul nu este încă confirmat."
+      "title_pl": "Amal Tiznit przegrywa w Rabacie 0:2",
+      "title_en": "Amal Tiznit lose 0–2 in Rabat",
+      "title_ro": "Amal Tiznit pierde la Rabat cu 0–2",
+      "summary_pl": "23 grudnia FAR Rabat pokonał Amal Tiznit 2:0 w 11. kolejce Botola Pro, według wyników zaktualizowanych o 23:05 UTC.",
+      "summary_en": "On 23 December FAR Rabat beat Amal Tiznit 2–0 in round 11 of Botola Pro, according to results updated at 23:05 UTC.",
+      "summary_ro": "Pe 23 decembrie, FAR Rabat a învins Amal Tiznit cu 2–0 în etapa a 11-a din Botola Pro, conform rezultatelor actualizate la 23:05 UTC."
     },
     {
       "date": "2026-12-23",
