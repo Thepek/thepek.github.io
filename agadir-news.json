@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T17:59:24Z",
+  "updated": "2026-12-23T20:02:11Z",
   "items": [
     {
       "date": "2026-12-23",
@@ -8,9 +8,9 @@
       "title_pl": "Pomarańczowy alert morski Cap Ghir–Agadir",
       "title_en": "Orange marine alert Cap Ghir–Agadir",
       "title_ro": "Alertă maritimă portocalie Cap Ghir–Agadir",
-      "summary_pl": "Komunikat DGM z 22 grudnia, godz. 09:43, obowiązujący 23 grudnia: pomarańczowy alert dla Cap Ghir–Agadir z powodu silnego wiatru; żółty dla Agadir–Aglou. Unikaj niebezpiecznych miejsc na wybrzeżu i sprawdzaj aktualizacje.",
-      "summary_en": "DGM bulletin issued on 22 December at 09:43, valid on 23 December: orange alert for Cap Ghir–Agadir due to strong winds; yellow for Agadir–Aglou. Avoid hazardous coastal areas and check updates.",
-      "summary_ro": "Buletinul DGM emis pe 22 decembrie la ora 09:43, valabil pe 23 decembrie: alertă portocalie pentru Cap Ghir–Agadir din cauza vântului puternic; galbenă pentru Agadir–Aglou. Evitați zonele periculoase de pe litoral și verificați actualizările."
+      "summary_pl": "Komunikat DGM z 22 grudnia, godz. 09:43, obowiązujący 23 grudnia: pomarańczowy alert dla Cap Ghir–Agadir z powodu silnego wiatru; żółty dla Agadir–Aglou. Unikaj niebezpiecznych miejsc na wybrzeżu i sprawdzaj aktualizacje. Wieczorem nie udało się ponownie odczytać dynamicznej mapy DGM.",
+      "summary_en": "DGM bulletin issued on 22 December at 09:43, valid on 23 December: orange alert for Cap Ghir–Agadir due to strong winds; yellow for Agadir–Aglou. Avoid hazardous coastal areas and check updates. The dynamic DGM map could not be rechecked this evening.",
+      "summary_ro": "Buletinul DGM emis pe 22 decembrie la ora 09:43, valabil pe 23 decembrie: alertă portocalie pentru Cap Ghir–Agadir din cauza vântului puternic; galbenă pentru Agadir–Aglou. Evitați zonele periculoase de pe litoral și verificați actualizările. Harta dinamică DGM nu a putut fi reverificată în această seară."
     },
     {
       "date": "2026-12-23",
@@ -19,9 +19,9 @@
       "title_pl": "Żółty alert pogodowy dla Agadir-Ida-Ou-Tanane",
       "title_en": "Yellow weather alert for Agadir-Ida-Ou-Tanane",
       "title_ro": "Alertă meteo galbenă pentru Agadir-Ida-Ou-Tanane",
-      "summary_pl": "Biuletyn DGM z 23 grudnia, godz. 14:10, nadal obejmuje Agadir-Ida-Ou-Tanane żółtym alertem. Prognoza dla Souss przewiduje silniejsze porywy wiatru. Zachowaj ostrożność.",
-      "summary_en": "The DGM bulletin issued on 23 December at 14:10 still lists Agadir-Ida-Ou-Tanane under yellow alert. Stronger wind gusts are forecast for Souss. Exercise caution.",
-      "summary_ro": "Buletinul DGM emis pe 23 decembrie la ora 14:10 menține provincia Agadir-Ida-Ou-Tanane sub alertă galbenă. Pentru Souss sunt prognozate rafale mai puternice. Fiți prudenți."
+      "summary_pl": "Biuletyn DGM z 23 grudnia, godz. 14:10, nadal obejmuje Agadir-Ida-Ou-Tanane żółtym alertem. Prognoza dla Souss przewiduje silniejsze porywy wiatru. Zachowaj ostrożność. Wieczorna aktualizacja mapy nie została zweryfikowana.",
+      "summary_en": "The DGM bulletin issued on 23 December at 14:10 still lists Agadir-Ida-Ou-Tanane under yellow alert. Stronger wind gusts are forecast for Souss. Exercise caution. The evening map update has not been verified.",
+      "summary_ro": "Buletinul DGM emis pe 23 decembrie la ora 14:10 menține provincia Agadir-Ida-Ou-Tanane sub alertă galbenă. Pentru Souss sunt prognozate rafale mai puternice. Fiți prudenți. Actualizarea de seară a hărții nu a fost verificată."
     },
     {
       "date": "2026-12-22",
@@ -49,12 +49,12 @@
       "date": "2026-12-23",
       "source": "Sport News Africa",
       "url": "https://sportnewsafrica.com/calendrier/botola-pro/",
-      "title_pl": "Amal Tiznit zagra dziś w Rabacie",
-      "title_en": "Amal Tiznit play in Rabat today",
-      "title_ro": "Amal Tiznit joacă astăzi la Rabat",
-      "summary_pl": "23 grudnia o 20:00 UTC (21:00 czasu marokańskiego) zaplanowano mecz FAR Rabat – Amal Tiznit w 11. kolejce Botola Pro.",
-      "summary_en": "FAR Rabat vs Amal Tiznit is scheduled for 23 December at 20:00 UTC (21:00 Moroccan time) in round 11 of Botola Pro.",
-      "summary_ro": "Meciul FAR Rabat – Amal Tiznit este programat pe 23 decembrie la ora 20:00 UTC (21:00 ora Marocului), în etapa a 11-a din Botola Pro."
+      "title_pl": "Amal Tiznit: mecz w Rabacie zaplanowany na 20:00 UTC",
+      "title_en": "Amal Tiznit: Rabat match scheduled for 20:00 UTC",
+      "title_ro": "Amal Tiznit: meci la Rabat programat la 20:00 UTC",
+      "summary_pl": "23 grudnia o 20:00 UTC (21:00 czasu marokańskiego) zaplanowano mecz FAR Rabat – Amal Tiznit w 11. kolejce Botola Pro. Wynik nie jest jeszcze potwierdzony.",
+      "summary_en": "FAR Rabat vs Amal Tiznit is scheduled for 23 December at 20:00 UTC (21:00 Moroccan time) in round 11 of Botola Pro. The result is not yet confirmed.",
+      "summary_ro": "Meciul FAR Rabat – Amal Tiznit este programat pe 23 decembrie la ora 20:00 UTC (21:00 ora Marocului), în etapa a 11-a din Botola Pro. Rezultatul nu este încă confirmat."
     },
     {
       "date": "2026-12-23",
