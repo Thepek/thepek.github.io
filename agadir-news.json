@@ -1,27 +1,16 @@
 {
-  "updated": "2026-12-23T01:55:12Z",
+  "updated": "2026-12-23T05:55:51Z",
   "items": [
     {
       "date": "2026-12-23",
-      "source": "DGM / Médias24",
-      "url": "https://medias24.com/2026/12/22/meteo-maroc-jour-1806341/",
-      "title_pl": "Silniejsze porywy wiatru w Souss 23 grudnia",
-      "title_en": "Stronger wind gusts in Souss on 23 December",
-      "title_ro": "Rafale de vânt mai puternice în Souss pe 23 decembrie",
-      "summary_pl": "Prognoza DGM na 23 grudnia przewiduje dość silne porywy wiatru w Souss oraz na środkowym i południowym wybrzeżu. Nie potwierdzono przedłużenia alertów z 22 grudnia; sprawdź aktualne komunikaty przed wyjazdem.",
-      "summary_en": "The DGM forecast for 23 December predicts fairly strong gusts in Souss and along the central and southern coast. Extension of the 22 December alerts has not been confirmed; check current bulletins before travelling.",
-      "summary_ro": "Prognoza DGM pentru 23 decembrie indică rafale destul de puternice în Souss și pe litoralul central și sudic. Prelungirea alertelor din 22 decembrie nu a fost confirmată; verificați buletinele actuale înainte de călătorie."
-    },
-    {
-      "date": "2026-12-21",
-      "source": "Agadir24 / SRM Souss-Massa",
-      "url": "https://agadir24.info/%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%AC%D9%87%D9%88%D9%8A%D8%A9-%D9%85%D8%AA%D8%B9%D8%AF%D8%AF%D8%A9-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%B3%D9%88%D8%B3-%D9%85%D8%A7-105.html",
-      "title_pl": "Takadirt Naabado: możliwa przerwa w dostawie wody",
-      "title_en": "Takadirt Naabado: possible water outage",
-      "title_ro": "Takadirt Naabado: posibilă întrerupere a alimentării cu apă",
-      "summary_pl": "W prefekturze Agadir Ida-Outanane zaplanowano prace sieci wodociągowej od 22 grudnia 23:00 do 23 grudnia 05:00 czasu lokalnego. Możliwe zakłócenia lub brak wody pitnej przez 6 godzin. Operator zaleca przygotowanie zapasu; dostawy będą przywracane stopniowo.",
-      "summary_en": "Water network maintenance in Agadir Ida-Outanane prefecture is scheduled from 22 December 23:00 to 23 December 05:00 local time. Drinking water may be disrupted or unavailable for 6 hours. The operator advises preparing supplies; service will resume gradually.",
-      "summary_ro": "Lucrările la rețeaua de apă din prefectura Agadir Ida-Outanane sunt programate din 22 decembrie, ora 23:00, până în 23 decembrie, ora 05:00, ora locală. Alimentarea cu apă potabilă poate fi perturbată sau întreruptă timp de 6 ore. Operatorul recomandă pregătirea unei rezerve; alimentarea va fi reluată treptat."
+      "source": "DGM",
+      "url": "https://www.marocmeteo.ma/fr/vigilance/marine",
+      "title_pl": "Pomarańczowy alert morski Cap Ghir–Agadir",
+      "title_en": "Orange marine alert Cap Ghir–Agadir",
+      "title_ro": "Alertă maritimă portocalie Cap Ghir–Agadir",
+      "summary_pl": "Komunikat DGM z 22 grudnia, godz. 09:43, obowiązujący 23 grudnia: pomarańczowy alert dla Cap Ghir–Agadir z powodu silnego wiatru; żółty dla Agadir–Aglou. Unikaj niebezpiecznych miejsc na wybrzeżu i sprawdzaj aktualizacje.",
+      "summary_en": "DGM bulletin issued on 22 December at 09:43, valid on 23 December: orange alert for Cap Ghir–Agadir due to strong winds; yellow for Agadir–Aglou. Avoid hazardous coastal areas and check updates.",
+      "summary_ro": "Buletinul DGM emis pe 22 decembrie la ora 09:43, valabil pe 23 decembrie: alertă portocalie pentru Cap Ghir–Agadir din cauza vântului puternic; galbenă pentru Agadir–Aglou. Evitați zonele periculoase de pe litoral și verificați actualizările."
     },
     {
       "date": "2026-12-20",
@@ -44,6 +33,17 @@
       "summary_pl": "Lokalne media informują o podejrzeniu oszustw wykorzystujących internetowe ogłoszenia o pracy. Weryfikuj pracodawcę i nie przekazuj pieniędzy ani dokumentów niezweryfikowanym osobom.",
       "summary_en": "Local media report suspected fraud involving online job advertisements. Verify employers and do not send money or documents to unverified individuals.",
       "summary_ro": "Presa locală relatează suspiciuni de fraudă prin anunțuri de angajare online. Verificați angajatorii și nu trimiteți bani sau documente persoanelor neverificate."
+    },
+    {
+      "date": "2026-12-22",
+      "source": "LesEco",
+      "url": "https://leseco.ma/maroc/kasbah-dagadir-oufella-la-videoprotection-pour-contrer-lincivisme.html",
+      "title_pl": "Kasbah Agadir Oufella: plan montażu 20 kamer",
+      "title_en": "Kasbah Agadir Oufella: 20 cameras planned",
+      "title_ro": "Kasbah Agadir Oufella: 20 de camere planificate",
+      "summary_pl": "W związku z wandalizmem regionalna spółka turystyczna przeznacza 2,39 mln MAD na planowany monitoring obejmujący 20 kamer.",
+      "summary_en": "In response to vandalism, the regional tourism company is allocating MAD 2.39 million to a planned surveillance system with 20 cameras.",
+      "summary_ro": "Ca răspuns la vandalism, societatea regională de turism alocă 2,39 milioane MAD pentru un sistem de supraveghere planificat cu 20 de camere."
     },
     {
       "date": "2026-12-09",
