@@ -1,27 +1,16 @@
 {
-  "updated": "2026-12-22T15:59:12Z",
+  "updated": "2026-12-23T00:02:26Z",
   "items": [
     {
-      "date": "2026-12-22",
-      "source": "DGM",
-      "url": "https://www.marocmeteo.ma/fr/vigilance/marine",
-      "title_pl": "Pomarańczowy alert morski dla Agadiru 22 grudnia",
-      "title_en": "Orange marine alert for Agadir on 22 December",
-      "title_ro": "Alertă marină portocalie pentru Agadir pe 22 decembrie",
-      "summary_pl": "DGM potwierdza pomarańczowy alert na 22 grudnia dla odcinków Cap Ghir–Agadir i Agadir–Aglou. Komunikat wydano 21 grudnia o 08:51. Unikaj kąpieli i niebezpiecznych odcinków wybrzeża.",
-      "summary_en": "DGM confirms an orange alert for 22 December covering Cap Ghir–Agadir and Agadir–Aglou. The bulletin was issued on 21 December at 08:51. Avoid swimming and hazardous coastal sections.",
-      "summary_ro": "DGM confirmă alerta portocalie pentru 22 decembrie pe sectoarele Cap Ghir–Agadir și Agadir–Aglou. Buletinul a fost emis pe 21 decembrie la ora 08:51. Evitați înotul și sectoarele periculoase ale litoralului."
-    },
-    {
-      "date": "2026-12-22",
-      "source": "DGM",
-      "url": "https://www.marocmeteo.ma/fr/vigilance/generale",
-      "title_pl": "Żółty alert pogodowy dla Agadiru i okolic",
-      "title_en": "Yellow weather alert for Agadir and surrounding areas",
-      "title_ro": "Alertă meteorologică galbenă pentru Agadir și împrejurimi",
-      "summary_pl": "Biuletyn DGM z 22 grudnia, godz. 11:04, obejmuje żółtym alertem Agadir-Ida-Ou-Tanane, Chtouka-Ait Baha, Inezgane-Ait Melloul, Taroudant i Tiznit. Alert obowiązuje 22 grudnia. Sprawdzaj aktualizacje przed podróżą.",
-      "summary_en": "The DGM bulletin issued on 22 December at 11:04 lists Agadir-Ida-Ou-Tanane, Chtouka-Ait Baha, Inezgane-Ait Melloul, Taroudant and Tiznit under yellow alert. The alert applies on 22 December. Check updates before travelling.",
-      "summary_ro": "Buletinul DGM emis pe 22 decembrie la ora 11:04 include Agadir-Ida-Ou-Tanane, Chtouka-Ait Baha, Inezgane-Ait Melloul, Taroudant și Tiznit sub alertă galbenă. Alerta este valabilă pe 22 decembrie. Verificați actualizările înainte de călătorie."
+      "date": "2026-12-23",
+      "source": "DGM / Médias24",
+      "url": "https://medias24.com/2026/12/22/meteo-maroc-jour-1806341/",
+      "title_pl": "Silniejsze porywy wiatru w Souss 23 grudnia",
+      "title_en": "Stronger wind gusts in Souss on 23 December",
+      "title_ro": "Rafale de vânt mai puternice în Souss pe 23 decembrie",
+      "summary_pl": "Prognoza DGM na 23 grudnia przewiduje dość silne porywy wiatru w Souss oraz na środkowym i południowym wybrzeżu. Nie potwierdzono przedłużenia alertów z 22 grudnia; sprawdź aktualne komunikaty przed wyjazdem.",
+      "summary_en": "The DGM forecast for 23 December predicts fairly strong gusts in Souss and along the central and southern coast. Extension of the 22 December alerts has not been confirmed; check current bulletins before travelling.",
+      "summary_ro": "Prognoza DGM pentru 23 decembrie indică rafale destul de puternice în Souss și pe litoralul central și sudic. Prelungirea alertelor din 22 decembrie nu a fost confirmată; verificați buletinele actuale înainte de călătorie."
     },
     {
       "date": "2026-12-21",
@@ -46,26 +35,26 @@
       "summary_ro": "Lucrările sunt programate pe 23 decembrie, între orele 08:00 și 14:00, ora locală, în Sidi Maarouf, Al Izdihar, Riad Souss și At Tacharak. Alimentarea poate fi reluată mai devreme fără avertizare."
     },
     {
+      "date": "2026-12-22",
+      "source": "Agadir24",
+      "url": "https://agadir24.info/",
+      "title_pl": "Agadir: ostrzeżenie przed fałszywymi ofertami pracy",
+      "title_en": "Agadir: warning about fake job offers",
+      "title_ro": "Agadir: avertisment privind ofertele false de muncă",
+      "summary_pl": "Lokalne media informują o podejrzeniu oszustw wykorzystujących internetowe ogłoszenia o pracy. Weryfikuj pracodawcę i nie przekazuj pieniędzy ani dokumentów niezweryfikowanym osobom.",
+      "summary_en": "Local media report suspected fraud involving online job advertisements. Verify employers and do not send money or documents to unverified individuals.",
+      "summary_ro": "Presa locală relatează suspiciuni de fraudă prin anunțuri de angajare online. Verificați angajatorii și nu trimiteți bani sau documente persoanelor neverificate."
+    },
+    {
       "date": "2026-12-09",
       "source": "Le360 / Al Akhbar",
       "url": "https://fr.le360.ma/societe/agadir-un-axe-strategique-ferme-apres-un-glissement-de-terrain-a-sidi-youssef_AFMDNUBEHJG33CE4X2I4LB7ZMI/",
       "title_pl": "Souk El Had – Sidi Youssef: zgłoszone zamknięcie drogi",
       "title_en": "Souk El Had – Sidi Youssef: reported road closure",
+      "title_ro": "Souk El Had – Sidi Youssef: tronson de drum semnalat ca închis",
       "summary_pl": "9 grudnia informowano o zamknięciu odcinka przy parkingu po osunięciu gruntu. Do 22 grudnia nie potwierdzono ponownego otwarcia; sprawdź lokalne oznakowanie. Brak nowych potwierdzonych komunikatów nie oznacza braku utrudnień.",
       "summary_en": "A road section near the car park was reported closed on 9 December following a landslide. Reopening had not been confirmed by 22 December; check local signs. A lack of new confirmed reports does not mean roads are clear.",
-      "title_ro": "Souk El Had – Sidi Youssef: tronson de drum semnalat ca închis",
       "summary_ro": "La 9 decembrie s-a semnalat închiderea unui tronson din apropierea parcării, în urma unei alunecări de teren. Redeschiderea nu fusese confirmată până la 22 decembrie; urmărește indicatoarele locale. Absența unor știri noi confirmate nu înseamnă că drumul este practicabil."
-    },
-    {
-      "date": "2026-12-22",
-      "source": "Azul Agadir / Institut français",
-      "url": "https://azul-agadir.com/evenements",
-      "title_pl": "Kino Sahara: francuska komedia dziś o 19:00",
-      "title_en": "Cinéma Sahara: French comedy today at 19:00",
-      "title_ro": "Cinéma Sahara: comedie franceză astăzi la 19:00",
-      "summary_pl": "22 grudnia o 19:00 w kinie Sahara w Talborjt pokaz filmu Mariage au goût d’orange. Film po francusku, 115 minut, od 16 lat. Wstęp wyłącznie dla członków Institut français d’Agadir.",
-      "summary_en": "On 22 December at 19:00, Cinéma Sahara in Talborjt screens Mariage au goût d’orange. In French, 115 minutes, ages 16 and over. Admission restricted to members of Institut français d’Agadir.",
-      "summary_ro": "Pe 22 decembrie, la ora 19:00, Cinéma Sahara din Talborjt proiectează filmul Mariage au goût d’orange. În franceză, 115 minute, de la 16 ani. Acces exclusiv pentru membrii Institut français d’Agadir."
     },
     {
       "date": "2026-12-18",
@@ -73,9 +62,9 @@
       "url": "https://azul-agadir.com/evenements",
       "title_pl": "Miesiąc fotografii Souss-Massa do 15 stycznia",
       "title_en": "Souss-Massa Photography Month until 15 January",
+      "title_ro": "Luna Fotografiei din Souss-Massa până la 15 ianuarie",
       "summary_pl": "Od 15 grudnia 2026 do 15 stycznia 2027 klub fotografii Agadiru organizuje wystawy, spotkania i warsztaty w ośmiu miastach regionu: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout i Tata. W centrum informacji turystycznej na Corniche trwa wystawa Houcine’a Boumayli od 21 grudnia do 15 stycznia.",
       "summary_en": "From 15 December 2026 to 15 January 2027, the Agadir photography club organises exhibitions, meetings and workshops in eight regional towns: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout and Tata. Houcine Boumayla’s exhibition runs at the Corniche Tourist Information Centre from 21 December to 15 January.",
-      "title_ro": "Luna Fotografiei din Souss-Massa până la 15 ianuarie",
       "summary_ro": "Între 15 decembrie 2026 și 15 ianuarie 2027, clubul de fotografie din Agadir organizează expoziții, întâlniri și ateliere în opt orașe din regiune: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout și Tata. Expoziția lui Houcine Boumayla are loc la Centrul de Informare Turistică de pe Corniche, între 21 decembrie și 15 ianuarie."
     },
     {
@@ -84,9 +73,9 @@
       "url": "https://www.medi1news.com/fr/article/420334.html",
       "title_pl": "Hassania Agadir wygrywa 2:1",
       "title_en": "Hassania Agadir win 2–1",
+      "title_ro": "Hassania Agadir câștigă cu 2–1",
       "summary_pl": "MAP potwierdza zwycięstwo Hassanii nad COD Meknès 2:1 w 11. kolejce Botola Pro 20 grudnia. Hassania awansowała na 4. miejsce z 15 punktami.",
       "summary_en": "MAP confirms Hassania's 2–1 victory over COD Meknès in round 11 of Botola Pro on 20 December. Hassania moved up to fourth place with 15 points.",
-      "title_ro": "Hassania Agadir câștigă cu 2–1",
       "summary_ro": "MAP confirmă victoria echipei Hassania cu 2–1 împotriva COD Meknès în etapa a 11-a din Botola Pro, pe 20 decembrie. Hassania a urcat pe locul 4, cu 15 puncte."
     },
     {
@@ -110,6 +99,17 @@
       "summary_pl": "25–27 grudnia, 10:00–18:00, Izba Handlu Souss-Massa, Avenue Hassan II. Wstęp bezpłatny z imiennym identyfikatorem uzyskanym online na https://sidiim.com.",
       "summary_en": "25–27 December, 10:00–18:00, Souss-Massa Chamber of Commerce, Avenue Hassan II. Free entry with a named badge obtained online at https://sidiim.com.",
       "summary_ro": "25–27 decembrie, 10:00–18:00, Camera de Comerț Souss-Massa, Avenue Hassan II. Intrare gratuită cu ecuson nominal obținut online la https://sidiim.com."
+    },
+    {
+      "date": "2026-12-23",
+      "source": "Azul Agadir",
+      "url": "https://azul-agadir.com/evenements",
+      "title_pl": "Temsia: kolacja i pokaz Fantasia",
+      "title_en": "Temsia: Fantasia dinner show",
+      "title_ro": "Temsia: cină și spectacol Fantasia",
+      "summary_pl": "Chems Ayour organizuje kolację z pokazem folkloru w poniedziałki, środy i piątki do 31 grudnia 2026. Cena podana w kalendarzu: 600 MAD.",
+      "summary_en": "Chems Ayour hosts a dinner and folklore show on Mondays, Wednesdays and Fridays until 31 December 2026. Listed price: MAD 600.",
+      "summary_ro": "Chems Ayour organizează o cină cu spectacol folcloric în zilele de luni, miercuri și vineri până la 31 decembrie 2026. Prețul afișat: 600 MAD."
     }
   ]
 }
