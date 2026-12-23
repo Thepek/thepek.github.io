@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T05:55:51Z",
+  "updated": "2026-12-23T13:57:39Z",
   "items": [
     {
       "date": "2026-12-23",
@@ -13,37 +13,26 @@
       "summary_ro": "Buletinul DGM emis pe 22 decembrie la ora 09:43, valabil pe 23 decembrie: alertă portocalie pentru Cap Ghir–Agadir din cauza vântului puternic; galbenă pentru Agadir–Aglou. Evitați zonele periculoase de pe litoral și verificați actualizările."
     },
     {
-      "date": "2026-12-20",
-      "source": "Agadir24 / SRM Souss-Massa",
-      "url": "https://agadir24.info/%D8%AA%D9%8A%D8%B2%D9%86%D9%8A%D8%AA-%D8%A7%D9%86%D9%82%D8%B7%D8%A7%D8%B9-%D9%85%D8%A8%D8%B1%D9%85%D8%AC-%D9%84%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1-%D8%A8%D8%B9%D8%AF%D8%AF-%D9%85%D9%86-%D8%A7.html",
-      "title_pl": "Tiznit: planowane przerwy w dostawie prądu",
-      "title_en": "Tiznit: scheduled power outages",
-      "title_ro": "Tiznit: întreruperi programate ale energiei electrice",
-      "summary_pl": "23 grudnia 08:00–14:00 czasu lokalnego planowane są prace w Sidi Maarouf, Al Izdihar, Riad Souss i At Tacharak. Zasilanie może wrócić wcześniej bez ostrzeżenia.",
-      "summary_en": "Maintenance is scheduled on 23 December, 08:00–14:00 local time, in Sidi Maarouf, Al Izdihar, Riad Souss and At Tacharak. Power may return early without warning.",
-      "summary_ro": "Lucrările sunt programate pe 23 decembrie, între orele 08:00 și 14:00, ora locală, în Sidi Maarouf, Al Izdihar, Riad Souss și At Tacharak. Alimentarea poate fi reluată mai devreme fără avertizare."
+      "date": "2026-12-23",
+      "source": "DGM",
+      "url": "https://www.marocmeteo.ma/fr/vigilance/generale",
+      "title_pl": "Żółty alert pogodowy dla Agadir-Ida-Ou-Tanane",
+      "title_en": "Yellow weather alert for Agadir-Ida-Ou-Tanane",
+      "title_ro": "Alertă meteo galbenă pentru Agadir-Ida-Ou-Tanane",
+      "summary_pl": "Biuletyn z 23 grudnia, godz. 11:11, obejmuje prowincję żółtym alertem. DGM prognozuje silniejsze porywy wiatru w Souss. Zachowaj ostrożność.",
+      "summary_en": "The 23 December bulletin issued at 11:11 lists the province under yellow alert. DGM forecasts stronger wind gusts in Souss. Exercise caution.",
+      "summary_ro": "Buletinul din 23 decembrie, emis la ora 11:11, include provincia sub alertă galbenă. DGM prognozează rafale mai puternice în Souss. Fiți prudenți."
     },
     {
       "date": "2026-12-22",
       "source": "Agadir24",
-      "url": "https://agadir24.info/",
-      "title_pl": "Agadir: ostrzeżenie przed fałszywymi ofertami pracy",
-      "title_en": "Agadir: warning about fake job offers",
-      "title_ro": "Agadir: avertisment privind ofertele false de muncă",
-      "summary_pl": "Lokalne media informują o podejrzeniu oszustw wykorzystujących internetowe ogłoszenia o pracy. Weryfikuj pracodawcę i nie przekazuj pieniędzy ani dokumentów niezweryfikowanym osobom.",
-      "summary_en": "Local media report suspected fraud involving online job advertisements. Verify employers and do not send money or documents to unverified individuals.",
-      "summary_ro": "Presa locală relatează suspiciuni de fraudă prin anunțuri de angajare online. Verificați angajatorii și nu trimiteți bani sau documente persoanelor neverificate."
-    },
-    {
-      "date": "2026-12-22",
-      "source": "LesEco",
-      "url": "https://leseco.ma/maroc/kasbah-dagadir-oufella-la-videoprotection-pour-contrer-lincivisme.html",
-      "title_pl": "Kasbah Agadir Oufella: plan montażu 20 kamer",
-      "title_en": "Kasbah Agadir Oufella: 20 cameras planned",
-      "title_ro": "Kasbah Agadir Oufella: 20 de camere planificate",
-      "summary_pl": "W związku z wandalizmem regionalna spółka turystyczna przeznacza 2,39 mln MAD na planowany monitoring obejmujący 20 kamer.",
-      "summary_en": "In response to vandalism, the regional tourism company is allocating MAD 2.39 million to a planned surveillance system with 20 cameras.",
-      "summary_ro": "Ca răspuns la vandalism, societatea regională de turism alocă 2,39 milioane MAD pentru un sistem de supraveghere planificat cu 20 de camere."
+      "url": "https://agadir24.info/%D8%AD%D9%84%D9%88%D9%84-%D9%84%D8%AC%D9%86%D8%A9-%D8%B9%D8%A7%D9%85%D9%84%D9%8A%D8%A9-%D8%A8%D9%85%D8%B7%D8%B9%D9%85-%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D8%B1-%D8%A7%D9%84%D8%B4%D9%87%D9%8A%D8%B1.html",
+      "title_pl": "Agadir: dochodzenie dotyczące bezpieczeństwa żywności",
+      "title_en": "Agadir: food safety investigation",
+      "title_ro": "Agadir: anchetă privind siguranța alimentară",
+      "summary_pl": "Agadir24 informuje o zabezpieczeniu mięsa w restauracji i zatrzymaniu jej zarządcy w ramach dochodzenia. Oczekiwane są badania ONSSA; zatrzymanie nie oznacza winy.",
+      "summary_en": "Agadir24 reports that meat was seized at a restaurant and its manager detained as part of an investigation. ONSSA testing is expected; detention does not establish guilt.",
+      "summary_ro": "Agadir24 relatează confiscarea cărnii dintr-un restaurant și reținerea administratorului în cadrul unei anchete. Sunt așteptate analizele ONSSA; reținerea nu dovedește vinovăția."
     },
     {
       "date": "2026-12-09",
@@ -57,17 +46,6 @@
       "summary_ro": "La 9 decembrie s-a semnalat închiderea unui tronson din apropierea parcării, în urma unei alunecări de teren. Redeschiderea nu fusese confirmată până la 22 decembrie; urmărește indicatoarele locale. Absența unor știri noi confirmate nu înseamnă că drumul este practicabil."
     },
     {
-      "date": "2026-12-18",
-      "source": "Azul Agadir / ACPA",
-      "url": "https://azul-agadir.com/evenements",
-      "title_pl": "Miesiąc fotografii Souss-Massa do 15 stycznia",
-      "title_en": "Souss-Massa Photography Month until 15 January",
-      "title_ro": "Luna Fotografiei din Souss-Massa până la 15 ianuarie",
-      "summary_pl": "Od 15 grudnia 2026 do 15 stycznia 2027 klub fotografii Agadiru organizuje wystawy, spotkania i warsztaty w ośmiu miastach regionu: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout i Tata. W centrum informacji turystycznej na Corniche trwa wystawa Houcine’a Boumayli od 21 grudnia do 15 stycznia.",
-      "summary_en": "From 15 December 2026 to 15 January 2027, the Agadir photography club organises exhibitions, meetings and workshops in eight regional towns: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout and Tata. Houcine Boumayla’s exhibition runs at the Corniche Tourist Information Centre from 21 December to 15 January.",
-      "summary_ro": "Între 15 decembrie 2026 și 15 ianuarie 2027, clubul de fotografie din Agadir organizează expoziții, întâlniri și ateliere în opt orașe din regiune: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout și Tata. Expoziția lui Houcine Boumayla are loc la Centrul de Informare Turistică de pe Corniche, între 21 decembrie și 15 ianuarie."
-    },
-    {
       "date": "2026-12-23",
       "source": "Sport News Africa",
       "url": "https://sportnewsafrica.com/calendrier/botola-pro/",
@@ -77,6 +55,28 @@
       "summary_pl": "23 grudnia o 20:00 UTC (21:00 czasu marokańskiego) zaplanowano mecz FAR Rabat – Amal Tiznit w 11. kolejce Botola Pro.",
       "summary_en": "FAR Rabat vs Amal Tiznit is scheduled for 23 December at 20:00 UTC (21:00 Moroccan time) in round 11 of Botola Pro.",
       "summary_ro": "Meciul FAR Rabat – Amal Tiznit este programat pe 23 decembrie la ora 20:00 UTC (21:00 ora Marocului), în etapa a 11-a din Botola Pro."
+    },
+    {
+      "date": "2026-12-23",
+      "source": "Culturama / Al Massae",
+      "url": "https://culturama.ma/agenda/festival-court-metrage-jeunes-biougra-2026-066f10ef-051f-4ebc-b0f3-64f7757c77cc",
+      "title_pl": "Biougra: festiwal filmów krótkometrażowych",
+      "title_en": "Biougra: short film festival",
+      "title_ro": "Biougra: festival de scurtmetraje",
+      "summary_pl": "24–27 grudnia 2026, centrum kultury Raïs Saïd Achtouk. Dziesiąta edycja festiwalu obejmuje konkurs i spotkania filmowe. Kalendarz Culturama podaje bezpłatny wstęp; potwierdź szczegóły u organizatora.",
+      "summary_en": "24–27 December 2026, Raïs Saïd Achtouk Cultural Centre. The tenth edition includes a competition and film meetings. Culturama lists free admission; confirm details with the organiser.",
+      "summary_ro": "24–27 decembrie 2026, Centrul Cultural Raïs Saïd Achtouk. Ediția a zecea include un concurs și întâlniri cinematografice. Culturama indică intrare gratuită; confirmați detaliile cu organizatorul."
+    },
+    {
+      "date": "2026-12-18",
+      "source": "Azul Agadir / ACPA",
+      "url": "https://azul-agadir.com/evenements",
+      "title_pl": "Miesiąc fotografii Souss-Massa do 15 stycznia",
+      "title_en": "Souss-Massa Photography Month until 15 January",
+      "title_ro": "Luna Fotografiei din Souss-Massa până la 15 ianuarie",
+      "summary_pl": "Od 15 grudnia 2026 do 15 stycznia 2027 klub fotografii Agadiru organizuje wystawy, spotkania i warsztaty w ośmiu miastach regionu: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout i Tata. W centrum informacji turystycznej na Corniche trwa wystawa Houcine’a Boumayli od 21 grudnia do 15 stycznia.",
+      "summary_en": "From 15 December 2026 to 15 January 2027, the Agadir photography club organises exhibitions, meetings and workshops in eight regional towns: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout and Tata. Houcine Boumayla’s exhibition runs at the Corniche Tourist Information Centre from 21 December to 15 January.",
+      "summary_ro": "Între 15 decembrie 2026 și 15 ianuarie 2027, clubul de fotografie din Agadir organizează expoziții, întâlniri și ateliere în opt orașe din regiune: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout și Tata. Expoziția lui Houcine Boumayla are loc la Centrul de Informare Turistică de pe Corniche, între 21 decembrie și 15 ianuarie."
     },
     {
       "date": "2026-12-20",
