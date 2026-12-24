@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-23T23:56:30Z",
+  "updated": "2026-12-24T02:03:08Z",
   "items": [
     {
-      "date": "2026-12-23",
-      "source": "DGM",
-      "url": "https://www.marocmeteo.ma/fr/vigilance/marine",
-      "title_pl": "Wybrzeże: sprawdź najnowsze ostrzeżenia DGM",
-      "title_en": "Coast: check the latest DGM warnings",
-      "title_ro": "Litoral: verificați cele mai recente avertizări DGM",
-      "summary_pl": "Nie udało się odczytać aktualnych poziomów alertów na dynamicznej mapie DGM. Ostrzeżenia morskie na 23 grudnia nie potwierdzają sytuacji na 24 grudnia. Przed wyjściem nad morze sprawdź oficjalną mapę.",
-      "summary_en": "Current alert levels could not be retrieved from the dynamic DGM map. Marine warnings for 23 December do not establish conditions for 24 December. Check the official map before visiting the coast.",
-      "summary_ro": "Nivelurile actuale de alertă nu au putut fi citite de pe harta dinamică DGM. Avertizările maritime pentru 23 decembrie nu confirmă situația pentru 24 decembrie. Verificați harta oficială înainte de a merge pe litoral."
+      "date": "2026-12-24",
+      "source": "DGM / Médias24",
+      "url": "https://medias24.com/2026/12/23/meteo-maroc-jour-1806843/",
+      "title_pl": "24 grudnia: możliwe mgły w Souss i przymrozki w Atlasie",
+      "title_en": "24 December: possible fog in Souss and frost in the Atlas",
+      "title_ro": "24 decembrie: posibilă ceață în Souss și îngheț în Atlas",
+      "summary_pl": "Prognoza DGM przewiduje miejscami mgłę lub mżawkę rano i nocą w Souss oraz lokalne przymrozki w Atlasie. Aktualnych poziomów alertów morskich nie udało się potwierdzić: https://www.marocmeteo.ma/fr/vigilance/marine. Bieżące utrudnienia drogowe pozostają niezweryfikowane.",
+      "summary_en": "DGM forecasts local fog or drizzle in Souss in the morning and at night, and local frost in the Atlas. Current marine warning levels could not be confirmed: https://www.marocmeteo.ma/fr/vigilance/marine. Current road disruptions remain unverified.",
+      "summary_ro": "DGM prognozează local ceață sau burniță în Souss dimineața și noaptea, precum și îngheț local în Atlas. Nivelurile actuale ale avertizărilor maritime nu au putut fi confirmate: https://www.marocmeteo.ma/fr/vigilance/marine. Perturbările rutiere actuale rămân neverificate."
     },
     {
       "date": "2026-12-22",
@@ -36,14 +36,14 @@
     },
     {
       "date": "2026-12-23",
-      "source": "7NewsM",
-      "url": "https://en.7news.ma/souss-massa-investment-projects-industry-tourism/",
-      "title_pl": "Souss-Massa: zatwierdzono projekty inwestycyjne warte 71,2 mld MAD",
-      "title_en": "Souss-Massa: MAD 71.2 billion in investment projects approved",
-      "title_ro": "Souss-Massa: proiecte de investiții aprobate în valoare de 71,2 miliarde MAD",
-      "summary_pl": "Według danych regionalnej komisji od 2022 r. zatwierdzono 1751 projektów. Kwoty i przewidywane miejsca pracy nie oznaczają zakończonych inwestycji.",
-      "summary_en": "Regional commission figures show 1,751 projects approved since 2022. Investment amounts and projected jobs do not represent completed projects.",
-      "summary_ro": "Datele comisiei regionale indică 1.751 de proiecte aprobate din 2022. Valorile investițiilor și locurile de muncă estimate nu reprezintă proiecte finalizate."
+      "source": "Sabah Agadir",
+      "url": "https://sabahagadir.ma/category/%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D8%B1-%D9%88%D8%A7%D9%84%D8%AC%D9%87%D8%A9",
+      "title_pl": "14 placówek podstawowej opieki zdrowotnej w Tata i Taroudant",
+      "title_en": "14 primary healthcare facilities in Tata and Taroudant",
+      "title_ro": "14 unități de asistență medicală primară în Tata și Taroudant",
+      "summary_pl": "Lokalne media informują o uruchomieniu usług w 14 placówkach podstawowej opieki zdrowotnej w prowincjach Tata i Taroudant przez regionalną grupę zdrowotną.",
+      "summary_en": "Local media report that the regional health group has launched services at 14 primary healthcare facilities in Tata and Taroudant provinces.",
+      "summary_ro": "Presa locală relatează că grupul regional de sănătate a lansat servicii în 14 unități de asistență medicală primară din provinciile Tata și Taroudant."
     },
     {
       "date": "2026-12-23",
