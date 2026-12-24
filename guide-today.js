@@ -34,11 +34,12 @@ let picked;
 function mount(){
  const standalone=document.querySelector('[data-om-standalone]');
  const main=standalone||document.querySelector('main');
- if(!main||main.querySelector('#om-today')||(!standalone&&!main.querySelector('section[data-chapter]')))return;
+ const nav=standalone?null:main?.querySelector('nav.grouped-nav');
+ if(!main||main.querySelector('#om-today')||(!standalone&&!nav))return;
  const l=lang(),c=L[l]||L.pl,key=today(),actual=dates.indexOf(key),i=picked??Math.max(0,actual);
- const section=document.createElement('section');section.id='om-today';section.setAttribute('aria-labelledby','om-heading');
- section.innerHTML='<header><h2 id="om-heading">'+c.title+'</h2><span>'+(key<f.tripStart?c.preview:key>f.tripEnd?c.after:plDate(key,l))+'</span></header><label class="om-select" for="om-date">'+c.dates+'</label><select id="om-date">'+dates.map((d,j)=>'<option value="'+j+'"'+(j===i?' selected':'')+'>'+plDate(d,l)+' · '+c.names[j]+'</option>').join('')+'</select><div id="om-current" aria-live="polite">'+dayHtml(i,l,!!standalone)+'</div>'+mountain(l)+'<p class="om-note">'+c.notAdd+'</p><div class="om-actions om-choice"><button type="button" id="om-print">'+c.trip+'</button></div><div id="om-sheet"><h2>'+c.sheet+' · Oko na Maroko 2</h2>'+factsPanel(l)+'<div class="om-all">'+f.days.map((_,j)=>dayHtml(j,l,!!standalone)).join('')+'</div>'+mountain(l)+'<details class="om-bus"><summary>AeroBus · '+c.fromAirport+' / '+c.fromCity+'</summary>'+timetable(l)+'</details><p>'+c.notAdd+'</p></div>';
- main.prepend(section);
+ const section=document.createElement('section');section.id='om-today';if(nav)section.dataset.guideCard='';section.setAttribute('aria-labelledby','om-heading');
+ section.innerHTML='<div class="om-head"><h2 id="om-heading">'+c.title+'</h2><span>'+(key<f.tripStart?c.preview:key>f.tripEnd?c.after:plDate(key,l))+'</span></div><label class="om-select" for="om-date">'+c.dates+'</label><select id="om-date">'+dates.map((d,j)=>'<option value="'+j+'"'+(j===i?' selected':'')+'>'+plDate(d,l)+' · '+c.names[j]+'</option>').join('')+'</select><div id="om-current" aria-live="polite">'+dayHtml(i,l,!!standalone)+'</div>'+mountain(l)+'<p class="om-note">'+c.notAdd+'</p><div class="om-actions om-choice"><button type="button" id="om-print">'+c.trip+'</button></div><div id="om-sheet"><h2>'+c.sheet+' · Oko na Maroko 2</h2>'+factsPanel(l)+'<div class="om-all">'+f.days.map((_,j)=>dayHtml(j,l,!!standalone)).join('')+'</div>'+mountain(l)+'<details class="om-bus"><summary>AeroBus · '+c.fromAirport+' / '+c.fromCity+'</summary>'+timetable(l)+'</details><p>'+c.notAdd+'</p></div>';
+ if(nav)nav.after(section);else main.prepend(section);
  section.querySelector('#om-date').addEventListener('change',e=>{picked=Number(e.target.value);section.querySelector('#om-current').innerHTML=dayHtml(picked,l,!!standalone)});
  section.querySelector('#om-print').onclick=()=>{const bus=section.querySelector('.om-bus');const was=bus.open;bus.open=true;document.body.classList.add('om-print');try{window.print()}finally{document.body.classList.remove('om-print');bus.open=was}};
 }
