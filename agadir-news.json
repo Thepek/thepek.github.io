@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-24T03:58:27Z",
+  "updated": "2026-12-24T05:57:24Z",
   "items": [
     {
       "date": "2026-12-24",
       "source": "DGM / Médias24",
-      "url": "https://medias24.com/2026/12/23/meteo-maroc-jour-1806843/",
-      "title_pl": "24 grudnia: możliwe mgły w Souss i przymrozki w Atlasie",
-      "title_en": "24 December: possible fog in Souss and frost in the Atlas",
-      "title_ro": "24 decembrie: posibilă ceață în Souss și îngheț în Atlas",
-      "summary_pl": "Prognoza DGM przewiduje miejscami mgłę lub mżawkę rano i nocą w Souss oraz lokalne przymrozki w Atlasie. Aktualnych poziomów alertów morskich nie udało się potwierdzić: https://www.marocmeteo.ma/fr/vigilance/marine. Bieżące utrudnienia drogowe pozostają niezweryfikowane.",
-      "summary_en": "DGM forecasts local fog or drizzle in Souss in the morning and at night, and local frost in the Atlas. Current marine warning levels could not be confirmed: https://www.marocmeteo.ma/fr/vigilance/marine. Current road disruptions remain unverified.",
-      "summary_ro": "DGM prognozează local ceață sau burniță în Souss dimineața și noaptea, precum și îngheț local în Atlas. Nivelurile actuale ale avertizărilor maritime nu au putut fi confirmate: https://www.marocmeteo.ma/fr/vigilance/marine. Perturbările rutiere actuale rămân neverificate."
+      "url": "https://www.marocmeteo.ma/fr/vigilance/marine",
+      "title_pl": "24 grudnia: żółty alert morski Cap Ghir–Agadir i Aglou–Cap Draa",
+      "title_en": "24 December: yellow marine alert Cap Ghir–Agadir and Aglou–Cap Draa",
+      "title_ro": "24 decembrie: alertă maritimă galbenă Cap Ghir–Agadir și Aglou–Cap Draa",
+      "summary_pl": "Biuletyn DGM z 23 grudnia, godz. 09:50, ważny 24 grudnia, wskazuje żółty poziom dla Cap Ghir–Agadir i Aglou–Cap Draa oraz pomarańczowy dla Cap Draa–Cap Juby. Zachowaj ostrożność na wybrzeżu. Prognoza przewiduje mgły lub mżawkę w Souss i lokalne przymrozki w Atlasie: https://medias24.com/2026/12/23/meteo-maroc-jour-1806843/. Nowszych alertów lądowych i bieżących utrudnień drogowych nie potwierdzono.",
+      "summary_en": "The DGM bulletin issued on 23 December at 09:50, valid for 24 December, lists yellow for Cap Ghir–Agadir and Aglou–Cap Draa and orange for Cap Draa–Cap Juby. Exercise caution on the coast. Fog or drizzle in Souss and local frost in the Atlas are forecast: https://medias24.com/2026/12/23/meteo-maroc-jour-1806843/. Newer land alerts and current road disruptions could not be confirmed.",
+      "summary_ro": "Buletinul DGM emis pe 23 decembrie la 09:50, valabil pe 24 decembrie, indică nivel galben pentru Cap Ghir–Agadir și Aglou–Cap Draa și portocaliu pentru Cap Draa–Cap Juby. Fiți prudenți pe coastă. Sunt prognozate ceață sau burniță în Souss și îngheț local în Atlas: https://medias24.com/2026/12/23/meteo-maroc-jour-1806843/. Avertizările terestre mai recente și perturbările rutiere actuale nu au putut fi confirmate."
     },
     {
       "date": "2026-12-22",
@@ -63,9 +63,9 @@
       "title_pl": "Biougra: festiwal filmów krótkometrażowych",
       "title_en": "Biougra: short film festival",
       "title_ro": "Biougra: festival de scurtmetraje",
-      "summary_pl": "24–27 grudnia 2026, centrum kultury Raïs Saïd Achtouk. Dziesiąta edycja festiwalu obejmuje konkurs i spotkania filmowe. Kalendarz Culturama podaje bezpłatny wstęp; potwierdź szczegóły u organizatora. Dziś o 16:00 zaplanowano bezpłatne spotkanie autorskie z Rachidem Abousabrem w Espace de la Mémoire Historique de la Résistance et de la Libération w Biougra: https://agadirna.ma/evenement/ceremonie-de-presentation-et-de-dedicace-du-livre-chapitres-de-la-memoire-de-la-ville-de-biougra-de-rachid-abousabr.",
-      "summary_en": "24–27 December 2026, Raïs Saïd Achtouk Cultural Centre. The tenth edition includes a competition and film meetings. Culturama lists free admission; confirm details with the organiser. Today at 16:00 a free book signing with Rachid Abousabr is scheduled at Espace de la Mémoire Historique de la Résistance et de la Libération in Biougra: https://agadirna.ma/evenement/ceremonie-de-presentation-et-de-dedicace-du-livre-chapitres-de-la-memoire-de-la-ville-de-biougra-de-rachid-abousabr.",
-      "summary_ro": "24–27 decembrie 2026, Centrul Cultural Raïs Saïd Achtouk. Ediția a zecea include un concurs și întâlniri cinematografice. Culturama indică intrare gratuită; confirmați detaliile cu organizatorul. Astăzi, la ora 16:00, este programată o întâlnire gratuită cu autorul Rachid Abousabr la Espace de la Mémoire Historique de la Résistance et de la Libération din Biougra: https://agadirna.ma/evenement/ceremonie-de-presentation-et-de-dedicace-du-livre-chapitres-de-la-memoire-de-la-ville-de-biougra-de-rachid-abousabr."
+      "summary_pl": "24–27 grudnia 2026, centrum kultury Raïs Saïd Achtouk. Dziesiąta edycja festiwalu obejmuje konkurs i spotkania filmowe. Kalendarz Culturama podaje bezpłatny wstęp; potwierdź szczegóły u organizatora.",
+      "summary_en": "24–27 December 2026, Raïs Saïd Achtouk Cultural Centre. The tenth edition includes a competition and film meetings. Culturama lists free admission; confirm details with the organiser.",
+      "summary_ro": "24–27 decembrie 2026, Centrul Cultural Raïs Saïd Achtouk. Ediția a zecea include un concurs și întâlniri cinematografice. Culturama indică intrare gratuită; confirmați detaliile cu organizatorul."
     },
     {
       "date": "2026-12-18",
