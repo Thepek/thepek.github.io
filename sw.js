@@ -1,5 +1,5 @@
 // Refresh the illustrated coffee and mint tea chapter offline.
-const CACHE='maroko-pwa-v10';const ROOT=new URL('./',self.location).href;
+const CACHE='maroko-pwa-v11';const ROOT=new URL('./',self.location).href;
 const NEWS_URL=new URL('agadir-news.json',ROOT);
 const isNews=u=>u.origin===NEWS_URL.origin&&u.pathname===NEWS_URL.pathname;
 async function editionTime(r){
