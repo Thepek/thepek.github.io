@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T09:56:21Z",
+  "updated": "2026-12-24T11:55:15Z",
   "items": [
     {
       "date": "2026-12-24",
@@ -8,9 +8,20 @@
       "title_pl": "24 grudnia: żółty alert morski Cap Ghir–Agadir i Aglou–Cap Draa",
       "title_en": "24 December: yellow marine alert Cap Ghir–Agadir and Aglou–Cap Draa",
       "title_ro": "24 decembrie: alertă maritimă galbenă Cap Ghir–Agadir și Aglou–Cap Draa",
-      "summary_pl": "Biuletyn DGM z 23 grudnia, godz. 09:50, ważny 24 grudnia: żółty alert Cap Ghir–Agadir i Aglou–Cap Draa, pomarańczowy Cap Draa–Cap Juby. Zachowaj ostrożność na wybrzeżu. Nowszych alertów lądowych ani bieżących utrudnień drogowych nie udało się potwierdzić. Ruch: https://www.adm.co.ma/fr/le-trafic-en-temps-reel.",
-      "summary_en": "DGM bulletin issued on 23 December at 09:50, valid on 24 December: yellow alert Cap Ghir–Agadir and Aglou–Cap Draa, orange Cap Draa–Cap Juby. Exercise caution on the coast. Newer land alerts and current road disruptions could not be confirmed. Traffic: https://www.adm.co.ma/fr/le-trafic-en-temps-reel.",
-      "summary_ro": "Buletinul DGM emis pe 23 decembrie la 09:50, valabil pe 24 decembrie: alertă galbenă Cap Ghir–Agadir și Aglou–Cap Draa, portocalie Cap Draa–Cap Juby. Fiți prudenți pe coastă. Avertizările terestre mai recente și perturbările rutiere actuale nu au putut fi confirmate. Trafic: https://www.adm.co.ma/fr/le-trafic-en-temps-reel."
+      "summary_pl": "Biuletyn DGM z 23 grudnia, godz. 09:50, ważny 24 grudnia: żółty alert Cap Ghir–Agadir i Aglou–Cap Draa, pomarańczowy Cap Draa–Cap Juby. Zachowaj ostrożność na wybrzeżu. Nowszych alertów lądowych ani bieżących utrudnień drogowych nie udało się potwierdzić. Ruch: https://www.adm.co.ma/fr/le-trafic-en-temps-reel. W tym przeglądzie dynamiczna mapa DGM nie pozwoliła ponownie potwierdzić poziomów alertów.",
+      "summary_en": "DGM bulletin issued on 23 December at 09:50, valid on 24 December: yellow alert Cap Ghir–Agadir and Aglou–Cap Draa, orange Cap Draa–Cap Juby. Exercise caution on the coast. Newer land alerts and current road disruptions could not be confirmed. Traffic: https://www.adm.co.ma/fr/le-trafic-en-temps-reel. In this review the dynamic DGM map did not allow the alert levels to be reconfirmed.",
+      "summary_ro": "Buletinul DGM emis pe 23 decembrie la 09:50, valabil pe 24 decembrie: alertă galbenă Cap Ghir–Agadir și Aglou–Cap Draa, portocalie Cap Draa–Cap Juby. Fiți prudenți pe coastă. Avertizările terestre mai recente și perturbările rutiere actuale nu au putut fi confirmate. Trafic: https://www.adm.co.ma/fr/le-trafic-en-temps-reel. În această verificare, harta dinamică DGM nu a permis reconfirmarea nivelurilor de alertă."
+    },
+    {
+      "date": "2026-12-24",
+      "source": "Hadatpress / SRM Souss-Massa",
+      "url": "https://www.hadatpress.ma/%D8%A7%D9%86%D9%82%D8%B7%D8%A7%D8%B9-%D9%85%D8%B1%D8%AA%D9%82%D8%A8-%D9%84%D9%84%D9%85%D8%A7%D8%A1-%D8%A7%D9%84%D8%B5%D8%A7%D9%84%D8%AD-%D9%84%D9%84%D8%B4%D8%B1%D8%A8-%D8%A8%D8%A7%D9%84%D8%AD%D9%8A/",
+      "title_pl": "Tassila: nocna przerwa w dostawie wody",
+      "title_en": "Tassila: overnight water supply interruption",
+      "title_ro": "Tassila: întreruperea nocturnă a alimentării cu apă",
+      "summary_pl": "Według komunikatu SRM cytowanego przez Hadatpress prace w strefie przemysłowej Tassila, etap 3, rozpoczną się 24 grudnia o 23:00 czasu lokalnego i potrwają 6 godzin, do 05:00 25 grudnia. Zaleca się zgromadzenie zapasu wody; dostawy będą przywracane stopniowo.",
+      "summary_en": "According to an SRM notice quoted by Hadatpress, works in Tassila industrial zone, phase 3, will start on 24 December at 23:00 local time and last 6 hours, until 05:00 on 25 December. Customers should store water; supply will resume gradually.",
+      "summary_ro": "Potrivit unui comunicat SRM citat de Hadatpress, lucrările în zona industrială Tassila, etapa 3, vor începe pe 24 decembrie la ora locală 23:00 și vor dura 6 ore, până la 05:00 pe 25 decembrie. Se recomandă constituirea unei rezerve de apă; alimentarea va fi reluată treptat."
     },
     {
       "date": "2026-12-23",
@@ -44,17 +55,6 @@
       "summary_pl": "23 grudnia uruchomiono 14 placówek podstawowej opieki zdrowotnej w prowincjach Tata i Taroudant, przeznaczonych dla 93 569 mieszkańców.",
       "summary_en": "On 23 December, 14 primary healthcare facilities entered service in Tata and Taroudant provinces, serving a target population of 93,569.",
       "summary_ro": "Pe 23 decembrie au intrat în funcțiune 14 unități de asistență medicală primară în provinciile Tata și Taroudant, destinate unei populații de 93.569 de locuitori."
-    },
-    {
-      "date": "2026-12-23",
-      "source": "Al Massae",
-      "url": "https://almassae.com/fr/a/24640/agadir-la-gare-routiere-des-voyageurs-retrouve-son-eclat-apres-des-travaux-de-mi/",
-      "title_pl": "Agadir: modernizacja dworca autobusowego",
-      "title_en": "Agadir: bus station modernisation",
-      "title_ro": "Agadir: modernizarea autogării",
-      "summary_pl": "Według Al Massae zakończono modernizację części dworca, w tym stref obsługi pasażerów, peronów i ciągów komunikacyjnych.",
-      "summary_en": "Al Massae reports completion of refurbishment work on parts of the bus station, including passenger reception areas, platforms and walkways.",
-      "summary_ro": "Al Massae relatează finalizarea lucrărilor de modernizare a unor zone ale autogării, inclusiv spațiile de primire a pasagerilor, peroanele și căile de acces."
     },
     {
       "date": "2026-12-24",
