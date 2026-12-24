@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T20:04:38Z",
+  "updated": "2026-12-24T21:57:00Z",
   "items": [
     {
       "date": "2026-12-24",
@@ -8,9 +8,9 @@
       "title_pl": "24 grudnia: ostrzeżenia pogodowe i morskie",
       "title_en": "24 December: land and marine weather alerts",
       "title_ro": "24 decembrie: avertizări meteorologice terestre și maritime",
-      "summary_pl": "Biuletyn DGM z 23 grudnia, godz. 09:50, ważny 24 grudnia: żółty alert Cap Ghir–Agadir i Aglou–Cap Draa, pomarańczowy Cap Draa–Cap Juby. Zachowaj ostrożność na wybrzeżu. Biuletyn lądowy DGM z 24 grudnia, godz. 12:06, obejmuje żółtym alertem prowincje Taroudant i Tiznit. Szczegóły: https://www.marocmeteo.ma/fr/vigilance/generale. Bieżących utrudnień drogowych nie udało się potwierdzić. Ruch: https://www.adm.co.ma/fr/le-trafic-en-temps-reel. Wieczorem 24 grudnia nie udało się ponownie zweryfikować aktualnych poziomów alertów lądowych ani morskich.",
-      "summary_en": "DGM bulletin issued on 23 December at 09:50, valid on 24 December: yellow alert Cap Ghir–Agadir and Aglou–Cap Draa, orange Cap Draa–Cap Juby. Exercise caution on the coast. The DGM land bulletin of 24 December at 12:06 lists Taroudant and Tiznit provinces under yellow alert. Details: https://www.marocmeteo.ma/fr/vigilance/generale. Current road disruptions could not be confirmed. Traffic: https://www.adm.co.ma/fr/le-trafic-en-temps-reel. On the evening of 24 December, current land and marine alert levels could not be reverified.",
-      "summary_ro": "Buletinul DGM emis pe 23 decembrie la 09:50, valabil pe 24 decembrie: alertă galbenă Cap Ghir–Agadir și Aglou–Cap Draa, portocalie Cap Draa–Cap Juby. Fiți prudenți pe coastă. Buletinul terestru DGM din 24 decembrie, ora 12:06, include provinciile Taroudant și Tiznit sub alertă galbenă. Detalii: https://www.marocmeteo.ma/fr/vigilance/generale. Perturbările rutiere actuale nu au putut fi confirmate. Trafic: https://www.adm.co.ma/fr/le-trafic-en-temps-reel. În seara zilei de 24 decembrie, nivelurile actuale ale alertelor terestre și maritime nu au putut fi reverificate."
+      "summary_pl": "Biuletyn DGM z 23 grudnia, godz. 09:50, ważny 24 grudnia: żółty alert Cap Ghir–Agadir i Aglou–Cap Draa, pomarańczowy Cap Draa–Cap Juby. Zachowaj ostrożność na wybrzeżu. Biuletyn lądowy DGM z 24 grudnia, godz. 12:06, obejmuje żółtym alertem prowincje Taroudant i Tiznit. Szczegóły: https://www.marocmeteo.ma/fr/vigilance/generale. Bieżących utrudnień drogowych nie udało się potwierdzić. Ruch: https://www.adm.co.ma/fr/le-trafic-en-temps-reel. Wieczorem 24 grudnia nie udało się ponownie zweryfikować aktualnych poziomów alertów lądowych ani morskich. Ponowna kontrola o 21:57 UTC nie pozwoliła odczytać dynamicznych map DGM ani ADM.",
+      "summary_en": "DGM bulletin issued on 23 December at 09:50, valid on 24 December: yellow alert Cap Ghir–Agadir and Aglou–Cap Draa, orange Cap Draa–Cap Juby. Exercise caution on the coast. The DGM land bulletin of 24 December at 12:06 lists Taroudant and Tiznit provinces under yellow alert. Details: https://www.marocmeteo.ma/fr/vigilance/generale. Current road disruptions could not be confirmed. Traffic: https://www.adm.co.ma/fr/le-trafic-en-temps-reel. On the evening of 24 December, current land and marine alert levels could not be reverified. A further check at 21:57 UTC could not retrieve the dynamic DGM or ADM maps.",
+      "summary_ro": "Buletinul DGM emis pe 23 decembrie la 09:50, valabil pe 24 decembrie: alertă galbenă Cap Ghir–Agadir și Aglou–Cap Draa, portocalie Cap Draa–Cap Juby. Fiți prudenți pe coastă. Buletinul terestru DGM din 24 decembrie, ora 12:06, include provinciile Taroudant și Tiznit sub alertă galbenă. Detalii: https://www.marocmeteo.ma/fr/vigilance/generale. Perturbările rutiere actuale nu au putut fi confirmate. Trafic: https://www.adm.co.ma/fr/le-trafic-en-temps-reel. În seara zilei de 24 decembrie, nivelurile actuale ale alertelor terestre și maritime nu au putut fi reverificate. O nouă verificare la 21:57 UTC nu a permis consultarea hărților dinamice DGM sau ADM."
     },
     {
       "date": "2026-12-24",
@@ -19,9 +19,9 @@
       "title_pl": "Tassila: nocna przerwa w dostawie wody",
       "title_en": "Tassila: overnight water supply interruption",
       "title_ro": "Tassila: întreruperea nocturnă a alimentării cu apă",
-      "summary_pl": "Według komunikatu SRM cytowanego przez Hadatpress prace w strefie przemysłowej Tassila, etap 3, rozpoczną się 24 grudnia o 23:00 czasu lokalnego i potrwają 6 godzin, do 05:00 25 grudnia. Zaleca się zgromadzenie zapasu wody; dostawy będą przywracane stopniowo.",
-      "summary_en": "According to an SRM notice quoted by Hadatpress, works in Tassila industrial zone, phase 3, will start on 24 December at 23:00 local time and last 6 hours, until 05:00 on 25 December. Customers should store water; supply will resume gradually.",
-      "summary_ro": "Potrivit unui comunicat SRM citat de Hadatpress, lucrările în zona industrială Tassila, etapa 3, vor începe pe 24 decembrie la ora locală 23:00 și vor dura 6 ore, până la 05:00 pe 25 decembrie. Se recomandă constituirea unei rezerve de apă; alimentarea va fi reluată treptat."
+      "summary_pl": "Według komunikatu SRM cytowanego przez Hadatpress prace w strefie przemysłowej Tassila, etap 3, miały rozpocząć się 24 grudnia o 23:00 czasu lokalnego i mają potrwać 6 godzin, do 05:00 25 grudnia. Zaleca się zgromadzenie zapasu wody; dostawy będą przywracane stopniowo. Nie potwierdzono faktycznego rozpoczęcia prac.",
+      "summary_en": "According to an SRM notice quoted by Hadatpress, works in Tassila industrial zone, phase 3, were scheduled to start on 24 December at 23:00 local time and to last 6 hours, until 05:00 on 25 December. Customers should store water; supply will resume gradually. The actual start of works has not been confirmed.",
+      "summary_ro": "Potrivit unui comunicat SRM citat de Hadatpress, lucrările în zona industrială Tassila, etapa 3, erau programate să înceapă pe 24 decembrie la ora locală 23:00 și să dureze 6 ore, până la 05:00 pe 25 decembrie. Se recomandă constituirea unei rezerve de apă; alimentarea va fi reluată treptat. Începerea efectivă a lucrărilor nu a fost confirmată."
     },
     {
       "date": "2026-12-24",
@@ -63,9 +63,9 @@
       "title_pl": "Agadir: turniej padla Chris Padel Cup",
       "title_en": "Agadir: Chris Padel Cup tournament",
       "title_ro": "Agadir: turneul Chris Padel Cup",
-      "summary_pl": "25–27 grudnia 2026 w Royal Tennis Club d’Agadir odbędzie się turniej P250 kobiet i mężczyzn. Termin zapisów upłynął 21 grudnia o 12:00. Warunki wstępu dla widzów nie zostały podane.",
-      "summary_en": "The Royal Tennis Club d’Agadir hosts a men’s and women’s P250 tournament on 25–27 December 2026. Registration closed on 21 December at 12:00. Spectator admission details have not been specified.",
-      "summary_ro": "Royal Tennis Club d’Agadir găzduiește un turneu P250 masculin și feminin în perioada 25–27 decembrie 2026. Înscrierile s-au încheiat pe 21 decembrie la ora 12:00. Condițiile de acces pentru spectatori nu au fost precizate."
+      "summary_pl": "25–27 grudnia 2026 w Royal Tennis Club d’Agadir odbędzie się turniej P250 kobiet i mężczyzn. Termin zapisów upłynął 21 grudnia o 12:00. Warunki wstępu dla widzów nie zostały podane. Termin potwierdza kalendarz federacji FRMT.",
+      "summary_en": "The Royal Tennis Club d’Agadir hosts a men’s and women’s P250 tournament on 25–27 December 2026. Registration closed on 21 December at 12:00. Spectator admission details have not been specified. The FRMT federation calendar confirms the dates.",
+      "summary_ro": "Royal Tennis Club d’Agadir găzduiește un turneu P250 masculin și feminin în perioada 25–27 decembrie 2026. Înscrierile s-au încheiat pe 21 decembrie la ora 12:00. Condițiile de acces pentru spectatori nu au fost precizate. Calendarul federației FRMT confirmă datele."
     },
     {
       "date": "2026-12-23",
