@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-24T08:03:32Z",
+  "updated": "2026-12-24T09:56:21Z",
   "items": [
     {
       "date": "2026-12-24",
-      "source": "DGM / Médias24",
+      "source": "DGM",
       "url": "https://www.marocmeteo.ma/fr/vigilance/marine",
       "title_pl": "24 grudnia: żółty alert morski Cap Ghir–Agadir i Aglou–Cap Draa",
       "title_en": "24 December: yellow marine alert Cap Ghir–Agadir and Aglou–Cap Draa",
       "title_ro": "24 decembrie: alertă maritimă galbenă Cap Ghir–Agadir și Aglou–Cap Draa",
-      "summary_pl": "Biuletyn DGM z 23 grudnia, godz. 09:50, ważny 24 grudnia, wskazuje żółty poziom dla Cap Ghir–Agadir i Aglou–Cap Draa oraz pomarańczowy dla Cap Draa–Cap Juby. Zachowaj ostrożność na wybrzeżu. Prognoza przewiduje mgły lub mżawkę w Souss i lokalne przymrozki w Atlasie: https://medias24.com/2026/12/23/meteo-maroc-jour-1806843/. Nowszych alertów lądowych i bieżących utrudnień drogowych nie potwierdzono. Nie udało się ponownie odczytać dynamicznej mapy morskiej DGM; aktualny stan dróg sprawdź na https://www.adm.co.ma/fr/meteo.",
-      "summary_en": "The DGM bulletin issued on 23 December at 09:50, valid for 24 December, lists yellow for Cap Ghir–Agadir and Aglou–Cap Draa and orange for Cap Draa–Cap Juby. Exercise caution on the coast. Fog or drizzle in Souss and local frost in the Atlas are forecast: https://medias24.com/2026/12/23/meteo-maroc-jour-1806843/. Newer land alerts and current road disruptions could not be confirmed. The live DGM marine map could not be rechecked; consult https://www.adm.co.ma/fr/meteo for motorway weather.",
-      "summary_ro": "Buletinul DGM emis pe 23 decembrie la 09:50, valabil pe 24 decembrie, indică nivel galben pentru Cap Ghir–Agadir și Aglou–Cap Draa și portocaliu pentru Cap Draa–Cap Juby. Fiți prudenți pe coastă. Sunt prognozate ceață sau burniță în Souss și îngheț local în Atlas: https://medias24.com/2026/12/23/meteo-maroc-jour-1806843/. Avertizările terestre mai recente și perturbările rutiere actuale nu au putut fi confirmate. Harta maritimă dinamică DGM nu a putut fi reverificată; consultați https://www.adm.co.ma/fr/meteo pentru vremea pe autostrăzi."
+      "summary_pl": "Biuletyn DGM z 23 grudnia, godz. 09:50, ważny 24 grudnia: żółty alert Cap Ghir–Agadir i Aglou–Cap Draa, pomarańczowy Cap Draa–Cap Juby. Zachowaj ostrożność na wybrzeżu. Nowszych alertów lądowych ani bieżących utrudnień drogowych nie udało się potwierdzić. Ruch: https://www.adm.co.ma/fr/le-trafic-en-temps-reel.",
+      "summary_en": "DGM bulletin issued on 23 December at 09:50, valid on 24 December: yellow alert Cap Ghir–Agadir and Aglou–Cap Draa, orange Cap Draa–Cap Juby. Exercise caution on the coast. Newer land alerts and current road disruptions could not be confirmed. Traffic: https://www.adm.co.ma/fr/le-trafic-en-temps-reel.",
+      "summary_ro": "Buletinul DGM emis pe 23 decembrie la 09:50, valabil pe 24 decembrie: alertă galbenă Cap Ghir–Agadir și Aglou–Cap Draa, portocalie Cap Draa–Cap Juby. Fiți prudenți pe coastă. Avertizările terestre mai recente și perturbările rutiere actuale nu au putut fi confirmate. Trafic: https://www.adm.co.ma/fr/le-trafic-en-temps-reel."
     },
     {
       "date": "2026-12-23",
@@ -25,25 +25,36 @@
     },
     {
       "date": "2026-12-23",
-      "source": "Agadir24",
-      "url": "https://agadir24.info/%D8%AD%D9%85%D9%84%D8%A9-%D8%A3%D9%85%D9%86%D9%8A%D8%A9-%D8%A8%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D8%B1-%D8%AD%D8%AC%D8%B2-350-%D9%86%D8%B1%D8%AC%D9%8A%D9%84%D8%A9-%D9%88%D8%AA%D8%B4%D8%AF%D9%8A%D8%AF.html",
-      "title_pl": "Kontrole lokali w dzielnicy Dakhla",
-      "title_en": "Inspections of cafés in Dakhla district",
-      "title_ro": "Controale la cafenelele din cartierul Dakhla",
-      "summary_pl": "Agadir24 informuje, że lokalne władze zabezpieczyły około 350 fajek wodnych podczas kontroli kawiarni w dzielnicy Dakhla. Możliwe są sankcje administracyjne, w tym zamknięcie lokali.",
-      "summary_en": "Agadir24 reports that local authorities seized around 350 hookahs during café inspections in Dakhla district. Administrative sanctions, including closure of premises, are possible.",
-      "summary_ro": "Agadir24 relatează că autoritățile locale au confiscat aproximativ 350 de narghilele în timpul controalelor la cafenelele din cartierul Dakhla. Sunt posibile sancțiuni administrative, inclusiv închiderea localurilor."
+      "source": "Al Massae",
+      "url": "https://almassae.com/fr/a/24662/sidi-bibi-la-gendarmerie-royale-arrete-deux-individus-soupconnes-dimplication-da/",
+      "title_pl": "Sidi Bibi: zatrzymania w sprawie napadów",
+      "title_en": "Sidi Bibi: arrests in street robbery investigation",
+      "title_ro": "Sidi Bibi: rețineri în ancheta privind jafurile stradale",
+      "summary_pl": "Według doniesień z 23 grudnia żandarmeria zatrzymała dwie osoby podejrzane o napady na przechodniów. Dochodzenie trwa; obowiązuje domniemanie niewinności.",
+      "summary_en": "According to reports on 23 December, gendarmes arrested two people suspected of robbing pedestrians. The investigation continues; the presumption of innocence applies.",
+      "summary_ro": "Potrivit relatărilor din 23 decembrie, jandarmeria a reținut două persoane suspectate de jefuirea trecătorilor. Ancheta continuă; se aplică prezumția de nevinovăție."
     },
     {
       "date": "2026-12-23",
-      "source": "Sport News Africa",
-      "url": "https://sportnewsafrica.com/calendrier/botola-pro/",
-      "title_pl": "Amal Tiznit przegrywa w Rabacie 0:2",
-      "title_en": "Amal Tiznit lose 0–2 in Rabat",
-      "title_ro": "Amal Tiznit pierde la Rabat cu 0–2",
-      "summary_pl": "23 grudnia FAR Rabat pokonał Amal Tiznit 2:0 w 11. kolejce Botola Pro, według wyników zaktualizowanych o 23:05 UTC.",
-      "summary_en": "On 23 December FAR Rabat beat Amal Tiznit 2–0 in round 11 of Botola Pro, according to results updated at 23:05 UTC.",
-      "summary_ro": "Pe 23 decembrie, FAR Rabat a învins Amal Tiznit cu 2–0 în etapa a 11-a din Botola Pro, conform rezultatelor actualizate la 23:05 UTC."
+      "source": "SNRTnews",
+      "url": "https://snrtnews.com/fr/article/sante-lancement-des-services-de-45-etablissements-de-soins-de-sante-primaires-dans-quatre",
+      "title_pl": "14 placówek zdrowotnych w Tata i Taroudant",
+      "title_en": "14 health facilities in Tata and Taroudant",
+      "title_ro": "14 unități medicale în Tata și Taroudant",
+      "summary_pl": "23 grudnia uruchomiono 14 placówek podstawowej opieki zdrowotnej w prowincjach Tata i Taroudant, przeznaczonych dla 93 569 mieszkańców.",
+      "summary_en": "On 23 December, 14 primary healthcare facilities entered service in Tata and Taroudant provinces, serving a target population of 93,569.",
+      "summary_ro": "Pe 23 decembrie au intrat în funcțiune 14 unități de asistență medicală primară în provinciile Tata și Taroudant, destinate unei populații de 93.569 de locuitori."
+    },
+    {
+      "date": "2026-12-23",
+      "source": "Al Massae",
+      "url": "https://almassae.com/fr/a/24640/agadir-la-gare-routiere-des-voyageurs-retrouve-son-eclat-apres-des-travaux-de-mi/",
+      "title_pl": "Agadir: modernizacja dworca autobusowego",
+      "title_en": "Agadir: bus station modernisation",
+      "title_ro": "Agadir: modernizarea autogării",
+      "summary_pl": "Według Al Massae zakończono modernizację części dworca, w tym stref obsługi pasażerów, peronów i ciągów komunikacyjnych.",
+      "summary_en": "Al Massae reports completion of refurbishment work on parts of the bus station, including passenger reception areas, platforms and walkways.",
+      "summary_ro": "Al Massae relatează finalizarea lucrărilor de modernizare a unor zone ale autogării, inclusiv spațiile de primire a pasagerilor, peroanele și căile de acces."
     },
     {
       "date": "2026-12-24",
@@ -99,17 +110,6 @@
       "summary_pl": "25–27 grudnia, 10:00–18:00, Izba Handlu Souss-Massa, Avenue Hassan II. Wstęp bezpłatny z imiennym identyfikatorem uzyskanym online na https://sidiim.com.",
       "summary_en": "25–27 December, 10:00–18:00, Souss-Massa Chamber of Commerce, Avenue Hassan II. Free entry with a named badge obtained online at https://sidiim.com.",
       "summary_ro": "25–27 decembrie, 10:00–18:00, Camera de Comerț Souss-Massa, Avenue Hassan II. Intrare gratuită cu ecuson nominal obținut online la https://sidiim.com."
-    },
-    {
-      "date": "2026-12-23",
-      "source": "Azul Agadir",
-      "url": "https://azul-agadir.com/evenements",
-      "title_pl": "Temsia: kolacja i pokaz Fantasia",
-      "title_en": "Temsia: Fantasia dinner show",
-      "title_ro": "Temsia: cină și spectacol Fantasia",
-      "summary_pl": "Chems Ayour organizuje kolację z pokazem folkloru w poniedziałki, środy i piątki do 31 grudnia 2026. Cena podana w kalendarzu: 600 MAD.",
-      "summary_en": "Chems Ayour hosts a dinner and folklore show on Mondays, Wednesdays and Fridays until 31 December 2026. Listed price: MAD 600.",
-      "summary_ro": "Chems Ayour organizează o cină cu spectacol folcloric în zilele de luni, miercuri și vineri până la 31 decembrie 2026. Prețul afișat: 600 MAD."
     }
   ]
 }
