@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T05:57:24Z",
+  "updated": "2026-12-24T08:03:32Z",
   "items": [
     {
       "date": "2026-12-24",
@@ -8,20 +8,20 @@
       "title_pl": "24 grudnia: żółty alert morski Cap Ghir–Agadir i Aglou–Cap Draa",
       "title_en": "24 December: yellow marine alert Cap Ghir–Agadir and Aglou–Cap Draa",
       "title_ro": "24 decembrie: alertă maritimă galbenă Cap Ghir–Agadir și Aglou–Cap Draa",
-      "summary_pl": "Biuletyn DGM z 23 grudnia, godz. 09:50, ważny 24 grudnia, wskazuje żółty poziom dla Cap Ghir–Agadir i Aglou–Cap Draa oraz pomarańczowy dla Cap Draa–Cap Juby. Zachowaj ostrożność na wybrzeżu. Prognoza przewiduje mgły lub mżawkę w Souss i lokalne przymrozki w Atlasie: https://medias24.com/2026/12/23/meteo-maroc-jour-1806843/. Nowszych alertów lądowych i bieżących utrudnień drogowych nie potwierdzono.",
-      "summary_en": "The DGM bulletin issued on 23 December at 09:50, valid for 24 December, lists yellow for Cap Ghir–Agadir and Aglou–Cap Draa and orange for Cap Draa–Cap Juby. Exercise caution on the coast. Fog or drizzle in Souss and local frost in the Atlas are forecast: https://medias24.com/2026/12/23/meteo-maroc-jour-1806843/. Newer land alerts and current road disruptions could not be confirmed.",
-      "summary_ro": "Buletinul DGM emis pe 23 decembrie la 09:50, valabil pe 24 decembrie, indică nivel galben pentru Cap Ghir–Agadir și Aglou–Cap Draa și portocaliu pentru Cap Draa–Cap Juby. Fiți prudenți pe coastă. Sunt prognozate ceață sau burniță în Souss și îngheț local în Atlas: https://medias24.com/2026/12/23/meteo-maroc-jour-1806843/. Avertizările terestre mai recente și perturbările rutiere actuale nu au putut fi confirmate."
+      "summary_pl": "Biuletyn DGM z 23 grudnia, godz. 09:50, ważny 24 grudnia, wskazuje żółty poziom dla Cap Ghir–Agadir i Aglou–Cap Draa oraz pomarańczowy dla Cap Draa–Cap Juby. Zachowaj ostrożność na wybrzeżu. Prognoza przewiduje mgły lub mżawkę w Souss i lokalne przymrozki w Atlasie: https://medias24.com/2026/12/23/meteo-maroc-jour-1806843/. Nowszych alertów lądowych i bieżących utrudnień drogowych nie potwierdzono. Nie udało się ponownie odczytać dynamicznej mapy morskiej DGM; aktualny stan dróg sprawdź na https://www.adm.co.ma/fr/meteo.",
+      "summary_en": "The DGM bulletin issued on 23 December at 09:50, valid for 24 December, lists yellow for Cap Ghir–Agadir and Aglou–Cap Draa and orange for Cap Draa–Cap Juby. Exercise caution on the coast. Fog or drizzle in Souss and local frost in the Atlas are forecast: https://medias24.com/2026/12/23/meteo-maroc-jour-1806843/. Newer land alerts and current road disruptions could not be confirmed. The live DGM marine map could not be rechecked; consult https://www.adm.co.ma/fr/meteo for motorway weather.",
+      "summary_ro": "Buletinul DGM emis pe 23 decembrie la 09:50, valabil pe 24 decembrie, indică nivel galben pentru Cap Ghir–Agadir și Aglou–Cap Draa și portocaliu pentru Cap Draa–Cap Juby. Fiți prudenți pe coastă. Sunt prognozate ceață sau burniță în Souss și îngheț local în Atlas: https://medias24.com/2026/12/23/meteo-maroc-jour-1806843/. Avertizările terestre mai recente și perturbările rutiere actuale nu au putut fi confirmate. Harta maritimă dinamică DGM nu a putut fi reverificată; consultați https://www.adm.co.ma/fr/meteo pentru vremea pe autostrăzi."
     },
     {
-      "date": "2026-12-22",
-      "source": "Agadir24",
-      "url": "https://agadir24.info/%D8%AD%D9%84%D9%88%D9%84-%D9%84%D8%AC%D9%86%D8%A9-%D8%B9%D8%A7%D9%85%D9%84%D9%8A%D8%A9-%D8%A8%D9%85%D8%B7%D8%B9%D9%85-%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D8%B1-%D8%A7%D9%84%D8%B4%D9%87%D9%8A%D8%B1.html",
-      "title_pl": "Agadir: dochodzenie dotyczące bezpieczeństwa żywności",
-      "title_en": "Agadir: food safety investigation",
-      "title_ro": "Agadir: anchetă privind siguranța alimentară",
-      "summary_pl": "Agadir24 informuje o zabezpieczeniu mięsa w restauracji i zatrzymaniu jej zarządcy w ramach dochodzenia. Oczekiwane są badania ONSSA; zatrzymanie nie oznacza winy.",
-      "summary_en": "Agadir24 reports that meat was seized at a restaurant and its manager detained as part of an investigation. ONSSA testing is expected; detention does not establish guilt.",
-      "summary_ro": "Agadir24 relatează confiscarea cărnii dintr-un restaurant și reținerea administratorului în cadrul unei anchete. Sunt așteptate analizele ONSSA; reținerea nu dovedește vinovăția."
+      "date": "2026-12-23",
+      "source": "Le360 / Al Akhbar",
+      "url": "https://fr.le360.ma/societe/agadir-arrestation-du-proprietaire-dun-restaurant-repute-dans-laffaire-des-viandes-avariees_MEC2XFF2B5C6LGU7J4ZLERM7PI/",
+      "title_pl": "Tassila: zatrzymanie w sprawie bezpieczeństwa żywności",
+      "title_en": "Tassila: arrest in food safety investigation",
+      "title_ro": "Tassila: reținere în ancheta privind siguranța alimentară",
+      "summary_pl": "Według Le360 policja zatrzymała właściciela restauracji w Tassila w związku z dochodzeniem po zabezpieczeniu 5 ton zepsutego mięsa 8 grudnia w Dcheira El Jihadia. Pobrano próbki z restauracji do badań. Zatrzymanie nie przesądza o winie.",
+      "summary_en": "According to Le360, police arrested a restaurant owner in Tassila in an investigation following the seizure of 5 tonnes of spoiled meat on 8 December in Dcheira El Jihadia. Restaurant samples were taken for testing. Arrest does not establish guilt.",
+      "summary_ro": "Potrivit Le360, poliția a reținut proprietarul unui restaurant din Tassila în cadrul anchetei privind confiscarea a 5 tone de carne alterată pe 8 decembrie în Dcheira El Jihadia. Au fost prelevate probe din restaurant pentru analize. Reținerea nu dovedește vinovăția."
     },
     {
       "date": "2026-12-23",
