@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T18:03:55Z",
+  "updated": "2026-12-24T20:04:38Z",
   "items": [
     {
       "date": "2026-12-24",
@@ -8,9 +8,9 @@
       "title_pl": "24 grudnia: ostrzeżenia pogodowe i morskie",
       "title_en": "24 December: land and marine weather alerts",
       "title_ro": "24 decembrie: avertizări meteorologice terestre și maritime",
-      "summary_pl": "Biuletyn DGM z 23 grudnia, godz. 09:50, ważny 24 grudnia: żółty alert Cap Ghir–Agadir i Aglou–Cap Draa, pomarańczowy Cap Draa–Cap Juby. Zachowaj ostrożność na wybrzeżu. Biuletyn lądowy DGM z 24 grudnia, godz. 12:06, obejmuje żółtym alertem prowincje Taroudant i Tiznit. Szczegóły: https://www.marocmeteo.ma/fr/vigilance/generale. Bieżących utrudnień drogowych nie udało się potwierdzić. Ruch: https://www.adm.co.ma/fr/le-trafic-en-temps-reel. Żółty alert lądowy potwierdzono ponownie; aktualizacji alertów morskich nie udało się zweryfikować.",
-      "summary_en": "DGM bulletin issued on 23 December at 09:50, valid on 24 December: yellow alert Cap Ghir–Agadir and Aglou–Cap Draa, orange Cap Draa–Cap Juby. Exercise caution on the coast. The DGM land bulletin of 24 December at 12:06 lists Taroudant and Tiznit provinces under yellow alert. Details: https://www.marocmeteo.ma/fr/vigilance/generale. Current road disruptions could not be confirmed. Traffic: https://www.adm.co.ma/fr/le-trafic-en-temps-reel. The yellow land alert was reconfirmed; marine alert updates could not be verified.",
-      "summary_ro": "Buletinul DGM emis pe 23 decembrie la 09:50, valabil pe 24 decembrie: alertă galbenă Cap Ghir–Agadir și Aglou–Cap Draa, portocalie Cap Draa–Cap Juby. Fiți prudenți pe coastă. Buletinul terestru DGM din 24 decembrie, ora 12:06, include provinciile Taroudant și Tiznit sub alertă galbenă. Detalii: https://www.marocmeteo.ma/fr/vigilance/generale. Perturbările rutiere actuale nu au putut fi confirmate. Trafic: https://www.adm.co.ma/fr/le-trafic-en-temps-reel. Alerta terestră galbenă a fost reconfirmată; actualizările alertelor maritime nu au putut fi verificate."
+      "summary_pl": "Biuletyn DGM z 23 grudnia, godz. 09:50, ważny 24 grudnia: żółty alert Cap Ghir–Agadir i Aglou–Cap Draa, pomarańczowy Cap Draa–Cap Juby. Zachowaj ostrożność na wybrzeżu. Biuletyn lądowy DGM z 24 grudnia, godz. 12:06, obejmuje żółtym alertem prowincje Taroudant i Tiznit. Szczegóły: https://www.marocmeteo.ma/fr/vigilance/generale. Bieżących utrudnień drogowych nie udało się potwierdzić. Ruch: https://www.adm.co.ma/fr/le-trafic-en-temps-reel. Wieczorem 24 grudnia nie udało się ponownie zweryfikować aktualnych poziomów alertów lądowych ani morskich.",
+      "summary_en": "DGM bulletin issued on 23 December at 09:50, valid on 24 December: yellow alert Cap Ghir–Agadir and Aglou–Cap Draa, orange Cap Draa–Cap Juby. Exercise caution on the coast. The DGM land bulletin of 24 December at 12:06 lists Taroudant and Tiznit provinces under yellow alert. Details: https://www.marocmeteo.ma/fr/vigilance/generale. Current road disruptions could not be confirmed. Traffic: https://www.adm.co.ma/fr/le-trafic-en-temps-reel. On the evening of 24 December, current land and marine alert levels could not be reverified.",
+      "summary_ro": "Buletinul DGM emis pe 23 decembrie la 09:50, valabil pe 24 decembrie: alertă galbenă Cap Ghir–Agadir și Aglou–Cap Draa, portocalie Cap Draa–Cap Juby. Fiți prudenți pe coastă. Buletinul terestru DGM din 24 decembrie, ora 12:06, include provinciile Taroudant și Tiznit sub alertă galbenă. Detalii: https://www.marocmeteo.ma/fr/vigilance/generale. Perturbările rutiere actuale nu au putut fi confirmate. Trafic: https://www.adm.co.ma/fr/le-trafic-en-temps-reel. În seara zilei de 24 decembrie, nivelurile actuale ale alertelor terestre și maritime nu au putut fi reverificate."
     },
     {
       "date": "2026-12-24",
@@ -22,6 +22,17 @@
       "summary_pl": "Według komunikatu SRM cytowanego przez Hadatpress prace w strefie przemysłowej Tassila, etap 3, rozpoczną się 24 grudnia o 23:00 czasu lokalnego i potrwają 6 godzin, do 05:00 25 grudnia. Zaleca się zgromadzenie zapasu wody; dostawy będą przywracane stopniowo.",
       "summary_en": "According to an SRM notice quoted by Hadatpress, works in Tassila industrial zone, phase 3, will start on 24 December at 23:00 local time and last 6 hours, until 05:00 on 25 December. Customers should store water; supply will resume gradually.",
       "summary_ro": "Potrivit unui comunicat SRM citat de Hadatpress, lucrările în zona industrială Tassila, etapa 3, vor începe pe 24 decembrie la ora locală 23:00 și vor dura 6 ore, până la 05:00 pe 25 decembrie. Se recomandă constituirea unei rezerve de apă; alimentarea va fi reluată treptat."
+    },
+    {
+      "date": "2026-12-24",
+      "source": "Agadir24 / SRM Souss-Massa",
+      "url": "https://agadir24.info/%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D8%B1-%D8%A7%D9%86%D9%82%D8%B7%D8%A7%D8%B9-%D9%85%D8%B1%D8%AA%D9%82%D8%A8-%D9%84%D9%84%D8%AA%D9%8A%D8%A7%D8%B1-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A.html",
+      "title_pl": "Agadir: planowana przerwa w dostawie prądu 26 grudnia",
+      "title_en": "Agadir: planned power outage on 26 December",
+      "title_ro": "Agadir: întrerupere programată a energiei electrice pe 26 decembrie",
+      "summary_pl": "Według komunikatu SRM cytowanego przez Agadir24, w sobotę 26 grudnia w dzielnicy Extension Dakhla, obszar stacji transformatorowej nr 10, zaplanowano przerwę od 09:00 do 14:00 czasu lokalnego (5 godzin). Zasilanie może wrócić wcześniej bez uprzedzenia. Kontakt: 05 28 82 96 00 lub 08 02 03 12 12.",
+      "summary_en": "According to an SRM notice quoted by Agadir24, a power outage is planned on Saturday 26 December in Extension Dakhla, transformer station No. 10 service area, from 09:00 to 14:00 local time (5 hours). Power may return earlier without notice. Contact: 05 28 82 96 00 or 08 02 03 12 12.",
+      "summary_ro": "Potrivit unui comunicat SRM citat de Agadir24, sâmbătă, 26 decembrie, este programată o întrerupere în cartierul Extension Dakhla, zona deservită de postul de transformare nr. 10, între orele locale 09:00 și 14:00 (5 ore). Alimentarea poate fi reluată mai devreme fără preaviz. Contact: 05 28 82 96 00 sau 08 02 03 12 12."
     },
     {
       "date": "2026-12-24",
@@ -44,17 +55,6 @@
       "summary_pl": "Według Le360 policja zatrzymała właściciela restauracji w Tassila w związku z dochodzeniem po zabezpieczeniu 5 ton zepsutego mięsa 8 grudnia w Dcheira El Jihadia. Pobrano próbki z restauracji do badań. Zatrzymanie nie przesądza o winie.",
       "summary_en": "According to Le360, police arrested a restaurant owner in Tassila in an investigation following the seizure of 5 tonnes of spoiled meat on 8 December in Dcheira El Jihadia. Restaurant samples were taken for testing. Arrest does not establish guilt.",
       "summary_ro": "Potrivit Le360, poliția a reținut proprietarul unui restaurant din Tassila în cadrul anchetei privind confiscarea a 5 tone de carne alterată pe 8 decembrie în Dcheira El Jihadia. Au fost prelevate probe din restaurant pentru analize. Reținerea nu dovedește vinovăția."
-    },
-    {
-      "date": "2026-12-23",
-      "source": "SNRTnews",
-      "url": "https://snrtnews.com/fr/article/sante-lancement-des-services-de-45-etablissements-de-soins-de-sante-primaires-dans-quatre",
-      "title_pl": "14 placówek zdrowotnych w Tata i Taroudant",
-      "title_en": "14 health facilities in Tata and Taroudant",
-      "title_ro": "14 unități medicale în Tata și Taroudant",
-      "summary_pl": "23 grudnia uruchomiono 14 placówek podstawowej opieki zdrowotnej w prowincjach Tata i Taroudant, przeznaczonych dla 93 569 mieszkańców.",
-      "summary_en": "On 23 December, 14 primary healthcare facilities entered service in Tata and Taroudant provinces, serving a target population of 93,569.",
-      "summary_ro": "Pe 23 decembrie au intrat în funcțiune 14 unități de asistență medicală primară în provinciile Tata și Taroudant, destinate unei populații de 93.569 de locuitori."
     },
     {
       "date": "2026-12-24",
