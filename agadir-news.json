@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T11:55:22Z",
+  "updated": "2026-12-25T15:58:23Z",
   "items": [
     {
       "date": "2026-12-25",
@@ -8,20 +8,9 @@
       "title_pl": "25 grudnia: żółty alert morski Cap Ghir–Agadir",
       "title_en": "25 December: yellow marine alert for Cap Ghir–Agadir",
       "title_ro": "25 decembrie: alertă maritimă galbenă pentru Cap Ghir–Agadir",
-      "summary_pl": "DGM w komunikacie z 24 grudnia, godz. 09:25, wskazuje żółty alert morski Cap Ghir–Agadir na 25 grudnia. Prognoza przewiduje też lokalne przymrozki w Atlasie. Nie potwierdzono poziomów alertów lądowych na 25 grudnia ani bieżących utrudnień drogowych: https://www.adm.co.ma/fr/le-trafic-en-temps-reel. Prognoza: https://www.maroc24.com/fr/205100-previsions-meteorologiques-pour-vendredi-25-decembre-2026/ W kontroli o 11:55 UTC nie udało się ponownie odczytać dynamicznej mapy DGM; sprawdź najnowszy komunikat przed wyjściem nad morze.",
-      "summary_en": "The DGM bulletin issued on 24 December at 09:25 lists a yellow marine alert for Cap Ghir–Agadir on 25 December. The forecast also predicts local frost in the Atlas. Land alert levels for 25 December and current road disruptions could not be confirmed: https://www.adm.co.ma/fr/le-trafic-en-temps-reel. Forecast: https://www.maroc24.com/fr/205100-previsions-meteorologiques-pour-vendredi-25-decembre-2026/ At the 11:55 UTC check, the dynamic DGM map could not be read again; check the latest bulletin before heading to the coast.",
-      "summary_ro": "Buletinul DGM emis pe 24 decembrie la ora 09:25 indică o alertă maritimă galbenă pentru Cap Ghir–Agadir pe 25 decembrie. Prognoza prevede și îngheț local în Atlas. Nivelurile alertelor terestre pentru 25 decembrie și perturbările rutiere actuale nu au putut fi confirmate: https://www.adm.co.ma/fr/le-trafic-en-temps-reel. Prognoza: https://www.maroc24.com/fr/205100-previsions-meteorologiques-pour-vendredi-25-decembre-2026/ La verificarea de la 11:55 UTC, harta dinamică DGM nu a putut fi consultată din nou; verificați ultimul buletin înainte de a merge pe coastă."
-    },
-    {
-      "date": "2026-12-24",
-      "source": "Hadatpress / SRM Souss-Massa",
-      "url": "https://www.hadatpress.ma/%D8%B3%D9%88%D8%B3-%D9%85%D8%A7%D8%B3%D8%A9-%D8%A7%D9%86%D9%82%D8%B7%D8%A7%D8%B9%D8%A7%D8%AA-%D9%85%D8%B1%D8%AA%D9%82%D8%A8%D8%A9-%D9%84%D9%84%D9%85%D8%A7%D8%A1-%D9%88%D8%A7%D9%84%D9%83%D9%87%D8%B1/",
-      "title_pl": "Aït Melloul: przerwa w dostawie wody 25 grudnia",
-      "title_en": "Aït Melloul: water supply interruption on 25 December",
-      "title_ro": "Aït Melloul: întreruperea alimentării cu apă pe 25 decembrie",
-      "summary_pl": "Według komunikatu SRM cytowanego przez Hadatpress, 25 grudnia od 14:00 do 17:00 czasu lokalnego planowane są prace w sieci wodociągowej obejmujące budynki Taboubat i Jnan Tamarart. 26 grudnia od 12:00 do 15:00 zaplanowano przerwę w dostawie prądu w Agadir Bay Technopole, stacja Technopole 1.",
-      "summary_en": "According to an SRM notice quoted by Hadatpress, water network maintenance affecting the Taboubat and Jnan Tamarart buildings is planned on 25 December from 14:00 to 17:00 local time. A power interruption is planned on 26 December from 12:00 to 15:00 in Agadir Bay Technopole, Technopole 1 transformer station.",
-      "summary_ro": "Potrivit unui comunicat SRM citat de Hadatpress, pe 25 decembrie, între orele locale 14:00 și 17:00, sunt programate lucrări la rețeaua de apă care afectează clădirile Taboubat și Jnan Tamarart. Pe 26 decembrie, între orele 12:00 și 15:00, este programată o întrerupere a energiei electrice în Agadir Bay Technopole, postul de transformare Technopole 1."
+      "summary_pl": "Komunikat DGM z 24 grudnia, 09:25, dostępny w wynikach wyszukiwania, wskazuje żółty alert na 25 grudnia dla Cap Ghir–Agadir oraz Cap Tafelney–Cap Ghir. Zachowaj ostrożność nad morzem. Nie udało się odczytać aktualnej mapy dynamicznej ani potwierdzić alertów lądowych i utrudnień drogowych: https://www.adm.co.ma/fr/le-trafic-en-temps-reel.",
+      "summary_en": "The DGM bulletin issued on 24 December at 09:25, available in search results, lists yellow alerts for 25 December for Cap Ghir–Agadir and Cap Tafelney–Cap Ghir. Exercise caution on the coast. The live map could not be read and land alerts and road disruptions could not be confirmed: https://www.adm.co.ma/fr/le-trafic-en-temps-reel.",
+      "summary_ro": "Buletinul DGM emis pe 24 decembrie la 09:25, disponibil în rezultatele căutării, indică alerte galbene pentru 25 decembrie pe segmentele Cap Ghir–Agadir și Cap Tafelney–Cap Ghir. Fiți prudenți pe coastă. Harta dinamică nu a putut fi consultată, iar alertele terestre și perturbările rutiere nu au putut fi confirmate: https://www.adm.co.ma/fr/le-trafic-en-temps-reel."
     },
     {
       "date": "2026-12-24",
@@ -36,14 +25,25 @@
     },
     {
       "date": "2026-12-24",
-      "source": "Les Inspirations ÉCO",
-      "url": "https://leseco.ma/maroc/agadir-les-marches-de-proximite-amorcent-leur-mue.html",
-      "title_pl": "Agadir: modernizacja lokalnych targowisk",
-      "title_en": "Agadir: neighbourhood market renovation",
-      "title_ro": "Agadir: modernizarea piețelor de cartier",
-      "summary_pl": "Pierwszy etap budowy i modernizacji targowisk oszacowano na 27,12 mln MAD i 18 miesięcy prac. Cały program obejmuje 11 targowisk i budżet 50 mln MAD. Nie potwierdzono zamknięć dróg.",
-      "summary_en": "The first phase of market construction and renovation is estimated at MAD 27.12 million and 18 months of work. The overall programme covers 11 markets and a MAD 50 million budget. Road closures have not been confirmed.",
-      "summary_ro": "Prima etapă de construcție și modernizare a piețelor este estimată la 27,12 milioane MAD și 18 luni de lucrări. Programul complet vizează 11 piețe și un buget de 50 milioane MAD. Închiderile de drumuri nu au fost confirmate."
+      "source": "Hadatpress / SRM Souss-Massa",
+      "url": "https://www.hadatpress.ma/%D8%B3%D9%88%D8%B3-%D9%85%D8%A7%D8%B3%D8%A9-%D8%A7%D9%86%D9%82%D8%B7%D8%A7%D8%B9%D8%A7%D8%AA-%D9%85%D8%B1%D8%AA%D9%82%D8%A8%D8%A9-%D9%84%D9%84%D9%85%D8%A7%D8%A1-%D9%88%D8%A7%D9%84%D9%83%D9%87%D8%B1/",
+      "title_pl": "Agadir i Inezgane: przerwy w dostawie prądu 26–27 grudnia",
+      "title_en": "Agadir and Inezgane: power outages on 26–27 December",
+      "title_ro": "Agadir și Inezgane: întreruperi de curent pe 26–27 decembrie",
+      "summary_pl": "Według komunikatu SRM cytowanego przez Hadatpress, 26 grudnia od 12:00 do 15:00 planowana jest przerwa w Agadir Bay Technopole (stacja Technopole 1). W Inezgane 27 grudnia od 08:00 do 16:00 planowane są prace obejmujące stację La Pergola oraz okoliczne wille. Godziny lokalne; zasilanie może wrócić wcześniej.",
+      "summary_en": "According to an SRM notice quoted by Hadatpress, an outage is planned on 26 December from 12:00 to 15:00 in Agadir Bay Technopole (Technopole 1 station). In Inezgane, work on 27 December from 08:00 to 16:00 affects La Pergola station and nearby villas. Local times; power may return earlier.",
+      "summary_ro": "Potrivit unui comunicat SRM citat de Hadatpress, pe 26 decembrie între 12:00 și 15:00 este programată o întrerupere în Agadir Bay Technopole (postul Technopole 1). În Inezgane, lucrările din 27 decembrie între 08:00 și 16:00 afectează postul La Pergola și vilele din apropiere. Ore locale; alimentarea poate fi reluată mai devreme."
+    },
+    {
+      "date": "2026-12-25",
+      "source": "Agadir Info",
+      "url": "https://agadirinfo.ma/",
+      "title_pl": "Agadir: nowe inteligentne patrole policji",
+      "title_en": "Agadir: new smart police patrols",
+      "title_ro": "Agadir: noi patrule inteligente de poliție",
+      "summary_pl": "Agadir Info informuje, że od tego weekendu policja wdraża patrole Aman i Madar wykorzystujące technologie sztucznej inteligencji do wspierania bezpieczeństwa miejskiego.",
+      "summary_en": "Agadir Info reports that from this weekend police are introducing Aman and Madar patrols using artificial intelligence technology to support urban safety.",
+      "summary_ro": "Agadir Info informează că, începând din acest weekend, poliția introduce patrulele Aman și Madar, care utilizează tehnologii de inteligență artificială pentru a sprijini siguranța urbană."
     },
     {
       "date": "2026-12-23",
@@ -103,7 +103,7 @@
     {
       "date": "2026-12-20",
       "source": "Azul Agadir",
-      "url": "https://azul-agadir.com/evenements",
+      "url": "https://agadirna.ma/evenement/sidiim-2026-salon-international-de-l-immobilier-et-de-l-investissement-marocain-a-agadir",
       "title_pl": "Targi nieruchomości SIDIIM w Agadirze",
       "title_en": "SIDIIM property fair in Agadir",
       "title_ro": "Târgul imobiliar SIDIIM din Agadir",
