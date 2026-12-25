@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-25T15:58:23Z",
+  "updated": "2026-12-25T22:04:28Z",
   "items": [
     {
       "date": "2026-12-25",
-      "source": "DGM / MAP / Maroc24",
-      "url": "https://www.marocmeteo.ma/fr/vigilance/marine",
-      "title_pl": "25 grudnia: żółty alert morski Cap Ghir–Agadir",
-      "title_en": "25 December: yellow marine alert for Cap Ghir–Agadir",
-      "title_ro": "25 decembrie: alertă maritimă galbenă pentru Cap Ghir–Agadir",
-      "summary_pl": "Komunikat DGM z 24 grudnia, 09:25, dostępny w wynikach wyszukiwania, wskazuje żółty alert na 25 grudnia dla Cap Ghir–Agadir oraz Cap Tafelney–Cap Ghir. Zachowaj ostrożność nad morzem. Nie udało się odczytać aktualnej mapy dynamicznej ani potwierdzić alertów lądowych i utrudnień drogowych: https://www.adm.co.ma/fr/le-trafic-en-temps-reel.",
-      "summary_en": "The DGM bulletin issued on 24 December at 09:25, available in search results, lists yellow alerts for 25 December for Cap Ghir–Agadir and Cap Tafelney–Cap Ghir. Exercise caution on the coast. The live map could not be read and land alerts and road disruptions could not be confirmed: https://www.adm.co.ma/fr/le-trafic-en-temps-reel.",
-      "summary_ro": "Buletinul DGM emis pe 24 decembrie la 09:25, disponibil în rezultatele căutării, indică alerte galbene pentru 25 decembrie pe segmentele Cap Ghir–Agadir și Cap Tafelney–Cap Ghir. Fiți prudenți pe coastă. Harta dinamică nu a putut fi consultată, iar alertele terestre și perturbările rutiere nu au putut fi confirmate: https://www.adm.co.ma/fr/le-trafic-en-temps-reel."
+      "source": "DGM",
+      "url": "https://marocmeteo.ma/fr/vigilance/marine",
+      "title_pl": "25 grudnia: żółte alerty morskie i lądowe",
+      "title_en": "25 December: yellow marine and land alerts",
+      "title_ro": "25 decembrie: alerte galbene maritime și terestre",
+      "summary_pl": "DGM (08:10) ostrzega przed silnym wiatrem na odcinkach Cap Tafelney–Cap Ghir, Cap Ghir–Agadir i Agadir–Aglou. Komunikat lądowy (08:05) obejmuje Chtouka-Aït Baha, Taroudant i Tiznit; nie ustalono rodzaju zagrożenia dla każdej prowincji. Alerty dotyczą 25 grudnia; brak potwierdzenia na 26 grudnia. Nie potwierdzono bieżących utrudnień drogowych. https://www.marocmeteo.ma/fr/vigilance/generale",
+      "summary_en": "DGM (08:10) warns of strong winds along Cap Tafelney–Cap Ghir, Cap Ghir–Agadir and Agadir–Aglou. The land bulletin (08:05) covers Chtouka-Aït Baha, Taroudant and Tiznit; the hazard for each province was not established. Alerts apply to 25 December; no confirmation for 26 December. Current road disruptions could not be confirmed. https://www.marocmeteo.ma/fr/vigilance/generale",
+      "summary_ro": "DGM (08:10) avertizează asupra vântului puternic pe segmentele Cap Tafelney–Cap Ghir, Cap Ghir–Agadir și Agadir–Aglou. Buletinul terestru (08:05) vizează Chtouka-Aït Baha, Taroudant și Tiznit; tipul pericolului pentru fiecare provincie nu a fost stabilit. Alertele sunt valabile pe 25 decembrie; nu există confirmare pentru 26 decembrie. Perturbările rutiere actuale nu au putut fi confirmate. https://www.marocmeteo.ma/fr/vigilance/generale"
     },
     {
       "date": "2026-12-24",
@@ -36,14 +36,14 @@
     },
     {
       "date": "2026-12-25",
-      "source": "Agadir Info",
-      "url": "https://agadirinfo.ma/",
+      "source": "TelQuel / DGSN",
+      "url": "https://telquel.ma/instant-t/2026/12/25/securite-deploiement-a-agadir-des-patrouilles-intelligentes-amane-et-madar_2024750/",
       "title_pl": "Agadir: nowe inteligentne patrole policji",
       "title_en": "Agadir: new smart police patrols",
       "title_ro": "Agadir: noi patrule inteligente de poliție",
-      "summary_pl": "Agadir Info informuje, że od tego weekendu policja wdraża patrole Aman i Madar wykorzystujące technologie sztucznej inteligencji do wspierania bezpieczeństwa miejskiego.",
-      "summary_en": "Agadir Info reports that from this weekend police are introducing Aman and Madar patrols using artificial intelligence technology to support urban safety.",
-      "summary_ro": "Agadir Info informează că, începând din acest weekend, poliția introduce patrulele Aman și Madar, care utilizează tehnologii de inteligență artificială pentru a sprijini siguranța urbană."
+      "summary_pl": "Od tego weekendu policja wdraża patrole Amane i Madar wspierające kontrolę drogową i bezpieczeństwo. Według TelQuel miasto ma już 447 kamer stacjonarnych.",
+      "summary_en": "From this weekend police are deploying Amane and Madar patrols to support road enforcement and safety. According to TelQuel the city already has 447 fixed cameras.",
+      "summary_ro": "Începând din acest weekend, poliția introduce patrulele Amane și Madar pentru a sprijini controlul rutier și siguranța. Potrivit TelQuel, orașul are deja 447 de camere fixe."
     },
     {
       "date": "2026-12-23",
