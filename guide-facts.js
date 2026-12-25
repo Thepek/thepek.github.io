@@ -7,7 +7,7 @@ const busGroups=[
   [[...airportHours,...hourly(7,17),17.5,18,19,19.5,20],[0,4,6,...hourly(8,18),18.5,19,20,20.5]],
   [[...airportHours,...hourly(7,18),18.5,...hourly(19,23)],[0,4,6,...hourly(8,23)]]
 ];
-const rows={Hire:[465,465],Fuel:[239,239],Lunch:[410,610],Dinner:[340,550],AirportTaxi:[133,133],CityTaxi:[74,74],Extras:[160,310],Fees:[156,156]};
+const rows={Hire:[465,465],Fuel:[249,249],Lunch:[410,610],Dinner:[340,550],AirportTaxi:[133,133],CityTaxi:[74,74],Extras:[160,310],Fees:[156,156]};
 const totals=[0,1].map(i=>Object.values(rows).reduce((sum,values)=>sum+values[i],0));
 const facts={
  group:3, tripStart:'2027-03-12',tripEnd:'2027-03-17',timeZone:'Africa/Casablanca',
@@ -19,7 +19,7 @@ const facts={
  taxi:{mad:200,status:'estimate'},
  days:[
   {id:'arrival',start:'11:15',end:'20:30',point:'Sables d’Or Appart Hotel Agadir',route:'plandnia',groupMad:[880,1230],kind:'city'},
-  {id:'north',start:'08:00',end:'18:00',point:'Taghazout, Morocco',route:'roadtrips',groupMad:[542,782],kind:'car'},
+  {id:'north',start:'08:00',end:'18:20',point:'Taghazout, Morocco',route:'roadtrips',groupMad:[569,819],kind:'car'},
   {id:'south',start:'06:50',end:'17:40',point:'Cremavie Tiznit Morocco',route:'roadtrips',groupMad:[664,919],kind:'car'},
   {id:'east',start:'08:00',end:'18:00',point:'Hôtel Palais Salam Taroudant Morocco',route:'roadtrips',groupMad:[612,782],kind:'car'},
   {id:'city',start:'07:45',end:'20:30',point:'La Médina d’Agadir Coco Polizzi',route:'plandnia',groupMad:[1425,1870],kind:'city'},
