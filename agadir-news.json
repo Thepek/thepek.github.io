@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-25T02:00:37Z",
+  "updated": "2026-12-25T03:58:38Z",
   "items": [
     {
       "date": "2026-12-25",
       "source": "DGM / MAP / Maroc24",
-      "url": "https://www.maroc24.com/fr/205100-previsions-meteorologiques-pour-vendredi-25-decembre-2026/",
-      "title_pl": "25 grudnia: chłód w Atlasie i wzburzone morze",
-      "title_en": "25 December: cold in the Atlas and rough seas",
-      "title_ro": "25 decembrie: frig în Atlas și mare agitată",
-      "summary_pl": "Prognoza DGM na 25 grudnia przewiduje lokalne przymrozki w Atlasie i wzburzone morze wzdłuż wybrzeża Atlantyku. Aktualnych poziomów alertów nie udało się odczytać z map https://www.marocmeteo.ma/fr/vigilance/generale oraz https://www.marocmeteo.ma/fr/vigilance/marine. Nie potwierdzono bieżących utrudnień drogowych: https://www.adm.co.ma/fr/le-trafic-en-temps-reel.",
-      "summary_en": "The DGM forecast for 25 December predicts local frost in the Atlas and rough seas along the Atlantic coast. Current alert levels could not be retrieved from https://www.marocmeteo.ma/fr/vigilance/generale or https://www.marocmeteo.ma/fr/vigilance/marine. Current road disruptions could not be confirmed: https://www.adm.co.ma/fr/le-trafic-en-temps-reel.",
-      "summary_ro": "Prognoza DGM pentru 25 decembrie prevede îngheț local în Atlas și mare agitată de-a lungul coastei Atlanticului. Nivelurile actuale de alertă nu au putut fi consultate pe https://www.marocmeteo.ma/fr/vigilance/generale sau https://www.marocmeteo.ma/fr/vigilance/marine. Perturbările rutiere actuale nu au putut fi confirmate: https://www.adm.co.ma/fr/le-trafic-en-temps-reel."
+      "url": "https://www.marocmeteo.ma/fr/vigilance/marine",
+      "title_pl": "25 grudnia: żółty alert morski Cap Ghir–Agadir",
+      "title_en": "25 December: yellow marine alert for Cap Ghir–Agadir",
+      "title_ro": "25 decembrie: alertă maritimă galbenă pentru Cap Ghir–Agadir",
+      "summary_pl": "DGM w komunikacie z 24 grudnia, godz. 09:25, wskazuje żółty alert morski Cap Ghir–Agadir na 25 grudnia. Prognoza przewiduje też lokalne przymrozki w Atlasie. Nie potwierdzono poziomów alertów lądowych na 25 grudnia ani bieżących utrudnień drogowych: https://www.adm.co.ma/fr/le-trafic-en-temps-reel. Prognoza: https://www.maroc24.com/fr/205100-previsions-meteorologiques-pour-vendredi-25-decembre-2026/",
+      "summary_en": "The DGM bulletin issued on 24 December at 09:25 lists a yellow marine alert for Cap Ghir–Agadir on 25 December. The forecast also predicts local frost in the Atlas. Land alert levels for 25 December and current road disruptions could not be confirmed: https://www.adm.co.ma/fr/le-trafic-en-temps-reel. Forecast: https://www.maroc24.com/fr/205100-previsions-meteorologiques-pour-vendredi-25-decembre-2026/",
+      "summary_ro": "Buletinul DGM emis pe 24 decembrie la ora 09:25 indică o alertă maritimă galbenă pentru Cap Ghir–Agadir pe 25 decembrie. Prognoza prevede și îngheț local în Atlas. Nivelurile alertelor terestre pentru 25 decembrie și perturbările rutiere actuale nu au putut fi confirmate: https://www.adm.co.ma/fr/le-trafic-en-temps-reel. Prognoza: https://www.maroc24.com/fr/205100-previsions-meteorologiques-pour-vendredi-25-decembre-2026/"
     },
     {
       "date": "2026-12-24",
