@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-24T21:57:00Z",
+  "updated": "2026-12-25T00:02:13Z",
   "items": [
     {
-      "date": "2026-12-24",
-      "source": "DGM",
-      "url": "https://www.marocmeteo.ma/fr/vigilance/marine",
-      "title_pl": "24 grudnia: ostrzeżenia pogodowe i morskie",
-      "title_en": "24 December: land and marine weather alerts",
-      "title_ro": "24 decembrie: avertizări meteorologice terestre și maritime",
-      "summary_pl": "Biuletyn DGM z 23 grudnia, godz. 09:50, ważny 24 grudnia: żółty alert Cap Ghir–Agadir i Aglou–Cap Draa, pomarańczowy Cap Draa–Cap Juby. Zachowaj ostrożność na wybrzeżu. Biuletyn lądowy DGM z 24 grudnia, godz. 12:06, obejmuje żółtym alertem prowincje Taroudant i Tiznit. Szczegóły: https://www.marocmeteo.ma/fr/vigilance/generale. Bieżących utrudnień drogowych nie udało się potwierdzić. Ruch: https://www.adm.co.ma/fr/le-trafic-en-temps-reel. Wieczorem 24 grudnia nie udało się ponownie zweryfikować aktualnych poziomów alertów lądowych ani morskich. Ponowna kontrola o 21:57 UTC nie pozwoliła odczytać dynamicznych map DGM ani ADM.",
-      "summary_en": "DGM bulletin issued on 23 December at 09:50, valid on 24 December: yellow alert Cap Ghir–Agadir and Aglou–Cap Draa, orange Cap Draa–Cap Juby. Exercise caution on the coast. The DGM land bulletin of 24 December at 12:06 lists Taroudant and Tiznit provinces under yellow alert. Details: https://www.marocmeteo.ma/fr/vigilance/generale. Current road disruptions could not be confirmed. Traffic: https://www.adm.co.ma/fr/le-trafic-en-temps-reel. On the evening of 24 December, current land and marine alert levels could not be reverified. A further check at 21:57 UTC could not retrieve the dynamic DGM or ADM maps.",
-      "summary_ro": "Buletinul DGM emis pe 23 decembrie la 09:50, valabil pe 24 decembrie: alertă galbenă Cap Ghir–Agadir și Aglou–Cap Draa, portocalie Cap Draa–Cap Juby. Fiți prudenți pe coastă. Buletinul terestru DGM din 24 decembrie, ora 12:06, include provinciile Taroudant și Tiznit sub alertă galbenă. Detalii: https://www.marocmeteo.ma/fr/vigilance/generale. Perturbările rutiere actuale nu au putut fi confirmate. Trafic: https://www.adm.co.ma/fr/le-trafic-en-temps-reel. În seara zilei de 24 decembrie, nivelurile actuale ale alertelor terestre și maritime nu au putut fi reverificate. O nouă verificare la 21:57 UTC nu a permis consultarea hărților dinamice DGM sau ADM."
+      "date": "2026-12-25",
+      "source": "DGM / MAP / Maroc24",
+      "url": "https://www.maroc24.com/fr/205100-previsions-meteorologiques-pour-vendredi-25-decembre-2026/",
+      "title_pl": "25 grudnia: chłód w Atlasie i wzburzone morze",
+      "title_en": "25 December: cold in the Atlas and rough seas",
+      "title_ro": "25 decembrie: frig în Atlas și mare agitată",
+      "summary_pl": "Prognoza DGM na 25 grudnia przewiduje lokalne przymrozki w Atlasie i wzburzone morze wzdłuż wybrzeża Atlantyku. Aktualnych poziomów alertów nie udało się odczytać z map https://www.marocmeteo.ma/fr/vigilance/generale oraz https://www.marocmeteo.ma/fr/vigilance/marine. Nie potwierdzono bieżących utrudnień drogowych: https://www.adm.co.ma/fr/le-trafic-en-temps-reel.",
+      "summary_en": "The DGM forecast for 25 December predicts local frost in the Atlas and rough seas along the Atlantic coast. Current alert levels could not be retrieved from https://www.marocmeteo.ma/fr/vigilance/generale or https://www.marocmeteo.ma/fr/vigilance/marine. Current road disruptions could not be confirmed: https://www.adm.co.ma/fr/le-trafic-en-temps-reel.",
+      "summary_ro": "Prognoza DGM pentru 25 decembrie prevede îngheț local în Atlas și mare agitată de-a lungul coastei Atlanticului. Nivelurile actuale de alertă nu au putut fi consultate pe https://www.marocmeteo.ma/fr/vigilance/generale sau https://www.marocmeteo.ma/fr/vigilance/marine. Perturbările rutiere actuale nu au putut fi confirmate: https://www.adm.co.ma/fr/le-trafic-en-temps-reel."
     },
     {
       "date": "2026-12-24",
