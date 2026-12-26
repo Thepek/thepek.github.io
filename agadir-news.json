@@ -1,17 +1,6 @@
 {
-  "updated": "2026-12-25T22:04:28Z",
+  "updated": "2026-12-26T00:02:10Z",
   "items": [
-    {
-      "date": "2026-12-25",
-      "source": "DGM",
-      "url": "https://marocmeteo.ma/fr/vigilance/marine",
-      "title_pl": "25 grudnia: żółte alerty morskie i lądowe",
-      "title_en": "25 December: yellow marine and land alerts",
-      "title_ro": "25 decembrie: alerte galbene maritime și terestre",
-      "summary_pl": "DGM (08:10) ostrzega przed silnym wiatrem na odcinkach Cap Tafelney–Cap Ghir, Cap Ghir–Agadir i Agadir–Aglou. Komunikat lądowy (08:05) obejmuje Chtouka-Aït Baha, Taroudant i Tiznit; nie ustalono rodzaju zagrożenia dla każdej prowincji. Alerty dotyczą 25 grudnia; brak potwierdzenia na 26 grudnia. Nie potwierdzono bieżących utrudnień drogowych. https://www.marocmeteo.ma/fr/vigilance/generale",
-      "summary_en": "DGM (08:10) warns of strong winds along Cap Tafelney–Cap Ghir, Cap Ghir–Agadir and Agadir–Aglou. The land bulletin (08:05) covers Chtouka-Aït Baha, Taroudant and Tiznit; the hazard for each province was not established. Alerts apply to 25 December; no confirmation for 26 December. Current road disruptions could not be confirmed. https://www.marocmeteo.ma/fr/vigilance/generale",
-      "summary_ro": "DGM (08:10) avertizează asupra vântului puternic pe segmentele Cap Tafelney–Cap Ghir, Cap Ghir–Agadir și Agadir–Aglou. Buletinul terestru (08:05) vizează Chtouka-Aït Baha, Taroudant și Tiznit; tipul pericolului pentru fiecare provincie nu a fost stabilit. Alertele sunt valabile pe 25 decembrie; nu există confirmare pentru 26 decembrie. Perturbările rutiere actuale nu au putut fi confirmate. https://www.marocmeteo.ma/fr/vigilance/generale"
-    },
     {
       "date": "2026-12-24",
       "source": "Agadir24 / SRM Souss-Massa",
@@ -19,9 +8,9 @@
       "title_pl": "Agadir: planowana przerwa w dostawie prądu 26 grudnia",
       "title_en": "Agadir: planned power outage on 26 December",
       "title_ro": "Agadir: întrerupere programată a energiei electrice pe 26 decembrie",
-      "summary_pl": "Według komunikatu SRM cytowanego przez Agadir24, w sobotę 26 grudnia w dzielnicy Extension Dakhla, obszar stacji transformatorowej nr 10, zaplanowano przerwę od 09:00 do 14:00 czasu lokalnego (5 godzin). Zasilanie może wrócić wcześniej bez uprzedzenia. Kontakt: 05 28 82 96 00 lub 08 02 03 12 12.",
-      "summary_en": "According to an SRM notice quoted by Agadir24, a power outage is planned on Saturday 26 December in Extension Dakhla, transformer station No. 10 service area, from 09:00 to 14:00 local time (5 hours). Power may return earlier without notice. Contact: 05 28 82 96 00 or 08 02 03 12 12.",
-      "summary_ro": "Potrivit unui comunicat SRM citat de Agadir24, sâmbătă, 26 decembrie, este programată o întrerupere în cartierul Extension Dakhla, zona deservită de postul de transformare nr. 10, între orele locale 09:00 și 14:00 (5 ore). Alimentarea poate fi reluată mai devreme fără preaviz. Contact: 05 28 82 96 00 sau 08 02 03 12 12."
+      "summary_pl": "Według komunikatu SRM cytowanego przez Agadir24, w sobotę 26 grudnia w dzielnicy Extension Dakhla, obszar stacji transformatorowej nr 10, zaplanowano przerwę od 09:00 do 14:00 czasu lokalnego (5 godzin). Zasilanie może wrócić wcześniej bez uprzedzenia. Kontakt: 05 28 82 96 00 lub 08 02 03 12 12. Na 26 grudnia nie potwierdzono aktualnych alertów DGM ani utrudnień drogowych; nie oznacza to ich braku.",
+      "summary_en": "According to an SRM notice quoted by Agadir24, a power outage is planned on Saturday 26 December in Extension Dakhla, transformer station No. 10 service area, from 09:00 to 14:00 local time (5 hours). Power may return earlier without notice. Contact: 05 28 82 96 00 or 08 02 03 12 12. Current DGM alerts and road disruptions for 26 December could not be confirmed; this does not mean none exist.",
+      "summary_ro": "Potrivit unui comunicat SRM citat de Agadir24, sâmbătă, 26 decembrie, este programată o întrerupere în cartierul Extension Dakhla, zona deservită de postul de transformare nr. 10, între orele locale 09:00 și 14:00 (5 ore). Alimentarea poate fi reluată mai devreme fără preaviz. Contact: 05 28 82 96 00 sau 08 02 03 12 12. Alertele DGM și perturbările rutiere actuale pentru 26 decembrie nu au putut fi confirmate; aceasta nu înseamnă că nu există."
     },
     {
       "date": "2026-12-24",
@@ -55,6 +44,17 @@
       "summary_pl": "Według Le360 policja zatrzymała właściciela restauracji w Tassila w związku z dochodzeniem po zabezpieczeniu 5 ton zepsutego mięsa 8 grudnia w Dcheira El Jihadia. Pobrano próbki z restauracji do badań. Zatrzymanie nie przesądza o winie.",
       "summary_en": "According to Le360, police arrested a restaurant owner in Tassila in an investigation following the seizure of 5 tonnes of spoiled meat on 8 December in Dcheira El Jihadia. Restaurant samples were taken for testing. Arrest does not establish guilt.",
       "summary_ro": "Potrivit Le360, poliția a reținut proprietarul unui restaurant din Tassila în cadrul anchetei privind confiscarea a 5 tone de carne alterată pe 8 decembrie în Dcheira El Jihadia. Au fost prelevate probe din restaurant pentru analize. Reținerea nu dovedește vinovăția."
+    },
+    {
+      "date": "2026-12-25",
+      "source": "Kora",
+      "url": "https://www.kora.ma/fr/news/botola-journee-12-huit-matches-far-tanger",
+      "title_pl": "Botola: mecze drużyn z Tiznit i Agadiru 27 grudnia",
+      "title_en": "Botola: Tiznit and Agadir teams play on 27 December",
+      "title_ro": "Botola: echipele din Tiznit și Agadir joacă pe 27 decembrie",
+      "summary_pl": "Amal Tiznit zagra z Raja o 16:00 na stadionie El Bachir w Mohammedia, po przeniesieniu meczu z Tiznit. Wydad podejmie Hassania Agadir o 18:00 na stadionie Mohammed V w Casablance. Godziny lokalne.",
+      "summary_en": "Amal Tiznit plays Raja at 16:00 at El Bachir stadium in Mohammedia after the match was moved from Tiznit. Wydad hosts Hassania Agadir at 18:00 at Mohammed V stadium in Casablanca. Local times.",
+      "summary_ro": "Amal Tiznit joacă împotriva Raja la 16:00 pe stadionul El Bachir din Mohammedia, după mutarea meciului din Tiznit. Wydad primește Hassania Agadir la 18:00 pe stadionul Mohammed V din Casablanca. Ore locale."
     },
     {
       "date": "2026-12-24",
@@ -102,7 +102,7 @@
     },
     {
       "date": "2026-12-20",
-      "source": "Azul Agadir",
+      "source": "AGADIRNA",
       "url": "https://agadirna.ma/evenement/sidiim-2026-salon-international-de-l-immobilier-et-de-l-investissement-marocain-a-agadir",
       "title_pl": "Targi nieruchomości SIDIIM w Agadirze",
       "title_en": "SIDIIM property fair in Agadir",
