@@ -1,6 +1,17 @@
 {
-  "updated": "2026-12-26T00:02:10Z",
+  "updated": "2026-12-26T01:58:21Z",
   "items": [
+    {
+      "date": "2026-12-25",
+      "source": "DGM Maroc Météo",
+      "url": "https://www.marocmeteo.ma/fr/vigilance/marine",
+      "title_pl": "Żółty alert morski: silny wiatr 26 grudnia",
+      "title_en": "Yellow marine alert: strong winds on 26 December",
+      "title_ro": "Alertă maritimă galbenă: vânt puternic pe 26 decembrie",
+      "summary_pl": "Komunikat DGM z 25 grudnia, godz. 08:12, na sobotę 26 grudnia obejmuje odcinki Cap Hadid – Cap Tafelney, Cap Tafelney – Cap Ghir i Cap Ghir – Agadir. Zachowaj ostrożność na morzu. Nie potwierdzono aktualnych alertów lądowych ani utrudnień drogowych; nie oznacza to ich braku.",
+      "summary_en": "The DGM bulletin issued on 25 December at 08:12 for Saturday 26 December covers Cap Hadid – Cap Tafelney, Cap Tafelney – Cap Ghir and Cap Ghir – Agadir. Exercise caution at sea. Current land alerts and road disruptions could not be confirmed; this does not mean none exist.",
+      "summary_ro": "Buletinul DGM emis pe 25 decembrie la 08:12, valabil sâmbătă, 26 decembrie, vizează sectoarele Cap Hadid – Cap Tafelney, Cap Tafelney – Cap Ghir și Cap Ghir – Agadir. Fiți prudenți pe mare. Alertele terestre și perturbările rutiere actuale nu au putut fi confirmate; aceasta nu înseamnă că nu există."
+    },
     {
       "date": "2026-12-24",
       "source": "Agadir24 / SRM Souss-Massa",
@@ -8,9 +19,9 @@
       "title_pl": "Agadir: planowana przerwa w dostawie prądu 26 grudnia",
       "title_en": "Agadir: planned power outage on 26 December",
       "title_ro": "Agadir: întrerupere programată a energiei electrice pe 26 decembrie",
-      "summary_pl": "Według komunikatu SRM cytowanego przez Agadir24, w sobotę 26 grudnia w dzielnicy Extension Dakhla, obszar stacji transformatorowej nr 10, zaplanowano przerwę od 09:00 do 14:00 czasu lokalnego (5 godzin). Zasilanie może wrócić wcześniej bez uprzedzenia. Kontakt: 05 28 82 96 00 lub 08 02 03 12 12. Na 26 grudnia nie potwierdzono aktualnych alertów DGM ani utrudnień drogowych; nie oznacza to ich braku.",
-      "summary_en": "According to an SRM notice quoted by Agadir24, a power outage is planned on Saturday 26 December in Extension Dakhla, transformer station No. 10 service area, from 09:00 to 14:00 local time (5 hours). Power may return earlier without notice. Contact: 05 28 82 96 00 or 08 02 03 12 12. Current DGM alerts and road disruptions for 26 December could not be confirmed; this does not mean none exist.",
-      "summary_ro": "Potrivit unui comunicat SRM citat de Agadir24, sâmbătă, 26 decembrie, este programată o întrerupere în cartierul Extension Dakhla, zona deservită de postul de transformare nr. 10, între orele locale 09:00 și 14:00 (5 ore). Alimentarea poate fi reluată mai devreme fără preaviz. Contact: 05 28 82 96 00 sau 08 02 03 12 12. Alertele DGM și perturbările rutiere actuale pentru 26 decembrie nu au putut fi confirmate; aceasta nu înseamnă că nu există."
+      "summary_pl": "Według komunikatu SRM cytowanego przez Agadir24, w sobotę 26 grudnia w dzielnicy Extension Dakhla, obszar stacji transformatorowej nr 10, zaplanowano przerwę od 09:00 do 14:00 czasu lokalnego (5 godzin). Zasilanie może wrócić wcześniej bez uprzedzenia. Kontakt: 05 28 82 96 00 lub 08 02 03 12 12.",
+      "summary_en": "According to an SRM notice quoted by Agadir24, a power outage is planned on Saturday 26 December in Extension Dakhla, transformer station No. 10 service area, from 09:00 to 14:00 local time (5 hours). Power may return earlier without notice. Contact: 05 28 82 96 00 or 08 02 03 12 12.",
+      "summary_ro": "Potrivit unui comunicat SRM citat de Agadir24, sâmbătă, 26 decembrie, este programată o întrerupere în cartierul Extension Dakhla, zona deservită de postul de transformare nr. 10, între orele locale 09:00 și 14:00 (5 ore). Alimentarea poate fi reluată mai devreme fără preaviz. Contact: 05 28 82 96 00 sau 08 02 03 12 12."
     },
     {
       "date": "2026-12-24",
@@ -33,17 +44,6 @@
       "summary_pl": "Od tego weekendu policja wdraża patrole Amane i Madar wspierające kontrolę drogową i bezpieczeństwo. Według TelQuel miasto ma już 447 kamer stacjonarnych.",
       "summary_en": "From this weekend police are deploying Amane and Madar patrols to support road enforcement and safety. According to TelQuel the city already has 447 fixed cameras.",
       "summary_ro": "Începând din acest weekend, poliția introduce patrulele Amane și Madar pentru a sprijini controlul rutier și siguranța. Potrivit TelQuel, orașul are deja 447 de camere fixe."
-    },
-    {
-      "date": "2026-12-23",
-      "source": "Le360 / Al Akhbar",
-      "url": "https://fr.le360.ma/societe/agadir-arrestation-du-proprietaire-dun-restaurant-repute-dans-laffaire-des-viandes-avariees_MEC2XFF2B5C6LGU7J4ZLERM7PI/",
-      "title_pl": "Tassila: zatrzymanie w sprawie bezpieczeństwa żywności",
-      "title_en": "Tassila: arrest in food safety investigation",
-      "title_ro": "Tassila: reținere în ancheta privind siguranța alimentară",
-      "summary_pl": "Według Le360 policja zatrzymała właściciela restauracji w Tassila w związku z dochodzeniem po zabezpieczeniu 5 ton zepsutego mięsa 8 grudnia w Dcheira El Jihadia. Pobrano próbki z restauracji do badań. Zatrzymanie nie przesądza o winie.",
-      "summary_en": "According to Le360, police arrested a restaurant owner in Tassila in an investigation following the seizure of 5 tonnes of spoiled meat on 8 December in Dcheira El Jihadia. Restaurant samples were taken for testing. Arrest does not establish guilt.",
-      "summary_ro": "Potrivit Le360, poliția a reținut proprietarul unui restaurant din Tassila în cadrul anchetei privind confiscarea a 5 tone de carne alterată pe 8 decembrie în Dcheira El Jihadia. Au fost prelevate probe din restaurant pentru analize. Reținerea nu dovedește vinovăția."
     },
     {
       "date": "2026-12-25",
