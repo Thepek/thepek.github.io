@@ -130,6 +130,13 @@ async function check(x){
   const response=await fetch(x[10],{cache:"no-store",signal:AbortSignal.timeout(8000)});
   if(!response.ok)throw Error("Project manifest unavailable");
   const info=await response.json();
+  if(repo==="einsteine77/n2ugs-cps"){
+   const full=Array.isArray(info.releases)&&info.releases.find(r=>r.board==="dm32"&&r.variant==="full");
+   if(!full||typeof full.version!=="string"||!full.version.trim()||!Number.isFinite(full.git_time)||full.git_time<=0)throw Error("Invalid N2UGS manifest");
+   const built=new Date(full.git_time*1000);
+   if(!Number.isFinite(built.getTime()))throw Error("Invalid N2UGS build date");
+   return {kind:"siteRelease",date:built.toISOString(),tag:safe(full.version)};
+  }
   if(info.format!=="rfoundry-site/1"||!isoDate(info.built)||typeof info.release!=="string"||!info.release.trim())throw Error("Invalid project manifest");
   return {kind:"siteRelease",date:info.built,tag:safe(info.release)};
  }

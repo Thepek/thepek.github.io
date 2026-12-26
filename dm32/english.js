@@ -8,6 +8,7 @@ const englishDescriptions=[
  "DM32-nxdn-p25: Lyra XE1POC’s RadioFoundry-based firmware with YSF, D‑STAR, P25 and NXDN.",
  "W5ADH’s fork of Lyra. FM, DMR, P25, NXDN and experimental YSF; its own themes, flasher and codeplug editor.",
  "W5ADH’s separate RadioFoundry fork with components from Capsule. New HUD with large text, a round signal meter and separate Dual Watch panels. In development.",
+ "Multimode based on Open25-DM32 and Lyra: DMR Tier III / Connect Plus, P25 trunking, NXDN, D-STAR, YSF, M17 and offline APRS maps. Dedicated CPS and flasher; experimental features.",
  "Joseph KE0TSE’s RadioFoundry fork. DM‑32UV is supported (including FM, DMR, P25, NXDN and YSF); DM‑36 is still in testing. Modern Pro was shown in a demo, but a public build containing it has not been verified.",
  "Sarah Rose’s experimental RadioFoundry-based firmware. FM with CTCSS, APRS and tools for digital modes. Its own web flasher.",
  "RadioFoundry derivative with FM, DMR, P25 and NXDN and its own CPS.",

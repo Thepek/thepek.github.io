@@ -1,4 +1,5 @@
 const cpsInfo={
+ "N2UGS Firmware": ["local","Własny CPS w Chrome/Edge; autor udostępnia też jednoplikowy edytor offline. Mapy APRS, kanały i systemy trunkingowe.","Dedicated Chrome/Edge CPS; a single-file offline editor is also available. APRS maps, channels and trunked systems.","https://github.com/einsteine77/n2ugs-cps#whats-in-it","https://www.flashmydm32.com/codeplug/"],
  "MM ComTech (KE0TSE)": ["web","Potwierdzony własny edytor WWW. DM‑32UV deklaruje obsługę protokołu qdmr; nie znaleziono osobnego instalatora CPS od MM ComTech.","A separate web editor is verified. DM‑32UV lists support for the qdmr protocol; no dedicated MM ComTech desktop installer was found.","https://ke0tse.github.io/RadioFoundry/radios/dm32.html","https://ke0tse.github.io/RadioFoundry/codeplug/index.html"],
  "RadioFoundry": [
   "desktop",
