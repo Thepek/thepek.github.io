@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T14:03:42Z",
+  "updated": "2026-12-26T20:03:19Z",
   "items": [
     {
       "date": "2026-12-26",
@@ -19,9 +19,9 @@
       "title_pl": "Żółty alert morski: silny wiatr 26 grudnia",
       "title_en": "Yellow marine alert: strong winds on 26 December",
       "title_ro": "Alertă maritimă galbenă: vânt puternic pe 26 decembrie",
-      "summary_pl": "Komunikat DGM z 25 grudnia, godz. 08:12, na sobotę 26 grudnia obejmuje odcinki Cap Hadid – Cap Tafelney, Cap Tafelney – Cap Ghir i Cap Ghir – Agadir. Zachowaj ostrożność na morzu. Nie potwierdzono aktualnych utrudnień drogowych; nie oznacza to ich braku.",
-      "summary_en": "The DGM bulletin issued on 25 December at 08:12 for Saturday 26 December covers Cap Hadid – Cap Tafelney, Cap Tafelney – Cap Ghir and Cap Ghir – Agadir. Exercise caution at sea. Current road disruptions could not be confirmed; this does not mean none exist.",
-      "summary_ro": "Buletinul DGM emis pe 25 decembrie la 08:12, valabil sâmbătă, 26 decembrie, vizează sectoarele Cap Hadid – Cap Tafelney, Cap Tafelney – Cap Ghir și Cap Ghir – Agadir. Fiți prudenți pe mare. Perturbările rutiere actuale nu au putut fi confirmate; aceasta nu înseamnă că nu există."
+      "summary_pl": "Komunikat DGM z 25 grudnia, godz. 08:12, na sobotę 26 grudnia obejmuje odcinki Cap Hadid – Cap Tafelney, Cap Tafelney – Cap Ghir i Cap Ghir – Agadir. Zachowaj ostrożność na morzu. Nie potwierdzono aktualnych utrudnień drogowych; nie oznacza to ich braku. Najnowszej aktualizacji mapy morskiej nie udało się odczytać.",
+      "summary_en": "The DGM bulletin issued on 25 December at 08:12 for Saturday 26 December covers Cap Hadid – Cap Tafelney, Cap Tafelney – Cap Ghir and Cap Ghir – Agadir. Exercise caution at sea. Current road disruptions could not be confirmed; this does not mean none exist. The latest marine map update could not be retrieved.",
+      "summary_ro": "Buletinul DGM emis pe 25 decembrie la 08:12, valabil sâmbătă, 26 decembrie, vizează sectoarele Cap Hadid – Cap Tafelney, Cap Tafelney – Cap Ghir și Cap Ghir – Agadir. Fiți prudenți pe mare. Perturbările rutiere actuale nu au putut fi confirmate; aceasta nu înseamnă că nu există. Cea mai recentă actualizare a hărții maritime nu a putut fi consultată."
     },
     {
       "date": "2026-12-24",
@@ -33,6 +33,17 @@
       "summary_pl": "Według komunikatu SRM cytowanego przez Hadatpress, 27 grudnia od 08:00 do 16:00 planowane są prace obejmujące stację La Pergola oraz okoliczne wille. Godziny lokalne; zasilanie może wrócić wcześniej.",
       "summary_en": "According to an SRM notice quoted by Hadatpress, work on 27 December from 08:00 to 16:00 affects La Pergola station and nearby villas. Local times; power may return earlier.",
       "summary_ro": "Potrivit unui comunicat SRM citat de Hadatpress, lucrările din 27 decembrie între 08:00 și 16:00 afectează postul La Pergola și vilele din apropiere. Ore locale; alimentarea poate fi reluată mai devreme."
+    },
+    {
+      "date": "2026-12-26",
+      "source": "Agadir24",
+      "url": "https://agadir24.info/%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D8%B3%D8%A9-%D8%A8%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D8%B1-%D9%88%D8%A7%D9%84%D9%86%D9%88%D8%A7%D8%AD%D9%8A-%D8%A7%D9%84%D8%A8.html",
+      "title_pl": "Apteki dyżurne w Agadirze i okolicach",
+      "title_en": "Duty pharmacies in Agadir and surrounding areas",
+      "title_ro": "Farmacii de gardă în Agadir și împrejurimi",
+      "summary_pl": "Agadir24 opublikował listę 20 aptek dyżurnych od 26 grudnia, z adresami i telefonami. Większość wykazów obowiązuje do 2 stycznia 2027; termin dla centrum Agadiru wymaga potwierdzenia. Zadzwoń przed wyjazdem.",
+      "summary_en": "Agadir24 published a list of 20 duty pharmacies from 26 December, with addresses and phone numbers. Most lists apply until 2 January 2027; the end date for central Agadir needs confirmation. Call before travelling.",
+      "summary_ro": "Agadir24 a publicat lista a 20 de farmacii de gardă începând cu 26 decembrie, cu adrese și numere de telefon. Majoritatea listelor sunt valabile până la 2 ianuarie 2027; data finală pentru centrul Agadirului necesită confirmare. Sunați înainte de deplasare."
     },
     {
       "date": "2026-12-25",
@@ -55,28 +66,6 @@
       "summary_pl": "Według programu MAP na 27 grudnia Amal Tiznit zagra z Raja Casablanca o 16:00, a Wydad Casablanca z Hassania Agadir o 18:00. Inne kalendarze różnią się godzinami i lokalizacją meczu Tiznit; potwierdź szczegóły przed wyjazdem.",
       "summary_en": "According to MAP's schedule for 27 December, Amal Tiznit plays Raja Casablanca at 16:00 and Wydad Casablanca plays Hassania Agadir at 18:00. Other calendars differ on times and the Tiznit match venue; confirm details before travelling.",
       "summary_ro": "Potrivit programului MAP pentru 27 decembrie, Amal Tiznit joacă împotriva Raja Casablanca la 16:00, iar Wydad Casablanca împotriva Hassania Agadir la 18:00. Alte calendare diferă în privința orelor și a locului meciului Tiznit; confirmați detaliile înainte de deplasare."
-    },
-    {
-      "date": "2026-12-25",
-      "source": "AGADIRNA / Azul Agadir",
-      "url": "https://www.agadirna.ma/evenement/rencontre-des-jeunes-createurs-notre-culture-est-notre-identite",
-      "title_pl": "Agadir: wieczór kultury i muzyki Gnaoua",
-      "title_en": "Agadir: Gnaoua music and culture evening",
-      "title_ro": "Agadir: seară de muzică și cultură Gnaoua",
-      "summary_pl": "26 grudnia o 19:00 w centrum kultury Oudadene w Bensergao wystąpi Rachid Babolo z zespołem Gnaoua Rijal Soudan podczas spotkania młodych twórców. Wstęp bezpłatny.",
-      "summary_en": "On 26 December at 19:00, Rachid Babolo and Gnaoua Rijal Soudan perform at the Oudadene Cultural Centre in Bensergao during a young creators’ gathering. Free admission.",
-      "summary_ro": "Pe 26 decembrie, la ora 19:00, Rachid Babolo și grupul Gnaoua Rijal Soudan vor cânta la Centrul Cultural Oudadene din Bensergao, în cadrul întâlnirii tinerilor creatori. Intrare gratuită."
-    },
-    {
-      "date": "2026-12-25",
-      "source": "Culturama / Azul Agadir",
-      "url": "https://culturama.ma/agenda/ighoud-theatre-amazigh-agadir-2026-76726181-0000-4ef8-89aa-1772b9461b49",
-      "title_pl": "Agadir: spektakl Ighoud",
-      "title_en": "Agadir: Ighoud theatre performance",
-      "title_ro": "Agadir: spectacolul de teatru Ighoud",
-      "summary_pl": "26 grudnia o 19:30 w Cinéma Sahara, Talborjt, Atelier Agadir des Arts wystawi sztukę Ighoud. Bilety od 70 MAD. Potwierdź szczegóły u organizatora.",
-      "summary_en": "On 26 December at 19:30, Atelier Agadir des Arts presents Ighoud at Cinéma Sahara, Talborjt. Tickets from 70 MAD. Confirm details with the organiser.",
-      "summary_ro": "Pe 26 decembrie, la ora 19:30, Atelier Agadir des Arts prezintă piesa Ighoud la Cinéma Sahara, Talborjt. Bilete de la 70 MAD. Confirmați detaliile cu organizatorul."
     },
     {
       "date": "2026-12-24",
@@ -110,6 +99,17 @@
       "summary_pl": "Od 15 grudnia 2026 do 15 stycznia 2027 klub fotografii Agadiru organizuje wystawy, spotkania i warsztaty w ośmiu miastach regionu: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout i Tata. W centrum informacji turystycznej na Corniche trwa wystawa Houcine’a Boumayla od 21 grudnia do 15 stycznia.",
       "summary_en": "From 15 December 2026 to 15 January 2027, the Agadir photography club organises exhibitions, meetings and workshops in eight regional towns: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout and Tata. Houcine Boumayla’s exhibition runs at the Corniche Tourist Information Centre from 21 December to 15 January.",
       "summary_ro": "Între 15 decembrie 2026 și 15 ianuarie 2027, clubul de fotografie din Agadir organizează expoziții, întâlniri și ateliere în opt orașe din regiune: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout și Tata. Expoziția lui Houcine Boumayla are loc la Centrul de Informare Turistică de pe Corniche, între 21 decembrie și 15 ianuarie."
+    },
+    {
+      "date": "2026-12-26",
+      "source": "Agadir24",
+      "url": "https://agadir24.info/%D8%AD%D8%B3%D9%86%D9%8A%D8%A9-%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D8%B1-%D9%8A%D9%88%D9%82%D8%B9-%D8%B9%D9%82%D9%88%D8%AF%D8%A7-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9-%D9%84%D8%AB%D9%84%D8%A7.html",
+      "title_pl": "Hassania Agadir: trzy nowe kontrakty",
+      "title_en": "Hassania Agadir: three new contracts",
+      "title_ro": "Hassania Agadir: trei contracte noi",
+      "summary_pl": "Klub ogłosił podpisanie profesjonalnych kontraktów z trzema wychowankami swojej akademii, wspierając ich rozwój w kierunku pierwszej drużyny.",
+      "summary_en": "The club announced professional contracts for three academy graduates, supporting their progression towards the first team.",
+      "summary_ro": "Clubul a anunțat semnarea unor contracte profesioniste cu trei absolvenți ai academiei sale, sprijinind promovarea lor către prima echipă."
     }
   ]
 }
