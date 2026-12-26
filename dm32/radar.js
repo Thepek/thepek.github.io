@@ -3,8 +3,10 @@ const locale={
  pl:{watchTitle:"Codeplug: projekty do obserwowania",readyBadge:"ZAPOWIEDŹ · EDYTOR CODEPLUGA",readyDesc:"Nick Meacher zapowiada edytor dla Baofenga DM‑32UV działający lokalnie w przeglądarce. Na liście funkcji są import RepeaterBook JSON, tworzenie kanałów DMR z grupami rozmównymi i D‑STAR z reflektorami, budowa stref, sprawdzanie ustawień oraz eksport CSV i budowanie pliku .bin z kopii radia.",readyStatus:"To narzędzie, nie firmware. Zgodność z RadioFoundry i poszczególnymi forkami nie jest jeszcze potwierdzona. Zapowiedź wskazuje na dostęp dla patronów; nie potwierdziliśmy wydania ani linku do pobrania.",readyAuthor:"Patreon autora (profil, nie pobranie)",skip:"Przejdź do katalogu",catalogKicker:"KATALOG FIRMWARE · DM‑32UV",lead:"Alternatywne oprogramowanie do cyfrowego Baofenga DM‑32UV. Znajdź projekt, sprawdź wydanie i przejdź prosto do źródła.",index:"INDEKS PROJEKTÓW",catalog:"Katalog",refresh:"Aktualizuj",project:"PROJEKT / OPIS",last:"OSTATNIE WYDANIE",before:"Przed wgraniem",backup:"Kopia kalibracji i eksport codepluga to dwie różne rzeczy. Przed wgraniem sprawdź rewizję radia, szczególnie 01.050 / NRFB. Katalog nie hostuje ani nie instaluje firmware.",explain:"Data wydania to data publikacji na GitHubie, kiedy źródło ją udostępnia. Zmiana kodu to nie wydanie. Brak daty nie wyklucza wydań poza GitHubem.",credit:"Niezależny katalog społecznościowy · Znaki należą do autorów projektów",search:"Szukaj projektu lub trybu",filters:"Kategorie projektów",all:"Wszystko",base:"Główne projekty",fork:"Odmiany",lab:"Eksperymenty",stock:"Łatki i fabryczne",repoLink:"Repozytorium GitHub",site:"Strona projektu",releases:"Wydania",history:"Historia zmian",release:"GitHub Release",preview:"GitHub · wydanie testowe",commit:"Zmiana kodu, nie wydanie",seed:"Data z ostatniego przeglądu",siteRelease:"Manifest projektu · data kompilacji",commitEmpty:"Sprawdź oficjalny instalator.",external:"Data w wątku autora.",repo:"Sprawdź pliki w repozytorium.",multi:"Wydania dotyczą kilku modeli.",source:"Projekt źródłowy.",none:"Brak datowanego wydania na GitHubie.",noDate:"Brak potwierdzonej daty.",empty:"Brak wyników w tej kategorii. Zmień hasło lub wybierz Wszystko.",fresh:"NOWE OD OSTATNIEJ WIZYTY",first:"Pierwsza wizyta w tej przeglądarce. Nowe wydania oznaczę przy kolejnych wizytach.",visit:"Poprzednia wizyta",newCount:"Projekty z nowym wydaniem",incomplete:"Część źródeł nie odpowiedziała, więc wynik może być niepełny.",checking:"Sprawdzam GitHuba i manifesty projektów…",retry:"Spróbuj ponownie za chwilę.",items:"pozycji",lastCheck:"Ostatnie sprawdzenie GitHuba",noCheck:"GitHub jeszcze niesprawdzony w tej przeglądarce",snapshot:"Daty z przeglądu",fail:"Niedostępne źródła",keep:"Zachowano poprzednie dane.",verified:"Sprawdzono źródła"},
  en:{watchTitle:"Codeplug tools to watch",readyBadge:"ANNOUNCED · CODEPLUG EDITOR",readyDesc:"Nick Meacher has announced a browser-based editor that runs locally for the Baofeng DM‑32UV. Planned features include RepeaterBook JSON import, DMR channels from talkgroups, D‑STAR channels with reflectors, zone building, settings validation, CSV export and a .bin builder that uses a radio backup.",readyStatus:"This is a tool, not firmware. Compatibility with RadioFoundry and individual forks is not yet confirmed. The announcement points to Patreon member access; a release and download link have not been verified.",readyAuthor:"Author’s Patreon (profile, not a download)",skip:"Skip to catalog",catalogKicker:"FIRMWARE CATALOG · DM‑32UV",lead:"Alternative firmware for the digital Baofeng DM‑32UV. Find a project, check its latest release and go straight to the source.",index:"PROJECT INDEX",catalog:"Catalog",refresh:"Update",project:"PROJECT / DESCRIPTION",last:"LATEST RELEASE",before:"Before flashing",backup:"A calibration backup and a codeplug export are different things. Check your hardware revision before flashing, especially 01.050 / NRFB. This catalog does not host or install firmware.",explain:"Release dates come from GitHub when available. A code change is not a release. A missing date does not rule out releases published elsewhere.",credit:"Independent community catalog · Project marks belong to their respective authors",search:"Search projects or modes",filters:"Project categories",all:"All",base:"Main projects",fork:"Forks",lab:"Experiments",stock:"Patches and stock",repoLink:"GitHub repository",site:"Project website",releases:"Releases",history:"Commit history",release:"GitHub Release",preview:"GitHub · pre-release",commit:"Code change, not a release",seed:"Date from the last review",siteRelease:"Project manifest · build date",commitEmpty:"See the official installer.",external:"See the author’s forum thread.",repo:"See the repository files.",multi:"Releases cover several models.",source:"Source-only project.",none:"No dated GitHub release.",noDate:"No confirmed date.",empty:"No results in this category. Change your search or select All.",fresh:"NEW SINCE LAST VISIT",first:"This is your first visit in this browser. New releases will be marked on future visits.",visit:"Previous visit",newCount:"Projects with a new release",incomplete:"Some sources did not respond, so this result may be incomplete.",checking:"Checking GitHub and project manifests…",retry:"Try again shortly.",items:"entries",lastCheck:"Last GitHub check",noCheck:"GitHub has not been checked in this browser",snapshot:"Release snapshot",fail:"Unavailable sources",keep:"Kept the last known data.",verified:"Sources checked"}
 };
-const enLinks={"Strona projektu":"Project website","Strona i CPS":"Website and CPS","Flasher Capsule":"Capsule flasher","Oficjalny instalator":"Official installer","Strona wydań":"Release page","Instalator i CPS":"Installer and CPS","Wątek autora":"Author’s forum thread","Pliki dla modeli":"Files by model","Patcher":"Patcher"};
-const groups=["all","base","fork","lab","stock"];
+const enLinks={"Historia zmian":"Changelog","Pliki R15":"R15 files","Strona projektu":"Project website","Strona i CPS":"Website and CPS","Flasher Capsule":"Capsule flasher","Oficjalny instalator":"Official installer","Strona wydań":"Release page","Instalator i CPS":"Installer and CPS","Wątek autora":"Author’s forum thread","Pliki dla modeli":"Files by model","Patcher":"Patcher"};
+Object.assign(locale.pl,{tools:"Tools & Utilities",extras:"Ciekawostki",batch:"Sprawdzona partia",nextBatch:"Kolejna partia przy następnym odświeżeniu.",picksTitle:"TOP 5 Heńka",picksNote:"ApexPro – profesjonalny interfejs i sygnalizacja · WAVE-X+ – intensywny rozwój · BARF – hotspot YSF i motywy · M17Forge – emisje cyfrowe · Jeffgus – reflektory i WPSD."});
+Object.assign(locale.en,{tools:"Tools & Utilities",extras:"Other discoveries",batch:"Batch checked",nextBatch:"The next batch will be checked on refresh.",picksTitle:"Heniek’s top 5",picksNote:"ApexPro – professional UI and signalling · WAVE-X+ – fast-paced development · BARF – YSF hotspot and themes · M17Forge – digital modes · Jeffgus – reflectors and WPSD."});
+const groups=["all","base","fork","lab","stock","tools","extras"];
 const logoFiles={
  "RadioFoundry/RadioFoundry":"radiofoundry.svg",
  "uv32-wavex/wavex-dm32":"wavex.png",
@@ -20,7 +22,7 @@ const logoFiles={
  "thediex/HK6B-RadioFoundry-DM32UV":"hk6b.svg",
  "awkaplan/dm32uv-kraken":"kraken.svg"
 };
-const cacheKey="dm32-radar-release-v1";
+const cacheKey="dm32-radar-release-v2";
 function getLocal(k){try{return localStorage.getItem(k)}catch{return null}}
 function setLocal(k,v){try{localStorage.setItem(k,v)}catch{}}
 let lang=getLocal("dm32-language")==="en"?"en":"pl";
@@ -47,8 +49,10 @@ const catalogueIndex=new Map(catalog.map((x,i)=>[x,i]));
 const norm=s=>s.toLocaleLowerCase(lang).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l").replace(/[‐‑–—]/g,"-");
 function itemFor(repo,tag,date,kind){
  const stored=cache.values[repo], bundled=snapshot.values?.[repo];
- const point=[stored,bundled].filter(v=>v&&isoDate(v.date)).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))[0];
- return point||(isoDate(date)?{date,tag,kind:kind==="manifest"?"siteRelease":kind==="commit"?"commit":"seed"}:stored||bundled);
+ const seed=isoDate(date)?{date,tag,kind:kind==="manifest"?"siteRelease":["commit","release","preview"].includes(kind)?kind:"seed"}:null;
+ const points=[stored,bundled,seed].filter(v=>v&&isoDate(v.date));
+ const releases=points.filter(v=>["release","preview","siteRelease"].includes(v.kind));
+ return (releases.length?releases:points).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))[0]||stored||bundled;
 }
 function isNew(item){
  return lastVisit>0 && ["release","preview","siteRelease"].includes(item?.kind) && Date.parse(item.date)>lastVisit;
@@ -57,11 +61,20 @@ const cpsCopy={
  pl:{title:"Codeplug / CPS",desktop:"Program na komputer",local:"Przeglądarka offline",web:"Potwierdzona wersja WWW",source:"Pliki źródłowe",legacy:"Starszy CPS",unknown:"Niepotwierdzony",info:"Szczegóły CPS",open:"Otwórz edytor lub dokumentację",legend:"Program na komputer i lokalny edytor w przeglądarce to dwie różne rzeczy. „Potwierdzona wersja WWW” oznacza, że nie wskazano zgodnego pakietu offline. Flasher nie jest edytorem kanałów."},
  en:{title:"Codeplug / CPS",desktop:"Desktop software",local:"Offline in browser",web:"Web version verified",source:"Source files",legacy:"Legacy CPS",unknown:"Unverified",info:"CPS details",open:"Open editor or documentation",legend:"Desktop software and a local browser editor are listed separately. “Web version verified” means no matching offline package is listed. A flasher is not a channel editor."}
 };
+function addDescription(parent, value){
+ let bullets=null;
+ for(const line of String(value||"").split("\n")){
+  if(line.startsWith("• ")){if(!bullets){bullets=el("ul","feature-list");parent.append(bullets)}bullets.append(el("li","",line.slice(2)));}
+  else {bullets=null;if(line.trim())parent.append(el("p","project-description",line));}
+ }
+}
 function draw(){
  const term=norm($("#search").value.trim());
  const selected=catalog.filter(x=>(active==="all"||x[2]===active)&&norm(x.slice(0,4).join(" ")+" "+englishDescriptions[catalogueIndex.get(x)]).includes(term));
  const frag=document.createDocumentFragment();
  for(const x of selected){
+  const idx=catalogueIndex.get(x);
+  if(active==="all"&&!term){const section=catalogSections.find(s=>s.start===idx);if(section)frag.append(el("h3","catalog-section",section[lang]));}
   const [name,repo,cat,desc,web,webLabel,tag,date,kind,flasher]=x;
   const row=el("article","row"), details=el("div"), links=el("div","links"), rel=el("div","release");
   row.dataset.cat=cat;
@@ -72,11 +85,12 @@ function draw(){
   if(logoFiles[repo])emblem.addEventListener("error",()=>{emblem.src="brands/radio.svg"},{once:true});
   emblem.src="brands/"+(logoFiles[repo]||"radio.svg");
   project.append(emblem,el("span","project-title",name));heading.append(project);
-  details.append(el("span","badge",tr(cat)),heading,el("p","",lang==="en"?englishDescriptions[catalogueIndex.get(x)]:desc));
+  details.append(el("span","badge",tr(cat)),heading);
+  addDescription(details,lang==="en"?englishDescriptions[idx]:desc);
   if(gh)links.append(link(gh,tr("repoLink")));
   if(web)links.append(link(web,(lang==="en"?enLinks[webLabel]:webLabel)||tr("site")));
   if(flasher)links.append(link(flasher,lang==="en"?"Web flasher":"Flasher WWW"));
-  if(gh&&web!==gh+"/releases"&&!["source","repo","commit","manifest"].includes(kind))links.append(link(gh+"/releases",tr("releases")));
+  if(gh&&web!==gh+"/releases"&&!["source","repo","manifest"].includes(kind))links.append(link(gh+"/releases",tr("releases")));
   details.append(links);
   const cps=cpsInfo[name];
   if(cps){
@@ -152,7 +166,7 @@ let busy=false, lastManual=0, cooldown=false;
 function message(){
  const total=catalog.length+" "+tr("items");
  if(!cache.at)return total+" · "+(isoDate(snapshot.at)?tr("snapshot")+": "+when(snapshot.at):tr("noCheck"));
- return total+" · "+tr("lastCheck")+": "+when(cache.at)+" · "+(cache.failed?tr("fail")+": "+cache.failed+"/"+live.length+". "+tr("keep"):tr("verified"));
+ return total+" · "+tr("lastCheck")+": "+when(cache.at)+" · "+tr("batch")+": "+(cache.checked||0)+"/"+live.length+" · "+(cache.failed?tr("fail")+": "+cache.failed+". "+tr("keep"):tr("verified"))+" · "+tr("nextBatch");
 }
 function renderStatus(){
  $("#status").textContent=busy?tr("checking"):message()+(cooldown?" "+tr("retry"):"");
@@ -162,19 +176,19 @@ function renderStatus(){
 }
 async function refresh(force=false){
  if(busy)return;
- if(!force&&((cache.at&&Date.now()-cache.at<(cache.failed?15*60e3:2*3600e3))||(!cache.at&&isoDate(snapshot.at)&&Date.now()-Date.parse(snapshot.at)<2*3600e3)))return;
+ if(!force&&((cache.at&&Date.now()-cache.at<(cache.failed?60*60e3:30*60e3))||(!cache.at&&isoDate(snapshot.at)&&Date.now()-Date.parse(snapshot.at)<2*3600e3)))return;
  if(force&&lastManual&&Date.now()-lastManual<16000){cooldown=true;renderStatus();return;}
  if(force)lastManual=Date.now();
  cooldown=false;busy=true;$("#refresh").disabled=true;renderStatus();
- let next=0,failed=0,limited=false;const seen=Object.create(null);
+ const count=Math.min(28,live.length),start=(Number(cache.cursor)||0)%live.length,batch=Array.from({length:count},(_,i)=>live[(start+i)%live.length]);
+ let next=0,failed=0,checked=0,limited=false;const seen=Object.create(null);
  await Promise.all(Array.from({length:4},async()=>{
-  while(next<live.length){
-   const x=live[next++];
-   if(limited){failed++;continue;}
-   try{seen[x[1]]=await check(x)}catch(err){failed++;if(err.rateLimited)limited=true;}
+  while(next<batch.length&&!limited){
+   const x=batch[next++];
+   try{seen[x[1]]=await check(x);checked++;}catch(err){failed++;if(err.rateLimited)limited=true;}
   }
  }));
- cache={at:Date.now(),failed,values:{...cache.values,...seen}};putCache();
+ cache={at:Date.now(),failed,checked,cursor:(start+Math.max(1,next))%live.length,values:{...cache.values,...seen}};putCache();
  busy=false;$("#refresh").disabled=false;draw();renderStatus();
 }
 $("#refresh").addEventListener("click",()=>refresh(true));

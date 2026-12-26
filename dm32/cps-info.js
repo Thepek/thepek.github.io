@@ -1,4 +1,12 @@
 const cpsInfo={
+ "ApexPro-DM32UV":["source","Autor udostępnia własny Web CPS oraz samodzielny HTML offline w źródłach; instalator desktopowy niepotwierdzony.","The author provides a dedicated Web CPS and standalone offline HTML in source; no verified desktop installer.","https://github.com/TripleBlox/ApexPro-DM32UV#web-cps--operator-manual-included"],
+ "WTDW":["local","Własny CPS w przeglądarce oraz APK Android z flasherem przez USB OTG.","Dedicated web CPS and Android APK with USB OTG flasher.","https://github.com/SillySmoll/WTDW-CPS-Android","https://github.com/SillySmoll/WTDW-CPS-Android/releases/tag/app-latest"],
+ "EO-QCII":["desktop","CPS na Windows; pakiet ZIP z uruchomieniem Python/Tk, zgodny z projektem EO.","Windows CPS; ZIP package run with Python/Tk, matched to EO.","https://github.com/FIREanRESCUE/Open25-DM32-2-tones#eo-qcii-for-the-baofeng-dm-32uv"],
+ "DM32-Eagle":["source","Pierwsza wersja CPS w repozytorium; Windows/Linux, macOS ze źródła. Brak potwierdzonego wydania.","Initial CPS in repository; Windows/Linux, macOS from source. No confirmed release.","https://github.com/eaglemark/DM32-eagle#dm32-eagle"],
+ "Jeffgus Network Link":["local","Pakiet dm32-codeplug-editor.zip z wydania beta; użyj CPS dopasowanego do kompilacji.","dm32-codeplug-editor.zip in the beta release; match CPS to the build.","https://github.com/jeffgus/DM32-nxdn-p25/releases"],
+ "DM32tetra":["local","Pakiet dm32-codeplug-editor.zip w wydaniach; dobierz do obrazu.","dm32-codeplug-editor.zip in releases; match to the firmware image.","https://github.com/Sebradio/DM32tetra/releases"],
+ "OpenDMR P25 Phase 2":["local","Plik opendmr-cps.html z wydania RC1; używaj zgodnej wersji.","opendmr-cps.html from RC1; use the matching version.","https://github.com/mvisions/OpenDMR-p25-phase2-test/releases"],
+
  "N2UGS Firmware": ["local","Własny CPS w Chrome/Edge; autor udostępnia też jednoplikowy edytor offline. Mapy APRS, kanały i systemy trunkingowe.","Dedicated Chrome/Edge CPS; a single-file offline editor is also available. APRS maps, channels and trunked systems.","https://github.com/einsteine77/n2ugs-cps#whats-in-it","https://www.flashmydm32.com/codeplug/"],
  "MM ComTech (KE0TSE)": ["web","Potwierdzony własny edytor WWW. DM‑32UV deklaruje obsługę protokołu qdmr; nie znaleziono osobnego instalatora CPS od MM ComTech.","A separate web editor is verified. DM‑32UV lists support for the qdmr protocol; no dedicated MM ComTech desktop installer was found.","https://ke0tse.github.io/RadioFoundry/radios/dm32.html","https://ke0tse.github.io/RadioFoundry/codeplug/index.html"],
  "RadioFoundry": [
@@ -125,8 +133,8 @@ const cpsInfo={
  ],
  "DM32-NK": [
   "web",
-  "Autor odsyła do edytora WWW Lyry. Nie potwierdzono zgodnego pakietu offline dla tej wersji.",
-  "The author links to Lyra’s web editor. An offline bundle matched to this build was not verified.",
+  "Autor odsyła do edytora WWW Lyry; obrazy normal/EU dostępne w wydaniach. Zgodność niezależnych wersji CPS wymaga sprawdzenia.",
+  "The author links to Lyra’s web editor; normal/EU builds are released. Compatibility with other CPS versions should be checked.",
   "https://donttellmeimcute.github.io/dm32-web-cps-flasher/en/codeplug/"
  ],
  "HK6B V03E": [

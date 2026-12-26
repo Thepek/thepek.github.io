@@ -54,3 +54,12 @@
  #catalog .colheads span:last-child{display:none}
  #rows .release{border-top:1px dashed var(--category-line,var(--line));text-align:left;padding-top:8px}
 }
+
+/* December discovery expansion */
+#catalog [data-cat="tools"]{--category-bg:#102c2b;--category-hover:#173b39;--category-line:#3b7771;--category-ink:#a8efdf}
+#catalog [data-cat="extras"]{--category-bg:#292331;--category-hover:#352d40;--category-line:#79618c;--category-ink:#e2caf6}
+#rows .catalog-section{margin:22px 0 0;padding:12px 14px;background:#0a1511;border:1px solid var(--line);border-radius:9px 9px 0 0;color:var(--accent);font:700 1.05rem/1.4 var(--mono);overflow-wrap:anywhere}
+#rows .catalog-section:first-child{margin-top:0}
+#rows .row .project-description+.project-description,#rows .row .feature-list+.project-description{margin-top:8px}
+#rows .feature-list{margin:7px 0 7px;padding-left:1.3rem;color:#c6d1cb;max-width:70ch;font-size:.97rem;line-height:1.55}
+#rows .feature-list li+li{margin-top:3px}
