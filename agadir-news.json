@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T20:03:19Z",
+  "updated": "2026-12-26T21:59:38Z",
   "items": [
     {
       "date": "2026-12-26",
@@ -13,15 +13,15 @@
       "summary_ro": "Buletinul DGM din 26 decembrie, ora 09:17, vizează 28 de provincii, inclusiv Taroudant și Tata. Alertele privesc vântul puternic și temperaturile scăzute; fenomenul specific fiecăreia dintre cele două provincii nu a fost stabilit. Fiți prudenți."
     },
     {
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "source": "DGM Maroc Météo",
-      "url": "https://www.marocmeteo.ma/fr/vigilance/marine",
+      "url": "https://marocmeteo.ma/fr/vigilance/marine",
       "title_pl": "Żółty alert morski: silny wiatr 26 grudnia",
       "title_en": "Yellow marine alert: strong winds on 26 December",
       "title_ro": "Alertă maritimă galbenă: vânt puternic pe 26 decembrie",
-      "summary_pl": "Komunikat DGM z 25 grudnia, godz. 08:12, na sobotę 26 grudnia obejmuje odcinki Cap Hadid – Cap Tafelney, Cap Tafelney – Cap Ghir i Cap Ghir – Agadir. Zachowaj ostrożność na morzu. Nie potwierdzono aktualnych utrudnień drogowych; nie oznacza to ich braku. Najnowszej aktualizacji mapy morskiej nie udało się odczytać.",
-      "summary_en": "The DGM bulletin issued on 25 December at 08:12 for Saturday 26 December covers Cap Hadid – Cap Tafelney, Cap Tafelney – Cap Ghir and Cap Ghir – Agadir. Exercise caution at sea. Current road disruptions could not be confirmed; this does not mean none exist. The latest marine map update could not be retrieved.",
-      "summary_ro": "Buletinul DGM emis pe 25 decembrie la 08:12, valabil sâmbătă, 26 decembrie, vizează sectoarele Cap Hadid – Cap Tafelney, Cap Tafelney – Cap Ghir și Cap Ghir – Agadir. Fiți prudenți pe mare. Perturbările rutiere actuale nu au putut fi confirmate; aceasta nu înseamnă că nu există. Cea mai recentă actualizare a hărții maritime nu a putut fi consultată."
+      "summary_pl": "Komunikat DGM z 26 grudnia, godz. 08:28, na 26 grudnia obejmuje odcinki Cap Hadid – Cap Tafelney, Cap Tafelney – Cap Ghir i Cap Ghir – Agadir. Zachowaj ostrożność na morzu. Nie potwierdzono aktualnych utrudnień drogowych; nie oznacza to ich braku.",
+      "summary_en": "The DGM bulletin issued on 26 December at 08:28 for 26 December covers Cap Hadid – Cap Tafelney, Cap Tafelney – Cap Ghir and Cap Ghir – Agadir. Exercise caution at sea. Current road disruptions could not be confirmed; this does not mean none exist.",
+      "summary_ro": "Buletinul DGM emis pe 26 decembrie la 08:28, valabil pe 26 decembrie, vizează sectoarele Cap Hadid – Cap Tafelney, Cap Tafelney – Cap Ghir și Cap Ghir – Agadir. Fiți prudenți pe mare. Perturbările rutiere actuale nu au putut fi confirmate; aceasta nu înseamnă că nu există."
     },
     {
       "date": "2026-12-24",
@@ -58,14 +58,14 @@
     },
     {
       "date": "2026-12-25",
-      "source": "LeSiteinfo / MAP",
-      "url": "https://www.lesiteinfo.com/sport/689727-botola-le-programme-de-la-12e-journee.html",
+      "source": "Elbotola / Amal Tiznit; MAP",
+      "url": "https://www.elbotola.com/fr/article/2026-12-24-21-28-351.html",
       "title_pl": "Botola: mecze drużyn z Tiznit i Agadiru 27 grudnia",
       "title_en": "Botola: Tiznit and Agadir teams play on 27 December",
       "title_ro": "Botola: echipele din Tiznit și Agadir joacă pe 27 decembrie",
-      "summary_pl": "Według programu MAP na 27 grudnia Amal Tiznit zagra z Raja Casablanca o 16:00, a Wydad Casablanca z Hassania Agadir o 18:00. Inne kalendarze różnią się godzinami i lokalizacją meczu Tiznit; potwierdź szczegóły przed wyjazdem.",
-      "summary_en": "According to MAP's schedule for 27 December, Amal Tiznit plays Raja Casablanca at 16:00 and Wydad Casablanca plays Hassania Agadir at 18:00. Other calendars differ on times and the Tiznit match venue; confirm details before travelling.",
-      "summary_ro": "Potrivit programului MAP pentru 27 decembrie, Amal Tiznit joacă împotriva Raja Casablanca la 16:00, iar Wydad Casablanca împotriva Hassania Agadir la 18:00. Alte calendare diferă în privința orelor și a locului meciului Tiznit; confirmați detaliile înainte de deplasare."
+      "summary_pl": "27 grudnia o 16:00 Amal Tiznit zagra z Raja Casablanca na stadionie El Bachir w Mohammedia. Według komunikatu klubu wstęp wyłącznie dla kibiców Amal Tiznit. Wcześniejszy program MAP podaje mecz Wydad Casablanca – Hassania Agadir o 18:00; potwierdź godzinę przed wyjazdem.",
+      "summary_en": "On 27 December at 16:00 Amal Tiznit plays Raja Casablanca at El Bachir Stadium in Mohammedia. According to the club statement, only Amal Tiznit supporters may attend. The earlier MAP schedule lists Wydad Casablanca versus Hassania Agadir at 18:00; confirm the time before travelling.",
+      "summary_ro": "Pe 27 decembrie, la ora 16:00, Amal Tiznit joacă împotriva Raja Casablanca pe stadionul El Bachir din Mohammedia. Potrivit comunicatului clubului, accesul este permis doar suporterilor Amal Tiznit. Programul anterior MAP indică meciul Wydad Casablanca – Hassania Agadir la ora 18:00; confirmați ora înainte de deplasare."
     },
     {
       "date": "2026-12-24",
@@ -102,14 +102,14 @@
     },
     {
       "date": "2026-12-26",
-      "source": "Agadir24",
-      "url": "https://agadir24.info/%D8%AD%D8%B3%D9%86%D9%8A%D8%A9-%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D8%B1-%D9%8A%D9%88%D9%82%D8%B9-%D8%B9%D9%82%D9%88%D8%AF%D8%A7-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9-%D9%84%D8%AB%D9%84%D8%A7.html",
-      "title_pl": "Hassania Agadir: trzy nowe kontrakty",
-      "title_en": "Hassania Agadir: three new contracts",
-      "title_ro": "Hassania Agadir: trei contracte noi",
-      "summary_pl": "Klub ogłosił podpisanie profesjonalnych kontraktów z trzema wychowankami swojej akademii, wspierając ich rozwój w kierunku pierwszej drużyny.",
-      "summary_en": "The club announced professional contracts for three academy graduates, supporting their progression towards the first team.",
-      "summary_ro": "Clubul a anunțat semnarea unor contracte profesioniste cu trei absolvenți ai academiei sale, sprijinind promovarea lor către prima echipă."
+      "source": "Hibapress / Agadir Today",
+      "url": "https://fr.hibapress.ma/news-293881.html",
+      "title_pl": "Agadir: operacja guza mózgu bez znieczulenia ogólnego",
+      "title_en": "Agadir: brain tumour surgery without general anaesthesia",
+      "title_ro": "Agadir: operație pentru o tumoră cerebrală fără anestezie generală",
+      "summary_pl": "Lokalne media informują o udanym zabiegu usunięcia guza mózgu u pacjenta pozostającego przytomnym, przeprowadzonym przez zespół medyczny w Agadirze.",
+      "summary_en": "Local media report successful brain tumour removal in an awake patient by a medical team in Agadir.",
+      "summary_ro": "Presa locală relatează îndepărtarea cu succes a unei tumori cerebrale la un pacient aflat în stare de veghe, de către o echipă medicală din Agadir."
     }
   ]
 }
