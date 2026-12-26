@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T01:58:21Z",
+  "updated": "2026-12-26T08:00:21Z",
   "items": [
     {
       "date": "2026-12-25",
@@ -57,6 +57,28 @@
       "summary_ro": "Amal Tiznit joacă împotriva Raja la 16:00 pe stadionul El Bachir din Mohammedia, după mutarea meciului din Tiznit. Wydad primește Hassania Agadir la 18:00 pe stadionul Mohammed V din Casablanca. Ore locale."
     },
     {
+      "date": "2026-12-25",
+      "source": "AGADIRNA / Azul Agadir",
+      "url": "https://www.agadirna.ma/evenement/rencontre-des-jeunes-createurs-notre-culture-est-notre-identite",
+      "title_pl": "Agadir: wieczór kultury i muzyki Gnaoua",
+      "title_en": "Agadir: Gnaoua music and culture evening",
+      "title_ro": "Agadir: seară de muzică și cultură Gnaoua",
+      "summary_pl": "26 grudnia o 19:00 w centrum kultury Oudadene w Bensergao wystąpi Rachid Babolo z zespołem Gnaoua Rijal Soudan podczas spotkania młodych twórców. Wstęp bezpłatny.",
+      "summary_en": "On 26 December at 19:00, Rachid Babolo and Gnaoua Rijal Soudan perform at the Oudadene Cultural Centre in Bensergao during a young creators’ gathering. Free admission.",
+      "summary_ro": "Pe 26 decembrie, la ora 19:00, Rachid Babolo și grupul Gnaoua Rijal Soudan vor cânta la Centrul Cultural Oudadene din Bensergao, în cadrul întâlnirii tinerilor creatori. Intrare gratuită."
+    },
+    {
+      "date": "2026-12-25",
+      "source": "Culturama / Azul Agadir",
+      "url": "https://culturama.ma/agenda/ighoud-theatre-amazigh-agadir-2026-76726181-0000-4ef8-89aa-1772b9461b49",
+      "title_pl": "Agadir: spektakl Ighoud",
+      "title_en": "Agadir: Ighoud theatre performance",
+      "title_ro": "Agadir: spectacolul de teatru Ighoud",
+      "summary_pl": "26 grudnia o 19:30 w Cinéma Sahara, Talborjt, Atelier Agadir des Arts wystawi sztukę Ighoud. Bilety od 70 MAD. Potwierdź szczegóły u organizatora.",
+      "summary_en": "On 26 December at 19:30, Atelier Agadir des Arts presents Ighoud at Cinéma Sahara, Talborjt. Tickets from 70 MAD. Confirm details with the organiser.",
+      "summary_ro": "Pe 26 decembrie, la ora 19:30, Atelier Agadir des Arts prezintă piesa Ighoud la Cinéma Sahara, Talborjt. Bilete de la 70 MAD. Confirmați detaliile cu organizatorul."
+    },
+    {
       "date": "2026-12-24",
       "source": "Azul Agadir",
       "url": "https://azul-agadir.com/evenements",
@@ -88,28 +110,6 @@
       "summary_pl": "Od 15 grudnia 2026 do 15 stycznia 2027 klub fotografii Agadiru organizuje wystawy, spotkania i warsztaty w ośmiu miastach regionu: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout i Tata. W centrum informacji turystycznej na Corniche trwa wystawa Houcine’a Boumayla od 21 grudnia do 15 stycznia.",
       "summary_en": "From 15 December 2026 to 15 January 2027, the Agadir photography club organises exhibitions, meetings and workshops in eight regional towns: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout and Tata. Houcine Boumayla’s exhibition runs at the Corniche Tourist Information Centre from 21 December to 15 January.",
       "summary_ro": "Între 15 decembrie 2026 și 15 ianuarie 2027, clubul de fotografie din Agadir organizează expoziții, întâlniri și ateliere în opt orașe din regiune: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout și Tata. Expoziția lui Houcine Boumayla are loc la Centrul de Informare Turistică de pe Corniche, între 21 decembrie și 15 ianuarie."
-    },
-    {
-      "date": "2026-12-20",
-      "source": "Azul Agadir",
-      "url": "https://azul-agadir.com/evenements",
-      "title_pl": "Cultura Founty: tydzień kaligrafii arabskiej i marokańskiej",
-      "title_en": "Cultura Founty: Arabic and Moroccan calligraphy week",
-      "title_ro": "Cultura Founty: săptămâna caligrafiei arabe și marocane",
-      "summary_pl": "Od 20 do 27 grudnia 2026, w godzinach 10:00–19:00, Cultura Founty w Agadirze organizuje wystawę kaligrafii z udziałem Khalida Isbissiego. Cena wstępu nie została podana.",
-      "summary_en": "From 20 to 27 December 2026, 10:00–19:00, Cultura Founty in Agadir hosts a calligraphy exhibition featuring Khalid Isbissi. Admission price has not been specified.",
-      "summary_ro": "Între 20 și 27 decembrie 2026, între orele 10:00 și 19:00, Cultura Founty din Agadir găzduiește o expoziție de caligrafie cu participarea lui Khalid Isbissi. Prețul de intrare nu a fost precizat."
-    },
-    {
-      "date": "2026-12-20",
-      "source": "AGADIRNA",
-      "url": "https://agadirna.ma/evenement/sidiim-2026-salon-international-de-l-immobilier-et-de-l-investissement-marocain-a-agadir",
-      "title_pl": "Targi nieruchomości SIDIIM w Agadirze",
-      "title_en": "SIDIIM property fair in Agadir",
-      "title_ro": "Târgul imobiliar SIDIIM din Agadir",
-      "summary_pl": "25–27 grudnia, 10:00–18:00, Izba Handlu Souss-Massa, Avenue Hassan II. Wstęp bezpłatny z imiennym identyfikatorem uzyskanym online na https://sidiim.com.",
-      "summary_en": "25–27 December, 10:00–18:00, Souss-Massa Chamber of Commerce, Avenue Hassan II. Free entry with a named badge obtained online at https://sidiim.com.",
-      "summary_ro": "25–27 decembrie, 10:00–18:00, Camera de Comerț Souss-Massa, Avenue Hassan II. Intrare gratuită cu ecuson nominal obținut online la https://sidiim.com."
     }
   ]
 }
