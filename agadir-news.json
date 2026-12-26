@@ -1,6 +1,17 @@
 {
-  "updated": "2026-12-26T12:03:32Z",
+  "updated": "2026-12-26T14:03:42Z",
   "items": [
+    {
+      "date": "2026-12-26",
+      "source": "DGM Maroc Météo",
+      "url": "https://www.marocmeteo.ma/fr/vigilance/generale",
+      "title_pl": "Żółty alert lądowy: Taroudant i Tata",
+      "title_en": "Yellow land weather alert: Taroudant and Tata",
+      "title_ro": "Alertă meteorologică terestră galbenă: Taroudant și Tata",
+      "summary_pl": "Komunikat DGM z 26 grudnia, godz. 09:17, obejmuje 28 prowincji, w tym Taroudant i Tata. Ostrzeżenia dotyczą silnego wiatru i niskich temperatur; nie ustalono rodzaju zagrożenia osobno dla tych dwóch prowincji. Zachowaj ostrożność.",
+      "summary_en": "The DGM bulletin of 26 December at 09:17 covers 28 provinces, including Taroudant and Tata. Alerts concern strong winds and cold conditions; the specific hazard for each of these two provinces has not been established. Exercise caution.",
+      "summary_ro": "Buletinul DGM din 26 decembrie, ora 09:17, vizează 28 de provincii, inclusiv Taroudant și Tata. Alertele privesc vântul puternic și temperaturile scăzute; fenomenul specific fiecăreia dintre cele două provincii nu a fost stabilit. Fiți prudenți."
+    },
     {
       "date": "2026-12-25",
       "source": "DGM Maroc Météo",
@@ -8,31 +19,20 @@
       "title_pl": "Żółty alert morski: silny wiatr 26 grudnia",
       "title_en": "Yellow marine alert: strong winds on 26 December",
       "title_ro": "Alertă maritimă galbenă: vânt puternic pe 26 decembrie",
-      "summary_pl": "Komunikat DGM z 25 grudnia, godz. 08:12, na sobotę 26 grudnia obejmuje odcinki Cap Hadid – Cap Tafelney, Cap Tafelney – Cap Ghir i Cap Ghir – Agadir. Zachowaj ostrożność na morzu. Nie potwierdzono aktualnych alertów lądowych ani utrudnień drogowych; nie oznacza to ich braku.",
-      "summary_en": "The DGM bulletin issued on 25 December at 08:12 for Saturday 26 December covers Cap Hadid – Cap Tafelney, Cap Tafelney – Cap Ghir and Cap Ghir – Agadir. Exercise caution at sea. Current land alerts and road disruptions could not be confirmed; this does not mean none exist.",
-      "summary_ro": "Buletinul DGM emis pe 25 decembrie la 08:12, valabil sâmbătă, 26 decembrie, vizează sectoarele Cap Hadid – Cap Tafelney, Cap Tafelney – Cap Ghir și Cap Ghir – Agadir. Fiți prudenți pe mare. Alertele terestre și perturbările rutiere actuale nu au putut fi confirmate; aceasta nu înseamnă că nu există."
-    },
-    {
-      "date": "2026-12-24",
-      "source": "Agadir24 / SRM Souss-Massa",
-      "url": "https://agadir24.info/%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D8%B1-%D8%A7%D9%86%D9%82%D8%B7%D8%A7%D8%B9-%D9%85%D8%B1%D8%AA%D9%82%D8%A8-%D9%84%D9%84%D8%AA%D9%8A%D8%A7%D8%B1-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A.html",
-      "title_pl": "Agadir: planowana przerwa w dostawie prądu 26 grudnia",
-      "title_en": "Agadir: planned power outage on 26 December",
-      "title_ro": "Agadir: întrerupere programată a energiei electrice pe 26 decembrie",
-      "summary_pl": "Według komunikatu SRM cytowanego przez Agadir24, w sobotę 26 grudnia w dzielnicy Extension Dakhla, obszar stacji transformatorowej nr 10, zaplanowano przerwę od 09:00 do 14:00 czasu lokalnego (5 godzin). Zasilanie może wrócić wcześniej bez uprzedzenia. Kontakt: 05 28 82 96 00 lub 08 02 03 12 12.",
-      "summary_en": "According to an SRM notice quoted by Agadir24, a power outage is planned on Saturday 26 December in Extension Dakhla, transformer station No. 10 service area, from 09:00 to 14:00 local time (5 hours). Power may return earlier without notice. Contact: 05 28 82 96 00 or 08 02 03 12 12.",
-      "summary_ro": "Potrivit unui comunicat SRM citat de Agadir24, sâmbătă, 26 decembrie, este programată o întrerupere în cartierul Extension Dakhla, zona deservită de postul de transformare nr. 10, între orele locale 09:00 și 14:00 (5 ore). Alimentarea poate fi reluată mai devreme fără preaviz. Contact: 05 28 82 96 00 sau 08 02 03 12 12."
+      "summary_pl": "Komunikat DGM z 25 grudnia, godz. 08:12, na sobotę 26 grudnia obejmuje odcinki Cap Hadid – Cap Tafelney, Cap Tafelney – Cap Ghir i Cap Ghir – Agadir. Zachowaj ostrożność na morzu. Nie potwierdzono aktualnych utrudnień drogowych; nie oznacza to ich braku.",
+      "summary_en": "The DGM bulletin issued on 25 December at 08:12 for Saturday 26 December covers Cap Hadid – Cap Tafelney, Cap Tafelney – Cap Ghir and Cap Ghir – Agadir. Exercise caution at sea. Current road disruptions could not be confirmed; this does not mean none exist.",
+      "summary_ro": "Buletinul DGM emis pe 25 decembrie la 08:12, valabil sâmbătă, 26 decembrie, vizează sectoarele Cap Hadid – Cap Tafelney, Cap Tafelney – Cap Ghir și Cap Ghir – Agadir. Fiți prudenți pe mare. Perturbările rutiere actuale nu au putut fi confirmate; aceasta nu înseamnă că nu există."
     },
     {
       "date": "2026-12-24",
       "source": "Hadatpress / SRM Souss-Massa",
       "url": "https://www.hadatpress.ma/%D8%B3%D9%88%D8%B3-%D9%85%D8%A7%D8%B3%D8%A9-%D8%A7%D9%86%D9%82%D8%B7%D8%A7%D8%B9%D8%A7%D8%AA-%D9%85%D8%B1%D8%AA%D9%82%D8%A8%D8%A9-%D9%84%D9%84%D9%85%D8%A7%D8%A1-%D9%88%D8%A7%D9%84%D9%83%D9%87%D8%B1/",
-      "title_pl": "Agadir i Inezgane: przerwy w dostawie prądu 26–27 grudnia",
-      "title_en": "Agadir and Inezgane: power outages on 26–27 December",
-      "title_ro": "Agadir și Inezgane: întreruperi de curent pe 26–27 decembrie",
-      "summary_pl": "Według komunikatu SRM cytowanego przez Hadatpress, 26 grudnia od 12:00 do 15:00 planowana jest przerwa w Agadir Bay Technopole (stacja Technopole 1). W Inezgane 27 grudnia od 08:00 do 16:00 planowane są prace obejmujące stację La Pergola oraz okoliczne wille. Godziny lokalne; zasilanie może wrócić wcześniej.",
-      "summary_en": "According to an SRM notice quoted by Hadatpress, an outage is planned on 26 December from 12:00 to 15:00 in Agadir Bay Technopole (Technopole 1 station). In Inezgane, work on 27 December from 08:00 to 16:00 affects La Pergola station and nearby villas. Local times; power may return earlier.",
-      "summary_ro": "Potrivit unui comunicat SRM citat de Hadatpress, pe 26 decembrie între 12:00 și 15:00 este programată o întrerupere în Agadir Bay Technopole (postul Technopole 1). În Inezgane, lucrările din 27 decembrie între 08:00 și 16:00 afectează postul La Pergola și vilele din apropiere. Ore locale; alimentarea poate fi reluată mai devreme."
+      "title_pl": "Inezgane: planowana przerwa w dostawie prądu 27 grudnia",
+      "title_en": "Inezgane: planned power outage on 27 December",
+      "title_ro": "Inezgane: întrerupere programată a curentului pe 27 decembrie",
+      "summary_pl": "Według komunikatu SRM cytowanego przez Hadatpress, 27 grudnia od 08:00 do 16:00 planowane są prace obejmujące stację La Pergola oraz okoliczne wille. Godziny lokalne; zasilanie może wrócić wcześniej.",
+      "summary_en": "According to an SRM notice quoted by Hadatpress, work on 27 December from 08:00 to 16:00 affects La Pergola station and nearby villas. Local times; power may return earlier.",
+      "summary_ro": "Potrivit unui comunicat SRM citat de Hadatpress, lucrările din 27 decembrie între 08:00 și 16:00 afectează postul La Pergola și vilele din apropiere. Ore locale; alimentarea poate fi reluată mai devreme."
     },
     {
       "date": "2026-12-25",
