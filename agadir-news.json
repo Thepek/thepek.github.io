@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-27T15:56:08Z",
+  "updated": "2026-12-27T17:58:00Z",
   "items": [
     {
-      "date": "2026-12-26",
+      "date": "2026-12-27",
       "source": "DGM",
-      "url": "https://www.marocmeteo.ma/fr/vigilance/marine",
+      "url": "https://marocmeteo.ma/fr/vigilance/marine",
       "title_pl": "Żółty alert morski na 27 grudnia",
       "title_en": "Yellow marine alert for 27 December",
       "title_ro": "Alertă maritimă galbenă pentru 27 decembrie",
-      "summary_pl": "DGM ostrzega przed silnym wiatrem na odcinkach Cap Hadid–Cap Tafelney, Cap Tafelney–Cap Ghir i Cap Ghir–Agadir. Komunikat z 26 grudnia, godz. 08:28, ważny 27 grudnia. Zachowaj ostrożność na morzu. Biuletyn lądowy DGM z 27 grudnia, 08:27, nie wymienia prowincji Souss-Massa; żółty alert przed chłodem obejmuje m.in. Al Haouz i Ouarzazate; nie potwierdzono utrudnień drogowych, co nie oznacza ich braku.",
-      "summary_en": "DGM warns of strong winds along Cap Hadid–Cap Tafelney, Cap Tafelney–Cap Ghir and Cap Ghir–Agadir. Bulletin issued 26 December at 08:28, valid on 27 December. Exercise caution at sea. The DGM land bulletin of 27 December, 08:27, lists no Souss-Massa provinces; a yellow cold alert covers Al Haouz and Ouarzazate among others; road disruptions were not confirmed, which does not mean none exist.",
-      "summary_ro": "DGM avertizează asupra vântului puternic pe sectoarele Cap Hadid–Cap Tafelney, Cap Tafelney–Cap Ghir și Cap Ghir–Agadir. Buletin emis pe 26 decembrie la ora 08:28, valabil pe 27 decembrie. Fiți prudenți pe mare. Buletinul terestru DGM din 27 decembrie, ora 08:27, nu enumeră provincii din Souss-Massa; alerta galbenă de frig include, printre altele, Al Haouz și Ouarzazate; perturbările rutiere nu au fost confirmate, ceea ce nu înseamnă că nu există."
+      "summary_pl": "DGM ostrzega przed silnym wiatrem na odcinkach Cap Hadid–Cap Tafelney, Cap Tafelney–Cap Ghir i Cap Ghir–Agadir. Komunikat z 27 grudnia, godz. 09:10, ważny 27 grudnia. Zachowaj ostrożność na morzu. Biuletyn lądowy DGM z 27 grudnia, 08:27, nie wymienia prowincji Souss-Massa; żółty alert przed chłodem obejmuje m.in. Al Haouz i Ouarzazate; nie potwierdzono utrudnień drogowych, co nie oznacza ich braku.",
+      "summary_en": "DGM warns of strong winds along Cap Hadid–Cap Tafelney, Cap Tafelney–Cap Ghir and Cap Ghir–Agadir. Bulletin issued 27 December at 09:10, valid on 27 December. Exercise caution at sea. The DGM land bulletin of 27 December, 08:27, lists no Souss-Massa provinces; a yellow cold alert covers Al Haouz and Ouarzazate among others; road disruptions were not confirmed, which does not mean none exist.",
+      "summary_ro": "DGM avertizează asupra vântului puternic pe sectoarele Cap Hadid–Cap Tafelney, Cap Tafelney–Cap Ghir și Cap Ghir–Agadir. Buletin emis pe 27 decembrie la ora 09:10, valabil pe 27 decembrie. Fiți prudenți pe mare. Buletinul terestru DGM din 27 decembrie, ora 08:27, nu enumeră provincii din Souss-Massa; alerta galbenă de frig include, printre altele, Al Haouz și Ouarzazate; perturbările rutiere nu au fost confirmate, ceea ce nu înseamnă că nu există."
     },
     {
       "date": "2026-12-27",
@@ -52,9 +52,9 @@
       "title_pl": "Agadir: ostatni dzień targów SIDIIM",
       "title_en": "Agadir: final day of SIDIIM fair",
       "title_ro": "Agadir: ultima zi a târgului SIDIIM",
-      "summary_pl": "27 grudnia targi nieruchomości w Izbie Handlowej przy Avenue Hassan II trwają do 18:00; muzyka na żywo planowana jest od 20:00 do 23:00. Godziny lokalne. Bezpłatny wstęp z imiennym identyfikatorem online.",
-      "summary_en": "On 27 December the property fair at the Chamber of Commerce on Avenue Hassan II runs until 18:00; live music is scheduled from 20:00 to 23:00. Local times. Free entry with a named online badge.",
-      "summary_ro": "Pe 27 decembrie, târgul imobiliar de la Camera de Comerț de pe Avenue Hassan II este deschis până la 18:00; muzica live este programată între 20:00 și 23:00. Ore locale. Intrare gratuită cu ecuson nominal obținut online."
+      "summary_pl": "27 grudnia muzyka na żywo przy Izbie Handlowej, Avenue Hassan II, planowana jest od 20:00 do 23:00 czasu lokalnego. Część targowa zakończyła się o 18:00. Bezpłatny wstęp z imiennym identyfikatorem online.",
+      "summary_en": "On 27 December live music at the Chamber of Commerce, Avenue Hassan II, is scheduled from 20:00 to 23:00 local time. The exhibition closed at 18:00. Free entry with a named online badge.",
+      "summary_ro": "Pe 27 decembrie, muzica live la Camera de Comerț, Avenue Hassan II, este programată între 20:00 și 23:00, ora locală. Târgul s-a încheiat la 18:00. Intrare gratuită cu ecuson nominal obținut online."
     },
     {
       "date": "2026-12-27",
@@ -74,31 +74,31 @@
       "title_pl": "Botola: mecze drużyn z Tiznit i Agadiru 27 grudnia",
       "title_en": "Botola: Tiznit and Agadir teams play on 27 December",
       "title_ro": "Botola: echipele din Tiznit și Agadir joacă pe 27 decembrie",
-      "summary_pl": "27 grudnia o 16:00 Amal Tiznit zagra z Raja Casablanca na stadionie El Bachir w Mohammedia. Według komunikatu klubu wstęp wyłącznie dla kibiców Amal Tiznit. Oficjalna sprzedaż biletów Wydad potwierdza mecz Wydad Casablanca – Hassania Agadir o 18:00 na stadionie Mohammed V w Casablance. Terminarz Sport News Africa podaje te godziny w GMT (17:00 i 19:00 czasu marokańskiego).",
-      "summary_en": "On 27 December at 16:00 Amal Tiznit plays Raja Casablanca at El Bachir Stadium in Mohammedia. According to the club statement, only Amal Tiznit supporters may attend. Wydad’s official ticketing page confirms Wydad Casablanca versus Hassania Agadir at 18:00 at Mohammed V Stadium in Casablanca. Sport News Africa lists these times in GMT (17:00 and 19:00 Moroccan time).",
-      "summary_ro": "Pe 27 decembrie, la ora 16:00, Amal Tiznit joacă împotriva Raja Casablanca pe stadionul El Bachir din Mohammedia. Potrivit comunicatului clubului, accesul este permis doar suporterilor Amal Tiznit. Pagina oficială de bilete Wydad confirmă meciul Wydad Casablanca – Hassania Agadir la ora 18:00 pe stadionul Mohammed V din Casablanca. Sport News Africa indică aceste ore în GMT (17:00 și 19:00, ora Marocului)."
+      "summary_pl": "Według Sport News Africa o 17:30 GMT 27 grudnia Amal Tiznit remisował 1:1 z Raja Casablanca w 68. minucie. Wydad Casablanca – Hassania Agadir zaplanowano na 18:00 GMT (19:00 czasu marokańskiego). Wyniki końcowe niepotwierdzone.",
+      "summary_en": "According to Sport News Africa, at 17:30 GMT on 27 December Amal Tiznit were drawing 1–1 with Raja Casablanca in the 68th minute. Wydad Casablanca versus Hassania Agadir is scheduled for 18:00 GMT (19:00 Moroccan time). Final results unconfirmed.",
+      "summary_ro": "Potrivit Sport News Africa, la 17:30 GMT pe 27 decembrie, Amal Tiznit era la egalitate 1–1 cu Raja Casablanca în minutul 68. Wydad Casablanca – Hassania Agadir este programat la 18:00 GMT (19:00, ora Marocului). Rezultatele finale nu sunt confirmate."
     },
     {
-      "date": "2026-12-24",
+      "date": "2026-12-27",
       "source": "Azul Agadir",
-      "url": "https://www.agadirna.ma/evenement/chris-padel-cup-p250-royal-tennis-club-d-agadir",
-      "title_pl": "Agadir: turniej padla Chris Padel Cup",
-      "title_en": "Agadir: Chris Padel Cup tournament",
-      "title_ro": "Agadir: turneul Chris Padel Cup",
-      "summary_pl": "25–27 grudnia 2026 w Royal Tennis Club d’Agadir odbywa się turniej P250 kobiet i mężczyzn. Zapisy zakończyły się 21 grudnia o 12:00. Cena wstępu dla widzów nie jest potwierdzona.",
-      "summary_en": "The Royal Tennis Club d’Agadir hosts a men’s and women’s P250 tournament on 25–27 December 2026. Registration closed on 21 December at 12:00. Spectator admission price is unconfirmed.",
-      "summary_ro": "Royal Tennis Club d’Agadir găzduiește un turneu P250 masculin și feminin în perioada 25–27 decembrie 2026. Înscrierile s-au încheiat pe 21 decembrie la ora 12:00. Prețul accesului pentru spectatori nu este confirmat."
+      "url": "https://azul-agadir.com/",
+      "title_pl": "Agadir: wystawa Villes flottantes do 28 grudnia",
+      "title_en": "Agadir: Floating Cities exhibition until 28 December",
+      "title_ro": "Agadir: expoziția Orașe plutitoare până la 28 decembrie",
+      "summary_pl": "Institut français d’Agadir, Rue de l’Entraide, Talborjt: wystawa łącząca haft, rozszerzoną rzeczywistość i poezję dźwiękową trwa do 28 grudnia 2026. Wstęp bezpłatny.",
+      "summary_en": "Institut français d’Agadir, Rue de l’Entraide, Talborjt: an exhibition combining embroidery, augmented reality and sound poetry runs until 28 December 2026. Free admission.",
+      "summary_ro": "Institut français d’Agadir, Rue de l’Entraide, Talborjt: expoziția care combină broderia, realitatea augmentată și poezia sonoră durează până la 28 decembrie 2026. Intrare gratuită."
     },
     {
-      "date": "2026-12-23",
-      "source": "Culturama / Al Massae",
-      "url": "https://culturama.ma/agenda/festival-court-metrage-jeunes-biougra-2026-066f10ef-051f-4ebc-b0f3-64f7757c77cc",
-      "title_pl": "Biougra: festiwal filmów krótkometrażowych",
-      "title_en": "Biougra: short film festival",
-      "title_ro": "Biougra: festival de scurtmetraje",
-      "summary_pl": "24–27 grudnia 2026, centrum kultury Raïs Saïd Achtouk. Dziesiąta edycja festiwalu obejmuje konkurs i spotkania filmowe. Kalendarz Culturama podaje bezpłatny wstęp; potwierdź szczegóły u organizatora.",
-      "summary_en": "24–27 December 2026, Raïs Saïd Achtouk Cultural Centre. The tenth edition includes a competition and film meetings. Culturama lists free admission; confirm details with the organiser.",
-      "summary_ro": "24–27 decembrie 2026, Centrul Cultural Raïs Saïd Achtouk. Ediția a zecea include un concurs și întâlniri cinematografice. Culturama indică intrare gratuită; confirmați detaliile cu organizatorul."
+      "date": "2026-12-26",
+      "source": "Zbda / presse locale",
+      "url": "https://zbda.ma/fr/city/agadir",
+      "title_pl": "Souss-Massa: dementi podwyżki cen wody",
+      "title_en": "Souss-Massa: water price increase denied",
+      "title_ro": "Souss-Massa: dezmințirea majorării prețului apei",
+      "summary_pl": "Według lokalnych mediów regionalna spółka usługowa 26 grudnia zaprzeczyła informacjom o podwyżce ceny wody pitnej dla gospodarstw domowych o 10%.",
+      "summary_en": "According to local media, on 26 December the regional utilities company denied reports of a 10% increase in household drinking water prices.",
+      "summary_ro": "Potrivit presei locale, pe 26 decembrie compania regională de utilități a dezmințit informațiile privind o majorare cu 10% a prețului apei potabile pentru gospodării."
     },
     {
       "date": "2026-12-18",
