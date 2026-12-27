@@ -1,27 +1,27 @@
 {
-  "updated": "2026-12-26T21:59:38Z",
+  "updated": "2026-12-27T00:00:07Z",
   "items": [
     {
       "date": "2026-12-26",
-      "source": "DGM Maroc Météo",
-      "url": "https://www.marocmeteo.ma/fr/vigilance/generale",
-      "title_pl": "Żółty alert lądowy: Taroudant i Tata",
-      "title_en": "Yellow land weather alert: Taroudant and Tata",
-      "title_ro": "Alertă meteorologică terestră galbenă: Taroudant și Tata",
-      "summary_pl": "Komunikat DGM z 26 grudnia, godz. 09:17, obejmuje 28 prowincji, w tym Taroudant i Tata. Ostrzeżenia dotyczą silnego wiatru i niskich temperatur; nie ustalono rodzaju zagrożenia osobno dla tych dwóch prowincji. Zachowaj ostrożność.",
-      "summary_en": "The DGM bulletin of 26 December at 09:17 covers 28 provinces, including Taroudant and Tata. Alerts concern strong winds and cold conditions; the specific hazard for each of these two provinces has not been established. Exercise caution.",
-      "summary_ro": "Buletinul DGM din 26 decembrie, ora 09:17, vizează 28 de provincii, inclusiv Taroudant și Tata. Alertele privesc vântul puternic și temperaturile scăzute; fenomenul specific fiecăreia dintre cele două provincii nu a fost stabilit. Fiți prudenți."
+      "source": "DGM / Medias24",
+      "url": "https://medias24.com/2026/12/26/meteo-maroc-jour-1807824/",
+      "title_pl": "Prognoza na 27 grudnia: wiatr i lokalne przymrozki",
+      "title_en": "27 December forecast: wind and local frost",
+      "title_ro": "Prognoza pentru 27 decembrie: vânt și îngheț local",
+      "summary_pl": "DGM prognozuje umiarkowane porywy na środkowym wybrzeżu Atlantyku, miejscami pył, oraz lokalne przymrozki w Atlasie. Nie jest to nowy alert. Aktualnego poziomu ostrzeżeń lądowych i morskich nie udało się odczytać z map DGM. Nie potwierdzono aktualnych utrudnień drogowych; nie oznacza to ich braku.",
+      "summary_en": "DGM forecasts moderate gusts on the central Atlantic coast, local dust and local frost in the Atlas. This is not a new alert. Current land and marine warning levels could not be retrieved from DGM maps. Current road disruptions could not be confirmed; this does not mean none exist.",
+      "summary_ro": "DGM prognozează rafale moderate pe coasta atlantică centrală, praf pe alocuri și îngheț local în Atlas. Aceasta nu este o alertă nouă. Nivelurile actuale ale alertelor terestre și maritime nu au putut fi consultate pe hărțile DGM. Perturbările rutiere actuale nu au putut fi confirmate; aceasta nu înseamnă că nu există."
     },
     {
       "date": "2026-12-26",
       "source": "DGM Maroc Météo",
-      "url": "https://marocmeteo.ma/fr/vigilance/marine",
-      "title_pl": "Żółty alert morski: silny wiatr 26 grudnia",
-      "title_en": "Yellow marine alert: strong winds on 26 December",
-      "title_ro": "Alertă maritimă galbenă: vânt puternic pe 26 decembrie",
-      "summary_pl": "Komunikat DGM z 26 grudnia, godz. 08:28, na 26 grudnia obejmuje odcinki Cap Hadid – Cap Tafelney, Cap Tafelney – Cap Ghir i Cap Ghir – Agadir. Zachowaj ostrożność na morzu. Nie potwierdzono aktualnych utrudnień drogowych; nie oznacza to ich braku.",
-      "summary_en": "The DGM bulletin issued on 26 December at 08:28 for 26 December covers Cap Hadid – Cap Tafelney, Cap Tafelney – Cap Ghir and Cap Ghir – Agadir. Exercise caution at sea. Current road disruptions could not be confirmed; this does not mean none exist.",
-      "summary_ro": "Buletinul DGM emis pe 26 decembrie la 08:28, valabil pe 26 decembrie, vizează sectoarele Cap Hadid – Cap Tafelney, Cap Tafelney – Cap Ghir și Cap Ghir – Agadir. Fiți prudenți pe mare. Perturbările rutiere actuale nu au putut fi confirmate; aceasta nu înseamnă că nu există."
+      "url": "https://www.marocmeteo.ma/fr/vigilance/generale",
+      "title_pl": "Taroudant i Tata: komunikat z 26 grudnia, aktualność niepotwierdzona",
+      "title_en": "Taroudant and Tata: 26 December bulletin, current validity unconfirmed",
+      "title_ro": "Taroudant și Tata: buletin din 26 decembrie, valabilitate actuală neconfirmată",
+      "summary_pl": "Komunikat DGM z 26 grudnia, godz. 09:17, obejmuje 28 prowincji, w tym Taroudant i Tata. Ostrzeżenia dotyczą silnego wiatru i niskich temperatur; nie ustalono rodzaju zagrożenia osobno dla tych dwóch prowincji. Zachowaj ostrożność. Nie potwierdzono obowiązywania alertu 27 grudnia.",
+      "summary_en": "The DGM bulletin of 26 December at 09:17 covers 28 provinces, including Taroudant and Tata. Alerts concern strong winds and cold conditions; the specific hazard for each of these two provinces has not been established. Exercise caution. Validity on 27 December has not been confirmed.",
+      "summary_ro": "Buletinul DGM din 26 decembrie, ora 09:17, vizează 28 de provincii, inclusiv Taroudant și Tata. Alertele privesc vântul puternic și temperaturile scăzute; fenomenul specific fiecăreia dintre cele două provincii nu a fost stabilit. Fiți prudenți. Valabilitatea alertei pe 27 decembrie nu a fost confirmată."
     },
     {
       "date": "2026-12-24",
@@ -57,6 +57,17 @@
       "summary_ro": "Începând din acest weekend, poliția introduce patrulele Amane și Madar pentru a sprijini controlul rutier și siguranța. Potrivit TelQuel, orașul are deja 447 de camere fixe."
     },
     {
+      "date": "2026-12-26",
+      "source": "Agadir24 / SRM Souss-Massa",
+      "url": "https://agadir24.info/%D8%AD%D9%82%D9%8A%D9%82%D8%A9-%D8%A7%D9%84%D8%B2%D9%8A%D8%A7%D8%AF%D8%A9-%D8%A8%D9%8010-%D9%81%D9%8A-%D8%AA%D8%B3%D8%B9%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D9%85%D8%A7%D8%A1-%D8%A8%D8%B3%D9%88%D8%B3.html",
+      "title_pl": "SRM dementuje informację o podwyżce cen wody o 10%",
+      "title_en": "SRM denies reports of a 10% water tariff increase",
+      "title_ro": "SRM dezminte informațiile privind majorarea tarifului apei cu 10%",
+      "summary_pl": "26 grudnia regionalny dostawca SRM zaprzeczył, że podjął decyzję o podwyżce taryfy wody pitnej dla gospodarstw domowych o 10% od 1 stycznia 2027. Ewentualne zmiany ogłosi oficjalnymi kanałami.",
+      "summary_en": "On 26 December regional utility SRM denied having decided to raise household drinking water tariffs by 10% from 1 January 2027. Any changes will be announced through official channels.",
+      "summary_ro": "Pe 26 decembrie, operatorul regional SRM a negat că ar fi decis majorarea cu 10% a tarifului apei potabile pentru gospodării de la 1 ianuarie 2027. Eventualele modificări vor fi anunțate prin canalele oficiale."
+    },
+    {
       "date": "2026-12-25",
       "source": "Elbotola / Amal Tiznit; MAP",
       "url": "https://www.elbotola.com/fr/article/2026-12-24-21-28-351.html",
@@ -70,13 +81,13 @@
     {
       "date": "2026-12-24",
       "source": "Azul Agadir",
-      "url": "https://azul-agadir.com/evenements",
+      "url": "https://www.agadirna.ma/evenement/chris-padel-cup-p250-royal-tennis-club-d-agadir",
       "title_pl": "Agadir: turniej padla Chris Padel Cup",
       "title_en": "Agadir: Chris Padel Cup tournament",
       "title_ro": "Agadir: turneul Chris Padel Cup",
-      "summary_pl": "25–27 grudnia 2026 w Royal Tennis Club d’Agadir odbędzie się turniej P250 kobiet i mężczyzn. Termin zapisów upłynął 21 grudnia o 12:00. Warunki wstępu dla widzów nie zostały podane. Termin potwierdza kalendarz federacji FRMT.",
-      "summary_en": "The Royal Tennis Club d’Agadir hosts a men’s and women’s P250 tournament on 25–27 December 2026. Registration closed on 21 December at 12:00. Spectator admission details have not been specified. The FRMT federation calendar confirms the dates.",
-      "summary_ro": "Royal Tennis Club d’Agadir găzduiește un turneu P250 masculin și feminin în perioada 25–27 decembrie 2026. Înscrierile s-au încheiat pe 21 decembrie la ora 12:00. Condițiile de acces pentru spectatori nu au fost precizate. Calendarul federației FRMT confirmă datele."
+      "summary_pl": "25–27 grudnia 2026 w Royal Tennis Club d’Agadir odbywa się turniej P250 kobiet i mężczyzn. Zapisy zakończyły się 21 grudnia o 12:00. Agadirna podaje bezpłatny wstęp dla widzów.",
+      "summary_en": "The Royal Tennis Club d’Agadir hosts a men’s and women’s P250 tournament on 25–27 December 2026. Registration closed on 21 December at 12:00. Agadirna lists free spectator admission.",
+      "summary_ro": "Royal Tennis Club d’Agadir găzduiește un turneu P250 masculin și feminin în perioada 25–27 decembrie 2026. Înscrierile s-au încheiat pe 21 decembrie la ora 12:00. Agadirna indică acces gratuit pentru spectatori."
     },
     {
       "date": "2026-12-23",
@@ -99,17 +110,6 @@
       "summary_pl": "Od 15 grudnia 2026 do 15 stycznia 2027 klub fotografii Agadiru organizuje wystawy, spotkania i warsztaty w ośmiu miastach regionu: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout i Tata. W centrum informacji turystycznej na Corniche trwa wystawa Houcine’a Boumayla od 21 grudnia do 15 stycznia.",
       "summary_en": "From 15 December 2026 to 15 January 2027, the Agadir photography club organises exhibitions, meetings and workshops in eight regional towns: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout and Tata. Houcine Boumayla’s exhibition runs at the Corniche Tourist Information Centre from 21 December to 15 January.",
       "summary_ro": "Între 15 decembrie 2026 și 15 ianuarie 2027, clubul de fotografie din Agadir organizează expoziții, întâlniri și ateliere în opt orașe din regiune: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout și Tata. Expoziția lui Houcine Boumayla are loc la Centrul de Informare Turistică de pe Corniche, între 21 decembrie și 15 ianuarie."
-    },
-    {
-      "date": "2026-12-26",
-      "source": "Hibapress / Agadir Today",
-      "url": "https://fr.hibapress.ma/news-293881.html",
-      "title_pl": "Agadir: operacja guza mózgu bez znieczulenia ogólnego",
-      "title_en": "Agadir: brain tumour surgery without general anaesthesia",
-      "title_ro": "Agadir: operație pentru o tumoră cerebrală fără anestezie generală",
-      "summary_pl": "Lokalne media informują o udanym zabiegu usunięcia guza mózgu u pacjenta pozostającego przytomnym, przeprowadzonym przez zespół medyczny w Agadirze.",
-      "summary_en": "Local media report successful brain tumour removal in an awake patient by a medical team in Agadir.",
-      "summary_ro": "Presa locală relatează îndepărtarea cu succes a unei tumori cerebrale la un pacient aflat în stare de veghe, de către o echipă medicală din Agadir."
     }
   ]
 }
