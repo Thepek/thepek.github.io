@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-27T06:00:00Z",
+  "updated": "2026-12-27T09:58:40Z",
   "items": [
     {
       "date": "2026-12-26",
-      "source": "DGM / Medias24",
-      "url": "https://medias24.com/2026/12/26/meteo-maroc-jour-1807824/",
-      "title_pl": "Prognoza na 27 grudnia: wiatr i lokalne przymrozki",
-      "title_en": "27 December forecast: wind and local frost",
-      "title_ro": "Prognoza pentru 27 decembrie: vânt și îngheț local",
-      "summary_pl": "DGM prognozuje umiarkowane porywy na środkowym wybrzeżu Atlantyku, miejscami pył i lokalne przymrozki w Atlasie. Agadir: 7–23°C. To prognoza, nie alert. Aktualnych ostrzeżeń lądowych i morskich nie udało się odczytać z map DGM. Nie potwierdzono utrudnień drogowych; nie oznacza to ich braku.",
-      "summary_en": "DGM forecasts moderate gusts on the central Atlantic coast, local dust and frost in the Atlas. Agadir: 7–23°C. This is a forecast, not an alert. Current land and marine warnings could not be retrieved from DGM maps. Road disruptions could not be confirmed; this does not mean none exist.",
-      "summary_ro": "DGM prognozează rafale moderate pe coasta atlantică centrală, praf pe alocuri și îngheț local în Atlas. Agadir: 7–23°C. Aceasta este o prognoză, nu o alertă. Alertele terestre și maritime actuale nu au putut fi consultate pe hărțile DGM. Perturbările rutiere nu au putut fi confirmate; aceasta nu înseamnă că nu există."
+      "source": "DGM",
+      "url": "https://www.marocmeteo.ma/fr/vigilance/marine",
+      "title_pl": "Żółty alert morski na 27 grudnia",
+      "title_en": "Yellow marine alert for 27 December",
+      "title_ro": "Alertă maritimă galbenă pentru 27 decembrie",
+      "summary_pl": "DGM ostrzega przed silnym wiatrem na odcinkach Cap Hadid–Cap Tafelney, Cap Tafelney–Cap Ghir i Cap Ghir–Agadir. Komunikat z 26 grudnia, godz. 08:28, ważny 27 grudnia. Zachowaj ostrożność na morzu. Aktualnych alertów lądowych nie udało się zweryfikować; nie potwierdzono utrudnień drogowych, co nie oznacza ich braku.",
+      "summary_en": "DGM warns of strong winds along Cap Hadid–Cap Tafelney, Cap Tafelney–Cap Ghir and Cap Ghir–Agadir. Bulletin issued 26 December at 08:28, valid on 27 December. Exercise caution at sea. Current land alerts could not be verified; road disruptions were not confirmed, which does not mean none exist.",
+      "summary_ro": "DGM avertizează asupra vântului puternic pe sectoarele Cap Hadid–Cap Tafelney, Cap Tafelney–Cap Ghir și Cap Ghir–Agadir. Buletin emis pe 26 decembrie la ora 08:28, valabil pe 27 decembrie. Fiți prudenți pe mare. Alertele terestre actuale nu au putut fi verificate; perturbările rutiere nu au fost confirmate, ceea ce nu înseamnă că nu există."
     },
     {
       "date": "2026-12-24",
@@ -57,15 +57,15 @@
       "summary_ro": "Pe 26 decembrie, compania regională SRM a dezmințit aprobarea unei majorări cu 10% a tarifului apei potabile pentru gospodării de la 1 ianuarie 2027. Eventualele modificări vor fi anunțate prin canalele oficiale."
     },
     {
-      "date": "2026-12-26",
-      "source": "Agadir Info",
-      "url": "https://agadirinfo.ma/",
-      "title_pl": "Agadir: zatrzymanie osoby podejrzanej o oszustwa",
-      "title_en": "Agadir: arrest of fraud suspect",
-      "title_ro": "Agadir: arestarea unui suspect de fraudă",
-      "summary_pl": "Według Agadir Info policja zatrzymała 38-letniego mężczyznę poszukiwanego przez władze Mauretanii w związku z podejrzeniem oszustw. Informacja z 26 grudnia; nie jest to ostrzeżenie o bieżącym zagrożeniu.",
-      "summary_en": "According to Agadir Info, police arrested a 38-year-old man wanted by Mauritanian authorities over suspected fraud. Report dated 26 December; this is not a warning of an ongoing threat.",
-      "summary_ro": "Potrivit Agadir Info, poliția a arestat un bărbat de 38 de ani căutat de autoritățile mauritane pentru suspiciuni de fraudă. Știre din 26 decembrie; nu este o avertizare privind un pericol în desfășurare."
+      "date": "2026-12-27",
+      "source": "Agadir24",
+      "url": "https://agadir24.info/",
+      "title_pl": "Agadir: działania porządkowe w Hay Salam",
+      "title_en": "Agadir: public-space enforcement in Hay Salam",
+      "title_ro": "Agadir: acțiune de eliberare a spațiului public în Hay Salam",
+      "summary_pl": "Agadir24 informuje 27 grudnia o nocnej akcji służb i administracji mającej na celu odzyskanie przestrzeni publicznej w dzielnicy Hay Salam. Nie potwierdzono trwających zamknięć ulic.",
+      "summary_en": "On 27 December Agadir24 reported an overnight operation by authorities to reclaim public space in Hay Salam. Ongoing street closures have not been confirmed.",
+      "summary_ro": "Pe 27 decembrie, Agadir24 a relatat despre o acțiune nocturnă a autorităților pentru eliberarea spațiului public în cartierul Hay Salam. Nu au fost confirmate închideri de străzi în desfășurare."
     },
     {
       "date": "2026-12-25",
