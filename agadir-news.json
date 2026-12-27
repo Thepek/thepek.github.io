@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T14:02:06Z",
+  "updated": "2026-12-27T15:56:08Z",
   "items": [
     {
       "date": "2026-12-26",
@@ -11,17 +11,6 @@
       "summary_pl": "DGM ostrzega przed silnym wiatrem na odcinkach Cap Hadid–Cap Tafelney, Cap Tafelney–Cap Ghir i Cap Ghir–Agadir. Komunikat z 26 grudnia, godz. 08:28, ważny 27 grudnia. Zachowaj ostrożność na morzu. Biuletyn lądowy DGM z 27 grudnia, 08:27, nie wymienia prowincji Souss-Massa; żółty alert przed chłodem obejmuje m.in. Al Haouz i Ouarzazate; nie potwierdzono utrudnień drogowych, co nie oznacza ich braku.",
       "summary_en": "DGM warns of strong winds along Cap Hadid–Cap Tafelney, Cap Tafelney–Cap Ghir and Cap Ghir–Agadir. Bulletin issued 26 December at 08:28, valid on 27 December. Exercise caution at sea. The DGM land bulletin of 27 December, 08:27, lists no Souss-Massa provinces; a yellow cold alert covers Al Haouz and Ouarzazate among others; road disruptions were not confirmed, which does not mean none exist.",
       "summary_ro": "DGM avertizează asupra vântului puternic pe sectoarele Cap Hadid–Cap Tafelney, Cap Tafelney–Cap Ghir și Cap Ghir–Agadir. Buletin emis pe 26 decembrie la ora 08:28, valabil pe 27 decembrie. Fiți prudenți pe mare. Buletinul terestru DGM din 27 decembrie, ora 08:27, nu enumeră provincii din Souss-Massa; alerta galbenă de frig include, printre altele, Al Haouz și Ouarzazate; perturbările rutiere nu au fost confirmate, ceea ce nu înseamnă că nu există."
-    },
-    {
-      "date": "2026-12-24",
-      "source": "Hadatpress / SRM Souss-Massa",
-      "url": "https://www.hadatpress.ma/%D8%B3%D9%88%D8%B3-%D9%85%D8%A7%D8%B3%D8%A9-%D8%A7%D9%86%D9%82%D8%B7%D8%A7%D8%B9%D8%A7%D8%AA-%D9%85%D8%B1%D8%AA%D9%82%D8%A8%D8%A9-%D9%84%D9%84%D9%85%D8%A7%D8%A1-%D9%88%D8%A7%D9%84%D9%83%D9%87%D8%B1/",
-      "title_pl": "Inezgane: planowana przerwa w dostawie prądu 27 grudnia",
-      "title_en": "Inezgane: planned power outage on 27 December",
-      "title_ro": "Inezgane: întrerupere programată a curentului pe 27 decembrie",
-      "summary_pl": "Według komunikatu SRM cytowanego przez Hadatpress, 27 grudnia od 08:00 do 16:00 planowane są prace obejmujące stację La Pergola oraz okoliczne wille. Godziny lokalne; zasilanie może wrócić wcześniej.",
-      "summary_en": "According to an SRM notice quoted by Hadatpress, work on 27 December from 08:00 to 16:00 affects La Pergola station and nearby villas. Local times; power may return earlier.",
-      "summary_ro": "Potrivit unui comunicat SRM citat de Hadatpress, lucrările din 27 decembrie între 08:00 și 16:00 afectează postul La Pergola și vilele din apropiere. Ore locale; alimentarea poate fi reluată mai devreme."
     },
     {
       "date": "2026-12-27",
@@ -58,6 +47,17 @@
     },
     {
       "date": "2026-12-27",
+      "source": "Agadirna / Azul Agadir",
+      "url": "https://agadirna.ma/evenement/sidiim-2026-salon-international-de-l-immobilier-et-de-l-investissement-marocain-a-agadir",
+      "title_pl": "Agadir: ostatni dzień targów SIDIIM",
+      "title_en": "Agadir: final day of SIDIIM fair",
+      "title_ro": "Agadir: ultima zi a târgului SIDIIM",
+      "summary_pl": "27 grudnia targi nieruchomości w Izbie Handlowej przy Avenue Hassan II trwają do 18:00; muzyka na żywo planowana jest od 20:00 do 23:00. Godziny lokalne. Bezpłatny wstęp z imiennym identyfikatorem online.",
+      "summary_en": "On 27 December the property fair at the Chamber of Commerce on Avenue Hassan II runs until 18:00; live music is scheduled from 20:00 to 23:00. Local times. Free entry with a named online badge.",
+      "summary_ro": "Pe 27 decembrie, târgul imobiliar de la Camera de Comerț de pe Avenue Hassan II este deschis până la 18:00; muzica live este programată între 20:00 și 23:00. Ore locale. Intrare gratuită cu ecuson nominal obținut online."
+    },
+    {
+      "date": "2026-12-27",
       "source": "Agadir24",
       "url": "https://agadir24.info/",
       "title_pl": "Agadir: działania porządkowe w Hay Salam",
@@ -85,9 +85,9 @@
       "title_pl": "Agadir: turniej padla Chris Padel Cup",
       "title_en": "Agadir: Chris Padel Cup tournament",
       "title_ro": "Agadir: turneul Chris Padel Cup",
-      "summary_pl": "25–27 grudnia 2026 w Royal Tennis Club d’Agadir odbywa się turniej P250 kobiet i mężczyzn. Zapisy zakończyły się 21 grudnia o 12:00. Agadirna podaje bezpłatny wstęp dla widzów.",
-      "summary_en": "The Royal Tennis Club d’Agadir hosts a men’s and women’s P250 tournament on 25–27 December 2026. Registration closed on 21 December at 12:00. Agadirna lists free spectator admission.",
-      "summary_ro": "Royal Tennis Club d’Agadir găzduiește un turneu P250 masculin și feminin în perioada 25–27 decembrie 2026. Înscrierile s-au încheiat pe 21 decembrie la ora 12:00. Agadirna indică acces gratuit pentru spectatori."
+      "summary_pl": "25–27 grudnia 2026 w Royal Tennis Club d’Agadir odbywa się turniej P250 kobiet i mężczyzn. Zapisy zakończyły się 21 grudnia o 12:00. Cena wstępu dla widzów nie jest potwierdzona.",
+      "summary_en": "The Royal Tennis Club d’Agadir hosts a men’s and women’s P250 tournament on 25–27 December 2026. Registration closed on 21 December at 12:00. Spectator admission price is unconfirmed.",
+      "summary_ro": "Royal Tennis Club d’Agadir găzduiește un turneu P250 masculin și feminin în perioada 25–27 decembrie 2026. Înscrierile s-au încheiat pe 21 decembrie la ora 12:00. Prețul accesului pentru spectatori nu este confirmat."
     },
     {
       "date": "2026-12-23",
