@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T22:03:00Z",
+  "updated": "2026-12-27T23:58:00Z",
   "items": [
     {
       "date": "2026-12-27",
@@ -30,9 +30,9 @@
       "title_pl": "Prognoza na 28 grudnia: chłód w Atlasie",
       "title_en": "28 December forecast: cold in the Atlas",
       "title_ro": "Prognoza pentru 28 decembrie: frig în Atlas",
-      "summary_pl": "DGM prognozuje lokalny mróz w Atlasie oraz mgły lub mżawkę na środkowym wybrzeżu Atlantyku. Minimalne temperatury w Souss i przy wybrzeżu: 9–17°C. To prognoza, nie alert. Nie udało się ponownie odczytać aktualnej mapy alertów DGM ani potwierdzić utrudnień drogowych; nie oznacza to ich braku.",
-      "summary_en": "DGM forecasts local frost in the Atlas and fog or drizzle on the central Atlantic coast. Minimum temperatures in Souss and near the coast: 9–17°C. This is a forecast, not an alert. The current DGM alert map could not be read again and road disruptions could not be confirmed; this does not mean none exist.",
-      "summary_ro": "DGM prognozează îngheț local în Atlas și ceață sau burniță pe coasta atlantică centrală. Temperaturile minime în Souss și lângă coastă: 9–17°C. Aceasta este o prognoză, nu o alertă. Harta actuală a alertelor DGM nu a putut fi consultată din nou, iar perturbările rutiere nu au putut fi confirmate; aceasta nu înseamnă că nu există."
+      "summary_pl": "DGM prognozuje na 28 grudnia lokalny mróz w Atlasie oraz mgły lub mżawkę na środkowym wybrzeżu Atlantyku. Minimalne temperatury w Souss i przy wybrzeżu: 9–17°C. To prognoza, nie alert. Mapy ostrzeżeń lądowych i morskich DGM nie wyświetliły danych podczas kontroli; nie potwierdzono aktualnych utrudnień drogowych, co nie oznacza ich braku.",
+      "summary_en": "For 28 December DGM forecasts local frost in the Atlas and fog or drizzle on the central Atlantic coast. Minimum temperatures in Souss and near the coast: 9–17°C. This is a forecast, not an alert. DGM land and marine warning maps did not display data during the check; current road disruptions could not be confirmed, which does not mean none exist.",
+      "summary_ro": "Pentru 28 decembrie, DGM prognozează îngheț local în Atlas și ceață sau burniță pe coasta atlantică centrală. Temperaturile minime în Souss și lângă coastă: 9–17°C. Aceasta este o prognoză, nu o alertă. Hărțile DGM de avertizare terestră și maritimă nu au afișat date în timpul verificării; perturbările rutiere actuale nu au putut fi confirmate, ceea ce nu înseamnă că nu există."
     },
     {
       "date": "2026-12-25",
@@ -63,9 +63,9 @@
       "title_pl": "Botola: remis Hassanii, zwycięstwo Amal Tiznit",
       "title_en": "Botola: Hassania draw, Amal Tiznit win",
       "title_ro": "Botola: egal pentru Hassania, victorie pentru Amal Tiznit",
-      "summary_pl": "Według wyników zaktualizowanych 27 grudnia o 20:30 GMT Wydad AC – Hassania Agadir 2:2, Amal Tiznit – Raja Casablanca 2:1.",
-      "summary_en": "According to scores updated on 27 December at 20:30 GMT, Wydad AC – Hassania Agadir 2–2, Amal Tiznit – Raja Casablanca 2–1.",
-      "summary_ro": "Potrivit rezultatelor actualizate pe 27 decembrie la 20:30 GMT, Wydad AC – Hassania Agadir 2–2, Amal Tiznit – Raja Casablanca 2–1."
+      "summary_pl": "Według wyników zaktualizowanych 27 grudnia o 21:50 GMT Wydad AC – Hassania Agadir 2:2, Amal Tiznit – Raja Casablanca 2:1.",
+      "summary_en": "According to scores updated on 27 December at 21:50 GMT, Wydad AC – Hassania Agadir 2–2, Amal Tiznit – Raja Casablanca 2–1.",
+      "summary_ro": "Potrivit rezultatelor actualizate pe 27 decembrie la 21:50 GMT, Wydad AC – Hassania Agadir 2–2, Amal Tiznit – Raja Casablanca 2–1."
     },
     {
       "date": "2026-12-27",
