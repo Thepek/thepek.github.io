@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T01:58:54Z",
+  "updated": "2026-12-27T04:00:16Z",
   "items": [
     {
       "date": "2026-12-26",
@@ -8,20 +8,9 @@
       "title_pl": "Prognoza na 27 grudnia: wiatr i lokalne przymrozki",
       "title_en": "27 December forecast: wind and local frost",
       "title_ro": "Prognoza pentru 27 decembrie: vânt și îngheț local",
-      "summary_pl": "DGM prognozuje umiarkowane porywy na środkowym wybrzeżu Atlantyku, miejscami pył, oraz lokalne przymrozki w Atlasie. Nie jest to nowy alert. Aktualnego poziomu ostrzeżeń lądowych i morskich nie udało się odczytać z map DGM. Nie potwierdzono aktualnych utrudnień drogowych; nie oznacza to ich braku.",
-      "summary_en": "DGM forecasts moderate gusts on the central Atlantic coast, local dust and local frost in the Atlas. This is not a new alert. Current land and marine warning levels could not be retrieved from DGM maps. Current road disruptions could not be confirmed; this does not mean none exist.",
-      "summary_ro": "DGM prognozează rafale moderate pe coasta atlantică centrală, praf pe alocuri și îngheț local în Atlas. Aceasta nu este o alertă nouă. Nivelurile actuale ale alertelor terestre și maritime nu au putut fi consultate pe hărțile DGM. Perturbările rutiere actuale nu au putut fi confirmate; aceasta nu înseamnă că nu există."
-    },
-    {
-      "date": "2026-12-26",
-      "source": "DGM Maroc Météo",
-      "url": "https://marocmeteo.ma/fr/vigilance/generale",
-      "title_pl": "Taroudant i Tata: komunikat z 26 grudnia, aktualność niepotwierdzona",
-      "title_en": "Taroudant and Tata: 26 December bulletin, current validity unconfirmed",
-      "title_ro": "Taroudant și Tata: buletin din 26 decembrie, valabilitate actuală neconfirmată",
-      "summary_pl": "Komunikat DGM z 26 grudnia, godz. 18:16, obejmuje 28 prowincji, w tym Taroudant i Tata. Ostrzeżenia dotyczą silnego wiatru i niskich temperatur; nie ustalono rodzaju zagrożenia osobno dla tych dwóch prowincji. Zachowaj ostrożność. Nie potwierdzono obowiązywania alertu 27 grudnia.",
-      "summary_en": "The DGM bulletin of 26 December at 18:16 covers 28 provinces, including Taroudant and Tata. Alerts concern strong winds and cold conditions; the specific hazard for each of these two provinces has not been established. Exercise caution. Validity on 27 December has not been confirmed.",
-      "summary_ro": "Buletinul DGM din 26 decembrie, ora 18:16, vizează 28 de provincii, inclusiv Taroudant și Tata. Alertele privesc vântul puternic și temperaturile scăzute; fenomenul specific fiecăreia dintre cele două provincii nu a fost stabilit. Fiți prudenți. Valabilitatea alertei pe 27 decembrie nu a fost confirmată."
+      "summary_pl": "DGM prognozuje umiarkowane porywy na środkowym wybrzeżu Atlantyku, miejscami pył i lokalne przymrozki w Atlasie. Agadir: 7–23°C. To prognoza, nie alert. Aktualnych ostrzeżeń lądowych i morskich nie udało się odczytać z map DGM. Nie potwierdzono utrudnień drogowych; nie oznacza to ich braku.",
+      "summary_en": "DGM forecasts moderate gusts on the central Atlantic coast, local dust and frost in the Atlas. Agadir: 7–23°C. This is a forecast, not an alert. Current land and marine warnings could not be retrieved from DGM maps. Road disruptions could not be confirmed; this does not mean none exist.",
+      "summary_ro": "DGM prognozează rafale moderate pe coasta atlantică centrală, praf pe alocuri și îngheț local în Atlas. Agadir: 7–23°C. Aceasta este o prognoză, nu o alertă. Alertele terestre și maritime actuale nu au putut fi consultate pe hărțile DGM. Perturbările rutiere nu au putut fi confirmate; aceasta nu înseamnă că nu există."
     },
     {
       "date": "2026-12-24",
@@ -66,6 +55,17 @@
       "summary_pl": "Agadir24 poinformował 26 grudnia o pożarze opuszczonego domu w dzielnicy Bensergao i interwencji straży pożarnej. Nie potwierdzono trwających utrudnień.",
       "summary_en": "On 26 December Agadir24 reported a fire at an abandoned house in Bensergao and a fire service response. Ongoing disruptions have not been confirmed.",
       "summary_ro": "Pe 26 decembrie, Agadir24 a relatat despre un incendiu la o casă abandonată din Bensergao și intervenția pompierilor. Nu au fost confirmate perturbări în desfășurare."
+    },
+    {
+      "date": "2026-12-26",
+      "source": "Agadir Info",
+      "url": "https://agadirinfo.ma/",
+      "title_pl": "Agadir: zatrzymanie osoby podejrzanej o oszustwa",
+      "title_en": "Agadir: arrest of fraud suspect",
+      "title_ro": "Agadir: arestarea unui suspect de fraudă",
+      "summary_pl": "Według Agadir Info policja zatrzymała 38-letniego mężczyznę poszukiwanego przez władze Mauretanii w związku z podejrzeniem oszustw. Informacja z 26 grudnia; nie jest to ostrzeżenie o bieżącym zagrożeniu.",
+      "summary_en": "According to Agadir Info, police arrested a 38-year-old man wanted by Mauritanian authorities over suspected fraud. Report dated 26 December; this is not a warning of an ongoing threat.",
+      "summary_ro": "Potrivit Agadir Info, poliția a arestat un bărbat de 38 de ani căutat de autoritățile mauritane pentru suspiciuni de fraudă. Știre din 26 decembrie; nu este o avertizare privind un pericol în desfășurare."
     },
     {
       "date": "2026-12-25",
