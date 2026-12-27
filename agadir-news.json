@@ -1,17 +1,6 @@
 {
-  "updated": "2026-12-27T17:58:00Z",
+  "updated": "2026-12-27T22:03:00Z",
   "items": [
-    {
-      "date": "2026-12-27",
-      "source": "DGM",
-      "url": "https://marocmeteo.ma/fr/vigilance/marine",
-      "title_pl": "Żółty alert morski na 27 grudnia",
-      "title_en": "Yellow marine alert for 27 December",
-      "title_ro": "Alertă maritimă galbenă pentru 27 decembrie",
-      "summary_pl": "DGM ostrzega przed silnym wiatrem na odcinkach Cap Hadid–Cap Tafelney, Cap Tafelney–Cap Ghir i Cap Ghir–Agadir. Komunikat z 27 grudnia, godz. 09:10, ważny 27 grudnia. Zachowaj ostrożność na morzu. Biuletyn lądowy DGM z 27 grudnia, 08:27, nie wymienia prowincji Souss-Massa; żółty alert przed chłodem obejmuje m.in. Al Haouz i Ouarzazate; nie potwierdzono utrudnień drogowych, co nie oznacza ich braku.",
-      "summary_en": "DGM warns of strong winds along Cap Hadid–Cap Tafelney, Cap Tafelney–Cap Ghir and Cap Ghir–Agadir. Bulletin issued 27 December at 09:10, valid on 27 December. Exercise caution at sea. The DGM land bulletin of 27 December, 08:27, lists no Souss-Massa provinces; a yellow cold alert covers Al Haouz and Ouarzazate among others; road disruptions were not confirmed, which does not mean none exist.",
-      "summary_ro": "DGM avertizează asupra vântului puternic pe sectoarele Cap Hadid–Cap Tafelney, Cap Tafelney–Cap Ghir și Cap Ghir–Agadir. Buletin emis pe 27 decembrie la ora 09:10, valabil pe 27 decembrie. Fiți prudenți pe mare. Buletinul terestru DGM din 27 decembrie, ora 08:27, nu enumeră provincii din Souss-Massa; alerta galbenă de frig include, printre altele, Al Haouz și Ouarzazate; perturbările rutiere nu au fost confirmate, ceea ce nu înseamnă că nu există."
-    },
     {
       "date": "2026-12-27",
       "source": "Agadir24 / SRM Souss-Massa",
@@ -35,6 +24,17 @@
       "summary_ro": "Agadir24 a publicat lista a 20 de farmacii de gardă începând cu 26 decembrie, cu adrese și numere de telefon. Majoritatea listelor sunt valabile până la 2 ianuarie 2027; data finală pentru centrul Agadirului necesită confirmare. Sunați înainte de deplasare."
     },
     {
+      "date": "2026-12-27",
+      "source": "Medias24 / DGM",
+      "url": "https://medias24.com/2026/12/27/meteo-maroc-jour-1808029/",
+      "title_pl": "Prognoza na 28 grudnia: chłód w Atlasie",
+      "title_en": "28 December forecast: cold in the Atlas",
+      "title_ro": "Prognoza pentru 28 decembrie: frig în Atlas",
+      "summary_pl": "DGM prognozuje lokalny mróz w Atlasie oraz mgły lub mżawkę na środkowym wybrzeżu Atlantyku. Minimalne temperatury w Souss i przy wybrzeżu: 9–17°C. To prognoza, nie alert. Nie udało się ponownie odczytać aktualnej mapy alertów DGM ani potwierdzić utrudnień drogowych; nie oznacza to ich braku.",
+      "summary_en": "DGM forecasts local frost in the Atlas and fog or drizzle on the central Atlantic coast. Minimum temperatures in Souss and near the coast: 9–17°C. This is a forecast, not an alert. The current DGM alert map could not be read again and road disruptions could not be confirmed; this does not mean none exist.",
+      "summary_ro": "DGM prognozează îngheț local în Atlas și ceață sau burniță pe coasta atlantică centrală. Temperaturile minime în Souss și lângă coastă: 9–17°C. Aceasta este o prognoză, nu o alertă. Harta actuală a alertelor DGM nu a putut fi consultată din nou, iar perturbările rutiere nu au putut fi confirmate; aceasta nu înseamnă că nu există."
+    },
+    {
       "date": "2026-12-25",
       "source": "TelQuel / DGSN",
       "url": "https://telquel.ma/instant-t/2026/12/25/securite-deploiement-a-agadir-des-patrouilles-intelligentes-amane-et-madar_2024750/",
@@ -44,17 +44,6 @@
       "summary_pl": "Od tego weekendu policja wdraża patrole Amane i Madar wspierające kontrolę drogową i bezpieczeństwo. Według TelQuel miasto ma już 447 kamer stacjonarnych.",
       "summary_en": "From this weekend police are deploying Amane and Madar patrols to support road enforcement and safety. According to TelQuel the city already has 447 fixed cameras.",
       "summary_ro": "Începând din acest weekend, poliția introduce patrulele Amane și Madar pentru a sprijini controlul rutier și siguranța. Potrivit TelQuel, orașul are deja 447 de camere fixe."
-    },
-    {
-      "date": "2026-12-27",
-      "source": "Agadirna / Azul Agadir",
-      "url": "https://agadirna.ma/evenement/sidiim-2026-salon-international-de-l-immobilier-et-de-l-investissement-marocain-a-agadir",
-      "title_pl": "Agadir: ostatni dzień targów SIDIIM",
-      "title_en": "Agadir: final day of SIDIIM fair",
-      "title_ro": "Agadir: ultima zi a târgului SIDIIM",
-      "summary_pl": "27 grudnia muzyka na żywo przy Izbie Handlowej, Avenue Hassan II, planowana jest od 20:00 do 23:00 czasu lokalnego. Część targowa zakończyła się o 18:00. Bezpłatny wstęp z imiennym identyfikatorem online.",
-      "summary_en": "On 27 December live music at the Chamber of Commerce, Avenue Hassan II, is scheduled from 20:00 to 23:00 local time. The exhibition closed at 18:00. Free entry with a named online badge.",
-      "summary_ro": "Pe 27 decembrie, muzica live la Camera de Comerț, Avenue Hassan II, este programată între 20:00 și 23:00, ora locală. Târgul s-a încheiat la 18:00. Intrare gratuită cu ecuson nominal obținut online."
     },
     {
       "date": "2026-12-27",
@@ -68,15 +57,15 @@
       "summary_ro": "Pe 27 decembrie, Agadir24 a relatat despre o acțiune nocturnă a autorităților pentru eliberarea spațiului public în cartierul Hay Salam. Nu au fost confirmate închideri de străzi în desfășurare."
     },
     {
-      "date": "2026-12-25",
-      "source": "Sport News Africa / Elbotola / FRMF / Wydad Ticketing",
+      "date": "2026-12-27",
+      "source": "Sport News Africa",
       "url": "https://sportnewsafrica.com/calendrier/botola-pro/",
-      "title_pl": "Botola: mecze drużyn z Tiznit i Agadiru 27 grudnia",
-      "title_en": "Botola: Tiznit and Agadir teams play on 27 December",
-      "title_ro": "Botola: echipele din Tiznit și Agadir joacă pe 27 decembrie",
-      "summary_pl": "Według Sport News Africa o 17:30 GMT 27 grudnia Amal Tiznit remisował 1:1 z Raja Casablanca w 68. minucie. Wydad Casablanca – Hassania Agadir zaplanowano na 18:00 GMT (19:00 czasu marokańskiego). Wyniki końcowe niepotwierdzone.",
-      "summary_en": "According to Sport News Africa, at 17:30 GMT on 27 December Amal Tiznit were drawing 1–1 with Raja Casablanca in the 68th minute. Wydad Casablanca versus Hassania Agadir is scheduled for 18:00 GMT (19:00 Moroccan time). Final results unconfirmed.",
-      "summary_ro": "Potrivit Sport News Africa, la 17:30 GMT pe 27 decembrie, Amal Tiznit era la egalitate 1–1 cu Raja Casablanca în minutul 68. Wydad Casablanca – Hassania Agadir este programat la 18:00 GMT (19:00, ora Marocului). Rezultatele finale nu sunt confirmate."
+      "title_pl": "Botola: remis Hassanii, zwycięstwo Amal Tiznit",
+      "title_en": "Botola: Hassania draw, Amal Tiznit win",
+      "title_ro": "Botola: egal pentru Hassania, victorie pentru Amal Tiznit",
+      "summary_pl": "Według wyników zaktualizowanych 27 grudnia o 20:30 GMT Wydad AC – Hassania Agadir 2:2, Amal Tiznit – Raja Casablanca 2:1.",
+      "summary_en": "According to scores updated on 27 December at 20:30 GMT, Wydad AC – Hassania Agadir 2–2, Amal Tiznit – Raja Casablanca 2–1.",
+      "summary_ro": "Potrivit rezultatelor actualizate pe 27 decembrie la 20:30 GMT, Wydad AC – Hassania Agadir 2–2, Amal Tiznit – Raja Casablanca 2–1."
     },
     {
       "date": "2026-12-27",
@@ -110,6 +99,17 @@
       "summary_pl": "Od 15 grudnia 2026 do 15 stycznia 2027 klub fotografii Agadiru organizuje wystawy, spotkania i warsztaty w ośmiu miastach regionu: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout i Tata. W centrum informacji turystycznej na Corniche trwa wystawa Houcine’a Boumayla od 21 grudnia do 15 stycznia.",
       "summary_en": "From 15 December 2026 to 15 January 2027, the Agadir photography club organises exhibitions, meetings and workshops in eight regional towns: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout and Tata. Houcine Boumayla’s exhibition runs at the Corniche Tourist Information Centre from 21 December to 15 January.",
       "summary_ro": "Între 15 decembrie 2026 și 15 ianuarie 2027, clubul de fotografie din Agadir organizează expoziții, întâlniri și ateliere în opt orașe din regiune: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout și Tata. Expoziția lui Houcine Boumayla are loc la Centrul de Informare Turistică de pe Corniche, între 21 decembrie și 15 ianuarie."
+    },
+    {
+      "date": "2026-12-27",
+      "source": "Souss Actualités",
+      "url": "https://souss-actualites.com/2026/11/18/souss-massa-agadir-au-rythme-dun-mois-de-novembre-et-decembre-riche-en-evenements/",
+      "title_pl": "Taghazout Bay: spektakl komediowy 28 grudnia",
+      "title_en": "Taghazout Bay: comedy show on 28 December",
+      "title_ro": "Taghazout Bay: spectacol de comedie pe 28 decembrie",
+      "summary_pl": "Regionalny kalendarz zapowiada występ ComediaBlanca 28 grudnia oraz wieczór sylwestrowy w Chems Ayour 31 grudnia. Godziny i dostępność biletów wymagają potwierdzenia u organizatorów.",
+      "summary_en": "The regional calendar lists a ComediaBlanca show on 28 December and a New Year's Eve event at Chems Ayour on 31 December. Confirm times and ticket availability with organisers.",
+      "summary_ro": "Calendarul regional anunță un spectacol ComediaBlanca pe 28 decembrie și o seară de Revelion la Chems Ayour pe 31 decembrie. Confirmați orele și disponibilitatea biletelor cu organizatorii."
     }
   ]
 }
