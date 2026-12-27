@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T12:02:32Z",
+  "updated": "2026-12-27T14:02:06Z",
   "items": [
     {
       "date": "2026-12-26",
@@ -8,9 +8,9 @@
       "title_pl": "Żółty alert morski na 27 grudnia",
       "title_en": "Yellow marine alert for 27 December",
       "title_ro": "Alertă maritimă galbenă pentru 27 decembrie",
-      "summary_pl": "DGM ostrzega przed silnym wiatrem na odcinkach Cap Hadid–Cap Tafelney, Cap Tafelney–Cap Ghir i Cap Ghir–Agadir. Komunikat z 26 grudnia, godz. 08:28, ważny 27 grudnia. Zachowaj ostrożność na morzu. Aktualnych alertów lądowych nie udało się zweryfikować; nie potwierdzono utrudnień drogowych, co nie oznacza ich braku.",
-      "summary_en": "DGM warns of strong winds along Cap Hadid–Cap Tafelney, Cap Tafelney–Cap Ghir and Cap Ghir–Agadir. Bulletin issued 26 December at 08:28, valid on 27 December. Exercise caution at sea. Current land alerts could not be verified; road disruptions were not confirmed, which does not mean none exist.",
-      "summary_ro": "DGM avertizează asupra vântului puternic pe sectoarele Cap Hadid–Cap Tafelney, Cap Tafelney–Cap Ghir și Cap Ghir–Agadir. Buletin emis pe 26 decembrie la ora 08:28, valabil pe 27 decembrie. Fiți prudenți pe mare. Alertele terestre actuale nu au putut fi verificate; perturbările rutiere nu au fost confirmate, ceea ce nu înseamnă că nu există."
+      "summary_pl": "DGM ostrzega przed silnym wiatrem na odcinkach Cap Hadid–Cap Tafelney, Cap Tafelney–Cap Ghir i Cap Ghir–Agadir. Komunikat z 26 grudnia, godz. 08:28, ważny 27 grudnia. Zachowaj ostrożność na morzu. Biuletyn lądowy DGM z 27 grudnia, 08:27, nie wymienia prowincji Souss-Massa; żółty alert przed chłodem obejmuje m.in. Al Haouz i Ouarzazate; nie potwierdzono utrudnień drogowych, co nie oznacza ich braku.",
+      "summary_en": "DGM warns of strong winds along Cap Hadid–Cap Tafelney, Cap Tafelney–Cap Ghir and Cap Ghir–Agadir. Bulletin issued 26 December at 08:28, valid on 27 December. Exercise caution at sea. The DGM land bulletin of 27 December, 08:27, lists no Souss-Massa provinces; a yellow cold alert covers Al Haouz and Ouarzazate among others; road disruptions were not confirmed, which does not mean none exist.",
+      "summary_ro": "DGM avertizează asupra vântului puternic pe sectoarele Cap Hadid–Cap Tafelney, Cap Tafelney–Cap Ghir și Cap Ghir–Agadir. Buletin emis pe 26 decembrie la ora 08:28, valabil pe 27 decembrie. Fiți prudenți pe mare. Buletinul terestru DGM din 27 decembrie, ora 08:27, nu enumeră provincii din Souss-Massa; alerta galbenă de frig include, printre altele, Al Haouz și Ouarzazate; perturbările rutiere nu au fost confirmate, ceea ce nu înseamnă că nu există."
     },
     {
       "date": "2026-12-24",
@@ -22,6 +22,17 @@
       "summary_pl": "Według komunikatu SRM cytowanego przez Hadatpress, 27 grudnia od 08:00 do 16:00 planowane są prace obejmujące stację La Pergola oraz okoliczne wille. Godziny lokalne; zasilanie może wrócić wcześniej.",
       "summary_en": "According to an SRM notice quoted by Hadatpress, work on 27 December from 08:00 to 16:00 affects La Pergola station and nearby villas. Local times; power may return earlier.",
       "summary_ro": "Potrivit unui comunicat SRM citat de Hadatpress, lucrările din 27 decembrie între 08:00 și 16:00 afectează postul La Pergola și vilele din apropiere. Ore locale; alimentarea poate fi reluată mai devreme."
+    },
+    {
+      "date": "2026-12-27",
+      "source": "Agadir24 / SRM Souss-Massa",
+      "url": "https://agadir24.info/%D8%AA%D9%8A%D8%B2%D9%86%D9%8A%D8%AA-%D8%A7%D9%86%D9%82%D8%B7%D8%A7%D8%B9-%D9%85%D8%A8%D8%B1%D9%85%D8%AC-%D9%84%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1-%D8%A8%D9%807-%D8%AA%D8%AC%D8%B2%D8%A6%D8%A7.html",
+      "title_pl": "Tiznit: planowane przerwy w dostawie prądu 28–30 grudnia",
+      "title_en": "Tiznit: planned power outages on 28–30 December",
+      "title_ro": "Tiznit: întreruperi programate ale curentului pe 28–30 decembrie",
+      "summary_pl": "SRM zapowiada prace w siedmiu osiedlach: 28 grudnia 09:00–16:00, 29 i 30 grudnia 09:00–12:00 czasu lokalnego. Komunikat na 30 grudnia podaje sprzeczny czas trwania (5 godzin); potwierdź zakończenie prac pod numerem 05 28 82 96 00.",
+      "summary_en": "SRM announces work in seven residential developments: 28 December 09:00–16:00, 29 and 30 December 09:00–12:00 local time. The notice for 30 December gives a conflicting duration (5 hours); confirm the end time at 05 28 82 96 00.",
+      "summary_ro": "SRM anunță lucrări în șapte ansambluri rezidențiale: 28 decembrie 09:00–16:00, 29 și 30 decembrie 09:00–12:00, ora locală. Anunțul pentru 30 decembrie indică o durată contradictorie (5 ore); confirmați ora finalizării la 05 28 82 96 00."
     },
     {
       "date": "2026-12-26",
@@ -44,17 +55,6 @@
       "summary_pl": "Od tego weekendu policja wdraża patrole Amane i Madar wspierające kontrolę drogową i bezpieczeństwo. Według TelQuel miasto ma już 447 kamer stacjonarnych.",
       "summary_en": "From this weekend police are deploying Amane and Madar patrols to support road enforcement and safety. According to TelQuel the city already has 447 fixed cameras.",
       "summary_ro": "Începând din acest weekend, poliția introduce patrulele Amane și Madar pentru a sprijini controlul rutier și siguranța. Potrivit TelQuel, orașul are deja 447 de camere fixe."
-    },
-    {
-      "date": "2026-12-26",
-      "source": "Agadir24 / SRM Souss-Massa",
-      "url": "https://agadir24.info/%D8%AD%D9%82%D9%8A%D9%82%D8%A9-%D8%A7%D9%84%D8%B2%D9%8A%D8%A7%D8%AF%D8%A9-%D8%A8%D9%8010-%D9%81%D9%8A-%D8%AA%D8%B3%D8%B9%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D9%85%D8%A7%D8%A1-%D8%A8%D8%B3%D9%88%D8%B3.html",
-      "title_pl": "Souss-Massa: dementi podwyżki cen wody",
-      "title_en": "Souss-Massa: water price increase denied",
-      "title_ro": "Souss-Massa: dezmințirea majorării tarifului la apă",
-      "summary_pl": "26 grudnia regionalna spółka SRM zaprzeczyła, jakoby zatwierdziła podwyżkę taryfy wody pitnej dla gospodarstw domowych o 10% od 1 stycznia 2027. Ewentualne zmiany będą ogłaszane oficjalnymi kanałami.",
-      "summary_en": "On 26 December regional utility SRM denied approving a 10% increase in household drinking water tariffs from 1 January 2027. Any changes will be announced through official channels.",
-      "summary_ro": "Pe 26 decembrie, compania regională SRM a dezmințit aprobarea unei majorări cu 10% a tarifului apei potabile pentru gospodării de la 1 ianuarie 2027. Eventualele modificări vor fi anunțate prin canalele oficiale."
     },
     {
       "date": "2026-12-27",
