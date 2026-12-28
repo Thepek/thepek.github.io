@@ -1,6 +1,9 @@
 const copy = new Map(`
 Przejdź do generatora|Skip to the generator
 Gotowe pliki|Ready-made files
+Codeplug G0MMM do DM‑32UV oraz lista kanałów do importu.|G0MMM codeplug for the DM‑32UV and a channel list for import.
+Pobierz gotowy BIN|Download the ready-made BIN
+Pobierz gotowy CSV|Download the ready-made CSV
 Kuźnia codeplugów do DM‑32UV · by G0MMM|The DM‑32UV codeplug forge · by G0MMM
 Wybierz bazę i tryby, przejrzyj kanały, pobierz gotowy BIN. Znak, DMR ID i ustawienia hotspota zostają w Twojej przeglądarce.|Choose your data sources and modes, preview the channels and download a ready-to-use BIN. Your callsign, DMR ID and hotspot settings stay in your browser.
 RadioFoundry (główna gałąź)|RadioFoundry (main branch)
