@@ -148,6 +148,8 @@ Wpisz po jednej grupie w wierszu: numer i opcjonalnie nazwę, np. 260 Polska. Mo
 Dodaj zestaw: Polska, UK, Worldwide|Add preset: Poland, UK, Worldwide
 Ustaw Colour Code zgodny z hotspotem. WPSD simplex używa TS2. Kanały w radiu nie dodają subskrypcji statycznych na BrandMeisterze.|Match the hotspot’s Colour Code. WPSD simplex uses TS2. These radio channels do not add static subscriptions on BrandMeister.
 Ustawienia nadawania DMR i YSF|DMR and YSF transmit settings
+Generator jest przeznaczony do użytku amatorskiego. Autor nie ponosi odpowiedzialności za błędy popełnione podczas programowania radia. Używasz go na własne ryzyko.|This generator is for amateur use. The author is not responsible for errors made while programming your radio. Use it at your own risk.
+Pozdrawiam, 73!|Best wishes, 73!
 `.trim().split('\n').map(line => line.split('|')));
 const key = 'codeplugfoundry-language';
 let current = 'pl';

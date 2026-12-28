@@ -1,4 +1,4 @@
-import { t, languageControls } from './i18n.mjs?v=talkgroups1';
+import { t, languageControls } from './i18n.mjs?v=footer1';
 import {readSectorData} from './local-acc.mjs';
 import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS} from './engine.mjs?v=talkgroups1';
 import {loadUkRepeaters,confirmUkDirection} from './uk-live.mjs';
