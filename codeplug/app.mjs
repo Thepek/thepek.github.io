@@ -1,7 +1,7 @@
-import { t, languageControls } from './i18n.mjs?v=rptrules1';
+import { t, languageControls } from './i18n.mjs?v=txpolicy1';
 import {readSectorData} from './local-acc.mjs';
-import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS} from './engine.mjs?v=rptrules1';
-import {loadUkRepeaters,confirmUkDirection} from './uk-live.mjs?v=rptrules1';
+import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS} from './engine.mjs?v=txpolicy1';
+import {loadUkRepeaters,confirmUkDirection} from './uk-live.mjs?v=txpolicy1';
 const $=x=>document.getElementById(x);
 const modes=['FM','DMR','YSF','D-STAR','P25','NXDN','M17'];
 let pending=null,epoch=0;
@@ -135,7 +135,7 @@ async function data(o){
 }
 function render(rebuild=false){
  const {o,db,warnings}=pending;const q=rebuild||!pending.q?assemble(o,db):pending.q;pending.q=q;
- if(!q.rows.length){$('result').hidden=true;msg(warnings[0]||['Brak pasujących kanałów. Zmień zakres lub wybrane strefy.','No matching channels. Change the radius or selected zones.'],true);return;}
+ if(!q.rows.length&&!q.omitted.length){$('result').hidden=true;msg(warnings[0]||['Brak pasujących kanałów. Zmień zakres lub wybrane strefy.','No matching channels. Change the radius or selected zones.'],true);return;}
  $('result').hidden=false;
  const rxOnly=q.rows.filter(r=>r.lock).length;
  $('summary').replaceChildren(...[[t('Strefy','Zones'),q.banks.length],[t('Kanały łącznie','Total channels'),q.rows.length],[t('Kanały tylko do odbioru','Receive-only channels'),rxOnly]].map(([label,num])=>{
@@ -149,10 +149,12 @@ function render(rebuild=false){
  }
  if(excess)notes.push(t('Za dużo kanałów lub stref na BIN; zmniejsz promień lub wybierz mniej trybów. CSV pozostaje dostępny.','Too many channels or zones for BIN export. Reduce the radius or select fewer modes. CSV remains available.'));
  if(Object.keys(q.skip).length)notes.push(t('Tryby pominięte w tym formacie: ','Modes skipped in this format: ')+Object.entries(q.skip).map(([m,n])=>m+' ('+n+')').join(', ')+'.');
- const missingDmr=q.rows.filter(r=>r.needsMonitor).length;
- if(missingDmr)notes.push(t('Kanały UK DMR bez potwierdzonej grupy i slotu: '+missingDmr+'. Są tylko do odbioru; do nasłuchu grup włącz Digital Monitor na radiu.','UK DMR: '+missingDmr+' receive-only channel(s) lack a verified talkgroup and slot. Enable Digital Monitor on the radio to hear group traffic.'));
  if(q.rows.some(r=>r.ukRow&&r.m==='FM'&&r.lock))notes.push(t('W tabeli są powody pozostałych blokad FM. Porównaj te wpisy z kartami ETCC.','The table explains the remaining FM transmit locks. Compare those entries with their ETCC station records.'));
- $('notices').textContent=notes.map(phrase).join(' ');$('notices').hidden=!notes.length;$('getbin').disabled=excess;
+ $('notices').textContent=notes.map(phrase).join(' ');$('notices').hidden=!notes.length;$('getbin').disabled=excess||!q.rows.length;$('getcsv').disabled=!q.rows.length;
+ if(q.omitted.length){
+  const details=el('details'),summary=el('summary',t('Pominięte kanały bez gotowego TX: ','Channels omitted without usable TX: ')+q.omitted.length);details.append(summary);
+  const list=el('ul');for(const r of q.omitted){const fallback=t('Brak gotowej konfiguracji TX','No usable TX configuration');const reason=r.note?(r.note.includes(' / ')?r.note.split(' / ')[t(0,1)]:r.note):fallback;list.append(el('li',r.group+' · '+r.n+' · '+reason));} details.append(list);$('notices').append(details);$('notices').hidden=false;
+ }
  $('banks').replaceChildren(...q.banks.map(z=>{
   const row=el('li'); const n=z.rows.length;
   const unit=n===1?t('kanał','channel'):n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?t('kanały','channels'):t('kanałów','channels');
@@ -185,7 +187,7 @@ function save(n,data,mime){const u=URL.createObjectURL(new Blob([data],{type:mim
 $('getcsv').onclick=()=>{const q=pending?.q;if(q?.rows.length)save((q.call||'DM32UV')+t('-kanaly.csv','-channels.csv'),asCSV(q),'text/csv;charset=utf-8');};
 $('getbin').onclick=async()=>{
  const q=pending?.q;if(!q)return;$('getbin').disabled=true;
- try{const b=await asBIN(q);if(pending?.q!==q)return;save((q.call||'DM32UV')+'-'+(q.format==='cap'?'CapsulePlus':'RadioFoundry')+'.bin',b,'application/octet-stream');msg(['BIN sprawdzony po ponownym odczycie i gotowy do pobrania.','The BIN was read back, validated and is ready to download.']);}
+ try{const b=await asBIN(q);if(pending?.q!==q)return;save((q.call||'DM32UV')+'-'+(q.format==='cap'?'CapsulePlus':'RadioFoundry')+'-TX-'+new Date().toISOString().replace(/[:.]/g,'-')+'.bin',b,'application/octet-stream');msg(['BIN sprawdzony po ponownym odczycie i gotowy do pobrania.','The BIN was read back, validated and is ready to download.']);}
  catch(e){msg(e.message==='SETTINGS_CAPACITY'?['Za dużo ustawień cyfrowych. Zmniejsz promień lub odznacz część trybów. CSV jest dostępny.','Too many digital settings. Reduce the radius or deselect some modes. CSV remains available.']:['BIN nie przeszedł walidacji. Nie zapisano pliku; CSV jest dostępny.','BIN validation failed. No file was saved; CSV remains available.'],true);}
  finally{if(pending?.q===q)$('getbin').disabled=false;}
 };

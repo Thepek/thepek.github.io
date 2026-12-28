@@ -41,7 +41,7 @@ Ten sam promień dla przemienników, lotnisk i sektorów ACC w Polsce. FM Poland
 Airband jest tylko do odbioru. Dla lotnisk liczę dystans do punktu odniesienia lotniska (ARP). Dla ACC liczę dystans do granicy sektora (0 km wewnątrz). To nie jest mapa zasięgu nadajników ani wykaz częstotliwości aktywnych w danej chwili.|Airband is receive-only. Airport distances use the aerodrome reference point (ARP). ACC distances are measured to the sector boundary (0 km inside the sector). This is not a coverage map or a live list of active frequencies.
 Przykład: Doncaster + Warszawa|Example: Doncaster + Warsaw
 03 / Tryby przemienników|03 / Repeater modes
-Dodaję tylko tryby udokumentowane dla danej stacji i obsługiwane przez wybrany format. Stacje z niepotwierdzonym kierunkiem RX/TX mają blokadę nadawania. TETRA i dPMR nie są uwzględniane.|Only modes documented for the station and supported by the selected format are included. Stations with an unconfirmed RX/TX direction have transmission disabled. TETRA and dPMR are not included.
+Dodaję tylko tryby udokumentowane dla danej stacji i obsługiwane przez wybrany format. Poza Airband zapisuję wyłącznie kanały RX/TX. Wpisy bez potwierdzonych parametrów TX pokazuję jako pominięte. TETRA i dPMR nie są uwzględniane.|Only modes documented for the station and supported by the selected format are included. Outside Airband only RX/TX channels are exported. Entries with unverified TX settings are listed as omitted. TETRA and dPMR are not included.
 04 / Hotspot WPSD|04 / WPSD hotspot
 Dodaj hotspot simplex|Add a simplex hotspot
 Częstotliwość w MHz|Frequency in MHz
@@ -49,15 +49,15 @@ Ten sam DMR ID, co w sekcji Radio.|Uses the DMR ID from the Radio section.
 Ustawienia nadawania DMR i YSF|DMR and YSF transmit settings
 Talkgroup DMR|DMR talkgroup
 Włącz TX dla wybranych DMR/YSF po sprawdzeniu parametrów|Enable TX for selected DMR/YSF modes after checking these settings
-YSF: DN, DG-ID 00. Pozostałe tryby w profilu hotspota są RX-only, aż skonfigurujesz je w edytorze. Włącz nadawanie tylko na uprawnionej częstotliwości.|YSF: DN, DG-ID 00. Other hotspot modes are RX-only until you configure them in the editor. Enable TX only on a frequency you are authorised to use.
+YSF: DN, DG-ID 00. Pozostałe tryby hotspota nie trafiają do plików, dopóki generator nie ma wymaganych parametrów TX. Włącz nadawanie tylko na uprawnionej częstotliwości.|YSF: DN, DG-ID 00. Other hotspot modes are omitted until the required TX parameters are available. Enable TX only on a frequency you are authorised to use.
 05 / Stałe strefy|05 / Preset zones
-PMR446 · 16 analogowych · RX|PMR446 · 16 analogue channels · RX
-Marine UK/INT · głosowe · RX|Marine UK/INT · voice channels · RX
+PMR446 · 16 analogowych · RX|PMR446 · 16 analogue channels · RX/TX
+UK/INT · głosowe, profil statku · RX/TX|Marine UK/INT · ship-station voice channels · RX/TX
 PMR446 na DM‑32UV: nie używaj do nadawania; tryb bez licencji wymaga|Do not use the DM‑32UV to transmit on PMR446; licence-exempt operation requires
 zgodnego urządzenia PMR446|compliant PMR446 equipment
 . Sam codeplug nie daje też uprawnień do korzystania z|. This codeplug does not authorise you to use
 pasma morskiego|marine radio frequencies
-. Obie strefy są RX-only.|. Both zones are RX-only.
+. Obie strefy eksportują kanały RX/TX; Marine stosuje kierunek od strony jednostki pływającej.|. Both zones export RX/TX; Marine uses ship-station frequency direction.
 W nagłym zagrożeniu użyj dostępnego, skutecznego sposobu wezwania pomocy. W UK nad morzem zadzwoń pod 999 i poproś o Coastguard; na morzu|In an emergency, use the safest effective way to call for help. On the UK coast, call 999 and ask for the Coastguard; at sea,
 HM Coastguard zaleca alarm Mayday przez morskie VHF na kanale 16|HM Coastguard recommends sending a Mayday on marine VHF channel 16
 . Nie traktuj DM‑32UV ani PMR446 jako zamiennika radia ratunkowego.|. Do not rely on a DM‑32UV or PMR446 as a substitute for an emergency radio.
@@ -66,7 +66,7 @@ RX/TX na VHF i UHF · mam uprawnienia i zgodny sprzęt|RX/TX on VHF and UHF · I
 TX tylko na VHF · mam uprawnienia i zgodny sprzęt|TX on VHF only · I am authorised and have compliant equipment
 TX tylko na UHF · mam uprawnienia i zgodny sprzęt|TX on UHF only · I am authorised and have compliant equipment
 Tylko RX|RX only
-Wybierając TX potwierdzasz, że możesz nadawać w imieniu licencjobiorcy i masz zgodne radio z anteną (IR 2044, maks. 5 W ERP i obsługa wybranych pasm TX). Pięć wpisów 77–86 MHz pozostaje bez TX, poza pasmami DM-32UV.|Selecting TX confirms that you are authorised to transmit on behalf of the licensee and have a compliant radio and antenna (IR 2044, max. 5 W ERP, with support for the selected TX bands). The five 77–86 MHz entries fall outside the DM‑32UV bands and remain TX-disabled.
+Wybierając TX potwierdzasz, że możesz nadawać w imieniu licencjobiorcy i masz zgodne radio z anteną (IR 2044, maks. 5 W ERP i obsługa wybranych pasm TX). Pięć wpisów 77–86 MHz jest pomijanych, bo są poza pasmami TX DM-32UV.|Selecting TX confirms that you are authorised to transmit on behalf of the licensee and have a compliant radio and antenna (IR 2044, max. 5 W ERP, with support for the selected TX bands). The five 77–86 MHz entries fall outside DM-32UV TX bands and are omitted.
 06 / Sieci analogowe FM|06 / Analogue FM networks
 06B / Sieci DMR|06B / DMR networks
 BrandMeister · przemienniki DMR w UK|BrandMeister · UK DMR repeaters
@@ -78,9 +78,9 @@ FM-LINK · Polska|FM-LINK · Poland
 FM261 · Wielka Brytania|FM261 · United Kingdom
 UK Wide SvxLink · przemienniki i bramki FM|UK Wide SvxLink · FM repeaters and gateways
 HUBNet · przemienniki i bramki FM|HUBNet · FM repeaters and gateways
-HUBNet: zweryfikowane kanały FM 2 m i 70 cm. Dwie bramki ze sprzecznymi parametrami są tylko do odbioru.|HUBNet: verified FM channels on 2 m and 70 cm. Two gateways with conflicting parameters are receive-only.
+HUBNet: zweryfikowane kanały FM 2 m i 70 cm. Wpisy ze sprzecznymi parametrami nie trafiają do plików.|HUBNet: verified FM channels on 2 m and 70 cm. Entries with conflicting settings are not exported.
 UK Wide: bramki simplex mają oznaczenie GW i tę samą częstotliwość RX/TX. GB3HF i MB7ITN są dostępne przez mosty FM261 (odpowiednio TG 23530 i TG 235).|UK Wide: simplex gateways are marked GW and share the same RX/TX frequency. GB3HF and MB7ITN are accessible through FM261 bridges (TG 23530 and TG 235 respectively).
-Niezależnie od promienia i listy trybów. Sprawdzone kanały FM mają RX i TX (wymagane uprawnienia krótkofalarskie). Wpisy nieczynne lub ze sprzecznymi danymi mają blokadę TX i informację w tabeli.|Included regardless of radius and selected modes. Verified FM channels have RX and TX (an amateur radio licence is required). Inactive entries and entries with conflicting data have TX disabled and a note in the table.
+Niezależnie od promienia i listy trybów. Sprawdzone kanały FM mają RX i TX (wymagane uprawnienia krótkofalarskie). Wpisy nieczynne lub ze sprzecznymi danymi są pomijane, z podaniem powodu.|Included regardless of radius and selected modes. Verified FM channels have RX and TX (an amateur radio licence is required). Inactive entries and entries with conflicting data are omitted, with a reason.
 Utwórz podgląd|Generate preview
 07 / TWÓJ WYNIK|07 / YOUR RESULTS
 Podgląd kanałów|Channel preview
@@ -130,8 +130,8 @@ AllStarLink: wybrane publiczne przemienniki i bramki FM z potwierdzonymi ustawie
 BrandMeister zastępuje ogólne kanały DMR z UK. Ten wykaz jest niepełny; TX jest dostępny po wpisaniu własnego 7-cyfrowego DMR ID.|BrandMeister replaces the general UK DMR channels. This is a partial list; TX is available after entering your own seven-digit DMR ID.
 Podsumowanie codepluga|Codeplug summary
 Kanały w strefach|Channels per zone
-16 kanałów analogowych · RX|16 analogue channels · RX
-UK/INT · kanały głosowe · RX|UK/INT · voice channels · RX
+16 kanałów analogowych · RX/TX|16 analogue channels · RX/TX
+UK/INT · głosowe, profil statku · RX/TX|UK/INT · ship-station voice channels · RX/TX
 · Ofcom|· Ofcom
 Po pobraniu BIN: wgraj codeplug do radia|After downloading the BIN: write your codeplug to the radio
 Otwórz edytor zgodny z firmware’em zainstalowanym w radiu. Zrób kopię obecnego codepluga, otwórz pobrany plik BIN w edytorze, sprawdź kanały i wybierz Write to Radio.|Open the editor for the firmware installed on your radio. Back up your current codeplug, open the downloaded BIN in the editor, review the channels and choose Write to Radio.
@@ -151,7 +151,7 @@ Ustaw Colour Code zgodny z hotspotem. WPSD simplex używa TS2. Kanały w radiu n
 Ustawienia nadawania DMR i YSF|DMR and YSF transmit settings
 Generator jest przeznaczony do użytku amatorskiego. Autor nie ponosi odpowiedzialności za błędy popełnione podczas programowania radia. Używasz go na własne ryzyko.|This generator is for amateur use. The author is not responsible for errors made while programming your radio. Use it at your own risk.
 Pozdrawiam, 73!|Best wishes, 73!
-BrandMeister UK tworzy osobną strefę zamiast ogólnej UK DMR. Bez tego wyboru generator dodaje potwierdzone grupy lokalnych przemienników do UK DMR, a pozostałe oznacza jako RX-only (Digital Monitor). TX wymaga własnego 7-cyfrowego DMR ID.|BrandMeister UK creates a separate zone instead of general UK DMR. When not selected, verified local repeater talkgroups go into UK DMR and the remaining channels are marked RX-only (Digital Monitor). TX requires your own seven-digit DMR ID.
+BrandMeister UK tworzy osobną strefę zamiast ogólnej UK DMR. Bez tego wyboru generator dodaje potwierdzone grupy lokalnych przemienników do UK DMR, a pozostałe pomija. TX wymaga własnego 7-cyfrowego DMR ID.|BrandMeister UK creates a separate zone instead of general UK DMR. When not selected, verified local repeater talkgroups go into UK DMR and the remaining channels are omitted. TX requires your own seven-digit DMR ID.
 `.trim().split('\n').map(line => line.split('|')));
 const key = 'codeplugfoundry-language';
 let current = 'pl';
