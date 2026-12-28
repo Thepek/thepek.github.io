@@ -1,6 +1,17 @@
 {
-  "updated": "2026-12-28T12:01:52Z",
+  "updated": "2026-12-28T13:56:00Z",
   "items": [
+    {
+      "date": "2026-12-28",
+      "source": "DGM – Maroc Météo",
+      "url": "https://www.marocmeteo.ma/fr/vigilance/generale",
+      "title_pl": "Taroudant: żółty alert przed chłodem",
+      "title_en": "Taroudant: yellow cold-weather warning",
+      "title_ro": "Taroudant: avertizare galbenă de frig",
+      "summary_pl": "Biuletyn DGM z 28 grudnia, godz. 09:42, obejmuje 19 prowincji, w tym Taroudant. Ostrzeżenie dotyczy fali chłodu i obowiązuje 28 grudnia. Zachowaj ostrożność podczas podróży w góry.",
+      "summary_en": "The DGM bulletin issued on 28 December at 09:42 covers 19 provinces, including Taroudant. The cold-wave warning applies on 28 December. Exercise caution when travelling in the mountains.",
+      "summary_ro": "Buletinul DGM emis pe 28 decembrie la 09:42 vizează 19 provincii, inclusiv Taroudant. Avertizarea de val de frig este valabilă pe 28 decembrie. Fiți prudenți când călătoriți în munți."
+    },
     {
       "date": "2026-12-28",
       "source": "DGM – Maroc Météo",
@@ -8,9 +19,9 @@
       "title_pl": "Żółty alert morski na 28 grudnia",
       "title_en": "Yellow marine warning for 28 December",
       "title_ro": "Avertizare maritimă galbenă pentru 28 decembrie",
-      "summary_pl": "Biuletyn DGM z 27 grudnia, godz. 09:10, obejmuje 15 stref wybrzeża, w tym Cap Tafelney–Cap Ghir, Cap Ghir–Agadir i Agadir–Aglou. Zagrożenia w biuletynie: silny wiatr i niebezpieczne falowanie; nie ustalono przypisania zjawisk do poszczególnych stref. Zachowaj ostrożność nad morzem.",
-      "summary_en": "The DGM bulletin issued on 27 December at 09:10 covers 15 coastal zones, including Cap Tafelney–Cap Ghir, Cap Ghir–Agadir and Agadir–Aglou. Hazards listed are strong winds and dangerous swell; the hazard for each individual zone could not be established. Exercise caution by the sea.",
-      "summary_ro": "Buletinul DGM emis pe 27 decembrie la 09:10 acoperă 15 zone de coastă, inclusiv Cap Tafelney–Cap Ghir, Cap Ghir–Agadir și Agadir–Aglou. Fenomenele menționate sunt vântul puternic și hula periculoasă; nu s-a putut stabili fenomenul pentru fiecare zonă în parte. Fiți prudenți în apropierea mării."
+      "summary_pl": "Biuletyn DGM z 27 grudnia, godz. 09:10, obejmuje 15 stref wybrzeża, w tym Cap Tafelney–Cap Ghir, Cap Ghir–Agadir i Agadir–Aglou. Zagrożenia w biuletynie: silny wiatr i niebezpieczne falowanie; nie ustalono przypisania zjawisk do poszczególnych stref. Zachowaj ostrożność nad morzem. Najnowszej mapy morskiej nie udało się ponownie odczytać.",
+      "summary_en": "The DGM bulletin issued on 27 December at 09:10 covers 15 coastal zones, including Cap Tafelney–Cap Ghir, Cap Ghir–Agadir and Agadir–Aglou. Hazards listed are strong winds and dangerous swell; the hazard for each individual zone could not be established. Exercise caution by the sea. The latest marine map could not be read again.",
+      "summary_ro": "Buletinul DGM emis pe 27 decembrie la 09:10 acoperă 15 zone de coastă, inclusiv Cap Tafelney–Cap Ghir, Cap Ghir–Agadir și Agadir–Aglou. Fenomenele menționate sunt vântul puternic și hula periculoasă; nu s-a putut stabili fenomenul pentru fiecare zonă în parte. Fiți prudenți în apropierea mării. Cea mai recentă hartă maritimă nu a putut fi consultată din nou."
     },
     {
       "date": "2026-12-28",
@@ -44,17 +55,6 @@
       "summary_pl": "Agadir24 opublikował listę 20 aptek dyżurnych od 26 grudnia, z adresami i telefonami. Większość wykazów obowiązuje do 2 stycznia 2027; termin dla centrum Agadiru wymaga potwierdzenia. Zadzwoń przed wyjazdem.",
       "summary_en": "Agadir24 published a list of 20 duty pharmacies from 26 December, with addresses and phone numbers. Most lists apply until 2 January 2027; the end date for central Agadir needs confirmation. Call before travelling.",
       "summary_ro": "Agadir24 a publicat lista a 20 de farmacii de gardă începând cu 26 decembrie, cu adrese și numere de telefon. Majoritatea listelor sunt valabile până la 2 ianuarie 2027; data finală pentru centrul Agadirului necesită confirmare. Sunați înainte de deplasare."
-    },
-    {
-      "date": "2026-12-27",
-      "source": "Medias24 / DGM",
-      "url": "https://medias24.com/2026/12/27/meteo-maroc-jour-1808029/",
-      "title_pl": "Prognoza na 28 grudnia: chłód w Atlasie",
-      "title_en": "28 December forecast: cold in the Atlas",
-      "title_ro": "Prognoza pentru 28 decembrie: frig în Atlas",
-      "summary_pl": "DGM prognozuje na 28 grudnia lokalny mróz w Atlasie oraz mgły lub mżawkę na środkowym wybrzeżu Atlantyku. Minima w Souss i przy wybrzeżu: 9–17°C. To prognoza, nie alert. Nie udało się odczytać aktualnej mapy ostrzeżeń lądowych ani potwierdzić bieżących utrudnień drogowych; nie oznacza to ich braku.",
-      "summary_en": "DGM forecasts local frost in the Atlas and fog or drizzle on the central Atlantic coast on 28 December. Minimum temperatures in Souss and near the coast: 9–17°C. This is a forecast, not an alert. The current land warning map could not be read and current road disruptions could not be confirmed; this does not mean none exist.",
-      "summary_ro": "DGM prognozează îngheț local în Atlas și ceață sau burniță pe coasta atlantică centrală pe 28 decembrie. Temperaturile minime în Souss și lângă coastă: 9–17°C. Aceasta este o prognoză, nu o alertă. Harta actuală a avertizărilor terestre nu a putut fi citită, iar perturbările rutiere actuale nu au putut fi confirmate; aceasta nu înseamnă că nu există."
     },
     {
       "date": "2026-12-28",
