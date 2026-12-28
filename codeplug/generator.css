@@ -113,3 +113,8 @@ body.foundry{background:#080a09}
 .foundry #generator fieldset[data-step] :is(.region-card,.hot-dmr-options){background:color-mix(in srgb,var(--step-bg) 64%,#0d100e);border-color:color-mix(in srgb,var(--step-line) 67%,#19201c)}
 .foundry #generator fieldset[data-step] :is(input[inputmode="numeric"],input[inputmode="decimal"],input[type="number"],#radius,#pl-radius,#slot,#tg){background:color-mix(in srgb,var(--step-bg) 78%,#607066);border-color:var(--step-line)}
 .foundry #result[data-step] .result-stats>div{background:color-mix(in srgb,var(--step-bg) 78%,#6a5b3a);border-color:var(--step-line)}
+
+/* Source Sans 3 for copy; keep all display and numbered headings as before. */
+@font-face{font-family:"Source Sans 3";src:url("fonts/source-sans-3.woff2") format("woff2");font-style:normal;font-weight:200 900;font-display:swap}
+.foundry main,.foundry .amateur-note{font-family:"Source Sans 3",system-ui,sans-serif}
+.foundry main :is(h1,h2,h3,h4,h5,h6),.foundry .mast .forge-tagline{font-family:system-ui,sans-serif}
