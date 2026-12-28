@@ -16,6 +16,15 @@ function format(){
  $('hs-fields').hidden=!$('hs').checked;
 }
 format();
+const scope=()=>({uk:$('country').value!=='pl',pl:$('country').value!=='uk'});
+function region(){
+ const enabled=scope();
+ for(const node of document.querySelectorAll('[data-country]'))node.hidden=!enabled[node.dataset.country];
+ $('uk-place-options').hidden=!$('uk').checked&&!$('air').checked;
+ $('uk-radius-options').hidden=!$('uk').checked;
+}
+region();
+for(const id of ['country','uk','air'])$(id).addEventListener('change',region);
 for(const id of ['hs','format'])$(id).addEventListener('change',format);
 function invalid(){epoch++;if(pending){pending=null;$('result').hidden=true;msg('Formularz zmieniony. Utwórz nowy podgląd.');}}
 $('generator').addEventListener('input',invalid);
@@ -23,7 +32,7 @@ $('place').addEventListener('input',()=>{
  const t=ascii($('place').value),dl=$('town-list');dl.replaceChildren();if(t.length<2)return;
  for(const [n] of towns.filter(x=>ascii(x[0]).startsWith(t)).slice(0,30)){const o=el('option');o.value=n;dl.append(o);}
 });
-$('example').onclick=()=>{$('place').value='Doncaster';$('district').value='SP5';$('uk').checked=true;$('air').checked=true;$('radius').value='100';invalid();$('place').focus();};
+$('example').onclick=()=>{$('country').value='both';$('place').value='Doncaster';$('district').value='SP5';$('uk').checked=true;$('air').checked=true;$('radius').value='100';region();invalid();$('place').focus();};
 const selected=id=>[...$(id).querySelectorAll('input:checked:not(:disabled)')].map(x=>x.dataset.mode);
 async function getPoint(){
  const s=$('place').value.trim(),m=s.match(/^(-?\d{1,2}(?:\.\d+)?)\s*[,; ]\s*(-?\d{1,3}(?:\.\d+)?)$/);
@@ -34,8 +43,8 @@ async function getPoint(){
  throw Error(towns.length?'Wybierz miejscowość z listy podpowiedzi albo wpisz współrzędne.':'Baza miejscowości nie odpowiedziała. Możesz wpisać współrzędne.');
 }
 async function input(){
- const uk=$('uk').checked,air=$('air').checked,loc=uk||air?await getPoint():{p:null,n:''};
- const district=$('district').value.replace('SP',''),format=$('format').value,call=$('call').value.trim().toUpperCase(),id=$('dmr').value.trim(),dmr=Number(id)||0;
+ const geo=scope(),uk=geo.uk&&$('uk').checked,air=geo.uk&&$('air').checked,loc=uk||air?await getPoint():{p:null,n:''};
+ const district=geo.pl?$('district').value.replace('SP',''):'',format=$('format').value,call=$('call').value.trim().toUpperCase(),id=$('dmr').value.trim(),dmr=Number(id)||0;
  const hs=$('hs').checked,hsTx=$('hstx').checked,r=$('freq').value.trim().replace(',','.'),freq=Math.round(Number(r)*1e6),cc=Number($('cc').value),slot=Number($('slot').value),tg=Number($('tg').value),m=selected('modes'),h=selected('hmodes');
  if(call&&!/^[A-Z0-9]{3,8}$/.test(call))throw Error('Znak: od 3 do 8 liter lub cyfr.');
  if(id&&(!/^[1-9]\d{0,7}$/.test(id)||dmr>16777215))throw Error('Wpisz poprawny DMR ID (1–16777215).');
@@ -47,7 +56,7 @@ async function input(){
   if(hsTx&&h.includes('YSF')&&!call)throw Error('Dla nadawania YSF wpisz znak wywoławczy.');
   if(h.includes('DMR')&&(!$('cc').value||!Number.isInteger(cc)||cc<0||cc>15||!Number.isInteger(tg)||tg<1||tg>16777215))throw Error('Podaj Colour Code 0–15 i poprawny Talkgroup.');
  }
- return {uk,air,loc:loc.n,point:loc.p,district,format,call,dmr,hs,hsTx,freq,cc,slot,tg,modes:m,hModes:h,radius:Number($('radius').value),pmr:$('pmr').checked,marine:$('marine').checked,blr:['tx','vhf','uhf','rx'].includes($('blr').value),blrTxVhf:['tx','vhf'].includes($('blr').value),blrTxUhf:['tx','uhf'].includes($('blr').value),fmpl:$('fmpl').checked,sql:$('sql').checked,fm261:$('fm261').checked};
+ return {uk,air,loc:loc.n,point:loc.p,district,format,call,dmr,hs,hsTx,freq,cc,slot,tg,modes:m,hModes:h,radius:Number($('radius').value),pmr:$('pmr').checked,marine:geo.uk&&$('marine').checked,blr:geo.uk&&['tx','vhf','uhf','rx'].includes($('blr').value),blrTxVhf:geo.uk&&['tx','vhf'].includes($('blr').value),blrTxUhf:geo.uk&&['tx','uhf'].includes($('blr').value),fmpl:geo.pl&&$('fmpl').checked,sql:geo.pl&&$('sql').checked,fm261:geo.uk&&$('fm261').checked};
 }
 async function data(o){
  const get=k=>cache[k]??=(k==='uk'?loadUkRepeaters({signal:AbortSignal.timeout(14000)}):fetch('./'+k+'.json'+(k==='networks'?'?v=net2':''),{signal:AbortSignal.timeout(12000)}).then(async r=>{if(!r.ok)throw Error(k);return r.json();})).catch(x=>{delete cache[k];throw x;});
