@@ -18,10 +18,10 @@ const facts={
  finance:{rows,mad:totals,gbp:totals.map(n=>Math.round(n/13.225)),attractions:325,cushionGbp:400,asOf:'2026-12-21',status:'estimate'},
  taxi:{mad:200,status:'estimate'},
  days:[
-  {id:'arrival',start:'11:15',end:'20:30',point:'Sables d’Or Appart Hotel Agadir',route:'plandnia',groupMad:[880,1230],kind:'city'},
+  {id:'arrival',start:'11:15',end:'20:30',point:'30.40057,-9.59562',route:'logistyka',groupMad:[880,1230],kind:'city'},
   {id:'north',start:'08:00',end:'18:20',point:'Taghazout, Morocco',route:'roadtrips',groupMad:[569,819],kind:'car'},
-  {id:'south',start:'06:50',end:'17:40',point:'Cremavie Tiznit Morocco',route:'roadtrips',groupMad:[664,919],kind:'car'},
-  {id:'east',start:'08:00',end:'18:00',point:'Hôtel Palais Salam Taroudant Morocco',route:'roadtrips',groupMad:[612,782],kind:'car'},
+  {id:'south',start:'06:50',end:'17:40',point:'Cremavera Tiznit Morocco',route:'roadtrips',groupMad:[664,919],kind:'car'},
+  {id:'east',start:'08:00',end:'18:00',point:'Amskroud, Morocco',route:'roadtrips',groupMad:[612,782],kind:'car'},
   {id:'city',start:'07:45',end:'20:30',point:'La Médina d’Agadir Coco Polizzi',route:'plandnia',groupMad:[1425,1870],kind:'city'},
   {id:'return',start:'14:30',end:'18:35',point:'Agadir Al Massira Airport',route:'logistyka',kind:'departure'}
  ],
