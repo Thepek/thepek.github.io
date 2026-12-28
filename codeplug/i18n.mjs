@@ -106,6 +106,27 @@ Kod zapisu pliku:|Codeplug export code:
 Tło:|Background:
 , pomniejszone i przyciemnione.|, resized and darkened.
 Gotowe BIN / CSV ↗|Ready-made BIN / CSV ↗
+01 / Wybierz swoją wersję firmware|01 / Choose your firmware version
+02 / Twoja lokalizacja|02 / Your location
+03 / Przemienniki amatorskie|03 / Amateur repeaters
+05 / Hotspot cyfrowy|05 / Digital hotspot
+07 / Stałe strefy|07 / Fixed zones
+Wygeneruj Codeplug|Generate Codeplug
+08 / TWÓJ WYNIK|08 / YOUR RESULT
+Dodaj cyfrowy hotspot simplex|Add a digital simplex hotspot
+Dla DMR użyj swojego DMR ID z sekcji 01.|For DMR, use your DMR ID from section 01.
+(wymagany dla hotspota DMR)|(required for a DMR hotspot)
+06 / Hotspot analogowy|06 / Analogue hotspot
+Dodaj analogowy hotspot simplex (FM)|Add an analogue FM simplex hotspot
+Częstotliwość w MHz|Frequency in MHz
+Ton CTCSS nadawania w Hz (opcjonalnie)|Transmit CTCSS tone in Hz (optional)
+Włącz TX na częstotliwości, na której masz prawo nadawać|Enable TX on a frequency you are authorised to use
+Osobna strefa FM. Domyślnie tylko odbiór, bez wymogu DMR ID.|Separate FM zone. Receive-only by default; no DMR ID required.
+04 / Sieci radiowe FM i DMR|04 / FM and DMR radio networks
+Polska (PL)|Poland (PL)
+Sieci są niezależne od promienia i wybranych trybów przemienników.|Networks are independent of the radius and selected repeater modes.
+AllStarLink: wybrane publiczne przemienniki i bramki FM z potwierdzonymi ustawieniami. To nie jest pełna lista węzłów.|AllStarLink: selected public FM repeaters and gateways with confirmed settings. This is not a complete node list.
+BrandMeister zastępuje ogólne kanały DMR z UK. Ten wykaz jest niepełny; TX jest dostępny po wpisaniu własnego 7-cyfrowego DMR ID.|BrandMeister replaces the general UK DMR channels. This is a partial list; TX is available after entering your own seven-digit DMR ID.
 `.trim().split('\n').map(line => line.split('|')));
 const key = 'codeplugfoundry-language';
 let current = 'pl';

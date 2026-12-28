@@ -80,7 +80,7 @@ export function assemble(o,db){
   const local=db.pl.filter(t=>fnum(t.lat)&&fnum(t.lon)).map(t=>({...t,km:near(o.plPoint,[t.lat,t.lon])})).filter(t=>t.km<=o.plRadius);
   rpt(local,'PL');
  }
- for(const [key,zone] of [['fmpl','FM POLAND PL'],['sql','SQ LINK PL'],['fmlink','FM-LINK PL'],['fm261','FM261 UK'],['ukwide','UK WIDE'],['hubnet','HUBNET UK']]){
+ for(const [key,zone] of [['fmpl','FM POLAND PL'],['sql','SQ LINK PL'],['fmlink','FM-LINK PL'],['fm261','FM261 UK'],['ukwide','UK WIDE'],['hubnet','HUBNET UK'],['allstar','ALLSTAR UK']]){
   if(!o[key])continue;
   for(const t of db.networks?.[zone]??[]){
    if(!ham(t.rx)||!ham(t.tx)||!fnum(t.rx)||!fnum(t.tx))continue;
@@ -113,6 +113,10 @@ export function assemble(o,db){
     cc:m==='DMR'?o.cc:null,slot:m==='DMR'?o.slot:null,tg:m==='DMR'?o.tg:null,loc:'',
     note:lock?'WPSD: confirmation required / konfiguracja do potwierdzenia':''});
   }
+ }
+ if(o.hsFm&&ham(o.fmFreq)){
+  const lock=!o.fmTx;
+  add('HOTSPOT FM',{n:'HOT FM',m:'FM',rx:o.fmFreq,tx:o.fmFreq,lock,power:1,bw:12.5,tone:lock?'':legalTone(o.fmTone)});
  }
  const s=(z,n,rx,bw,{lock=true,referenceTx=null,note=''}={})=>add(z,{n,m:'FM',rx,tx:rx,bw,lock,referenceTx,note,loc:''});
  if(o.pmr) for(let i=0;i<16;i++)s('PMR446','PMR '+String(i+1).padStart(2,'0'),446006250+12500*i,12.5);
