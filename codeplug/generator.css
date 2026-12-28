@@ -7,7 +7,7 @@ body.foundry{background:#080a09}
 .foundry .top,.foundry main,.foundry footer{position:relative}
 .foundry .top{background:#080a09db}
 .foundry .mast{background:#0e0d0b;border-color:#624531}
-.foundry .mast h1{font-size:clamp(2rem,6.35vw,5.15rem);letter-spacing:-.065em}
+.foundry .mast h1{font-size:clamp(2rem,5.5vw,4.65rem);letter-spacing:-.065em}
 .foundry .mast h1 span{color:#ffc078}
 .forge-tagline{margin:0 0 10px;color:#f5d6b4;font-weight:650}
 .forge-fire{z-index:-1;position:absolute;inset:-3px;pointer-events:none;background:linear-gradient(90deg,#0e0d0b 5%,#0e0d0bf5 32%,#0e0d0b9c 61%,#0e0d0b39 100%),linear-gradient(0deg,#0e0d0b82,transparent 65%),url("forge.webp") right 45%/cover no-repeat;filter:blur(1.25px)}
@@ -32,13 +32,24 @@ body.foundry{background:#080a09}
 @media(max-width:520px){.foundry .top nav{order:3;flex-basis:100%;margin-left:0}}
 #pl-acc-file-options{margin-top:8px}#pl-acc-file-options[hidden]{display:none!important}
 
-/* Four firmware marks at the right of the masthead. */
-.foundry .mast{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,clamp(112px,30%,300px));column-gap:clamp(6px,2vw,24px)}
+/* The existing Firmware Radar portrait, between the text and firmware marks. */
+.foundry .mast{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,clamp(160px,26%,288px)) minmax(0,clamp(156px,23%,258px));grid-template-areas:"copy radio marks";column-gap:clamp(9px,1.7vw,22px);align-items:center}
+.foundry .mast .hero-copy{grid-area:copy}
+.foundry .mast-radio{grid-area:radio;z-index:1;min-width:0}
+.foundry .mast-radio img{display:block;width:100%;height:auto;aspect-ratio:960/948;object-fit:cover;border:1px solid #644634;border-radius:12px;background:#16110e}
+.foundry .firmware-marks{grid-area:marks}
+@media(max-width:720px){
+ .foundry .mast{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"copy copy" "radio marks";gap:.65rem;padding:1rem}
+ .foundry .mast .hero-copy{padding:0}
+ .foundry .mast h1{font-size:clamp(1.75rem,8.3vw,3.5rem)}
+ .foundry .mast-radio{max-width:16rem;justify-self:center;width:100%}
+ .foundry .mast .firmware-marks{margin:0;max-width:16rem;width:100%;justify-self:center}
+}
 .foundry .mast .hero-copy{min-width:0;padding-right:0}
 .foundry .firmware-marks{list-style:none;margin:0 clamp(10px,3vw,32px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(5px,1.2vw,12px);z-index:1;align-self:center;min-width:0}
 .foundry .firmware-marks li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:62px;padding:clamp(3px,1vw,9px);border:1px solid #644634;border-radius:10px;background:#16110eed;color:#fff0df;text-align:center;font:650 clamp(.53rem,1.33vw,.82rem)/1.15 system-ui,sans-serif;overflow-wrap:anywhere}
 .foundry .firmware-marks img{display:block;width:clamp(25px,6vw,64px);height:clamp(25px,6vw,64px);max-width:100%;object-fit:contain}
-@media(max-width:460px){.foundry .mast{grid-template-columns:minmax(0,1fr) minmax(0,clamp(114px,39%,156px))}.foundry .mast h1{font-size:clamp(1.62rem,7.4vw,2.18rem)}.foundry .firmware-marks{margin-right:7px}.foundry .firmware-marks li{border-radius:7px}.foundry .firmware-marks li:first-child span{font-size:.92em}}
+@media(max-width:460px){.foundry .firmware-marks{margin-right:7px}.foundry .firmware-marks li{border-radius:7px}.foundry .firmware-marks li:first-child span{font-size:.92em}}
 
 .foundry #generator legend{font-size:clamp(1.02rem,2vw,1.24rem);color:#ffcf81;font-weight:800;letter-spacing:.015em;line-height:1.2;white-space:normal;max-width:100%}.foundry #generator fieldset{min-inline-size:0}.foundry .network-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin-top:.4rem}.foundry .network-grid>.region-card:only-child,.foundry .network-grid>.region-card:first-child:has(+[hidden]),.foundry .network-grid>[hidden]+.region-card{grid-column:1/-1}.foundry .network-options{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}.foundry .network-options label{display:flex;align-items:center;gap:.45rem;min-height:30px;margin:0}.foundry .network-options input{width:auto;flex:none;margin:0}@media(max-width:430px){.foundry .network-grid{grid-template-columns:1fr}}
 
@@ -66,3 +77,9 @@ body.foundry{background:#080a09}
 .foundry .editor-link:hover,.foundry .editor-link:focus-visible{background:#203729;color:#e3fff3}
 .foundry .editor-link:focus-visible{outline:2px solid #ffcf81;outline-offset:2px}
 @media(max-width:640px){.foundry .editor-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.foundry .quick-guide{margin:0 0 1.35rem;padding:clamp(.8rem,2.2vw,1.35rem)}
+.foundry .quick-guide h2{font-size:clamp(1.15rem,3vw,1.48rem);margin:0 0 .6rem;color:#ffcf81}
+.foundry .quick-guide ol{margin:0;padding-inline-start:1.7rem;color:#e3eae5}
+.foundry .quick-guide li+li{margin-top:.38rem}
+.foundry .quick-guide li::marker{color:#9af1ce;font-weight:800}

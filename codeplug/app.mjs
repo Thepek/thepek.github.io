@@ -1,4 +1,4 @@
-import { t, languageControls } from './i18n.mjs?v=editors1';
+import { t, languageControls } from './i18n.mjs?v=quickguide1';
 import {readSectorData} from './local-acc.mjs';
 import {assemble,asBIN,asCSV,fmText} from './engine.mjs?v=sections1';
 import {loadUkRepeaters,confirmUkDirection} from './uk-live.mjs';

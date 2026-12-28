@@ -136,6 +136,12 @@ Po pobraniu BIN: wgraj codeplug do radia|After downloading the BIN: write your c
 Otwórz edytor zgodny z firmware’em zainstalowanym w radiu. Zrób kopię obecnego codepluga, otwórz pobrany plik BIN w edytorze, sprawdź kanały i wybierz Write to Radio.|Open the editor for the firmware installed on your radio. Back up your current codeplug, open the downloaded BIN in the editor, review the channels and choose Write to Radio.
 Użyj kabla programującego i przeglądarki Chrome lub Edge na komputerze. Każdy przycisk otwiera edytor w nowej karcie.|Use a programming cable and Chrome or Edge on a computer. Each button opens the editor in a new tab.
 BIN to codeplug, nie plik firmware’u. CSV może wymagać przypisania kolumn w innym CPS.|The BIN is a codeplug, not a firmware file. The CSV may require column mapping in other programming software.
+Jak użyć generatora?|How to use the generator
+Wybierz firmware zainstalowany w radiu.|Select the firmware installed on your radio.
+Wybierz Polskę, UK lub oba kraje. Podaj miejscowość i promień wyszukiwania dla każdego wybranego kraju.|Select Poland, the UK or both. Enter a town and search radius for each selected country.
+Zaznacz potrzebne tryby, sieci i strefy. Jeśli dodajesz hotspot, podaj jego częstotliwość. Dla DMR wpisz też swój DMR ID w sekcji 01.|Select the modes, networks and zones you need. If adding a hotspot, enter its frequency. For DMR, also enter your DMR ID in section 01.
+Kliknij „Wygeneruj Codeplug”. Sprawdź liczbę stref, kanały i ich ustawienia w podsumowaniu.|Click “Generate Codeplug”. Review the zone count, channels and their settings in the summary.
+Pobierz BIN do radia lub CSV do dalszej edycji. Przed zapisaniem BIN przez edytor swojego firmware’u zrób kopię obecnego codepluga.|Download the BIN for your radio or the CSV for further editing. Back up your current codeplug before writing the BIN with your firmware’s editor.
 `.trim().split('\n').map(line => line.split('|')));
 const key = 'codeplugfoundry-language';
 let current = 'pl';
