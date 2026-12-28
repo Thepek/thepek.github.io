@@ -30,3 +30,7 @@ discrepancy. FM261: the owner's list of six calls, https://s1.d4a.uk/ and
 RSGB/ETCC. Sources and per-channel uncertainties are shown in the preview.
 
 Polish gazetteer (pl-towns.json): GeoNames PL.zip, CC BY 4.0, https://download.geonames.org/export/dump/PL.zip. Filtered to selected populated places, coordinate precision reduced, duplicate names labeled by administrative area, Poland's capital labeled Warszawa. Rebuild: python build-pl-towns.py PL.zip > pl-towns.json.
+
+Airband radius sources (all RX only, not suitable for navigation):
+UK aerodromes: NATS UK eAIP, 24 December 2026. UK area control: NATS LAC/PC sector dataset effective 26 November 2026, https://nats-uk.ead-it.com/cms-nats/opencms/en/Publications/digital-datasets/index.html. Materially transformed: public channels mapped to receiver carriers, reduced precision horizontal geometry, and independently computed distance filtering; no raw data product included. Not for resale. Delegated areas are not included.
+Polish aerodromes: OurAirports public-domain data fetched 28 December 2026, https://ourairports.com/data/, with two independently sourced Modlin entries credited in the app. Not an official or complete list. Airports use reference points; ACC uses sector geometry, not transmitter coverage. Polish ACC data is not bundled; authorized user data can be read locally in GeoJSON or JSON without upload. PANSA reuse conditions: https://ais.pansa.pl/publikacje/zasady-ochrony-praw-autorskich/.

@@ -22,3 +22,12 @@ body.foundry{background:#080a09}
 #region-uk #uk-radius-options{margin-top:8px}
 
 #pl-place-options label{margin-top:8px}
+
+
+.foundry .top nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px}
+.languages{display:flex;align-items:center;gap:3px;border:1px solid var(--line);border-radius:9px;padding:3px;background:#101410}
+.languages button{min-width:36px;padding:5px 9px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--muted);font:700 .85rem/1.25 var(--mono);cursor:pointer}
+.languages button[aria-pressed=true]{color:var(--accent);background:#19261e;border-color:#365c47}
+.languages button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:520px){.foundry .top nav{order:3;flex-basis:100%;margin-left:0}}
+#pl-acc-file-options{margin-top:8px}#pl-acc-file-options[hidden]{display:none!important}

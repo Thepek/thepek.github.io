@@ -1,0 +1,125 @@
+const copy = new Map(`
+Przejdź do generatora|Skip to the generator
+Gotowe pliki|Ready-made files
+Kuźnia codeplugów do DM‑32UV · by G0MMM|The DM‑32UV codeplug forge · by G0MMM
+Wybierz bazę i tryby, przejrzyj kanały, pobierz gotowy BIN. Znak, DMR ID i ustawienia hotspota zostają w Twojej przeglądarce.|Choose your data sources and modes, preview the channels and download a ready-to-use BIN. Your callsign, DMR ID and hotspot settings stay in your browser.
+RadioFoundry (główna gałąź)|RadioFoundry (main branch)
+Znak wywoławczy|Callsign
+(opcjonalnie)|(optional)
+np. G0ABC|e.g. G0ABC
+(opcjonalnie bez hotspota)|(optional without a hotspot)
+np. 2340000|e.g. 2340000
+02 / Miejsce i promień|02 / Location and radius
+Kraj częstotliwości|Country
+Tylko UK|UK only
+Tylko Polska|Poland only
+Polska i UK|Poland and UK
+Wielka Brytania|United Kingdom
+Przemienniki UK|UK repeaters
+Lotniska UK · Airband|UK airports · Airband
+Kontrola obszaru UK · ACC|UK area control · ACC
+Lokalizacja w UK|UK location
+np. Doncaster albo 53.522, -1.129|e.g. Doncaster or 53.522, -1.129
+Promień w UK|UK radius
+Ten sam promień dla przemienników, lotnisk i sektorów ACC w UK.|The same radius applies to UK repeaters, airports and ACC sectors.
+Polska|Poland
+Plik sektorów ACC Polski|Polish ACC sector file
+Załaduj własny plik GeoJSON z poligonami oraz polami name i rx (Hz), maks. 2 MB. Plik pozostaje w przeglądarce. Zestaw sektorów Polski nie jest dołączony; rozpowszechnianie danych PANSA wymaga zgody.|Load your own GeoJSON file (up to 2 MB) with polygons and name and rx (Hz) fields. The file stays in your browser. No Polish sectors are bundled; redistributing PANSA data requires permission.
+(sektory UK, 26.11.2026);|(UK sectors, 26 November 2026);
+(lotniska PL, 28.12.2026; dane społecznościowe, nie oficjalny AIP).|(Polish airports, 28 December 2026; community data, not the official AIP).
+Przemienniki w Polsce|Polish repeaters
+Lotniska PL · Airband|Polish airports · Airband
+Kontrola obszaru PL · ACC|Polish area control · ACC
+Miasto w Polsce|Polish town or city
+np. Warszawa, Łomianki albo 52.23, 21.01|e.g. Warszawa, Łomianki or 52.23, 21.01
+Promień w Polsce|Polish radius
+Ten sam promień dla przemienników, lotnisk i sektorów ACC w Polsce. FM Poland i SQ Link można dodać niezależnie od promienia.|The same radius applies to Polish repeaters, airports and ACC sectors. You can add FM Poland and SQ Link regardless of radius.
+Airband jest tylko do odbioru. Dla lotnisk liczę dystans do punktu odniesienia lotniska (ARP). Dla ACC liczę dystans do granicy sektora (0 km wewnątrz). To nie jest mapa zasięgu nadajników ani wykaz częstotliwości aktywnych w danej chwili.|Airband is receive-only. Airport distances use the aerodrome reference point (ARP). ACC distances are measured to the sector boundary (0 km inside the sector). This is not a coverage map or a live list of active frequencies.
+Przykład: Doncaster + Warszawa|Example: Doncaster + Warsaw
+03 / Tryby przemienników|03 / Repeater modes
+Dodaję tylko tryby udokumentowane dla danej stacji i obsługiwane przez wybrany format. Stacje z niepotwierdzonym kierunkiem RX/TX mają blokadę nadawania. TETRA i dPMR nie są uwzględniane.|Only modes documented for the station and supported by the selected format are included. Stations with an unconfirmed RX/TX direction have transmission disabled. TETRA and dPMR are not included.
+04 / Hotspot WPSD|04 / WPSD hotspot
+Dodaj hotspot simplex|Add a simplex hotspot
+Częstotliwość w MHz|Frequency in MHz
+Ten sam DMR ID, co w sekcji Radio.|Uses the DMR ID from the Radio section.
+Ustawienia nadawania DMR i YSF|DMR and YSF transmit settings
+Talkgroup DMR|DMR talkgroup
+Włącz TX dla wybranych DMR/YSF po sprawdzeniu parametrów|Enable TX for selected DMR/YSF modes after checking these settings
+YSF: DN, DG-ID 00. Pozostałe tryby w profilu hotspota są RX-only, aż skonfigurujesz je w edytorze. Włącz nadawanie tylko na uprawnionej częstotliwości.|YSF: DN, DG-ID 00. Other hotspot modes are RX-only until you configure them in the editor. Enable TX only on a frequency you are authorised to use.
+05 / Stałe strefy|05 / Preset zones
+PMR446 · 16 analogowych · RX|PMR446 · 16 analogue channels · RX
+Marine UK/INT · głosowe · RX|Marine UK/INT · voice channels · RX
+PMR446 na DM‑32UV: nie używaj do nadawania; tryb bez licencji wymaga|Do not use the DM‑32UV to transmit on PMR446; licence-exempt operation requires
+zgodnego urządzenia PMR446|compliant PMR446 equipment
+. Sam codeplug nie daje też uprawnień do korzystania z|. This codeplug does not authorise you to use
+pasma morskiego|marine radio frequencies
+. Obie strefy są RX-only.|. Both zones are RX-only.
+W nagłym zagrożeniu użyj dostępnego, skutecznego sposobu wezwania pomocy. W UK nad morzem zadzwoń pod 999 i poproś o Coastguard; na morzu|In an emergency, use the safest effective way to call for help. On the UK coast, call 999 and ask for the Coastguard; at sea,
+HM Coastguard zaleca alarm Mayday przez morskie VHF na kanale 16|HM Coastguard recommends sending a Mayday on marine VHF channel 16
+. Nie traktuj DM‑32UV ani PMR446 jako zamiennika radia ratunkowego.|. Do not rely on a DM‑32UV or PMR446 as a substitute for an emergency radio.
+Nie dodawaj|Do not include
+RX/TX na VHF i UHF · mam uprawnienia i zgodny sprzęt|RX/TX on VHF and UHF · I am authorised and have compliant equipment
+TX tylko na VHF · mam uprawnienia i zgodny sprzęt|TX on VHF only · I am authorised and have compliant equipment
+TX tylko na UHF · mam uprawnienia i zgodny sprzęt|TX on UHF only · I am authorised and have compliant equipment
+Tylko RX|RX only
+Wybierając TX potwierdzasz, że możesz nadawać w imieniu licencjobiorcy i masz zgodne radio z anteną (IR 2044, maks. 5 W ERP i obsługa wybranych pasm TX). Pięć wpisów 77–86 MHz pozostaje bez TX, poza pasmami DM-32UV.|Selecting TX confirms that you are authorised to transmit on behalf of the licensee and have a compliant radio and antenna (IR 2044, max. 5 W ERP, with support for the selected TX bands). The five 77–86 MHz entries fall outside the DM‑32UV bands and remain TX-disabled.
+06 / Sieci analogowe FM|06 / Analogue FM networks
+FM Poland · Polska|FM Poland · Poland
+SQ Link · Polska|SQ Link · Poland
+FM261 · Wielka Brytania|FM261 · United Kingdom
+Niezależnie od promienia i listy trybów. Sprawdzone kanały FM mają RX i TX (wymagane uprawnienia krótkofalarskie). Wpisy nieczynne lub ze sprzecznymi danymi mają blokadę TX i informację w tabeli.|Included regardless of radius and selected modes. Verified FM channels have RX and TX (an amateur radio licence is required). Inactive entries and entries with conflicting data have TX disabled and a note in the table.
+Utwórz podgląd|Generate preview
+07 / TWÓJ WYNIK|07 / YOUR RESULTS
+Podgląd kanałów|Channel preview
+↓ Pobierz BIN|↓ Download BIN
+↓ Pobierz CSV|↓ Download CSV
+Przed zapisem zrób kopię ustawień radia. BIN to codeplug, nie plik firmware’u. CSV może wymagać przypisania kolumn w innym CPS.|Back up your radio settings before writing. The BIN is a codeplug, not a firmware file. Other CPS software may require you to map the CSV columns.
+Rozwiń pełną listę kanałów|Expand the full channel list
+Strefa|Zone
+Nazwa|Name
+Tryb|Mode
+Miejsce|Location
+Źródła i zakres danych|Sources and data coverage
+(rejestr UK pobierany na żądanie);|(UK register fetched on demand);
+skrypt danych|data build script
+(lotniska i kontrola obszaru, nie do nawigacji);|(airports and area control, not for navigation);
+, nazwy miejscowości w UK i Polsce);|, UK and Polish place names);
+Ofcom: zasady używania radia|Ofcom: radio spectrum rules
+. Wpis w rejestrze nie gwarantuje zasięgu ani aktualnej emisji.|. A listing does not guarantee coverage or current activity.
+Sieci FM:|FM networks:
+i|and
+. Nadawanie:|. Transmitting:
+Kod zapisu pliku:|Codeplug export code:
+. Generator jest niezależny od tych projektów.|. The generator is independent of these projects.
+Tło:|Background:
+, pomniejszone i przyciemnione.|, resized and darkened.
+Gotowe BIN / CSV ↗|Ready-made BIN / CSV ↗
+`.trim().split('\n').map(line => line.split('|')));
+const key = 'codeplugfoundry-language';
+let current = 'pl';
+try { if (localStorage.getItem(key) === 'en') current = 'en'; } catch {}
+export const t = (pl, en) => current === 'en' ? en : pl;
+export function languageControls(refresh) {
+ const nodes = [];
+ const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+ for (let node; (node = walker.nextNode());) {
+  const pl = node.data.trim(), en = copy.get(pl);
+  if (en && !node.parentElement.closest('script, style, noscript'))
+   nodes.push([node, node.data, node.data.replace(pl, en)]);
+ }
+ const placeholders = [...document.querySelectorAll('[placeholder]')].map(node => [node, node.placeholder, copy.get(node.placeholder) || node.placeholder]);
+ const buttons = document.querySelectorAll('button[data-ui-lang]');
+ function apply() {
+  document.documentElement.lang = current;
+  for (const [node, pl, en] of nodes) node.data = t(pl,en);
+  for (const [node, pl, en] of placeholders) node.placeholder = t(pl,en);
+  for (const button of buttons) button.setAttribute('aria-pressed',String(button.dataset.uiLang === current));
+  refresh();
+ }
+ for (const button of buttons) button.addEventListener('click',() => {
+  current = button.dataset.uiLang;
+  try { localStorage.setItem(key,current); } catch {}
+  apply();
+ });
+ apply();
+}

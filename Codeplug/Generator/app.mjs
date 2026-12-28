@@ -1,10 +1,16 @@
-import {assemble,asBIN,asCSV,fmText} from './engine.mjs?v=plradius1';
+import { t, languageControls } from './i18n.mjs?v=lang1';
+import {readSectorData} from './local-acc.mjs';
+import {assemble,asBIN,asCSV,fmText} from './engine.mjs?v=airrange1';
 import {loadUkRepeaters,confirmUkDirection} from './uk-live.mjs';
 const $=x=>document.getElementById(x);
 const modes=['FM','DMR','YSF','D-STAR','P25','NXDN','M17'];
 let pending=null,epoch=0;
 const cache={};
-const msg=(s,bad=false)=>{$('status').textContent=s;$('status').classList.toggle('error',bad);};
+let status=['',''], statusBad=false;
+const phrase=s=>Array.isArray(s)?t(...s):s;
+const refreshStatus=()=>{$('status').textContent=phrase(status);$('status').classList.toggle('error',statusBad);};
+const msg=(s,bad=false)=>{status=s;statusBad=bad;refreshStatus();};
+const error=(pl,en)=>Object.assign(new Error(pl),{copy:[pl,en]});
 const el=(tag,t='')=>{const e=document.createElement(tag);e.textContent=t;return e;};
 const ascii=s=>s.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/\p{M}/gu,'').trim();
 const gazettes={};
@@ -14,7 +20,7 @@ for(const id of ['modes','hmodes'])for(const m of modes){const i=el('input'),l=e
 function format(){
  const cap=$('format').value==='cap';
  for(const i of document.querySelectorAll('[data-mode]'))i.disabled=!cap&&['D-STAR','M17'].includes(i.dataset.mode);
- $('firmware-help').textContent=cap?'Wspólny profil generatora dla Capsule, Capsule+ i Lyra (DM-32UV), także dla D-STAR i M17. Użyj edytora swojego firmware’u.':'RadioFoundry: FM, DMR, YSF, P25 i NXDN. D-STAR oraz M17 są dostępne w profilu Capsule / Capsule+ / Lyra.';
+ $('firmware-help').textContent=cap?t('Wspólny profil generatora dla Capsule, Capsule+ i Lyra (DM-32UV), także dla D-STAR i M17. Użyj edytora swojego firmware’u.','Shared DM-32UV profile for Capsule, Capsule+ and Lyra, including D-STAR and M17. Use the editor for your own firmware.'):t('RadioFoundry: FM, DMR, YSF, P25 i NXDN. D-STAR oraz M17 są dostępne w profilu Capsule / Capsule+ / Lyra.','RadioFoundry: FM, DMR, YSF, P25 and NXDN. D-STAR and M17 are available in the Capsule / Capsule+ / Lyra profile.');
  $('hs-fields').hidden=!$('hs').checked;
 }
 format();
@@ -22,16 +28,17 @@ const scope=()=>({uk:$('country').value!=='pl',pl:$('country').value!=='uk'});
 function region(){
  const enabled=scope();
  for(const node of document.querySelectorAll('[data-country]'))node.hidden=!enabled[node.dataset.country];
- $('uk-place-options').hidden=!$('uk').checked&&!$('air').checked;
- $('uk-radius-options').hidden=!$('uk').checked;
- $('pl-place-options').hidden=!$('pl-nearby').checked;
+ const useUK=$('uk').checked||$('air').checked||$('air-acc-uk').checked;
+ $('uk-place-options').hidden=$('uk-radius-options').hidden=!useUK;
+ $('pl-acc-file-options').hidden=!$('air-acc-pl').checked;
+ $('pl-place-options').hidden=!($('pl-nearby').checked||$('air-pl').checked||$('air-acc-pl').checked);
  if(enabled.uk)townsFor('uk');
  if(enabled.pl)townsFor('pl');
 }
 region();
-for(const id of ['country','uk','air','pl-nearby'])$(id).addEventListener('change',region);
+for(const id of ['country','uk','air','pl-nearby','air-acc-uk','air-pl','air-acc-pl'])$(id).addEventListener('change',region);
 for(const id of ['hs','format'])$(id).addEventListener('change',format);
-function invalid(){epoch++;if(pending){pending=null;$('result').hidden=true;msg('Formularz zmieniony. Utwórz nowy podgląd.');}}
+function invalid(){epoch++;if(pending){pending=null;$('result').hidden=true;msg(['Formularz zmieniony. Utwórz nowy podgląd.','The form has changed. Generate a new preview.']);}}
 $('generator').addEventListener('input',invalid);
 for(const [key,[id,list]] of Object.entries(cityFields)){
  $(id).addEventListener('input',async()=>{
@@ -40,91 +47,107 @@ for(const [key,[id,list]] of Object.entries(cityFields)){
   for(const [n] of rows.filter(x=>ascii(x[0]).startsWith(t)).slice(0,40)){const o=el('option');o.value=n;dl.append(o);}
  });
 }
-$('example').onclick=()=>{$('country').value='both';$('place').value='Doncaster';$('pl-nearby').checked=true;$('pl-place').value='Warszawa';$('pl-radius').value='100';$('uk').checked=true;$('air').checked=true;$('radius').value='100';region();invalid();$('place').focus();};
+$('example').onclick=()=>{$('country').value='both';$('place').value='Doncaster';$('pl-nearby').checked=true;$('pl-place').value='Warszawa';$('pl-radius').value='100';$('uk').checked=true;$('air').checked=true;$('air-pl').checked=true;$('radius').value='100';region();invalid();$('place').focus();};
 const selected=id=>[...$(id).querySelectorAll('input:checked:not(:disabled)')].map(x=>x.dataset.mode);
 async function getPoint(key){
  const inPL=key==='pl',country=inPL?'Polsce':'UK',sample=inPL?'Warszawa':'Doncaster';
  const s=$(cityFields[key][0]).value.trim(),m=s.match(/^(-?\d{1,2}(?:\.\d+)?)\s*[,; ]\s*(-?\d{1,3}(?:\.\d+)?)$/);
- if(!s)throw Error('Wpisz miejscowość w '+country+' lub współrzędne, np. '+sample+'.');
+ if(!s)throw error('Wpisz miejscowość w '+country+' lub współrzędne, np. '+sample+'.','Enter a '+(inPL?'Polish':'UK')+' town or coordinates, e.g. '+sample+'.');
  if(m){
   const lat=Number(m[1]),lon=Number(m[2]),ok=inPL?lat>=49&&lat<=54.9&&lon>=14.1&&lon<=24.2:lat>=49&&lat<=61&&lon>=-11&&lon<=3;
   if(ok)return {p:[lat,lon],n:lat+', '+lon};
-  throw Error('Współrzędne są poza zakresem dla '+(inPL?'Polski':'UK')+'.');
+  throw error('Współrzędne są poza zakresem dla '+(inPL?'Polski':'UK')+'.','The coordinates are outside the range for '+(inPL?'Poland':'the UK')+'.');
  }
  const rows=await townsFor(key);
  const name=ascii(s)==='warsaw'&&inPL?'warszawa':ascii(s);
  const hits=rows.filter(([n])=>ascii(n)===name);
  if(hits.length===1)return {p:[hits[0][1],hits[0][2]],n:hits[0][0]};
- throw Error(rows.length?'Wybierz miejscowość w '+country+' z listy podpowiedzi albo wpisz współrzędne.':'Baza miejscowości nie odpowiedziała. Możesz wpisać współrzędne.');
+ throw rows.length?error('Wybierz miejscowość w '+country+' z listy podpowiedzi albo wpisz współrzędne.','Choose a '+(inPL?'Polish':'UK')+' town from the suggestions or enter coordinates.'):error('Baza miejscowości nie odpowiedziała. Możesz wpisać współrzędne.','The place-name database did not respond. You can enter coordinates instead.');
 }
 async function input(){
- const geo=scope(),uk=geo.uk&&$('uk').checked,air=geo.uk&&$('air').checked,pl=geo.pl&&$('pl-nearby').checked;
- const [loc,plLoc]=await Promise.all([uk||air?getPoint('uk'):{p:null,n:''},pl?getPoint('pl'):{p:null,n:''}]);
+ const geo=scope(),uk=geo.uk&&$('uk').checked,air=geo.uk&&$('air').checked,accUk=geo.uk&&$('air-acc-uk').checked,pl=geo.pl&&$('pl-nearby').checked,airPl=geo.pl&&$('air-pl').checked,accPl=geo.pl&&$('air-acc-pl').checked;
+ const [loc,plLoc]=await Promise.all([uk||air||accUk?getPoint('uk'):{p:null,n:''},pl||airPl||accPl?getPoint('pl'):{p:null,n:''}]);
  const format=$('format').value,call=$('call').value.trim().toUpperCase(),id=$('dmr').value.trim(),dmr=Number(id)||0;
  const hs=$('hs').checked,hsTx=$('hstx').checked,r=$('freq').value.trim().replace(',','.'),freq=Math.round(Number(r)*1e6),cc=Number($('cc').value),slot=Number($('slot').value),tg=Number($('tg').value),m=selected('modes'),h=selected('hmodes');
- if(call&&!/^[A-Z0-9]{3,8}$/.test(call))throw Error('Znak: od 3 do 8 liter lub cyfr.');
- if(id&&(!/^[1-9]\d{0,7}$/.test(id)||dmr>16777215))throw Error('Wpisz poprawny DMR ID (1–16777215).');
- if((uk||pl)&&!m.length)throw Error('Zaznacz przynajmniej jeden tryb przemiennika.');
+ if(call&&!/^[A-Z0-9]{3,8}$/.test(call))throw error('Znak: od 3 do 8 liter lub cyfr.','Callsign: enter 3 to 8 letters or digits.');
+ if(id&&(!/^[1-9]\d{0,7}$/.test(id)||dmr>16777215))throw error('Wpisz poprawny DMR ID (1–16777215).','Enter a valid DMR ID (1–16777215).');
+ if((uk||pl)&&!m.length)throw error('Zaznacz przynajmniej jeden tryb przemiennika.','Select at least one repeater mode.');
  if(hs){
-  if(!/^\d{3}(\.\d{1,6})?$/.test(r)||!((freq>=144e6&&freq<=146e6)||(freq>=430e6&&freq<=440e6)))throw Error('Częstotliwość hotspota: 144–146 lub 430–440 MHz.');
-  if(!dmr)throw Error('Dla hotspota wpisz swój DMR ID w sekcji Radio.');
-  if(!h.length)throw Error('Zaznacz co najmniej jeden tryb hotspota.');
-  if(hsTx&&h.includes('YSF')&&!call)throw Error('Dla nadawania YSF wpisz znak wywoławczy.');
-  if(h.includes('DMR')&&(!$('cc').value||!Number.isInteger(cc)||cc<0||cc>15||!Number.isInteger(tg)||tg<1||tg>16777215))throw Error('Podaj Colour Code 0–15 i poprawny Talkgroup.');
+  if(!/^\d{3}(\.\d{1,6})?$/.test(r)||!((freq>=144e6&&freq<=146e6)||(freq>=430e6&&freq<=440e6)))throw error('Częstotliwość hotspota: 144–146 lub 430–440 MHz.','Hotspot frequency: 144–146 or 430–440 MHz.');
+  if(!dmr)throw error('Dla hotspota wpisz swój DMR ID w sekcji Radio.','For your hotspot, enter your DMR ID in the Radio section.');
+  if(!h.length)throw error('Zaznacz co najmniej jeden tryb hotspota.','Select at least one hotspot mode.');
+  if(hsTx&&h.includes('YSF')&&!call)throw error('Dla nadawania YSF wpisz znak wywoławczy.','Enter a callsign to transmit in YSF.');
+  if(h.includes('DMR')&&(!$('cc').value||!Number.isInteger(cc)||cc<0||cc>15||!Number.isInteger(tg)||tg<1||tg>16777215))throw error('Podaj Colour Code 0–15 i poprawny Talkgroup.','Enter a Colour Code from 0 to 15 and a valid talkgroup.');
  }
- return {uk,air,loc:loc.n,point:loc.p,pl,plPoint:plLoc.p,plName:plLoc.n,plRadius:Number($('pl-radius').value),format,call,dmr,hs,hsTx,freq,cc,slot,tg,modes:m,hModes:h,radius:Number($('radius').value),pmr:$('pmr').checked,marine:geo.uk&&$('marine').checked,blr:geo.uk&&['tx','vhf','uhf','rx'].includes($('blr').value),blrTxVhf:geo.uk&&['tx','vhf'].includes($('blr').value),blrTxUhf:geo.uk&&['tx','uhf'].includes($('blr').value),fmpl:geo.pl&&$('fmpl').checked,sql:geo.pl&&$('sql').checked,fm261:geo.uk&&$('fm261').checked};
+ return {uk,air,airPl,accUk,accPl,loc:loc.n,point:loc.p,pl,plPoint:plLoc.p,plName:plLoc.n,plRadius:Number($('pl-radius').value),format,call,dmr,hs,hsTx,freq,cc,slot,tg,modes:m,hModes:h,radius:Number($('radius').value),pmr:$('pmr').checked,marine:geo.uk&&$('marine').checked,blr:geo.uk&&['tx','vhf','uhf','rx'].includes($('blr').value),blrTxVhf:geo.uk&&['tx','vhf'].includes($('blr').value),blrTxUhf:geo.uk&&['tx','uhf'].includes($('blr').value),fmpl:geo.pl&&$('fmpl').checked,sql:geo.pl&&$('sql').checked,fm261:geo.uk&&$('fm261').checked};
+}
+async function loadPolishAcc(){
+ const f=$('pl-acc-file').files[0];
+ if(!f)throw error('Sektory ACC Polski pominięto: dodaj własny plik GeoJSON.','Polish ACC sectors skipped: select your own GeoJSON file.');
+ if(f.size>2e6)throw error('Plik sektorów ACC Polski przekracza 2 MB.','The Polish ACC sector file exceeds 2 MB.');
+ try{return readSectorData(JSON.parse(await f.text()));}
+ catch{throw error('Nieprawidłowy plik sektorów ACC Polski. Sprawdź format GeoJSON i pola name oraz rx (Hz).','Invalid Polish ACC sector file. Check the GeoJSON format and the name and rx (Hz) fields.');}
 }
 async function data(o){
  const get=k=>cache[k]??=(k==='uk'?loadUkRepeaters({signal:AbortSignal.timeout(14000)}):fetch('./'+k+'.json'+(k==='networks'?'?v=net2':''),{signal:AbortSignal.timeout(12000)}).then(async r=>{if(!r.ok)throw Error(k);return r.json();})).catch(x=>{delete cache[k];throw x;});
- const selected=[['uk',o.uk],['pl',o.pl],['air',o.air],['networks',o.fmpl||o.sql||o.fm261]], output=await Promise.allSettled(selected.map(([k,on])=>on?get(k):null));
+ const selected=[['uk',o.uk],['pl',o.pl],['air',o.air],['air-airport-pl',o.airPl],['air-sector-uk',o.accUk],['air-sector-pl',o.accPl],['networks',o.fmpl||o.sql||o.fm261]], output=await Promise.allSettled(selected.map(([k,on])=>on?(k==='air-sector-pl'?loadPolishAcc():get(k)):null));
  const db={uk:[],pl:[],air:[],networks:{}},warnings=[];
+ const namesEn={uk:'UK repeaters',pl:'Polish repeaters',air:'UK airports','air-airport-pl':'Polish airports','air-sector-uk':'UK ACC','air-sector-pl':'Polish ACC',networks:'FM networks'};
+ const names={uk:'przemienniki UK',pl:'przemienniki PL',air:'lotniska UK','air-airport-pl':'lotniska PL','air-sector-uk':'ACC UK','air-sector-pl':'ACC PL',networks:'sieci FM'};
  for(let j=0;j<selected.length;j++){
   const [k,on]=selected[j],x=output[j];if(!on)continue;
-  if(x.status==='rejected'){warnings.push('Brak danych '+k.toUpperCase()+' – tę część pominięto.');continue;}
+  if(x.status==='rejected'){warnings.push(x.reason?.copy||['Brak danych: '+names[k]+' – tę część pominięto.','No data for '+namesEn[k]+'; this section was skipped.']);continue;}
   const v=x.value;db[k]=k==='uk'?v.rows.filter(r=>r.t==='rpt'):k==='networks'?v.groups:v.rows;
-  if(v.partial)warnings.push('Brak części pasm RSGB: '+v.failedBands.join(', ')+'.');
-  if(k!=='uk'&&v.date)warnings.push('Stan '+(k==='networks'?'sieci FM':k.toUpperCase())+': '+v.date+'.');
+  if(k==='uk'&&v.partial)warnings.push(['Brak części pasm RSGB: '+v.failedBands.join(', ')+'.','Some RSGB bands could not be loaded: '+v.failedBands.join(', ')+'.']);
+  if(v.coverageNote)warnings.push(v.coverageNoteEn?[v.coverageNote,v.coverageNoteEn]:v.coverageNote);
+  if(k!=='uk'&&v.date)warnings.push(['Stan '+names[k]+': '+v.date+'.',namesEn[k]+' dataset date: '+v.date+'.']);
  }
  return {db,warnings};
 }
-function render(){
- const {o,db,warnings}=pending;const q=assemble(o,db);pending.q=q;
- if(!q.rows.length){$('result').hidden=true;msg(warnings[0]||'Brak pasujących kanałów. Zmień zakres lub wybrane strefy.',true);return;}
- $('result').hidden=false;$('summary').textContent=q.rows.length+' kanałów · '+q.banks.length+' banków · '+q.rows.filter(r=>r.lock).length+' RX-only'+(o.loc?' · '+o.loc:'')+(o.plName?' · '+o.plName+' ('+o.plRadius+' km)':'')+'.';
+function render(rebuild=false){
+ const {o,db,warnings}=pending;const q=rebuild||!pending.q?assemble(o,db):pending.q;pending.q=q;
+ if(!q.rows.length){$('result').hidden=true;msg(warnings[0]||['Brak pasujących kanałów. Zmień zakres lub wybrane strefy.','No matching channels. Change the radius or selected zones.'],true);return;}
+ $('result').hidden=false;$('summary').textContent=q.rows.length+t(' kanałów · ',' channels · ')+q.banks.length+t(' banków · ',' banks · ')+q.rows.filter(r=>r.lock).length+' RX-only'+(o.loc?' · '+o.loc:'')+(o.plName?' · '+o.plName+' ('+o.plRadius+' km)':'')+'.';
  const excess=q.rows.length>1024||q.banks.length>68,notes=warnings.slice();
- if(excess)notes.push('Za dużo kanałów lub stref na BIN; zmniejsz promień lub wybierz mniej trybów. CSV pozostaje dostępny.');
- if(Object.keys(q.skip).length)notes.push('Tryby pominięte w tym formacie: '+Object.entries(q.skip).map(([m,n])=>m+' ('+n+')').join(', ')+'.');
- if(o.uk&&db.uk.length)notes.push('Pary UK bez potwierdzonego kierunku są RX-only. W tabeli porównaj wpis z ETCC i ręcznie potwierdź kierunek FM.');
- $('notices').textContent=notes.join(' ');$('getbin').disabled=excess;
+ for(const [on,zone,label,en] of [[o.air,'UK LOTNISKA','lotniska UK','UK airports'],[o.airPl,'PL LOTNISKA','lotniska PL','Polish airports'],[o.accUk,'UK ACC','sektory ACC UK','UK ACC sectors'],[o.accPl,'PL ACC','sektory ACC PL','Polish ACC sectors']]){
+  if(on&&(zone!=='PL ACC'||db['air-sector-pl']?.length)&&!q.rows.some(r=>r.group===zone))notes.push(t('Brak dopasowań w promieniu: '+label+'.','No matches within the radius: '+en+'.'));
+ }
+ if(excess)notes.push(t('Za dużo kanałów lub stref na BIN; zmniejsz promień lub wybierz mniej trybów. CSV pozostaje dostępny.','Too many channels or zones for BIN export. Reduce the radius or select fewer modes. CSV remains available.'));
+ if(Object.keys(q.skip).length)notes.push(t('Tryby pominięte w tym formacie: ','Modes skipped in this format: ')+Object.entries(q.skip).map(([m,n])=>m+' ('+n+')').join(', ')+'.');
+ if(o.uk&&db.uk.length)notes.push(t('Pary UK bez potwierdzonego kierunku są RX-only. W tabeli porównaj wpis z ETCC i ręcznie potwierdź kierunek FM.','UK frequency pairs with an unconfirmed direction are RX-only. Compare the row with the ETCC listing and confirm the FM direction manually.'));
+ $('notices').textContent=notes.map(phrase).join(' ');$('getbin').disabled=excess;
  $('banks').replaceChildren(...q.banks.map(z=>el('span',z.name+' · '+z.rows.length)));
  const body=document.createDocumentFragment();
  for(const r of q.rows){
-  const tr=el('tr');
-  for(const t of [r.bank,r.name,r.m,fmText(r.rx),r.lock?'RX-only'+(r.referenceTx?' · para '+fmText(r.referenceTx):''):fmText(r.tx),[r.loc,r.km==null?'':r.km.toFixed(1)+' km',r.aip?'AIP '+r.aip:'',r.note].filter(Boolean).join(' · ')])tr.append(el('td',t));
+  const row=el('tr');
+  for(const cell of [r.bank,r.name,r.m,fmText(r.rx),r.lock?'RX-only'+(r.referenceTx?t(' · para ',' · pair ')+fmText(r.referenceTx):''):fmText(r.tx),[r.loc,r.km==null?'':r.km.toFixed(1)+' km',r.aip?'AIP '+r.aip:'',r.note].filter(Boolean).join(' · ')])row.append(el('td',cell));
   if(!r.ukRow&&r.source?.startsWith('https://')){
-   const a=el('a','Źródło ↗');a.href=r.source;a.target='_blank';a.rel='noopener noreferrer';tr.lastElementChild.append(' · ',a);
+   const a=el('a',t('Źródło ↗','Source ↗'));a.href=r.source;a.target='_blank';a.rel='noopener noreferrer';row.lastElementChild.append(' · ',a);
   }
   if(r.ukRow&&r.m==='FM'&&!r.ukRow.okDir&&r.source.startsWith('https://ukrepeater.net/')&&!r.ukRow.toneUnknown){
-   const c=tr.lastElementChild,a=el('a','ETCC ↗');a.href=r.source;a.target='_blank';a.rel='noopener noreferrer';c.append(' · ',a);
-   for(const [swap,t] of [[false,'Potwierdź parę'],[true,'Zamień i potwierdź']]){
-    const b=el('button',t);b.type='button';b.className='small verify';
-    b.onclick=()=>{const u=r.ukRow,i=db.uk.findIndex(x=>x.n===u.n&&x.rx===u.rx&&x.tx===u.tx&&x.m===u.m);if(i<0)return;if(!window.confirm('Czy ta para RX/TX jest zgodna z kartą ETCC dla '+u.n+'?'))return;db.uk[i]=confirmUkDirection(db.uk[i],{swap});render();msg('Zapisano potwierdzony kierunek '+u.n+'.');};
+   const c=row.lastElementChild,a=el('a','ETCC ↗');a.href=r.source;a.target='_blank';a.rel='noopener noreferrer';c.append(' · ',a);
+   for(const [swap,label] of [[false,t('Potwierdź parę','Confirm pair')],[true,t('Zamień i potwierdź','Swap and confirm')]]){
+    const b=el('button',label);b.type='button';b.className='small verify';
+    b.onclick=()=>{const u=r.ukRow,i=db.uk.findIndex(x=>x.n===u.n&&x.rx===u.rx&&x.tx===u.tx&&x.m===u.m);if(i<0)return;if(!window.confirm(t('Czy ta para RX/TX jest zgodna z kartą ETCC dla '+u.n+'?','Does this RX/TX pair match the ETCC listing for '+u.n+'?')))return;db.uk[i]=confirmUkDirection(db.uk[i],{swap});render(true);msg(['Zapisano potwierdzony kierunek '+u.n+'.','Confirmed the frequency direction for '+u.n+'.']);};
     c.append(b);
    }
   }
-  body.append(tr);
+  body.append(row);
  }
  $('table').replaceChildren(body);
 }
 $('generator').onsubmit=async e=>{
- e.preventDefault();const n=++epoch; pending=null;$('result').hidden=true;msg('Pobieram wybrane dane…');
- try{const o=await input(),ans=await data(o);if(n!==epoch)return;pending={o,...ans};msg('');render();if(!$('result').hidden)$('title-result').focus();}catch(x){if(n===epoch)msg(x.message,true);}
+ e.preventDefault();const n=++epoch; pending=null;$('result').hidden=true;msg(['Pobieram wybrane dane…','Fetching the selected data…']);
+ try{const o=await input(),ans=await data(o);if(n!==epoch)return;pending={o,...ans};msg('');render();if(!$('result').hidden)$('title-result').focus();}catch(x){if(n===epoch)msg(x.copy||['Nie udało się utworzyć podglądu. Spróbuj ponownie.','Could not generate the preview. Please try again.'],true);}
 };
 function save(n,data,mime){const u=URL.createObjectURL(new Blob([data],{type:mime})),a=el('a');a.href=u;a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);}
-$('getcsv').onclick=()=>{const q=pending?.q;if(q?.rows.length)save((q.call||'DM32UV')+'-kanaly.csv',asCSV(q),'text/csv;charset=utf-8');};
+$('getcsv').onclick=()=>{const q=pending?.q;if(q?.rows.length)save((q.call||'DM32UV')+t('-kanaly.csv','-channels.csv'),asCSV(q),'text/csv;charset=utf-8');};
 $('getbin').onclick=async()=>{
  const q=pending?.q;if(!q)return;$('getbin').disabled=true;
- try{const b=await asBIN(q);if(pending?.q!==q)return;save((q.call||'DM32UV')+'-'+(q.format==='cap'?'CapsulePlus':'RadioFoundry')+'.bin',b,'application/octet-stream');msg('BIN sprawdzony po ponownym odczycie i gotowy do pobrania.');}
- catch(e){msg(e.message==='SETTINGS_CAPACITY'?'Za dużo ustawień cyfrowych. Zmniejsz promień lub odznacz część trybów. CSV jest dostępny.':'BIN nie przeszedł walidacji. Nie zapisano pliku; CSV jest dostępny.',true);}
+ try{const b=await asBIN(q);if(pending?.q!==q)return;save((q.call||'DM32UV')+'-'+(q.format==='cap'?'CapsulePlus':'RadioFoundry')+'.bin',b,'application/octet-stream');msg(['BIN sprawdzony po ponownym odczycie i gotowy do pobrania.','The BIN was read back, validated and is ready to download.']);}
+ catch(e){msg(e.message==='SETTINGS_CAPACITY'?['Za dużo ustawień cyfrowych. Zmniejsz promień lub odznacz część trybów. CSV jest dostępny.','Too many digital settings. Reduce the radius or deselect some modes. CSV remains available.']:['BIN nie przeszedł walidacji. Nie zapisano pliku; CSV jest dostępny.','BIN validation failed. No file was saved; CSV remains available.'],true);}
  finally{if(pending?.q===q)$('getbin').disabled=false;}
 };
+
+
+languageControls(()=>{format();if(pending)render();refreshStatus();});

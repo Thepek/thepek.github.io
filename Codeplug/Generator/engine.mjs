@@ -4,6 +4,36 @@ const AIR=[108000000,137000000];
 const ham=f=> (f>=144000000&&f<=146000000)||(f>=430000000&&f<=440000000);
 const dig=new Set(['DMR','YSF','D-STAR','P25','NXDN','M17']);
 const near=(x,y)=>{const rad=Math.PI/180,u=x[0]*rad,v=y[0]*rad;return 12742.0176*Math.asin(Math.min(1,Math.sqrt(Math.sin((v-u)/2)**2+Math.cos(u)*Math.cos(v)*Math.sin((y[1]-x[1])*rad/2)**2)));};
+
+const rad=Math.PI/180,earth=6371.0088;
+const bearing=(a,b)=>{
+ const p=a[0]*rad,q=b[0]*rad,d=(b[1]-a[1])*rad;
+ return Math.atan2(Math.sin(d)*Math.cos(q),Math.cos(p)*Math.sin(q)-Math.sin(p)*Math.cos(q)*Math.cos(d));
+};
+const clamp=x=>Math.max(-1,Math.min(1,x));
+const turn=x=>Math.atan2(Math.sin(x),Math.cos(x));
+function toArc(p,a,b){
+ const aa=near(p,a),bb=near(p,b),ab=near(a,b);
+ if(aa<1e-7||bb<1e-7||ab<1e-7)return Math.min(aa,bb);
+ const ang=aa/earth,d=bearing(a,p)-bearing(a,b);
+ const along=earth*Math.atan2(Math.sin(ang)*Math.cos(d),Math.cos(ang));
+ return along>=0&&along<=ab?earth*Math.abs(Math.asin(clamp(Math.sin(ang)*Math.sin(d)))):Math.min(aa,bb);
+}
+export function sectorKm(point,rings){
+ if(!Array.isArray(rings)||!point)return Infinity;
+ let best=Infinity;
+ for(const r of rings){
+  if(!Array.isArray(r)||r.length<3||r.some(p=>!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite)))continue;
+  let winding=0,prev=bearing(point,r.at(-1));
+  for(let i=0;i<r.length;i++){
+   const next=bearing(point,r[i]);winding+=turn(next-prev);prev=next;
+   best=Math.min(best,toArc(point,r[(i+r.length-1)%r.length],r[i]));
+  }
+  if(best<1e-7||Math.abs(winding)>Math.PI)return 0;
+ }
+ return best;
+}
+
 const label=x=>String(x??'').normalize('NFD').replace(/\p{M}/gu,'').replace(/[Łł]/g,'L').replace(/[^a-zA-Z0-9_. /+\-]/g,'').replace(/\s+/g,' ').trim();
 const fnum=x=>typeof x==='number'&&Number.isFinite(x);
 const legalTone=x=>/^\d{2,3}(?:\.\d)?$/.test(String(x??''))&&x>=60&&x<270?Number(x).toFixed(1):/^D\d{3}[NI]$/.test(String(x??''))?String(x):'';
@@ -58,9 +88,15 @@ export function assemble(o,db){
    add(zone,{n:t.n,m:'FM',rx:t.rx,tx:lock?t.rx:t.tx,lock,referenceTx:lock?t.tx:null,tone:lock?'':tone,burst:!lock&&t.burst===true,bw:t.bw??12.5,loc:t.loc,source:t.site,note:t.note});
   }
  }
- if(o.air){
-  const aa=db.air.filter(t=>fnum(t.lat)&&fnum(t.lon)&&fnum(t.rx)&&t.rx>=AIR[0]&&t.rx<AIR[1]).map(t=>({...t,km:near(o.point,[t.lat,t.lon])})).filter(t=>t.km<=100).sort((a,b)=>a.km-b.km||a.rx-b.rx||a.n.localeCompare(b.n));
-  for(const t of aa)add('AIRBAND',{n:t.n,m:'AM',rx:t.rx,tx:t.rx,lock:true,km:t.km,loc:t.loc||'',aip:t.designator||'',note:t.note||''});
+ for(const [enabled,list,zone,point,radius,sectors] of [
+  [o.air,db.air,'UK LOTNISKA',o.point,o.radius,false],
+  [o.accUk,db['air-sector-uk'],'UK ACC',o.point,o.radius,true],
+  [o.airPl,db['air-airport-pl'],'PL LOTNISKA',o.plPoint,o.plRadius,false],
+  [o.accPl,db['air-sector-pl'],'PL ACC',o.plPoint,o.plRadius,true]
+ ]){
+  if(!enabled||!point)continue;
+  const aa=(list??[]).filter(t=>fnum(t.rx)&&t.rx>=AIR[0]&&t.rx<AIR[1]).map(t=>({...t,km:sectors?sectorKm(point,t.polygons):fnum(t.lat)&&fnum(t.lon)?near(point,[t.lat,t.lon]):Infinity})).filter(t=>t.km<=radius).sort((a,b)=>a.km-b.km||a.rx-b.rx||a.n.localeCompare(b.n));
+  for(const t of aa)add(zone,{n:t.n,m:'AM',rx:t.rx,tx:t.rx,lock:true,km:t.km,loc:t.loc||'',aip:t.designator||'',source:t.site||'',note:t.note||''});
  }
  if(o.hs){
   for(const m of o.hModes){
@@ -129,3 +165,4 @@ export async function asBIN(q){
  }
  return image.bytes;
 }
+
