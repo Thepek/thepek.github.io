@@ -77,7 +77,12 @@ export function assemble(o,db){
  const resolveFM=t=>{
   if(t.okDir)return t; // Preserve an explicit manual correction.
   const rows=fmRefs.get(pairKey(t))??[], verified=rows.find(r=>r.lock===false);
-  if(!verified||rows.some(r=>r.rx!==verified.rx||r.tx!==verified.tx))return t;
+  if(!verified) {
+   if(rows.length)return {...t,lock:true,note:'Brak zgodnego potwierdzenia sieci / Network data unconfirmed'};
+   if(t.planFM&&!t.toneUnknown)return {...t,lock:false,note:'Para z planu RSGB / RSGB channel pair'};
+   return t;
+  }
+  if(rows.some(r=>r.rx!==verified.rx||r.tx!==verified.tx))return {...t,lock:true,note:'Sprzeczne kierunki RX/TX / Conflicting RX/TX directions'};
   const refTone=legalTone(verified.tone),refBurst=verified.burst===true;
   const disagrees=rows.some(r=>r.lock!==false||legalTone(r.tone)!==refTone||(r.burst===true)!==refBurst)
     ||(!t.toneUnknown&&(legalTone(t.tone)!==refTone||(t.toneBurst===true)!==refBurst));
@@ -116,12 +121,19 @@ export function assemble(o,db){
    const tone=legalTone(t.tone); const rawTone=t.tone??''; const cc=numMaybe(t.cc);const rawtx=fnum(t.tx)?t.tx:t.rx;
    const dmrGroups=[t.tg1??[],t.tg2??[]];
    const slots=dmrGroups.map((g,j)=>Array.isArray(g)&&g.some(v=>Number(v)===260)?j+1:0).filter(Boolean);
-   const allowDMR=m==='DMR'&&region==='PL'&&slots.length===1&&Number.isInteger(cc)&&cc>=0&&cc<=15&&o.dmr>0;
-   const lock=!!t.lock||!ham(rawtx)||!fnum(t.tx)||t.tx===t.rx||['D-STAR','P25','NXDN','M17'].includes(m)||(m==='DMR'&&!allowDMR)||(m==='YSF'&&!o.call)||(m==='FM'&&rawTone!==''&&rawTone!=='Nośna'&&!tone&&String(rawTone)!=='1750');
+   const plDmr=m==='DMR'&&region==='PL';
+   const dmrRoute=plDmr&&t.txDmr===true&&slots.length===1&&Number.isInteger(cc)&&cc>=0&&cc<=15;
+   const simplexOK=m==='FM'&&region==='UK'&&t.t==='gw'&&t.okDir;
+   const unsafePair=!ham(rawtx)||!fnum(t.tx)||(rawtx===t.rx&&!simplexOK);
+   const lock=unsafePair||(plDmr?!(dmrRoute&&ownDmr):!!t.lock)||['D-STAR','P25','NXDN','M17'].includes(m)||(m==='DMR'&&!plDmr)||(m==='YSF'&&!o.call)||(m==='FM'&&rawTone!==''&&rawTone!=='Nośna'&&!tone&&String(rawTone)!=='1750');
+   let note=t.note||'';
+   if(region==='UK'&&m==='DMR')note=dmrMonitorNote;
+   else if(plDmr&&lock)note=[note,dmrRoute?'Wpisz własny 7-cyfrowy DMR ID / Enter your seven-digit DMR ID':'Brak jednoznacznego CC lub slotu dla TG260 / No confirmed CC or unique slot for TG260'].filter(Boolean).join(' · ');
+   else if(lock&&!note)note=m==='FM'?(t.toneUnknown?'Brak potwierdzonego tonu dostępu / Access tone unknown':'Niepotwierdzone parametry nadawania FM / Unverified FM transmit settings'):'Niepotwierdzona konfiguracja cyfrowa / Digital transmit settings unverified';
    const suffix=m==='D-STAR'?'DV':m;
    add(region+' '+suffix,{n:t.n+' '+suffix,rx:t.rx,tx:lock?t.rx:rawtx,referenceTx:lock&&rawtx!==t.rx?rawtx:null,m,lock,
     tone:lock?'':tone,burst:!lock&&(t.burst===true||t.toneBurst===true||String(rawTone)==='1750'),cc:m==='DMR'&&Number.isInteger(cc)&&cc>=0&&cc<=15?cc:null,
-    slot:allowDMR?slots[0]:null,tg:allowDMR?260:null,loc:t.town||t.loc||'',km:t.km,source:t.site||'',ukRow:region==='UK'?t:null,rpt1:t.rpt1||'',rpt2:t.rpt2||'',note:region==='UK'&&m==='DMR'?dmrMonitorNote:t.note||'',needsMonitor:region==='UK'&&m==='DMR'});
+    slot:dmrRoute?slots[0]:null,tg:dmrRoute?260:null,knownDmr:dmrRoute,loc:t.town||t.loc||'',km:t.km,source:t.site||'',ukRow:region==='UK'?t:null,rpt1:t.rpt1||'',rpt2:t.rpt2||'',note,needsMonitor:region==='UK'&&m==='DMR'});
   }
  }
  if(o.uk){

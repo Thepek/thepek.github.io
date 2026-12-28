@@ -4,6 +4,7 @@ export const UK_SOURCE = 'RSGB ETCC';
 export const UK_API = 'https://api-beta.rsgb.online/band/';
 export const UK_MODES = ['FM','DMR','YSF','D-STAR','NXDN','P25'];
 const BANDS = {'2m':[144000000,146000000],'70cm':[430000000,440000000]};
+const onRaster=(f,first,last)=>f>=first&&f<=last&&(f-first)%12500===0;
 const VOICE = new Set(['AG','DG','AV','DV','DM']);
 const MODES = new Map([['A','FM'],['M','DMR'],['F','YSF'],['D','D-STAR'],['N','NXDN'],['P','P25']]);
 const TONES = new Set([67,69.3,71.9,74.4,77,79.7,82.5,85.4,88.5,91.5,94.8,97.4,100,103.5,107.2,110.9,114.8,118.8,123,127.3,131.8,136.5,141.3,146.2,151.4,156.7,159.8,162.2,165.5,167.9,171.3,173.8,177.3,179.9,183.5,186.2,189.9,192.8,196.6,199.5,203.5,206.5,210.7,218.1,225.7,229.1,233.6,241.8,250.3,254.1]);
@@ -19,18 +20,15 @@ export function ukLocatorCentroid(s) {
 export function ukDirection(band,x,y) {
   if(x===y)return {rx:x,tx:y,dir:'simplex',okDir:true};
   const lo=Math.min(x,y),hi=Math.max(x,y),d=hi-lo;
-  // Only suggest standard channel-plan matches, never claim individual verification.
-  // 7.6MHz plans have opposite allocations; API labels have also been inconsistent.
-  if(band==='2m'&&d===600000&&145575000<=hi&&hi<=145800000)
-    return {rx:hi,tx:lo,dir:'band-plan estimate',okDir:false};
-  if(band==='70cm'&&[1600000,5000000].includes(d)&&433000000<=lo&&lo<=433387500)
-    return {rx:lo,tx:hi,dir:'band-plan estimate',okDir:false};
-  // RSGB 2026 UHF plan: RU65–RU78 low outputs, UR63 reverse. A band-plan
-  // estimate selects the more useful RX only; it does not authorise TX.
-  if(band==='70cm'&&d===7600000&&lo>=430812500&&lo<=430975000)
-    return {rx:lo,tx:hi,dir:'band-plan estimate',okDir:false};
+  // Standard FM pairs identified by the exact RSGB/ETCC channel grid.
+  if(band==='2m'&&d===600000&&onRaster(hi,145575000,145787500))
+    return {rx:hi,tx:lo,dir:'RSGB channel plan',okDir:false,planFM:true};
+  if(band==='70cm'&&[1600000,5000000].includes(d)&&onRaster(lo,433000000,433375000))
+    return {rx:lo,tx:hi,dir:'RSGB channel plan',okDir:false,planFM:true};
+  if(band==='70cm'&&d===7600000&&onRaster(lo,430812500,430975000))
+    return {rx:lo,tx:hi,dir:'RSGB channel plan',okDir:false,planFM:true};
   if(band==='70cm'&&d===7600000&&lo===430787500)
-    return {rx:hi,tx:lo,dir:'band-plan estimate',okDir:false};
+    return {rx:hi,tx:lo,dir:'RSGB channel plan',okDir:false,planFM:true};
   if(band==='70cm'&&d===9000000&&lo>=430250000&&lo<=430300000)
     return {rx:lo,tx:hi,dir:'band-plan estimate',okDir:false};
   if(band==='70cm'&&d===9000000&&((lo>=430125000&&lo<=430137500)||(lo>=430400000&&lo<=430775000)))
@@ -54,14 +52,15 @@ export function normalizeUkBands(bands) {
       if(!pos||![x,y].every(f=>Number.isInteger(f)&&range[0]<=f&&f<=range[1]))continue;
       const dir=ukDirection(band,x,y), kind=x===y?'gw':'rpt';
       if((t==='AG'||t==='DG') !== (kind==='gw'))continue;
-      const status=String(r.status??'UNKNOWN');
+      const status=String(r.status??'UNKNOWN').trim().toUpperCase();
       const codes=Array.isArray(r.modeCodes)?r.modeCodes.filter(z=>typeof z==='string'):[];
       const cc=new Set(codes.filter(z=>/^M:\d+$/.test(z)).map(z=>Number(z.slice(2))).filter(z=>0<=z&&z<=15));
       for(const raw of new Set(codes.map(z=>z.split(':')[0]))){
         const m=MODES.get(raw);
         if(!m){unknownModes.add(raw);continue;}
         const town=String(r.town??'').trim();
-        const q=Number(r.ctcss), tone=TONES.has(q)?q:null, toneBurst=q===1750;
+        const rawTone=r.ctcss==null?'':String(r.ctcss).trim();
+        const q=rawTone===''?NaN:Number(rawTone.replace(',','.')), tone=TONES.has(q)?q:null, toneBurst=q===1750;
         const site=Number.isInteger(r.id)?`https://ukrepeater.net/my_repeater.php?id=${r.id}`:'https://ukrepeater.net/repeaterlist.html?filter=ALL';
         const row={n,m,...pos,...dir,t:kind,status,band,town,site};
         const toneKnown=m!=='FM'||(Number.isFinite(q)&&(q===0||tone!=null||toneBurst));

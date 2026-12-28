@@ -78,6 +78,12 @@ with zipfile.ZipFile(sys.argv[1]) as z:
 for (name,m,rx,tx),r in list(D.items()):
  if name=='SR5UOS' and m=='DMR' and rx==438912500 and r['status']=='operational':
   D.setdefault((name,'YSF',rx,tx),dict({k:r[k] for k in ('n','district','lat','lon','rx','tx','loc','status')},m='YSF',lock=True,note='C4FM wg opiekuna; DG-ID nieznany',ref='https://sp5kvw.pl/sr5uos'))
+# TX is available only with an explicit CC, unambiguous TG260 slot and the user's DMR ID.
+for r in D.values():
+ if (r['m']=='DMR' and r['status']=='operational' and r['n']!='SR5DMR'
+     and isinstance(r.get('cc'),int) and 0<=r['cc']<=15
+     and ((260 in r.get('tg1',[])) != (260 in r.get('tg2',[])))):
+  r['txDmr']=True
 R=sorted(D.values(),key=lambda r:(r['district'],r['n'],r['m'],r['rx']))
 assert {x['district'] for x in R}==set(range(1,10))
 json.dump(dict(source=src,date='2026-12-28',sourceCommit=commit,license='AGPL-3.0-only',checkedModes=sorted(checked),rows=R),sys.stdout,ensure_ascii=False,separators=(',',':'))

@@ -1,7 +1,7 @@
 import { t, languageControls } from './i18n.mjs?v=ukfix1';
 import {readSectorData} from './local-acc.mjs';
-import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS} from './engine.mjs?v=zoneorder1';
-import {loadUkRepeaters,confirmUkDirection} from './uk-live.mjs?v=ukfix1';
+import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS} from './engine.mjs?v=repeatertx1';
+import {loadUkRepeaters,confirmUkDirection} from './uk-live.mjs?v=repeatertx1';
 const $=x=>document.getElementById(x);
 const modes=['FM','DMR','YSF','D-STAR','P25','NXDN','M17'];
 let pending=null,epoch=0;
@@ -118,7 +118,7 @@ async function loadPolishAcc(){
  catch{throw error('Nieprawidłowy plik sektorów ACC Polski. Sprawdź format GeoJSON i pola name oraz rx (Hz).','Invalid Polish ACC sector file. Check the GeoJSON format and the name and rx (Hz) fields.');}
 }
 async function data(o){
- const get=k=>cache[k]??=(k==='uk'?loadUkRepeaters({signal:AbortSignal.timeout(14000)}):fetch('./'+k+'.json'+(k==='networks'?'?v=sections1':''),{signal:AbortSignal.timeout(12000)}).then(async r=>{if(!r.ok)throw Error(k);return r.json();})).catch(x=>{delete cache[k];throw x;});
+ const get=k=>cache[k]??=(k==='uk'?loadUkRepeaters({signal:AbortSignal.timeout(14000)}):fetch('./'+k+'.json'+(k==='networks'?'?v=sections1':k==='pl'?'?v=repeatertx1':''),{signal:AbortSignal.timeout(12000)}).then(async r=>{if(!r.ok)throw Error(k);return r.json();})).catch(x=>{delete cache[k];throw x;});
  const selected=[['uk',o.uk],['pl',o.pl],['air',o.air],['air-airport-pl',o.airPl],['air-sector-uk',o.accUk],['air-sector-pl',o.accPl],['networks',o.uk||o.fmpl||o.sql||o.fmlink||o.fm261||o.ukwide||o.hubnet||o.allstar||o.brandmeister]], output=await Promise.allSettled(selected.map(([k,on])=>on?(k==='air-sector-pl'?loadPolishAcc():get(k)):null));
  const db={uk:[],pl:[],air:[],networks:{}},warnings=[];
  const namesEn={uk:'UK repeaters',pl:'Polish repeaters',air:'UK airports','air-airport-pl':'Polish airports','air-sector-uk':'UK ACC','air-sector-pl':'Polish ACC',networks:'radio networks'};
