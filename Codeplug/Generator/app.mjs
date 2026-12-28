@@ -12,7 +12,7 @@ for(const id of ['modes','hmodes'])for(const m of modes){const i=el('input'),l=e
 function format(){
  const cap=$('format').value==='cap';
  for(const i of document.querySelectorAll('[data-mode]'))i.disabled=!cap&&['D-STAR','M17'].includes(i.dataset.mode);
- $('firmware-help').textContent=cap?'Capsule+ dodaje D-STAR i M17. Użyj edytora Capsule+.':'RadioFoundry: FM, DMR, YSF, P25 i NXDN. D-STAR oraz M17 wymagają tu formatu Capsule+.';
+ $('firmware-help').textContent=cap?'Wspólny profil generatora dla Capsule, Capsule+ i Lyra (DM-32UV), także dla D-STAR i M17. Użyj edytora swojego firmware’u.':'RadioFoundry: FM, DMR, YSF, P25 i NXDN. D-STAR oraz M17 są dostępne w profilu Capsule / Capsule+ / Lyra.';
  $('hs-fields').hidden=!$('hs').checked;
 }
 format();
