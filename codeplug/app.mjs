@@ -133,7 +133,28 @@ async function data(o){
  }
  return {db,warnings};
 }
+function appendStationControls(container,r,db){
+ const url=typeof r.source==='string'&&r.source.startsWith('https://')?r.source:'';
+ if(url){
+  const a=el('a',r.ukRow?'ETCC ↗':t('Źródło ↗','Source ↗'));a.href=url;a.target='_blank';a.rel='noopener noreferrer';container.append(' · ',a);
+ }
+ const u=r.ukRow;
+ if(!r.lock||r.m!=='FM'||!u||u.okDir||u.toneUnknown||!url.startsWith('https://ukrepeater.net/'))return;
+ for(const [swap,label] of [[false,t('Potwierdź parę','Confirm pair')],[true,t('Zamień i potwierdź','Swap and confirm')]]){
+  const b=el('button',label);b.type='button';b.className='small verify';
+  b.onclick=()=>{
+   const i=db.uk.findIndex(x=>x.n===u.n&&x.rx===u.rx&&x.tx===u.tx&&x.m===u.m&&x.site===u.site);
+   if(i<0)return;
+   const pair='RX '+fmText(swap?u.tx:u.rx)+' MHz / TX '+fmText(swap?u.rx:u.tx)+' MHz';
+   if(!window.confirm(t('Czy '+pair+' jest zgodne z kartą ETCC dla '+u.n+'?','Does '+pair+' match the ETCC listing for '+u.n+'?')))return;
+   db.uk[i]=confirmUkDirection(db.uk[i],{swap});render(true);
+   msg(['Potwierdzono ustawienia '+u.n+'.','Confirmed settings for '+u.n+'.']);
+  };
+  container.append(' ',b);
+ }
+}
 function render(rebuild=false){
+ const keepOmittedOpen=$('omitted-channels')?.open??false;
  const {o,db,warnings}=pending;const q=rebuild||!pending.q?assemble(o,db):pending.q;pending.q=q;
  if(!q.rows.length&&!q.omitted.length){$('result').hidden=true;msg(warnings[0]||['Brak pasujących kanałów. Zmień zakres lub wybrane strefy.','No matching channels. Change the radius or selected zones.'],true);return;}
  $('result').hidden=false;
@@ -152,8 +173,8 @@ function render(rebuild=false){
  if(q.rows.some(r=>r.ukRow&&r.m==='FM'&&r.lock))notes.push(t('W tabeli są powody pozostałych blokad FM. Porównaj te wpisy z kartami ETCC.','The table explains the remaining FM transmit locks. Compare those entries with their ETCC station records.'));
  $('notices').textContent=notes.map(phrase).join(' ');$('notices').hidden=!notes.length;$('getbin').disabled=excess||!q.rows.length;$('getcsv').disabled=!q.rows.length;
  if(q.omitted.length){
-  const details=el('details'),summary=el('summary',t('Pominięte kanały bez gotowego TX: ','Channels omitted without usable TX: ')+q.omitted.length);details.append(summary);
-  const list=el('ul');for(const r of q.omitted){const fallback=t('Brak gotowej konfiguracji TX','No usable TX configuration');const reason=r.note?(r.note.includes(' / ')?r.note.split(' / ')[t(0,1)]:r.note):fallback;list.append(el('li',r.group+' · '+r.n+' · '+reason));} details.append(list);$('notices').append(details);$('notices').hidden=false;
+  const details=el('details'),summary=el('summary',t('Pominięte kanały bez gotowego TX: ','Channels omitted without usable TX: ')+q.omitted.length);details.id='omitted-channels';details.open=keepOmittedOpen;details.append(summary);
+  const list=el('ul');for(const r of q.omitted){const fallback=t('Brak gotowej konfiguracji TX','No usable TX configuration');const reason=r.note?(r.note.includes(' / ')?r.note.split(' / ')[t(0,1)]:r.note):fallback;const item=el('li',r.group+' · '+r.n+' · '+reason);appendStationControls(item,r,db);list.append(item);} details.append(list);$('notices').append(details);$('notices').hidden=false;
  }
  $('banks').replaceChildren(...q.banks.map(z=>{
   const row=el('li'); const n=z.rows.length;
@@ -164,17 +185,7 @@ function render(rebuild=false){
  for(const r of q.rows){
   const row=el('tr');
   for(const cell of [r.bank,r.name,r.m,fmText(r.rx),r.lock?'RX-only'+(r.referenceTx?t(' · para ',' · pair ')+fmText(r.referenceTx):''):fmText(r.tx),[r.loc,r.km==null?'':(r.ukRow?.approx?'~':'')+r.km.toFixed(1)+' km',r.aip?'AIP '+r.aip:'',r.hotGroup||r.knownDmr?'TG '+r.tg+' · CC '+r.cc+' · TS'+r.slot:'',r.needsMonitor?t('Tylko odbiór: włącz Digital Monitor','Receive only: enable Digital Monitor'):r.note].filter(Boolean).join(' · ')])row.append(el('td',cell));
-  if(r.source?.startsWith('https://')){
-   const a=el('a',r.ukRow?'ETCC ↗':t('Źródło ↗','Source ↗'));a.href=r.source;a.target='_blank';a.rel='noopener noreferrer';row.lastElementChild.append(' · ',a);
-  }
-  if(r.lock&&r.ukRow&&r.m==='FM'&&!r.ukRow.okDir&&r.source.startsWith('https://ukrepeater.net/')&&!r.ukRow.toneUnknown){
-   const c=row.lastElementChild;
-   for(const [swap,label] of [[false,t('Potwierdź parę','Confirm pair')],[true,t('Zamień i potwierdź','Swap and confirm')]]){
-    const b=el('button',label);b.type='button';b.className='small verify';
-    b.onclick=()=>{const u=r.ukRow,i=db.uk.findIndex(x=>x.n===u.n&&x.rx===u.rx&&x.tx===u.tx&&x.m===u.m);if(i<0)return;if(!window.confirm(t('Czy ta para RX/TX jest zgodna z kartą ETCC dla '+u.n+'?','Does this RX/TX pair match the ETCC listing for '+u.n+'?')))return;db.uk[i]=confirmUkDirection(db.uk[i],{swap});render(true);msg(['Zapisano potwierdzony kierunek '+u.n+'.','Confirmed the frequency direction for '+u.n+'.']);};
-    c.append(b);
-   }
-  }
+  appendStationControls(row.lastElementChild,r,db);
   body.append(row);
  }
  $('table').replaceChildren(body);
