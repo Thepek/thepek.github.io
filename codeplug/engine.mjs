@@ -60,7 +60,7 @@ export function parseHotspotGroups(input){
 export function assemble(o,db){
  const include=new Set(o.modes);
  const available=new Set(o.format==='cap'?ALL:ALL.filter(m=>m!=='D-STAR'&&m!=='M17'));
- const out=[],skip={}, banks=new Map(),non=[],keySet=new Set();
+ const skip={}, banks=new Map(),non=[],keySet=new Set();
  const miss=k=>{skip[k]=(skip[k]??0)+1;};
  const net=db.networks??{};
  const callOf=s=>String(s??'').trim().toUpperCase().split(/\s+/)[0];
@@ -93,7 +93,7 @@ export function assemble(o,db){
  const add=(z,r)=>{
   const k=[z,r.n,r.m,r.rx,r.tx,r.slot??'',r.tg??''].join('~');if(keySet.has(k))return;
   keySet.add(k); if(!banks.has(z))banks.set(z,[]);
-  const c={...r,group:z};out.push(c);banks.get(z).push(c);
+  const c={...r,group:z};banks.get(z).push(c);
  };
  function rpt(list,region){
   list.sort((a,b)=>ALL.indexOf(modeName(a.m))-ALL.indexOf(modeName(b.m))||(a.km??0)-(b.km??0)||String(a.n).localeCompare(String(b.n)));
@@ -144,9 +144,9 @@ export function assemble(o,db){
   for(const t of net['UK BM DMR']??[])addDmr('UK BM DMR',t);
  }
  for(const [enabled,list,zone,point,radius,sectors] of [
-  [o.air,db.air,'UK LOTNISKA',o.point,o.radius,false],
+  [o.air,db.air,'Airports UK',o.point,o.radius,false],
   [o.accUk,db['air-sector-uk'],'UK ACC',o.point,o.radius,true],
-  [o.airPl,db['air-airport-pl'],'PL LOTNISKA',o.plPoint,o.plRadius,false],
+  [o.airPl,db['air-airport-pl'],'Lotniska',o.plPoint,o.plRadius,false],
   [o.accPl,db['air-sector-pl'],'PL ACC',o.plPoint,o.plRadius,true]
  ]){
   if(!enabled||!point)continue;
@@ -182,8 +182,17 @@ export function assemble(o,db){
   const lock=!(o.blrTxVhf===true&&vhf||o.blrTxUhf===true&&uhf);
   s('UK LIGHT','LIGHT '+String(i+1).padStart(2,'0')+' '+f,rx,12.5,{lock,note:vhf||uhf?(lock?'TX wymaga licencji i zgodnego urządzenia.':'Simple UK Light: simplex FM, do 5 W ERP według licencji.'):'Poza pasmem VHF/UHF radia DM-32UV.'});
  });
+ // Marine and UK Light are offered only for the UK; hotspots and PMR are shared.
+ const regionRank=group=>group==='Airports UK'||group==='MARINE'||/^UK | UK$/.test(group)?0:group==='Lotniska'||/^PL | PL$/.test(group)?1:2;
+ const ordered=[...banks].sort(([a],[b])=>regionRank(a)-regionRank(b));
+ const out=ordered.flatMap(([,rows])=>rows);
  const seen=new Set(); for(const r of out){let n=label(r.n).slice(0,16),j=2;const base=n||'CHANNEL'; n=base;while(seen.has(n))n=base.slice(0,13)+' '+j++;r.name=n;seen.add(n);}
- for(const [group,rows] of banks){for(let i=0;i<rows.length;i+=80){const name=rows.length>80?group.slice(0,12)+' '+(1+(i/80)):group;const sub=rows.slice(i,i+80);for(const r of sub)r.bank=name;non.push({name,rows:sub});}}
+ for(const [group,rows] of ordered){for(let i=0;i<rows.length;i+=80){
+  const prefix=String(non.length+1).padStart(2,'0')+' ';
+  const part=rows.length>80?' '+(1+i/80):'';
+  const name=prefix+group.slice(0,16-prefix.length-part.length).trimEnd()+part;
+  const sub=rows.slice(i,i+80);for(const r of sub)r.bank=name;non.push({name,rows:sub});
+ }}
  return {rows:out,banks:non,skip,format:o.format,call:o.call,dmr:o.dmr};
 }
 const safe=s=>typeof s==='string'&&/^[=+@\-\t\r]/.test(s)?"'"+s:s;
@@ -233,6 +242,10 @@ export async function asBIN(q){
  if(errors.length){const e=Error(errors.some(x=>x.code==='settings_area_full')?'SETTINGS_CAPACITY':'ENCODE');e.errors=errors.map(x=>[x.code,x.item?.name]);throw e;}
  const image=E.encode(m);const rt=E.decode(image);
  if(rt.channels.length!==q.rows.length||rt.zones.length!==q.banks.length)throw Error('ROUND_TRIP');
+ for(let i=0;i<rt.zones.length;i++){
+  const z=rt.zones[i],spec=q.banks[i];
+  if(z.name!==spec.name||z.channels.length!==spec.rows.length||z.channels.some((c,j)=>c?.name!==spec.rows[j].name))throw Error('ROUND_TRIP_ZONE');
+ }
  for(let i=0;i<rt.channels.length;i++){
   const c=rt.channels[i],spec=q.rows[i];
   if((spec.hotGroup||spec.knownDmr)&&(c.mode!=='dmr'||c.colorCode!==spec.cc||c.timeslot!==spec.slot||c.contact?.type!=='group'||c.contact.id!==spec.tg))throw Error('ROUND_TRIP_DMR');

@@ -1,6 +1,6 @@
 import { t, languageControls } from './i18n.mjs?v=ukfix1';
 import {readSectorData} from './local-acc.mjs';
-import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS} from './engine.mjs?v=ukfix1';
+import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS} from './engine.mjs?v=zoneorder1';
 import {loadUkRepeaters,confirmUkDirection} from './uk-live.mjs?v=ukfix1';
 const $=x=>document.getElementById(x);
 const modes=['FM','DMR','YSF','D-STAR','P25','NXDN','M17'];
@@ -144,7 +144,7 @@ function render(rebuild=false){
  const places=[o.loc?o.loc+' ('+o.radius+' km)':'',o.plName?o.plName+' ('+o.plRadius+' km)':''].filter(Boolean);
  $('result-places').textContent=places.join(' · '); $('result-places').hidden=!places.length;
  const excess=q.rows.length>1024||q.banks.length>68,notes=warnings.slice();
- for(const [on,zone,label,en] of [[o.air,'UK LOTNISKA','lotniska UK','UK airports'],[o.airPl,'PL LOTNISKA','lotniska PL','Polish airports'],[o.accUk,'UK ACC','sektory ACC UK','UK ACC sectors'],[o.accPl,'PL ACC','sektory ACC PL','Polish ACC sectors']]){
+ for(const [on,zone,label,en] of [[o.air,'Airports UK','lotniska UK','UK airports'],[o.airPl,'Lotniska','lotniska PL','Polish airports'],[o.accUk,'UK ACC','sektory ACC UK','UK ACC sectors'],[o.accPl,'PL ACC','sektory ACC PL','Polish ACC sectors']]){
   if(on&&(zone!=='PL ACC'||db['air-sector-pl']?.length)&&!q.rows.some(r=>r.group===zone))notes.push(t('Brak dopasowań w promieniu: '+label+'.','No matches within the radius: '+en+'.'));
  }
  if(excess)notes.push(t('Za dużo kanałów lub stref na BIN; zmniejsz promień lub wybierz mniej trybów. CSV pozostaje dostępny.','Too many channels or zones for BIN export. Reduce the radius or select fewer modes. CSV remains available.'));
