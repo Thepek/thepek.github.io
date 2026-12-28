@@ -132,7 +132,7 @@ export function assemble(o,db){
    else if(lock&&!note)note=m==='FM'?(t.toneUnknown?'Brak potwierdzonego tonu dostępu / Access tone unknown':'Niepotwierdzone parametry nadawania FM / Unverified FM transmit settings'):'Niepotwierdzona konfiguracja cyfrowa / Digital transmit settings unverified';
    const suffix=m==='D-STAR'?'DV':m;
    add(region+' '+suffix,{n:t.n+' '+suffix,rx:t.rx,tx:lock?t.rx:rawtx,referenceTx:lock&&rawtx!==t.rx?rawtx:null,m,lock,
-    tone:lock?'':tone,burst:!lock&&(t.burst===true||t.toneBurst===true||String(rawTone)==='1750'),cc:m==='DMR'&&Number.isInteger(cc)&&cc>=0&&cc<=15?cc:null,
+    bw:t.bw??12.5,tone:lock?'':tone,burst:!lock&&(t.burst===true||t.toneBurst===true||String(rawTone)==='1750'),cc:m==='DMR'&&Number.isInteger(cc)&&cc>=0&&cc<=15?cc:null,
     slot:dmrRoute?slots[0]:null,tg:dmrRoute?260:null,knownDmr:dmrRoute,loc:t.town||t.loc||'',km:t.km,source:t.site||'',ukRow:region==='UK'?t:null,rpt1:t.rpt1||'',rpt2:t.rpt2||'',note,needsMonitor:region==='UK'&&m==='DMR'});
   }
  }
@@ -262,6 +262,7 @@ export async function asBIN(q){
   const c=rt.channels[i],spec=q.rows[i];
   if((spec.hotGroup||spec.knownDmr)&&(c.mode!=='dmr'||c.colorCode!==spec.cc||c.timeslot!==spec.slot||c.contact?.type!=='group'||c.contact.id!==spec.tg))throw Error('ROUND_TRIP_DMR');
   if((spec.hotGroup||spec.knownDmr&&rxLists.has(spec.tg))&&(c.rxList?.contacts?.length!==1||c.rxList.contacts[0]?.id!==spec.tg||c.rxList.contacts[0]?.type!=='group'))throw Error('ROUND_TRIP_DMR');
+  if(spec.ukRow&&spec.m==='FM'&&(c.bw!==(spec.bw??12.5)||(c.txTone??'')!==(spec.tone??'')))throw Error('ROUND_TRIP_FM');
   if(c.name!==spec.name||Math.abs(c.rxHz-spec.rx)>5||Math.abs(c.txHz-spec.tx)>5||(c.kind?!c.tagTx:c.rxOnly)!==spec.lock)throw Error('ROUND_TRIP');
  }
  return image.bytes;

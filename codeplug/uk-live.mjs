@@ -25,14 +25,17 @@ export function ukDirection(band,x,y) {
     return {rx:hi,tx:lo,dir:'RSGB channel plan',okDir:false,planFM:true};
   if(band==='70cm'&&[1600000,5000000].includes(d)&&onRaster(lo,433000000,433375000))
     return {rx:lo,tx:hi,dir:'RSGB channel plan',okDir:false,planFM:true};
-  if(band==='70cm'&&d===7600000&&onRaster(lo,430812500,430975000))
+  if(band==='70cm'&&d===7600000&&onRaster(lo,430812500,430987500))
     return {rx:lo,tx:hi,dir:'RSGB channel plan',okDir:false,planFM:true};
   if(band==='70cm'&&d===7600000&&lo===430787500)
     return {rx:hi,tx:lo,dir:'RSGB channel plan',okDir:false,planFM:true};
-  if(band==='70cm'&&d===9000000&&lo>=430250000&&lo<=430300000)
-    return {rx:lo,tx:hi,dir:'band-plan estimate',okDir:false};
-  if(band==='70cm'&&d===9000000&&((lo>=430125000&&lo<=430137500)||(lo>=430400000&&lo<=430775000)))
-    return {rx:hi,tx:lo,dir:'band-plan estimate',okDir:false};
+  // ETCC DVU-R pairs have their output low; DVU and DMU channels are high.
+  // These are mixed-mode allocations: only use for FM when the live row lists A,
+  // confirms direction and provides the tone. Do not enable digital modes here.
+  if(band==='70cm'&&d===9000000&&onRaster(lo,430250000,430300000))
+    return {rx:lo,tx:hi,dir:'ETCC reverse channel',okDir:false,planFM:y===lo};
+  if(band==='70cm'&&d===9000000&&(onRaster(lo,430125000,430162500)||onRaster(lo,430325000,430775000)))
+    return {rx:hi,tx:lo,dir:'ETCC standard channel',okDir:false,planFM:y===hi};
   return {rx:x,tx:y,dir:'unverified live API direction',okDir:false};
 }
 function rank(r) {
@@ -60,9 +63,14 @@ export function normalizeUkBands(bands) {
         if(!m){unknownModes.add(raw);continue;}
         const town=String(r.town??'').trim();
         const rawTone=r.ctcss==null?'':String(r.ctcss).trim();
-        const q=rawTone===''?NaN:Number(rawTone.replace(',','.')), tone=TONES.has(q)?q:null, toneBurst=q===1750;
+        const q=rawTone===''?NaN:Number(rawTone.replace(',','.'));
+        // ETCC gateway list explicitly publishes the non-standard 88.0 Hz for this node.
+        const verified88=n==='MB7IDB'&&x===145287500&&y===145287500&&q===88;
+        const tone=TONES.has(q)||verified88?q:null, toneBurst=q===1750;
         const site=Number.isInteger(r.id)?`https://ukrepeater.net/my_repeater.php?id=${r.id}`:'https://ukrepeater.net/repeaterlist.html?filter=ALL';
         const row={n,m,...pos,...dir,t:kind,status,band,town,site};
+        const bw=Number(r.txbw);
+        if(m==='FM'&&(bw===12.5||bw===25))row.bw=bw;
         const toneKnown=m!=='FM'||(Number.isFinite(q)&&(q===0||tone!=null||toneBurst));
         if(m==='FM'&&tone!=null)row.tone=tone;
         if(m==='FM'&&toneBurst)row.toneBurst=true;
