@@ -33,7 +33,7 @@ Kontrola obszaru PL · ACC|Polish area control · ACC
 Miasto w Polsce|Polish town or city
 np. Warszawa, Łomianki albo 52.23, 21.01|e.g. Warszawa, Łomianki or 52.23, 21.01
 Promień w Polsce|Polish radius
-Ten sam promień dla przemienników, lotnisk i sektorów ACC w Polsce. FM Poland i SQ Link można dodać niezależnie od promienia.|The same radius applies to Polish repeaters, airports and ACC sectors. You can add FM Poland and SQ Link regardless of radius.
+Ten sam promień dla przemienników, lotnisk i sektorów ACC w Polsce. FM Poland, SQ Link i FM-LINK można dodać niezależnie od promienia.|The same radius applies to Polish repeaters, airports and ACC sectors. You can add FM Poland, SQ Link and FM-LINK regardless of radius.
 Airband jest tylko do odbioru. Dla lotnisk liczę dystans do punktu odniesienia lotniska (ARP). Dla ACC liczę dystans do granicy sektora (0 km wewnątrz). To nie jest mapa zasięgu nadajników ani wykaz częstotliwości aktywnych w danej chwili.|Airband is receive-only. Airport distances use the aerodrome reference point (ARP). ACC distances are measured to the sector boundary (0 km inside the sector). This is not a coverage map or a live list of active frequencies.
 Przykład: Doncaster + Warszawa|Example: Doncaster + Warsaw
 03 / Tryby przemienników|03 / Repeater modes
@@ -66,6 +66,7 @@ Wybierając TX potwierdzasz, że możesz nadawać w imieniu licencjobiorcy i mas
 06 / Sieci analogowe FM|06 / Analogue FM networks
 FM Poland · Polska|FM Poland · Poland
 SQ Link · Polska|SQ Link · Poland
+FM-LINK · Polska|FM-LINK · Poland
 FM261 · Wielka Brytania|FM261 · United Kingdom
 Niezależnie od promienia i listy trybów. Sprawdzone kanały FM mają RX i TX (wymagane uprawnienia krótkofalarskie). Wpisy nieczynne lub ze sprzecznymi danymi mają blokadę TX i informację w tabeli.|Included regardless of radius and selected modes. Verified FM channels have RX and TX (an amateur radio licence is required). Inactive entries and entries with conflicting data have TX disabled and a note in the table.
 Utwórz podgląd|Generate preview

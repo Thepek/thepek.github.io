@@ -80,7 +80,7 @@ export function assemble(o,db){
   const local=db.pl.filter(t=>fnum(t.lat)&&fnum(t.lon)).map(t=>({...t,km:near(o.plPoint,[t.lat,t.lon])})).filter(t=>t.km<=o.plRadius);
   rpt(local,'PL');
  }
- for(const [key,zone] of [['fmpl','FM POLAND PL'],['sql','SQ LINK PL'],['fm261','FM261 UK']]){
+ for(const [key,zone] of [['fmpl','FM POLAND PL'],['sql','SQ LINK PL'],['fmlink','FM-LINK PL'],['fm261','FM261 UK']]){
   if(!o[key])continue;
   for(const t of db.networks?.[zone]??[]){
    if(!ham(t.rx)||!ham(t.tx)||!fnum(t.rx)||!fnum(t.tx))continue;
