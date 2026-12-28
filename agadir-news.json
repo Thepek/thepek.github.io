@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T19:59:08Z",
+  "updated": "2026-12-28T22:04:19Z",
   "items": [
     {
       "date": "2026-12-28",
@@ -58,14 +58,25 @@
     },
     {
       "date": "2026-12-28",
+      "source": "Azul Agadir / DGSN",
+      "url": "https://azul-agadir.com/news/6b3238162b772a34cdcbd7d0",
+      "title_pl": "Agadir: nowe patrole policyjne Amane i Madar",
+      "title_en": "Agadir: new Amane and Madar police patrols",
+      "title_ro": "Agadir: noi patrule de poliție Amane și Madar",
+      "summary_pl": "DGSN zapowiedziała wdrożenie od weekendu 26–27 grudnia patroli wykorzystujących sztuczną inteligencję do nadzoru i kontroli ruchu drogowego.",
+      "summary_en": "DGSN announced the deployment from the weekend of 26–27 December of patrols using artificial intelligence for surveillance and traffic enforcement.",
+      "summary_ro": "DGSN a anunțat introducerea, începând cu weekendul 26–27 decembrie, a patrulelor care utilizează inteligența artificială pentru supraveghere și control rutier."
+    },
+    {
+      "date": "2026-12-28",
       "source": "Azul Agadir",
-      "url": "https://azul-agadir.com/news/6b3235082b772a34cdcbd7ce",
-      "title_pl": "Souss-Massa: plan inwestycji w usługi komunalne",
-      "title_en": "Souss-Massa: utility investment plan",
-      "title_ro": "Souss-Massa: plan de investiții în utilități",
-      "summary_pl": "Na posiedzeniu 25 grudnia omówiono proponowany budżet SRM na 2027 r. w wysokości 1,56 mld MAD oraz plan inwestycji na lata 2027–2031 o wartości 10,17 mld MAD.",
-      "summary_en": "The 25 December meeting reviewed SRM’s proposed 2027 budget of MAD 1.56 billion and its 2027–2031 investment plan worth MAD 10.17 billion.",
-      "summary_ro": "La ședința din 25 decembrie au fost analizate bugetul propus al SRM pentru 2027, de 1,56 miliarde MAD, și planul de investiții pentru 2027–2031, în valoare de 10,17 miliarde MAD."
+      "url": "https://azul-agadir.com/news/6b3274b82b772a34cdcbd7dd",
+      "title_pl": "Hay Salam: działania porządkowe",
+      "title_en": "Hay Salam: public-space enforcement operation",
+      "title_ro": "Hay Salam: operațiune de eliberare a spațiului public",
+      "summary_pl": "26 grudnia od 18:00 do północy lokalne służby usuwały przeszkody z ulic i placu Salam. Informacja dotyczy zakończonej akcji, nie aktualnego zamknięcia ulic.",
+      "summary_en": "On 26 December from 18:00 to midnight, local authorities removed obstructions from streets and Salam Square. This concerns a completed operation, not a current street closure.",
+      "summary_ro": "Pe 26 decembrie, între orele 18:00 și miezul nopții, autoritățile locale au îndepărtat obstacolele de pe străzi și din piața Salam. Informația privește o operațiune încheiată, nu o închidere actuală a străzilor."
     },
     {
       "date": "2026-12-27",
@@ -99,17 +110,6 @@
       "summary_pl": "Organizator zapowiada kolację marokańską, pokaz Fantasia i DJ-a 31 grudnia od 20:30. Oferta organizatora od 900 MAD obejmuje transport w obie strony. Sprawdź dostępność.",
       "summary_en": "The organiser announces a Moroccan dinner, Fantasia show and DJ on 31 December from 20:30. The organiser's offer starts at MAD 900 including return transport. Check availability.",
       "summary_ro": "Organizatorul anunță o cină marocană, un spectacol Fantasia și DJ pe 31 decembrie, de la 20:30. Oferta organizatorului pornește de la 900 MAD și include transport dus-întors. Verificați disponibilitatea."
-    },
-    {
-      "date": "2026-12-28",
-      "source": "Agadir24",
-      "url": "https://agadir24.info/%D8%B3%D9%88%D8%B3-%D9%85%D8%A7%D8%B3%D8%A9-%D9%81%D9%8A-%D8%A3%D8%B3%D8%A8%D9%88%D8%B9-%D8%B1%D8%A6%D9%8A%D8%B3-%D8%AC%D8%AF%D9%8A%D8%AF-%D9%84%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D8%B1%D8%8C-%D9%85.html",
-      "title_pl": "Lotnisko Agadir: ponad 3,45 mln pasażerów",
-      "title_en": "Agadir airport: over 3.45 million passengers",
-      "title_ro": "Aeroportul Agadir: peste 3,45 milioane de pasageri",
-      "summary_pl": "Według Agadir24 lotnisko Al Massira obsłużyło ponad 3,45 mln pasażerów w pierwszych 11 miesiącach 2026 r., zajmując trzecie miejsce w Maroku.",
-      "summary_en": "According to Agadir24, Al Massira airport handled over 3.45 million passengers in the first 11 months of 2026, ranking third in Morocco.",
-      "summary_ro": "Potrivit Agadir24, aeroportul Al Massira a deservit peste 3,45 milioane de pasageri în primele 11 luni din 2026, ocupând locul al treilea în Maroc."
     }
   ]
 }
