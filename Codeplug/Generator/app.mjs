@@ -1,6 +1,6 @@
-import { t, languageControls } from './i18n.mjs?v=ukwide1';
+import { t, languageControls } from './i18n.mjs?v=hubnet1';
 import {readSectorData} from './local-acc.mjs';
-import {assemble,asBIN,asCSV,fmText} from './engine.mjs?v=ukwide1';
+import {assemble,asBIN,asCSV,fmText} from './engine.mjs?v=hubnet1';
 import {loadUkRepeaters,confirmUkDirection} from './uk-live.mjs';
 const $=x=>document.getElementById(x);
 const modes=['FM','DMR','YSF','D-STAR','P25','NXDN','M17'];
@@ -79,7 +79,7 @@ async function input(){
   if(hsTx&&h.includes('YSF')&&!call)throw error('Dla nadawania YSF wpisz znak wywoławczy.','Enter a callsign to transmit in YSF.');
   if(h.includes('DMR')&&(!$('cc').value||!Number.isInteger(cc)||cc<0||cc>15||!Number.isInteger(tg)||tg<1||tg>16777215))throw error('Podaj Colour Code 0–15 i poprawny Talkgroup.','Enter a Colour Code from 0 to 15 and a valid talkgroup.');
  }
- return {uk,air,airPl,accUk,accPl,loc:loc.n,point:loc.p,pl,plPoint:plLoc.p,plName:plLoc.n,plRadius:Number($('pl-radius').value),format,call,dmr,hs,hsTx,freq,cc,slot,tg,modes:m,hModes:h,radius:Number($('radius').value),pmr:$('pmr').checked,marine:geo.uk&&$('marine').checked,blr:geo.uk&&['tx','vhf','uhf','rx'].includes($('blr').value),blrTxVhf:geo.uk&&['tx','vhf'].includes($('blr').value),blrTxUhf:geo.uk&&['tx','uhf'].includes($('blr').value),fmpl:geo.pl&&$('fmpl').checked,sql:geo.pl&&$('sql').checked,fmlink:geo.pl&&$('fmlink').checked,fm261:geo.uk&&$('fm261').checked,ukwide:geo.uk&&$('ukwide').checked};
+ return {uk,air,airPl,accUk,accPl,loc:loc.n,point:loc.p,pl,plPoint:plLoc.p,plName:plLoc.n,plRadius:Number($('pl-radius').value),format,call,dmr,hs,hsTx,freq,cc,slot,tg,modes:m,hModes:h,radius:Number($('radius').value),pmr:$('pmr').checked,marine:geo.uk&&$('marine').checked,blr:geo.uk&&['tx','vhf','uhf','rx'].includes($('blr').value),blrTxVhf:geo.uk&&['tx','vhf'].includes($('blr').value),blrTxUhf:geo.uk&&['tx','uhf'].includes($('blr').value),fmpl:geo.pl&&$('fmpl').checked,sql:geo.pl&&$('sql').checked,fmlink:geo.pl&&$('fmlink').checked,fm261:geo.uk&&$('fm261').checked,ukwide:geo.uk&&$('ukwide').checked,hubnet:geo.uk&&$('hubnet').checked};
 }
 async function loadPolishAcc(){
  const f=$('pl-acc-file').files[0];
@@ -89,8 +89,8 @@ async function loadPolishAcc(){
  catch{throw error('Nieprawidłowy plik sektorów ACC Polski. Sprawdź format GeoJSON i pola name oraz rx (Hz).','Invalid Polish ACC sector file. Check the GeoJSON format and the name and rx (Hz) fields.');}
 }
 async function data(o){
- const get=k=>cache[k]??=(k==='uk'?loadUkRepeaters({signal:AbortSignal.timeout(14000)}):fetch('./'+k+'.json'+(k==='networks'?'?v=ukwide1':''),{signal:AbortSignal.timeout(12000)}).then(async r=>{if(!r.ok)throw Error(k);return r.json();})).catch(x=>{delete cache[k];throw x;});
- const selected=[['uk',o.uk],['pl',o.pl],['air',o.air],['air-airport-pl',o.airPl],['air-sector-uk',o.accUk],['air-sector-pl',o.accPl],['networks',o.fmpl||o.sql||o.fmlink||o.fm261||o.ukwide]], output=await Promise.allSettled(selected.map(([k,on])=>on?(k==='air-sector-pl'?loadPolishAcc():get(k)):null));
+ const get=k=>cache[k]??=(k==='uk'?loadUkRepeaters({signal:AbortSignal.timeout(14000)}):fetch('./'+k+'.json'+(k==='networks'?'?v=hubnet1':''),{signal:AbortSignal.timeout(12000)}).then(async r=>{if(!r.ok)throw Error(k);return r.json();})).catch(x=>{delete cache[k];throw x;});
+ const selected=[['uk',o.uk],['pl',o.pl],['air',o.air],['air-airport-pl',o.airPl],['air-sector-uk',o.accUk],['air-sector-pl',o.accPl],['networks',o.fmpl||o.sql||o.fmlink||o.fm261||o.ukwide||o.hubnet]], output=await Promise.allSettled(selected.map(([k,on])=>on?(k==='air-sector-pl'?loadPolishAcc():get(k)):null));
  const db={uk:[],pl:[],air:[],networks:{}},warnings=[];
  const namesEn={uk:'UK repeaters',pl:'Polish repeaters',air:'UK airports','air-airport-pl':'Polish airports','air-sector-uk':'UK ACC','air-sector-pl':'Polish ACC',networks:'FM networks'};
  const names={uk:'przemienniki UK',pl:'przemienniki PL',air:'lotniska UK','air-airport-pl':'lotniska PL','air-sector-uk':'ACC UK','air-sector-pl':'ACC PL',networks:'sieci FM'};

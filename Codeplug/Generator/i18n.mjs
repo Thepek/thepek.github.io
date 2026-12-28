@@ -69,6 +69,8 @@ SQ Link · Polska|SQ Link · Poland
 FM-LINK · Polska|FM-LINK · Poland
 FM261 · Wielka Brytania|FM261 · United Kingdom
 UK Wide SvxLink · przemienniki i bramki FM|UK Wide SvxLink · FM repeaters and gateways
+HUBNet · przemienniki i bramki FM|HUBNet · FM repeaters and gateways
+HUBNet: zweryfikowane kanały FM 2 m i 70 cm. Dwie bramki ze sprzecznymi parametrami są tylko do odbioru.|HUBNet: verified FM channels on 2 m and 70 cm. Two gateways with conflicting parameters are receive-only.
 UK Wide: bramki simplex mają oznaczenie GW i tę samą częstotliwość RX/TX. GB3HF i MB7ITN są dostępne przez mosty FM261 (odpowiednio TG 23530 i TG 235).|UK Wide: simplex gateways are marked GW and share the same RX/TX frequency. GB3HF and MB7ITN are accessible through FM261 bridges (TG 23530 and TG 235 respectively).
 Niezależnie od promienia i listy trybów. Sprawdzone kanały FM mają RX i TX (wymagane uprawnienia krótkofalarskie). Wpisy nieczynne lub ze sprzecznymi danymi mają blokadę TX i informację w tabeli.|Included regardless of radius and selected modes. Verified FM channels have RX and TX (an amateur radio licence is required). Inactive entries and entries with conflicting data have TX disabled and a note in the table.
 Utwórz podgląd|Generate preview
