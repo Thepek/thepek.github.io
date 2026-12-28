@@ -14,10 +14,9 @@ function format(){
  for(const i of document.querySelectorAll('[data-mode]'))i.disabled=!cap&&['D-STAR','M17'].includes(i.dataset.mode);
  $('firmware-help').textContent=cap?'Capsule+ dodaje D-STAR i M17. Użyj edytora Capsule+.':'RadioFoundry: FM, DMR, YSF, P25 i NXDN. D-STAR oraz M17 wymagają tu formatu Capsule+.';
  $('hs-fields').hidden=!$('hs').checked;
- $('blr-fields').hidden=!$('blr').checked;
 }
 format();
-for(const id of ['hs','format','blr'])$(id).addEventListener('change',format);
+for(const id of ['hs','format'])$(id).addEventListener('change',format);
 function invalid(){epoch++;if(pending){pending=null;$('result').hidden=true;msg('Formularz zmieniony. Utwórz nowy podgląd.');}}
 $('generator').addEventListener('input',invalid);
 $('place').addEventListener('input',()=>{
@@ -48,7 +47,7 @@ async function input(){
   if(hsTx&&h.includes('YSF')&&!call)throw Error('Dla nadawania YSF wpisz znak wywoławczy.');
   if(h.includes('DMR')&&(!$('cc').value||!Number.isInteger(cc)||cc<0||cc>15||!Number.isInteger(tg)||tg<1||tg>16777215))throw Error('Podaj Colour Code 0–15 i poprawny Talkgroup.');
  }
- return {uk,air,loc:loc.n,point:loc.p,district,format,call,dmr,hs,hsTx,freq,cc,slot,tg,modes:m,hModes:h,radius:Number($('radius').value),pmr:$('pmr').checked,marine:$('marine').checked,blr:$('blr').checked,blrTxVhf:$('blr').checked&&$('blr-tx-vhf').checked,blrTxUhf:$('blr').checked&&$('blr-tx-uhf').checked,fmpl:$('fmpl').checked,sql:$('sql').checked,fm261:$('fm261').checked};
+ return {uk,air,loc:loc.n,point:loc.p,district,format,call,dmr,hs,hsTx,freq,cc,slot,tg,modes:m,hModes:h,radius:Number($('radius').value),pmr:$('pmr').checked,marine:$('marine').checked,blr:['tx','vhf','uhf','rx'].includes($('blr').value),blrTxVhf:['tx','vhf'].includes($('blr').value),blrTxUhf:['tx','uhf'].includes($('blr').value),fmpl:$('fmpl').checked,sql:$('sql').checked,fm261:$('fm261').checked};
 }
 async function data(o){
  const get=k=>cache[k]??=(k==='uk'?loadUkRepeaters({signal:AbortSignal.timeout(14000)}):fetch('./'+k+'.json'+(k==='networks'?'?v=net2':''),{signal:AbortSignal.timeout(12000)}).then(async r=>{if(!r.ok)throw Error(k);return r.json();})).catch(x=>{delete cache[k];throw x;});
