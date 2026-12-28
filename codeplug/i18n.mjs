@@ -127,6 +127,11 @@ Polska (PL)|Poland (PL)
 Sieci są niezależne od promienia i wybranych trybów przemienników.|Networks are independent of the radius and selected repeater modes.
 AllStarLink: wybrane publiczne przemienniki i bramki FM z potwierdzonymi ustawieniami. To nie jest pełna lista węzłów.|AllStarLink: selected public FM repeaters and gateways with confirmed settings. This is not a complete node list.
 BrandMeister zastępuje ogólne kanały DMR z UK. Ten wykaz jest niepełny; TX jest dostępny po wpisaniu własnego 7-cyfrowego DMR ID.|BrandMeister replaces the general UK DMR channels. This is a partial list; TX is available after entering your own seven-digit DMR ID.
+Podsumowanie codepluga|Codeplug summary
+Kanały w strefach|Channels per zone
+16 kanałów analogowych · RX|16 analogue channels · RX
+UK/INT · kanały głosowe · RX|UK/INT · voice channels · RX
+· Ofcom|· Ofcom
 `.trim().split('\n').map(line => line.split('|')));
 const key = 'codeplugfoundry-language';
 let current = 'pl';

@@ -1,4 +1,4 @@
-import { t, languageControls } from './i18n.mjs?v=sections1';
+import { t, languageControls } from './i18n.mjs?v=results1';
 import {readSectorData} from './local-acc.mjs';
 import {assemble,asBIN,asCSV,fmText} from './engine.mjs?v=sections1';
 import {loadUkRepeaters,confirmUkDirection} from './uk-live.mjs';
@@ -116,7 +116,13 @@ async function data(o){
 function render(rebuild=false){
  const {o,db,warnings}=pending;const q=rebuild||!pending.q?assemble(o,db):pending.q;pending.q=q;
  if(!q.rows.length){$('result').hidden=true;msg(warnings[0]||['Brak pasujących kanałów. Zmień zakres lub wybrane strefy.','No matching channels. Change the radius or selected zones.'],true);return;}
- $('result').hidden=false;$('summary').textContent=q.rows.length+t(' kanałów · ',' channels · ')+q.banks.length+t(' banków · ',' banks · ')+q.rows.filter(r=>r.lock).length+' RX-only'+(o.loc?' · '+o.loc:'')+(o.plName?' · '+o.plName+' ('+o.plRadius+' km)':'')+'.';
+ $('result').hidden=false;
+ const rxOnly=q.rows.filter(r=>r.lock).length;
+ $('summary').replaceChildren(...[[t('Strefy','Zones'),q.banks.length],[t('Kanały łącznie','Total channels'),q.rows.length],[t('Kanały tylko do odbioru','Receive-only channels'),rxOnly]].map(([label,num])=>{
+  const cell=el('div'); cell.append(el('dt',label),el('dd',String(num))); return cell;
+ }));
+ const places=[o.loc?o.loc+' ('+o.radius+' km)':'',o.plName?o.plName+' ('+o.plRadius+' km)':''].filter(Boolean);
+ $('result-places').textContent=places.join(' · '); $('result-places').hidden=!places.length;
  const excess=q.rows.length>1024||q.banks.length>68,notes=warnings.slice();
  for(const [on,zone,label,en] of [[o.air,'UK LOTNISKA','lotniska UK','UK airports'],[o.airPl,'PL LOTNISKA','lotniska PL','Polish airports'],[o.accUk,'UK ACC','sektory ACC UK','UK ACC sectors'],[o.accPl,'PL ACC','sektory ACC PL','Polish ACC sectors']]){
   if(on&&(zone!=='PL ACC'||db['air-sector-pl']?.length)&&!q.rows.some(r=>r.group===zone))notes.push(t('Brak dopasowań w promieniu: '+label+'.','No matches within the radius: '+en+'.'));
@@ -124,8 +130,12 @@ function render(rebuild=false){
  if(excess)notes.push(t('Za dużo kanałów lub stref na BIN; zmniejsz promień lub wybierz mniej trybów. CSV pozostaje dostępny.','Too many channels or zones for BIN export. Reduce the radius or select fewer modes. CSV remains available.'));
  if(Object.keys(q.skip).length)notes.push(t('Tryby pominięte w tym formacie: ','Modes skipped in this format: ')+Object.entries(q.skip).map(([m,n])=>m+' ('+n+')').join(', ')+'.');
  if(o.uk&&db.uk.length)notes.push(t('Pary UK bez potwierdzonego kierunku są RX-only. W tabeli porównaj wpis z ETCC i ręcznie potwierdź kierunek FM.','UK frequency pairs with an unconfirmed direction are RX-only. Compare the row with the ETCC listing and confirm the FM direction manually.'));
- $('notices').textContent=notes.map(phrase).join(' ');$('getbin').disabled=excess;
- $('banks').replaceChildren(...q.banks.map(z=>el('span',z.name+' · '+z.rows.length)));
+ $('notices').textContent=notes.map(phrase).join(' ');$('notices').hidden=!notes.length;$('getbin').disabled=excess;
+ $('banks').replaceChildren(...q.banks.map(z=>{
+  const row=el('li'); const n=z.rows.length;
+  const unit=n===1?t('kanał','channel'):n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?t('kanały','channels'):t('kanałów','channels');
+  row.append(el('strong',z.name),el('small',n+' '+unit));return row;
+ }));
  const body=document.createDocumentFragment();
  for(const r of q.rows){
   const row=el('tr');
