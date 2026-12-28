@@ -64,6 +64,10 @@ TX tylko na UHF · mam uprawnienia i zgodny sprzęt|TX on UHF only · I am autho
 Tylko RX|RX only
 Wybierając TX potwierdzasz, że możesz nadawać w imieniu licencjobiorcy i masz zgodne radio z anteną (IR 2044, maks. 5 W ERP i obsługa wybranych pasm TX). Pięć wpisów 77–86 MHz pozostaje bez TX, poza pasmami DM-32UV.|Selecting TX confirms that you are authorised to transmit on behalf of the licensee and have a compliant radio and antenna (IR 2044, max. 5 W ERP, with support for the selected TX bands). The five 77–86 MHz entries fall outside the DM‑32UV bands and remain TX-disabled.
 06 / Sieci analogowe FM|06 / Analogue FM networks
+06B / Sieci DMR|06B / DMR networks
+BrandMeister · przemienniki DMR w UK|BrandMeister · UK DMR repeaters
+Osobna strefa z listą potwierdzoną przez operatorów, niezależnie od promienia. Zastępuje ogólne kanały DMR z UK, ale nie wyłącza innych trybów. TX działa po wpisaniu własnego 7-cyfrowego DMR ID; slot i grupę biorę z zaleceń operatora. To niepełny wykaz, nie lista połączeń na żywo.|Separate zone based on repeater operator lists, independent of radius. It replaces generic UK DMR channels without changing other modes. TX requires your own 7-digit DMR ID; talkgroups and slots follow each operator's guidance. This is a partial list, not a live connection list.
+ i strony operatorów podlinkowane przy kanałach.|and repeater operator pages linked next to the channels.
 FM Poland · Polska|FM Poland · Poland
 SQ Link · Polska|SQ Link · Poland
 FM-LINK · Polska|FM-LINK · Poland

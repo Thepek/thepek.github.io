@@ -74,7 +74,7 @@ export function assemble(o,db){
  }
  if(o.uk){
   const list=db.uk.filter(t=>fnum(t.lat)&&fnum(t.lon)).map(t=>({...t,km:near(o.point,[t.lat,t.lon])})).filter(t=>t.km<=o.radius);
-  rpt(list,'UK');
+  rpt(o.brandmeister?list.filter(t=>modeName(t.m)!=='DMR'):list,'UK');
  }
  if(o.pl){
   const local=db.pl.filter(t=>fnum(t.lat)&&fnum(t.lon)).map(t=>({...t,km:near(o.plPoint,[t.lat,t.lon])})).filter(t=>t.km<=o.plRadius);
@@ -86,6 +86,13 @@ export function assemble(o,db){
    if(!ham(t.rx)||!ham(t.tx)||!fnum(t.rx)||!fnum(t.tx))continue;
    const tone=legalTone(t.tone),lock=t.lock!==false||!!t.tone&&!tone;
    add(zone,{n:t.n,m:'FM',rx:t.rx,tx:lock?t.rx:t.tx,lock,referenceTx:lock?t.tx:null,tone:lock?'':tone,burst:!lock&&t.burst===true,bw:t.bw??12.5,loc:t.loc,source:t.site,note:t.note});
+  }
+ }
+ if(o.brandmeister){
+  for(const t of db.networks?.['UK BM DMR']??[]){
+   if(!fnum(t.rx)||!fnum(t.tx)||!ham(t.rx)||!ham(t.tx)||t.rx===t.tx||![1,2].includes(t.slot)||!Number.isInteger(t.cc)||t.cc<0||t.cc>15||!Number.isInteger(t.tg)||t.tg<1||t.tg>16777215)continue;
+   const lock=!(Number.isInteger(o.dmr)&&o.dmr>=1000000&&o.dmr<=9999999);
+   add('UK BM DMR',{n:t.n,m:'DMR',rx:t.rx,tx:lock?t.rx:t.tx,referenceTx:lock?t.tx:null,bw:12.5,cc:t.cc,slot:t.slot,tg:t.tg,lock,loc:t.loc,source:t.site,note:'BrandMeister'});
   }
  }
  for(const [enabled,list,zone,point,radius,sectors] of [
