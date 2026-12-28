@@ -1,6 +1,6 @@
 import { t, languageControls } from './i18n.mjs?v=airportpick1';
 import {readSectorData} from './local-acc.mjs';
-import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS} from './engine.mjs?v=airportpick1';
+import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS} from './engine.mjs?v=airportiata1';
 import {loadUkRepeaters,confirmUkDirection} from './uk-live.mjs?v=txpolicy1';
 const $=x=>document.getElementById(x);
 const modes=['FM','DMR','YSF','D-STAR','P25','NXDN','M17'];

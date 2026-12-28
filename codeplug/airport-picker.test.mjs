@@ -18,8 +18,12 @@ for(const [format,decode] of [['rf',rf],['cap',cap]])test(format+': named airpor
  assert.ok(q.rows.every(c=>c.lock&&c.m==='AM'&&c.km===null));
  assert.deepEqual(q.banks.map(b=>b.name),['01 Airports UK','02 Lotniska']);
  assert.equal(q.rows.filter(r=>r.icao==='EGCN').length,5);
- assert.equal(q.rows.find(r=>r.n==='EGCN ATIS').rx,134950000);
- assert.equal(decode({bytes:await asBIN(q)}).channels.filter(c=>c.kind?!c.tagTx:c.rxOnly).length,32);
+ assert.equal(q.rows.find(r=>r.name==='DSA ATIS').rx,134950000);
+ for(const n of ['MAN TWR','DSA TWR','LBA TWR','LTN TWR','WMI TWR','LUZ TWR'])assert.ok(q.rows.some(r=>r.name===n),n);
+ const stored=decode({bytes:await asBIN(q)}).channels;
+ assert.equal(stored.filter(c=>c.kind?!c.tagTx:c.rxOnly).length,32);
+ assert.deepEqual(stored.map(c=>c.name),q.rows.map(c=>c.name));
+ assert.match(asCSV(q),/"MAN TWR"/);
  assert.equal(asCSV(q).trimEnd().split('\n').length,33);
  const b=assemble({format,modes:[],air:true,point:donc,radius:5,accUk:true,airportsUk:['EGGW']},db);
  assert.equal(b.rows.filter(r=>r.icao==='EGGW').length,8);
@@ -28,4 +32,6 @@ for(const [format,decode] of [['rf',rf],['cap',cap]])test(format+': named airpor
  const c=assemble({format,modes:[],airPl:true,plPoint:warsaw,plRadius:100,airportsPl:['EPMO','XXXX']},db);
  assert.equal(c.rows.filter(r=>r.icao==='EPMO').length,2);
  assert.deepEqual(c.missingAirports,['XXXX']);
+ const small=assemble({format,modes:[],airportsUk:['EGNF']},db);
+ assert.equal(small.rows[0].name,'EGNF RADIO');
 });

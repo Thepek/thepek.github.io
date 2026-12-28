@@ -1,6 +1,15 @@
 const modeName=s=>({C4FM:'YSF',DSTAR:'D-STAR',P25C:'P25',NFM:'FM',ANALOG:'FM'}[String(s).toUpperCase()]??String(s).toUpperCase());
 const ALL=['FM','DMR','YSF','D-STAR','P25','NXDN','M17'];
 const AIR=[108000000,137000000];
+// Prefixes from OurAirports public-domain airport data; DSA is the historical UK DfT designation.
+const airportIata=Object.freeze({"EGAA":"BFS", "EGAB":"ENK", "EGAC":"BHD", "EGAE":"LDY", "EGBB":"BHX", "EGBJ":"GLO", "EGBN":"NQT", "EGBP":"GBA", "EGCC":"MAN", "EGCN":"DSA", "EGEC":"CAL", "EGEF":"FIE", "EGEL":"COL", "EGEO":"OBN", "EGET":"LWK", "EGEY":"CSA", "EGFE":"HAW", "EGFF":"CWL", "EGFH":"SWS", "EGGD":"BRS", "EGGP":"LPL", "EGGW":"LTN", "EGHC":"LEQ", "EGHE":"ISC", "EGHH":"BOH", "EGHI":"SOU", "EGHQ":"NQY", "EGHR":"QUG", "EGKA":"ESH", "EGKB":"BQH", "EGKK":"LGW", "EGLC":"LCY", "EGLF":"FAB", "EGLK":"BBS", "EGLL":"LHR", "EGMC":"SEN", "EGMD":"LYX", "EGNH":"BLK", "EGNJ":"HUY", "EGNL":"BWF", "EGNM":"LBA", "EGNO":"WRT", "EGNR":"CEG", "EGNT":"NCL", "EGNV":"MME", "EGNX":"EMA", "EGPA":"KOI", "EGPB":"LSI", "EGPC":"WIC", "EGPD":"ABZ", "EGPE":"INV", "EGPF":"GLA", "EGPH":"EDI", "EGPI":"ILY", "EGPK":"PIK", "EGPL":"BEB", "EGPN":"DND", "EGPO":"SYY", "EGPR":"BRR", "EGPT":"PSL", "EGPU":"TRE", "EGSC":"CBG", "EGSH":"NWI", "EGSS":"STN", "EGTB":"HYC", "EGTE":"EXT", "EGTK":"OXF", "EGTO":"RCS", "EPBY":"BZG", "EPGD":"GDN", "EPKK":"KRK", "EPKT":"KTW", "EPLB":"LUZ", "EPLL":"LCJ", "EPMO":"WMI", "EPPO":"POZ", "EPRA":"RDO", "EPRZ":"RZE", "EPSC":"SZZ", "EPSY":"SZY", "EPWA":"WAW", "EPWR":"WRO", "EPZG":"IEG"});
+function airportChannelName(row){
+ const id=row.icao;
+ if(!id||!Object.hasOwn(airportIata,id))return row.n;
+ const prefix=airportIata[id];
+ return row.n===id?prefix:row.n.startsWith(id+' ')?prefix+row.n.slice(id.length):prefix+' '+row.n;
+}
+
 const ham=f=> (f>=144000000&&f<=146000000)||(f>=430000000&&f<=440000000);
 const dig=new Set(['DMR','YSF','D-STAR','P25','NXDN','M17']);
 const near=(x,y)=>{const rad=Math.PI/180,u=x[0]*rad,v=y[0]*rad;return 12742.0176*Math.asin(Math.min(1,Math.sqrt(Math.sin((v-u)/2)**2+Math.cos(u)*Math.cos(v)*Math.sin((y[1]-x[1])*rad/2)**2)));};
@@ -171,7 +180,7 @@ export function assemble(o,db){
    return pa!==pb?Number(pb)-Number(pa):pa?a.icao.localeCompare(b.icao)||a.rx-b.rx||a.n.localeCompare(b.n):a.km-b.km||a.rx-b.rx||a.n.localeCompare(b.n);
   });
   for(const code of named)if(!aa.some(t=>t.icao===code))missingAirports.push(code);
-  for(const t of aa)add(zone,{n:t.n,m:'AM',rx:t.rx,tx:t.rx,lock:true,km:Number.isFinite(t.km)?t.km:null,icao:t.icao||'',loc:t.loc||'',aip:t.designator||'',source:t.site||t.source||'',note:t.note||''});
+  for(const t of aa)add(zone,{n:sectors?t.n:airportChannelName(t),m:'AM',rx:t.rx,tx:t.rx,lock:true,km:Number.isFinite(t.km)?t.km:null,icao:t.icao||'',loc:t.loc||'',aip:t.designator||'',source:t.site||t.source||'',note:t.note||''});
  }
  if(o.hs){
   for(const m of o.hModes){
