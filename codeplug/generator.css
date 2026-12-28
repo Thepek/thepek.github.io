@@ -98,3 +98,18 @@ body.foundry{background:#080a09}
 .foundry .sources p{font-size:.425rem;line-height:1.55}
 .foundry .amateur-note{display:block;max-width:76ch;margin-top:.4rem;color:#becac3;font:400 .82rem/1.5 system-ui,sans-serif}
 .foundry .amateur-note strong{color:#ffcf81}
+
+/* Radar-inspired colours for the eight numbered panels. */
+.foundry [data-step="01"]{--step-bg:#1b3528;--step-line:#5b9774;--step-accent:#b4f1cc}
+.foundry [data-step="02"]{--step-bg:#1e3148;--step-line:#6489b6;--step-accent:#b9deff}
+.foundry [data-step="03"]{--step-bg:#30213f;--step-line:#8e6ead;--step-accent:#e6cef9}
+.foundry [data-step="04"]{--step-bg:#193938;--step-line:#57968f;--step-accent:#b4efe5}
+.foundry [data-step="05"]{--step-bg:#3c2333;--step-line:#9e6485;--step-accent:#f9c7e2}
+.foundry [data-step="06"]{--step-bg:#3d2c20;--step-line:#a27b53;--step-accent:#ffd4a4}
+.foundry [data-step="07"]{--step-bg:#302b3b;--step-line:#8d7ba9;--step-accent:#e7daf9}
+.foundry [data-step="08"]{--step-bg:#393120;--step-line:#a68c52;--step-accent:#ffe6a5}
+.foundry #generator fieldset[data-step],.foundry #result[data-step]{background:var(--step-bg);border-color:var(--step-line);box-shadow:inset 3px 0 0 var(--step-line)}
+.foundry #generator fieldset[data-step] legend,.foundry #result[data-step] .kicker{color:var(--step-accent)}
+.foundry #generator fieldset[data-step] :is(.region-card,.hot-dmr-options){background:color-mix(in srgb,var(--step-bg) 64%,#0d100e);border-color:color-mix(in srgb,var(--step-line) 67%,#19201c)}
+.foundry #generator fieldset[data-step] :is(input[inputmode="numeric"],input[inputmode="decimal"],input[type="number"],#radius,#pl-radius,#slot,#tg){background:color-mix(in srgb,var(--step-bg) 78%,#607066);border-color:var(--step-line)}
+.foundry #result[data-step] .result-stats>div{background:color-mix(in srgb,var(--step-bg) 78%,#6a5b3a);border-color:var(--step-line)}

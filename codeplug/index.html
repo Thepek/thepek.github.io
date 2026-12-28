@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080a09"><meta name="description" content="CodeplugFoundry: generator codeplugów DM-32UV dla RadioFoundry, Capsule, Capsule+ i Lyra.">
-<title>CodeplugFoundry · G0MMM</title><link rel="canonical" href="https://thepek.github.io/codeplug/"><link rel="icon" href="/dm32/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="codeplug.css"><link rel="stylesheet" href="generator.css?v=footer1"><script type="module" src="app.mjs?v=footer1"></script></head>
+<title>CodeplugFoundry · G0MMM</title><link rel="canonical" href="https://thepek.github.io/codeplug/"><link rel="icon" href="/dm32/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="codeplug.css"><link rel="stylesheet" href="generator.css?v=radartints1"><script type="module" src="app.mjs?v=footer1"></script></head>
 <body class="foundry"><a class="skip" href="#generator">Przejdź do generatora</a>
 <header class="top"><div class="wrap top-inner"><a class="brand" href="/codeplug/"><img src="/dm32/mark.svg" width="28" height="28" alt=""> CodeplugFoundry</a><nav><a class="radar" href="/dm32/">Firmware Radar ↗</a></nav><div class="languages" role="group" aria-label="Język / Language"><button type="button" data-ui-lang="pl" lang="pl" aria-label="Polski" aria-pressed="true">PL</button><button type="button" data-ui-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div></div></header>
 <main class="wrap">
@@ -16,8 +16,8 @@
 </section>
 <form id="generator" novalidate>
 <div class="grid">
-<fieldset><legend>01 / Wybierz swoją wersję firmware</legend><label>Firmware<select id="format"><option value="rf">RadioFoundry (główna gałąź)</option><option value="cap">Capsule / Capsule+ / Lyra</option></select></label><div class="fields"><label>Znak wywoławczy <small>(opcjonalnie)</small><input id="call" placeholder="np. G0ABC" maxlength="8" autocomplete="off" spellcheck="false"></label><label>DMR ID <small>(wymagany dla hotspota DMR)</small><input id="dmr" placeholder="np. 2340000" type="text" inputmode="numeric" maxlength="8" autocomplete="off"></label></div><p class="hint" id="firmware-help"></p></fieldset>
-<fieldset><legend>02 / Twoja lokalizacja</legend>
+<fieldset data-step="01"><legend>01 / Wybierz swoją wersję firmware</legend><label>Firmware<select id="format"><option value="rf">RadioFoundry (główna gałąź)</option><option value="cap">Capsule / Capsule+ / Lyra</option></select></label><div class="fields"><label>Znak wywoławczy <small>(opcjonalnie)</small><input id="call" placeholder="np. G0ABC" maxlength="8" autocomplete="off" spellcheck="false"></label><label>DMR ID <small>(wymagany dla hotspota DMR)</small><input id="dmr" placeholder="np. 2340000" type="text" inputmode="numeric" maxlength="8" autocomplete="off"></label></div><p class="hint" id="firmware-help"></p></fieldset>
+<fieldset data-step="02"><legend>02 / Twoja lokalizacja</legend>
 <label for="country">Kraj częstotliwości<select id="country" aria-controls="region-uk region-pl"><option value="uk" selected>Tylko UK</option><option value="pl">Tylko Polska</option><option value="both">Polska i UK</option></select></label>
 <div class="region-card" id="region-uk" data-country="uk"><h3>Wielka Brytania</h3><div class="pick"><label><input id="uk" type="checkbox" checked> Przemienniki UK</label><label><input id="air" type="checkbox"> Lotniska UK · Airband</label><label><input id="air-acc-uk" type="checkbox"> Kontrola obszaru UK · ACC</label></div><div id="uk-place-options"><label>Lokalizacja w UK<input id="place" list="town-list" placeholder="np. Doncaster albo 53.522, -1.129" autocomplete="off" spellcheck="false"><datalist id="town-list"></datalist></label></div><div id="uk-radius-options"><label>Promień w UK<select id="radius"><option value="5">5 km</option><option value="25">25 km</option><option value="50">50 km</option><option value="100" selected>100 km</option><option value="150">150 km</option></select></label></div><p class="hint">Ten sam promień dla przemienników, lotnisk i sektorów ACC w UK.</p></div>
 <div class="region-card" id="region-pl" data-country="pl" hidden><h3>Polska</h3>
@@ -26,8 +26,8 @@
 <label>Promień w Polsce<select id="pl-radius"><option value="5">5 km</option><option value="25">25 km</option><option value="50">50 km</option><option value="100" selected>100 km</option><option value="150">150 km</option></select></label></div>
 <p class="hint">Ten sam promień dla przemienników, lotnisk i sektorów ACC w Polsce. FM Poland, SQ Link i FM-LINK można dodać niezależnie od promienia.</p></div>
 <p class="hint">Airband jest tylko do odbioru. Dla lotnisk liczę dystans do punktu odniesienia lotniska (ARP). Dla ACC liczę dystans do granicy sektora (0 km wewnątrz). To nie jest mapa zasięgu nadajników ani wykaz częstotliwości aktywnych w danej chwili.</p><button type="button" class="small" id="example">Przykład: Doncaster + Warszawa</button></fieldset>
-<fieldset><legend>03 / Przemienniki amatorskie</legend><div class="pick modes" id="modes"></div><p class="hint">Dodaję tylko tryby udokumentowane dla danej stacji i obsługiwane przez wybrany format. Stacje z niepotwierdzonym kierunkiem RX/TX mają blokadę nadawania. TETRA i dPMR nie są uwzględniane.</p></fieldset>
-<fieldset><legend>04 / Sieci radiowe FM i DMR</legend>
+<fieldset data-step="03"><legend>03 / Przemienniki amatorskie</legend><div class="pick modes" id="modes"></div><p class="hint">Dodaję tylko tryby udokumentowane dla danej stacji i obsługiwane przez wybrany format. Stacje z niepotwierdzonym kierunkiem RX/TX mają blokadę nadawania. TETRA i dPMR nie są uwzględniane.</p></fieldset>
+<fieldset data-step="04"><legend>04 / Sieci radiowe FM i DMR</legend>
 <div class="network-grid">
 <div class="region-card" data-country="uk"><h3>UK</h3><ul class="network-options"><li><label><input type="checkbox" id="fm261"> FM261 SVXLINK</label></li><li><label><input type="checkbox" id="ukwide"> UK WIDE SVXLINK</label></li><li><label><input type="checkbox" id="hubnet"> HUBNet</label></li><li><label><input type="checkbox" id="allstar"> ALL-STAR</label></li><li><label><input type="checkbox" id="brandmeister"> BRANDMEISTER UK</label></li></ul></div>
 <div class="region-card" data-country="pl" hidden><h3>Polska (PL)</h3><ul class="network-options"><li><label><input type="checkbox" id="fmpl"> FM Poland SVXLINK</label></li><li><label><input type="checkbox" id="sql"> SQ Link SVXLINK</label></li><li><label><input type="checkbox" id="fmlink"> FM Link</label></li></ul></div>
@@ -36,7 +36,7 @@
 <p class="hint" data-country="uk">AllStarLink: wybrane publiczne przemienniki i bramki FM z potwierdzonymi ustawieniami. To nie jest pełna lista węzłów.</p>
 <p class="hint" data-country="uk">HUBNet: zweryfikowane kanały FM 2 m i 70 cm. Dwie bramki ze sprzecznymi parametrami są tylko do odbioru.</p>
 <p class="hint" data-country="uk">BrandMeister zastępuje ogólne kanały DMR z UK. Ten wykaz jest niepełny; TX jest dostępny po wpisaniu własnego 7-cyfrowego DMR ID.</p></fieldset>
-<fieldset><legend>05 / Hotspot cyfrowy</legend><label class="check"><input id="hs" type="checkbox" aria-controls="hs-fields"> Dodaj cyfrowy hotspot simplex</label><div id="hs-fields" hidden><div class="fields"><label>Częstotliwość w MHz<input id="freq" type="text" inputmode="decimal" placeholder="434.000" autocomplete="off"></label><div><span class="hint">Dla DMR użyj swojego DMR ID z sekcji 01.</span></div></div><div class="pick modes" id="hmodes"></div><div id="hot-dmr-options" class="hot-dmr-options">
+<fieldset data-step="05"><legend>05 / Hotspot cyfrowy</legend><label class="check"><input id="hs" type="checkbox" aria-controls="hs-fields"> Dodaj cyfrowy hotspot simplex</label><div id="hs-fields" hidden><div class="fields"><label>Częstotliwość w MHz<input id="freq" type="text" inputmode="decimal" placeholder="434.000" autocomplete="off"></label><div><span class="hint">Dla DMR użyj swojego DMR ID z sekcji 01.</span></div></div><div class="pick modes" id="hmodes"></div><div id="hot-dmr-options" class="hot-dmr-options">
 <h3>Grupy DMR / BrandMeister</h3>
 <div class="fields settings"><label>Colour Code<input id="cc" type="number" min="0" max="15" value="1"></label><label>Time Slot<select id="slot"><option>1</option><option selected>2</option></select></label></div>
 <label for="tg">Grupy rozmów (Talk Groups)<textarea id="tg" rows="4" aria-describedby="tg-help" spellcheck="false" maxlength="6000">9</textarea></label>
@@ -44,14 +44,14 @@
 <button id="tg-preset" type="button" class="small">Dodaj zestaw: Polska, UK, Worldwide</button>
 <p class="hint">Ustaw Colour Code zgodny z hotspotem. WPSD simplex używa TS2. Kanały w radiu nie dodają subskrypcji statycznych na BrandMeisterze.</p>
 </div><details><summary>Ustawienia nadawania DMR i YSF</summary><label class="check"><input id="hstx" type="checkbox"> Włącz TX dla wybranych DMR/YSF po sprawdzeniu parametrów</label><p class="hint">YSF: DN, DG-ID 00. Pozostałe tryby w profilu hotspota są RX-only, aż skonfigurujesz je w edytorze. Włącz nadawanie tylko na uprawnionej częstotliwości.</p></details></div></fieldset>
-<fieldset><legend>06 / Hotspot analogowy</legend>
+<fieldset data-step="06"><legend>06 / Hotspot analogowy</legend>
 <label class="check"><input id="hs-fm" type="checkbox" aria-controls="hs-fm-fields"> Dodaj analogowy hotspot simplex (FM)</label>
 <div id="hs-fm-fields" hidden><label>Częstotliwość w MHz<input id="fm-freq" type="text" inputmode="decimal" autocomplete="off"></label>
 <label>Ton CTCSS nadawania w Hz (opcjonalnie)<input id="fm-tone" type="text" inputmode="decimal" autocomplete="off"></label>
 <label class="check"><input id="fm-tx" type="checkbox"> Włącz TX na częstotliwości, na której masz prawo nadawać</label>
 <p class="hint">Osobna strefa FM. Domyślnie tylko odbiór, bez wymogu DMR ID.</p></div></fieldset>
 </div>
-<fieldset class="full"><legend>07 / Stałe strefy</legend>
+<fieldset class="full" data-step="07"><legend>07 / Stałe strefy</legend>
 <div class="pick fixed-zones"><label><input id="pmr" type="checkbox"><span><strong class="zone-name">PMR446</strong><small>16 kanałów analogowych · RX</small></span></label><label data-country="uk"><input id="marine" type="checkbox"><span><strong class="zone-name">Marine</strong><small>UK/INT · kanały głosowe · RX</small></span></label></div>
 <p class="hint">PMR446 na DM‑32UV: nie używaj do nadawania; tryb bez licencji wymaga <a href="https://www.ofcom.org.uk/spectrum/radio-equipment/licence-exempt-devices">zgodnego urządzenia PMR446</a>. Sam codeplug nie daje też uprawnień do korzystania z <a href="https://www.ofcom.org.uk/spectrum/radio-equipment/ships-radio">pasma morskiego</a>. Obie strefy są RX-only.</p>
 <p class="hint">W nagłym zagrożeniu użyj dostępnego, skutecznego sposobu wezwania pomocy. W UK nad morzem zadzwoń pod 999 i poproś o Coastguard; na morzu <a href="https://hmcoastguard.uk/in-an-emergency">HM Coastguard zaleca alarm Mayday przez morskie VHF na kanale 16</a>. Nie traktuj DM‑32UV ani PMR446 jako zamiennika radia ratunkowego.</p>
@@ -59,7 +59,7 @@
 <p class="hint" id="blr-help" data-country="uk">Wybierając TX potwierdzasz, że możesz nadawać w imieniu licencjobiorcy i masz zgodne radio z anteną (IR 2044, maks. 5 W ERP i obsługa wybranych pasm TX). Pięć wpisów 77–86 MHz pozostaje bez TX, poza pasmami DM-32UV.</p></fieldset>
 <div class="actions"><button type="submit" class="download primary">Wygeneruj Codeplug</button><p id="status" role="status" aria-live="polite"></p></div>
 </form>
-<section class="note result" id="result" hidden><p class="kicker">08 / TWÓJ WYNIK</p><h2 id="title-result" tabindex="-1">Podsumowanie codepluga</h2>
+<section class="note result" id="result" data-step="08" hidden><p class="kicker">08 / TWÓJ WYNIK</p><h2 id="title-result" tabindex="-1">Podsumowanie codepluga</h2>
 <div class="actions result-downloads"><button type="button" class="download primary" id="getbin">↓ Pobierz BIN</button><button type="button" class="download secondary" id="getcsv">↓ Pobierz CSV</button></div>
 <dl id="summary" class="result-stats"></dl>
 <p id="result-places" class="hint" hidden></p>
