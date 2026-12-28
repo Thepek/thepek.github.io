@@ -118,3 +118,5 @@ body.foundry{background:#080a09}
 @font-face{font-family:"Source Sans 3";src:url("fonts/source-sans-3.woff2") format("woff2");font-style:normal;font-weight:200 900;font-display:swap}
 .foundry main,.foundry .amateur-note{font-family:"Source Sans 3",system-ui,sans-serif}
 .foundry main :is(h1,h2,h3,h4,h5,h6),.foundry .mast .forge-tagline{font-family:system-ui,sans-serif}
+
+.install-app{min-height:40px;padding:6px 11px;border-radius:8px;border:1px solid #9a6a3f;color:#ffd58b;background:#2b2018;font-size:.88rem;line-height:1.2;font-family:inherit;font-weight:700;cursor:pointer}.install-app:hover{background:#413022}.install-app:focus-visible{outline:2px solid #ffd58b;outline-offset:2px}.install-help{color:#ffddb3;padding-bottom:12px;font-size:.9rem}.install-help p{margin:.25rem 0}html[lang="pl"] :is(.install-app,.install-help) [lang="en"],html[lang="en"] :is(.install-app,.install-help) [lang="pl"],.install-app[hidden],.install-help[hidden]{display:none!important}
