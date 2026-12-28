@@ -28,3 +28,5 @@ FM Poland and SQ Link: Przemienniki.eu public exports, operator dashboards
 https://fm-poland.pl/mapa/ and https://sqlink.pl/, Mapy73 for the flagged SR2GG
 discrepancy. FM261: the owner's list of six calls, https://s1.d4a.uk/ and
 RSGB/ETCC. Sources and per-channel uncertainties are shown in the preview.
+
+Polish gazetteer (pl-towns.json): GeoNames PL.zip, CC BY 4.0, https://download.geonames.org/export/dump/PL.zip. Filtered to selected populated places, coordinate precision reduced, duplicate names labeled by administrative area, Poland's capital labeled Warszawa. Rebuild: python build-pl-towns.py PL.zip > pl-towns.json.

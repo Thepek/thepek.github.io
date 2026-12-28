@@ -46,7 +46,10 @@ export function assemble(o,db){
   const list=db.uk.filter(t=>fnum(t.lat)&&fnum(t.lon)).map(t=>({...t,km:near(o.point,[t.lat,t.lon])})).filter(t=>t.km<=o.radius);
   rpt(list,'UK');
  }
- if(o.district)rpt(db.pl.filter(t=>Number(t.district)===Number(o.district)), 'SP'+o.district);
+ if(o.pl){
+  const local=db.pl.filter(t=>fnum(t.lat)&&fnum(t.lon)).map(t=>({...t,km:near(o.plPoint,[t.lat,t.lon])})).filter(t=>t.km<=o.plRadius);
+  rpt(local,'PL');
+ }
  for(const [key,zone] of [['fmpl','FM POLAND PL'],['sql','SQ LINK PL'],['fm261','FM261 UK']]){
   if(!o[key])continue;
   for(const t of db.networks?.[zone]??[]){

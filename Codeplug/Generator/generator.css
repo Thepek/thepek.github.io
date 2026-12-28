@@ -20,3 +20,5 @@ body.foundry{background:#080a09}
 .region-card h3{font-size:.9rem;color:var(--accent);margin:0 0 6px}
 .region-card .pick{margin:0 0 6px}
 #region-uk #uk-radius-options{margin-top:8px}
+
+#pl-place-options label{margin-top:8px}
