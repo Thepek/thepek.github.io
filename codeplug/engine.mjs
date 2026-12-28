@@ -45,6 +45,18 @@ const standbyData={
  Duplex:'01:156.050/160.650 02:156.100/160.700 03:156.150/160.750 04:156.200/160.800 05:156.250/160.850 07:156.350/160.950 18:156.900/161.500 19:156.950/161.550 20:157.000/161.600 21:157.050/161.650 22:157.100/161.700 23:157.150/161.750 60:156.025/160.625 61:156.075/160.675 62:156.125/160.725 63:156.175/160.775 64:156.225/160.825 65:156.275/160.875 66:156.325/160.925 78:156.925/161.525 79:156.975/161.575 80:157.025/161.625 81:157.075/161.675 82:157.125/161.725 83:157.175/161.775',
  BLR:'77.6875 86.3375 86.3500 86.3625 86.3750 164.0500 164.0625 169.0875 169.3125 173.0500 173.0625 173.0875 449.3125 449.4000 449.4750 458.7875 458.8000 458.8125 458.8250'
 };
+export const MAX_HOTSPOT_GROUPS=76;
+export function parseHotspotGroups(input){
+ const groups=new Map();
+ for(const v of String(input??'').split(/[\r\n;,]+/).map(v=>v.trim()).filter(Boolean)){
+  const m=/^(?:TG\s*)?(\d{1,8})(?:\s+(.+))?$/i.exec(v),id=m?Number(m[1]):0;
+  if(id<1||id>16777214)throw Error('INVALID_TALKGROUP');
+  if(!groups.has(id))groups.set(id,{id,name:m[2]?.trim()??''});
+  if(groups.size>MAX_HOTSPOT_GROUPS)throw Error('TOO_MANY_TALKGROUPS');
+ }
+ if(!groups.size)throw Error('INVALID_TALKGROUP');
+ return [...groups.values()];
+}
 export function assemble(o,db){
  const include=new Set(o.modes);
  const available=new Set(o.format==='cap'?ALL:ALL.filter(m=>m!=='D-STAR'&&m!=='M17'));
@@ -109,8 +121,13 @@ export function assemble(o,db){
   for(const m of o.hModes){
    if(!available.has(m)){miss(m);continue;}
    const lock=!o.hsTx||!['DMR','YSF'].includes(m);
-   add('HOTSPOT',{n:'HOT '+(m==='D-STAR'?'DSTAR':m),m,rx:o.freq,tx:o.freq,lock,power:1,
-    cc:m==='DMR'?o.cc:null,slot:m==='DMR'?o.slot:null,tg:m==='DMR'?o.tg:null,loc:'',
+   if(m==='DMR'){
+    for(const g of o.hotGroups??[]){
+     add('HOTSPOT DMR',{n:'BM '+g.id+(g.name?' '+g.name:''),m,rx:o.freq,tx:o.freq,lock,power:1,cc:o.cc,slot:o.slot,tg:g.id,hotGroup:true,loc:''});
+    }
+    continue;
+   }
+   add('HOTSPOT',{n:'HOT '+(m==='D-STAR'?'DSTAR':m),m,rx:o.freq,tx:o.freq,lock,power:1,loc:'',
     note:lock?'WPSD: confirmation required / konfiguracja do potwierdzenia':''});
   }
  }
@@ -147,15 +164,19 @@ export async function asBIN(q){
  m.general.radioName=q.call||'RADIO';m.general.dmrId=q.dmr||0;
  m.modeSettings[q.format==='cap'?6:103]=q.format==='cap'?{src:q.call,down:'',up:''}:{callsign:q.call};
  if(q.format==='cap')m.modeSettings[7]={src:q.call};
- const contacts=new Map(),rows=new Map();
+ const contacts=new Map(),rxLists=new Map(),rows=new Map();
  const kind={YSF:q.format==='cap'?6:103,P25:2,NXDN:4,'D-STAR':9,M17:7};
  for(const r of q.rows){
-  let contact=null;
+  let contact=null,rxList=null;
   if(r.tg!=null&&r.m==='DMR'){
    if(!contacts.has(r.tg)){const c=E.newContact({name:'TG '+r.tg,id:r.tg,type:'group'});m.contacts.push(c);contacts.set(r.tg,c);}
    contact=contacts.get(r.tg);
+   if(r.hotGroup){
+    if(!rxLists.has(r.tg)){const list={number:null,name:'RX TG '+r.tg,contacts:[contact]};m.rxLists.push(list);rxLists.set(r.tg,list);}
+    rxList=rxLists.get(r.tg);
+   }
   }
-  const c=E.newChannel({name:r.name,mode:r.m==='DMR'?'dmr':'fm',rxHz:r.rx,txHz:r.tx,rxOnly:r.lock,bw:r.bw??12.5,power:r.power??0,txTone:r.tone??'',toneBurst:!!r.burst,colorCode:r.cc??1,timeslot:r.slot??1,contact});
+  const c=E.newChannel({name:r.name,mode:r.m==='DMR'?'dmr':'fm',rxHz:r.rx,txHz:r.tx,rxOnly:r.lock,bw:r.bw??12.5,power:r.power??0,txTone:r.tone??'',toneBurst:!!r.burst,colorCode:r.cc??1,timeslot:r.slot??1,contact,rxList});
   // Airband is detected by frequency on the DM-32UV. Encode the safe FM/RX-only base to avoid per-channel tags.
   if(kind[r.m]){
    E.setKind(m,c,kind[r.m]); c.tagTx=!r.lock;
@@ -172,6 +193,7 @@ export async function asBIN(q){
  if(rt.channels.length!==q.rows.length||rt.zones.length!==q.banks.length)throw Error('ROUND_TRIP');
  for(let i=0;i<rt.channels.length;i++){
   const c=rt.channels[i],spec=q.rows[i];
+  if(spec.hotGroup&&(c.mode!=='dmr'||c.colorCode!==spec.cc||c.timeslot!==spec.slot||c.contact?.type!=='group'||c.contact.id!==spec.tg||c.rxList?.contacts?.length!==1||c.rxList.contacts[0]?.id!==spec.tg||c.rxList.contacts[0]?.type!=='group'))throw Error('ROUND_TRIP_DMR');
   if(c.name!==spec.name||Math.abs(c.rxHz-spec.rx)>5||Math.abs(c.txHz-spec.tx)>5||(c.kind?!c.tagTx:c.rxOnly)!==spec.lock)throw Error('ROUND_TRIP');
  }
  return image.bytes;

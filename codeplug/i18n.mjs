@@ -142,6 +142,12 @@ Wybierz Polskę, UK lub oba kraje. Podaj miejscowość i promień wyszukiwania d
 Zaznacz potrzebne tryby, sieci i strefy. Jeśli dodajesz hotspot, podaj jego częstotliwość. Dla DMR wpisz też swój DMR ID w sekcji 01.|Select the modes, networks and zones you need. If adding a hotspot, enter its frequency. For DMR, also enter your DMR ID in section 01.
 Kliknij „Wygeneruj Codeplug”. Sprawdź liczbę stref, kanały i ich ustawienia w podsumowaniu.|Click “Generate Codeplug”. Review the zone count, channels and their settings in the summary.
 Pobierz BIN do radia lub CSV do dalszej edycji. Przed zapisaniem BIN przez edytor swojego firmware’u zrób kopię obecnego codepluga.|Download the BIN for your radio or the CSV for further editing. Back up your current codeplug before writing the BIN with your firmware’s editor.
+Grupy DMR / BrandMeister|DMR / BrandMeister talkgroups
+Grupy rozmów (Talk Groups)|Talkgroups
+Wpisz po jednej grupie w wierszu: numer i opcjonalnie nazwę, np. 260 Polska. Możesz też wkleić same numery oddzielone przecinkami. Maks. 76 różnych grup.|Enter one talkgroup per line: the number followed by an optional name, e.g. 260 Poland. You can also paste comma-separated numbers. Up to 76 unique groups.
+Dodaj zestaw: Polska, UK, Worldwide|Add preset: Poland, UK, Worldwide
+Ustaw Colour Code zgodny z hotspotem. WPSD simplex używa TS2. Kanały w radiu nie dodają subskrypcji statycznych na BrandMeisterze.|Match the hotspot’s Colour Code. WPSD simplex uses TS2. These radio channels do not add static subscriptions on BrandMeister.
+Ustawienia nadawania DMR i YSF|DMR and YSF transmit settings
 `.trim().split('\n').map(line => line.split('|')));
 const key = 'codeplugfoundry-language';
 let current = 'pl';

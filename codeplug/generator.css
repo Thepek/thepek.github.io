@@ -83,3 +83,8 @@ body.foundry{background:#080a09}
 .foundry .quick-guide ol{margin:0;padding-inline-start:1.7rem;color:#e3eae5}
 .foundry .quick-guide li+li{margin-top:.38rem}
 .foundry .quick-guide li::marker{color:#9af1ce;font-weight:800}
+
+.foundry .hot-dmr-options{margin:.8rem 0;padding:.75rem;border:1px solid #456454;border-radius:10px}
+.foundry .hot-dmr-options[hidden]{display:none}
+.foundry .hot-dmr-options h3{margin:0 0 .5rem;color:#9af1ce}
+.foundry .hot-dmr-options textarea{display:block;box-sizing:border-box;width:100%;resize:vertical;min-height:5.5rem;margin:.25rem 0 0;padding:.6rem;border:1px solid #456454;border-radius:8px;background:#121916;color:inherit;font:inherit;line-height:1.45}
