@@ -1,4 +1,5 @@
 const copy = new Map(`
+W radiu RX to wyjście przemiennika, TX to jego wejście. Shift = TX − RX. CTCSS dostępu ustawiam tylko na TX; filtr tonu RX pozostaje wyłączony.|Radio RX is the repeater output; radio TX is the repeater input. Shift = TX − RX. Access CTCSS is set on TX only; the RX tone filter stays off.
 Przejdź do generatora|Skip to the generator
 Gotowe pliki|Ready-made files
 Codeplug G0MMM do DM‑32UV oraz lista kanałów do importu.|G0MMM codeplug for the DM‑32UV and a channel list for import.

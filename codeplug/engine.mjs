@@ -79,7 +79,8 @@ export function assemble(o,db){
   const rows=fmRefs.get(pairKey(t))??[], verified=rows.find(r=>r.lock===false);
   if(!verified) {
    if(rows.length)return {...t,lock:true,note:'Brak zgodnego potwierdzenia sieci / Network data unconfirmed'};
-   if(t.planFM&&!t.toneUnknown)return {...t,lock:false,note:'Para z planu RSGB / RSGB channel pair'};
+   if(t.planFM&&!t.toneUnknown)return {...t,lock:false,note:'Kierunek ETCC zgodny z planem kanałów / ETCC direction matches channel plan'};
+   if(t.planConflict)return {...t,lock:true,note:'Kierunek ETCC sprzeczny z planem kanałów / ETCC direction conflicts with channel plan'};
    return t;
   }
   if(rows.some(r=>r.rx!==verified.rx||r.tx!==verified.tx))return {...t,lock:true,note:'Sprzeczne kierunki RX/TX / Conflicting RX/TX directions'};
@@ -262,7 +263,7 @@ export async function asBIN(q){
   const c=rt.channels[i],spec=q.rows[i];
   if((spec.hotGroup||spec.knownDmr)&&(c.mode!=='dmr'||c.colorCode!==spec.cc||c.timeslot!==spec.slot||c.contact?.type!=='group'||c.contact.id!==spec.tg))throw Error('ROUND_TRIP_DMR');
   if((spec.hotGroup||spec.knownDmr&&rxLists.has(spec.tg))&&(c.rxList?.contacts?.length!==1||c.rxList.contacts[0]?.id!==spec.tg||c.rxList.contacts[0]?.type!=='group'))throw Error('ROUND_TRIP_DMR');
-  if(spec.ukRow&&spec.m==='FM'&&(c.bw!==(spec.bw??12.5)||(c.txTone??'')!==(spec.tone??'')))throw Error('ROUND_TRIP_FM');
+  if(spec.m==='FM'&&(c.bw!==(spec.bw??12.5)||(c.txTone??'')!==(spec.tone??'')||(c.rxTone??'')!==''||!!c.toneBurst!==!!spec.burst))throw Error('ROUND_TRIP_FM');
   if(c.name!==spec.name||Math.abs(c.rxHz-spec.rx)>5||Math.abs(c.txHz-spec.tx)>5||(c.kind?!c.tagTx:c.rxOnly)!==spec.lock)throw Error('ROUND_TRIP');
  }
  return image.bytes;

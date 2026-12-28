@@ -20,22 +20,24 @@ export function ukLocatorCentroid(s) {
 export function ukDirection(band,x,y) {
   if(x===y)return {rx:x,tx:y,dir:'simplex',okDir:true};
   const lo=Math.min(x,y),hi=Math.max(x,y),d=hi-lo;
-  // Standard FM pairs identified by the exact RSGB/ETCC channel grid.
+  // ETCC fields describe the station: x receives (radio TX), y transmits (radio RX).
+  // Grid checks are corroboration only: a listed pair in the opposite direction
+  // stays RX-only unless a matching station record or manual check confirms it.
   if(band==='2m'&&d===600000&&onRaster(hi,145575000,145787500))
-    return {rx:hi,tx:lo,dir:'RSGB channel plan',okDir:false,planFM:true};
+    return {rx:hi,tx:lo,dir:'RSGB channel plan',okDir:false,planFM:y===hi,planConflict:y!==hi};
   if(band==='70cm'&&[1600000,5000000].includes(d)&&onRaster(lo,433000000,433375000))
-    return {rx:lo,tx:hi,dir:'RSGB channel plan',okDir:false,planFM:true};
+    return {rx:lo,tx:hi,dir:'RSGB channel plan',okDir:false,planFM:y===lo,planConflict:y!==lo};
   if(band==='70cm'&&d===7600000&&onRaster(lo,430812500,430987500))
-    return {rx:lo,tx:hi,dir:'RSGB channel plan',okDir:false,planFM:true};
+    return {rx:lo,tx:hi,dir:'RSGB channel plan',okDir:false,planFM:y===lo,planConflict:y!==lo};
   if(band==='70cm'&&d===7600000&&lo===430787500)
-    return {rx:hi,tx:lo,dir:'RSGB channel plan',okDir:false,planFM:true};
+    return {rx:hi,tx:lo,dir:'RSGB channel plan',okDir:false,planFM:y===hi,planConflict:y!==hi};
   // ETCC DVU-R pairs have their output low; DVU and DMU channels are high.
   // These are mixed-mode allocations: only use for FM when the live row lists A,
   // confirms direction and provides the tone. Do not enable digital modes here.
   if(band==='70cm'&&d===9000000&&onRaster(lo,430250000,430300000))
-    return {rx:lo,tx:hi,dir:'ETCC reverse channel',okDir:false,planFM:y===lo};
+    return {rx:lo,tx:hi,dir:'ETCC reverse channel',okDir:false,planFM:y===lo,planConflict:y!==lo};
   if(band==='70cm'&&d===9000000&&(onRaster(lo,430125000,430162500)||onRaster(lo,430325000,430775000)))
-    return {rx:hi,tx:lo,dir:'ETCC standard channel',okDir:false,planFM:y===hi};
+    return {rx:hi,tx:lo,dir:'ETCC standard channel',okDir:false,planFM:y===hi,planConflict:y!==hi};
   return {rx:x,tx:y,dir:'unverified live API direction',okDir:false};
 }
 function rank(r) {
