@@ -1,0 +1,680 @@
+Number,Name,Mode,RX Frequency (MHz),TX Frequency (MHz),RX Only,Bandwidth (kHz),Power,TX Tone,RX Tone,Tone Burst,Color Code,Timeslot,TX Contact,YSF DT,RX DG-ID,TX DG-ID,D-STAR URCALL,D-STAR RPT1,D-STAR RPT2,Zone,Additional Zones,Physical Zone(s),Duplex,Reference TX MHz,AIP Channel,Traffic Group ID,NXDN Rate,Status,Notes,Source
+1,GB3HF,FM,430.97500,438.57500,No,12.5,,77.0,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,DONCASTER · 3.0 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+2,MB7IMM,FM,145.28750,145.28750,No,12.5,,77.0,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,,,,,,OPERATIONAL,DONCASTER · 3.0 km,https://api-beta.rsgb.online/band/2m
+3,MB7IPA,FM,430.03750,430.03750,No,12.5,,110.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,,,,,,OPERATIONAL,HARWORTH · 11.3 km,https://api-beta.rsgb.online/band/70cm
+4,MB7IVZ,FM,430.02500,430.02500,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,,,,,,OPERATIONAL,ROTHERHAM · 12.7 km,https://api-beta.rsgb.online/band/70cm
+5,MB7ILC,FM,430.03750,430.03750,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,,,,,,OPERATIONAL,MEXBOROUGH · 14.0 km,https://api-beta.rsgb.online/band/70cm
+6,MB7ILB,FM,430.06250,430.06250,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,,,,,,OPERATIONAL,ROTHERHAM · 16.4 km,https://api-beta.rsgb.online/band/70cm
+7,GB3XN,FM,430.92500,438.52500,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,WORKSOP · 16.7 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+8,GB7NA-B,FM,439.45000,430.45000,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,-,,,,,OPERATIONAL,BARNSLEY · 18.7 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+9,GB3BW,FM,430.81250,438.41250,No,12.5,,88.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,WAKEFIELD · 21.8 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+10,MB5WY,FM,433.25000,434.85000,No,12.5,,88.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,WAKEFIELD · 22.3 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+11,MB7IRY,FM,430.05000,430.05000,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,,,,,,OPERATIONAL,BARNSLEY · 22.7 km,https://api-beta.rsgb.online/band/70cm
+12,GB7SH,FM,430.96250,438.56250,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,SHEFFIELD · 23.3 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+13,GB3FA,FM,145.71250,145.11250,No,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,-,,,,,OPERATIONAL,SHEFFIELD · 23.7 km,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+14,MB7IBZ,FM,145.23750,145.23750,No,12.5,,77.0,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,,,,,,OPERATIONAL,WORKSOP · 23.7 km,https://api-beta.rsgb.online/band/2m
+15,GB3DS,FM,433.32500,434.92500,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,WORKSOP · 24.7 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+16,MB7IBY,FM,145.31250,145.31250,No,12.5,,114.8,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,,,,,,OPERATIONAL,BARNSLEY · 26.2 km,https://api-beta.rsgb.online/band/2m
+17,GB3AB,FM,433.37500,434.97500,No,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,SHEFFIELD · 29.6 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+18,GB3US,FM,433.00000,434.60000,No,12.5,,103.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,SHEFFIELD · 30.8 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+19,GB3PM,FM,430.90000,438.50000,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,SHEFFIELD · 31.7 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+20,G4IPE,FM,430.91250,438.51250,No,12.5,,77.0,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,SCUNTHORPE · 32.5 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+21,MB7IGC,FM,145.21250,145.21250,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,,,,,,OPERATIONAL,SHEFFIELD · 32.7 km,https://api-beta.rsgb.online/band/2m
+22,MB7IFL,FM,145.26250,145.26250,No,12.5,,88.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,,,,,,OPERATIONAL,SCUNTHORPE · 33.0 km,https://api-beta.rsgb.online/band/2m
+23,GB3RB,FM,433.20000,434.80000,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,BOLSOVER · 34.2 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+24,GB3DF,FM,439.62500,430.62500,No,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,-,,,,,OPERATIONAL,UPPER DENBY · 35.3 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+25,MB7IXY,FM,430.07500,430.07500,No,12.5,,88.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,,,,,,OPERATIONAL,WAKEFIELD · 36.7 km,https://api-beta.rsgb.online/band/70cm
+26,GB7WY,FM,439.51250,430.51250,No,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,-,,,,,OPERATIONAL,DEWSBURY · 37.0 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+27,GB3YW,FM,145.78750,145.18750,No,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,-,,,,,OPERATIONAL,WAKEFIELD · 37.2 km,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+28,GB3EE,FM,433.30000,434.90000,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,MANSFIELD · 40.2 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+29,G4TGB,FM,430.05000,430.05000,No,12.5,,94.8,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,,,,,,OPERATIONAL,MANSFIELD · 43.0 km,https://api-beta.rsgb.online/band/70cm
+30,MB7IDW,FM,430.10000,430.10000,No,12.5,,203.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,,,,,,OPERATIONAL,SUTTON-IN-ASHFIELD · 43.5 km,https://api-beta.rsgb.online/band/70cm
+31,GB3CY,FM,430.86250,438.46250,No,12.5,,88.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,YORK · 44.3 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+32,MB7ILE,FM,430.01250,430.01250,No,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,,,,,,OPERATIONAL,LEEDS · 44.9 km,https://api-beta.rsgb.online/band/70cm
+33,MB7IFC,FM,430.01250,430.01250,No,12.5,,77.0,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,,,,,,OPERATIONAL,SUTTON IN ASHFIELD · 45.3 km,https://api-beta.rsgb.online/band/70cm
+34,GB7HQ,FM,145.66250,145.06250,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,-,,,,,OPERATIONAL,HUTHWAITE · 46.1 km,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+35,GB7HQ U,FM,433.02500,434.62500,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,HUTHWAITE · 46.1 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+36,GB3YN,FM,430.98750,438.58750,No,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,CLECKHEATON · 46.8 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+37,MB5YN,FM,433.12500,438.12500,No,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,CLECKHEATON · 46.8 km · ETCC ma też nieczynny wpis Leeds dla tej samej pary; bez duplikatu,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+38,MB7IDB,FM,145.28750,145.28750,No,12.5,,88.0,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,,,,,,OPERATIONAL,BRADFORD · 47.5 km,https://api-beta.rsgb.online/band/2m
+39,GB3HS,FM,145.65000,145.05000,No,12.5,,88.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,-,,,,,OPERATIONAL,HULL · 47.7 km,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+40,GB3NY,FM,430.83750,438.43750,No,12.5,,67.0,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,HULL · 47.7 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+41,MB7IWY,FM,430.10000,430.10000,No,12.5,,77.0,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,,,,,,OPERATIONAL,BRADFORD · 48.6 km,https://api-beta.rsgb.online/band/70cm
+42,GB3IN,FM,145.63750,145.03750,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,-,,,,,OPERATIONAL,TANSLEY NR MATLOCK · 49.0 km,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+43,MB7IAT,FM,145.26250,145.26250,No,12.5,,77.0,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,,,,,,OPERATIONAL,ALFRETON · 50.3 km,https://api-beta.rsgb.online/band/2m
+44,MB7IAV,FM,145.33750,145.33750,No,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,,,,,,OPERATIONAL,BRADFORD · 50.7 km,https://api-beta.rsgb.online/band/2m
+45,GB3LM,FM,145.72500,145.12500,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,-,,,,,OPERATIONAL,LINCOLN · 50.8 km,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+46,GB3LS,FM,433.05000,434.65000,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,LINCOLN · 50.8 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+47,GB3HD,FM,433.22500,434.82500,No,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,HUDDERSFIELD · 50.9 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+48,GB3HU,FM,145.60000,145.00000,No,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,-,,,,,OPERATIONAL,HUDDERSFIELD · 50.9 km,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+49,MB7ILO,FM,145.33750,145.33750,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,,,,,,OPERATIONAL,LINCOLN · 51.9 km,https://api-beta.rsgb.online/band/2m
+50,GB3JR,FM,430.97500,438.57500,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,ALFRETON · 51.9 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+51,GB7LC,FM,438.38750,430.78750,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,-,,,,,OPERATIONAL,LINCOLN · 52.7 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+52,GB3TP,FM,145.72500,145.12500,No,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,-,,,,,OPERATIONAL,SHIPLEY · 55.3 km,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+53,GB3WF,FM,433.35000,434.95000,No,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,OTLEY · 55.5 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+54,MB7IHA,FM,145.26250,145.26250,No,12.5,,67.0,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,,,,,,OPERATIONAL,HARROGATE · 57.6 km,https://api-beta.rsgb.online/band/2m
+55,MB7IGF,FM,430.01250,430.01250,No,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,,,,,,OPERATIONAL,OLDHAM · 58.1 km,https://api-beta.rsgb.online/band/70cm
+56,GB3FU,FM,145.75000,,Yes,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,off,145.15000,,,,REDUCED OUTPUT,NOTTINGHAM · 58.9 km,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+57,GB3NF,FM,145.62500,145.02500,No,12.5,,77.0,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,-,,,,,OPERATIONAL,NOTTINGHAM · 59.7 km,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+58,GB3NM,FM,433.17500,434.77500,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,NOTTINGHAM · 59.7 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+59,GB3TK,FM,433.07500,434.67500,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,NOTTINGHAM · 60.1 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+60,GB3HH,FM,145.70000,145.10000,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,-,,,,,OPERATIONAL,BUXTON · 61.2 km,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+61,MB5HM,FM,430.87500,438.47500,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,BELPER · 61.4 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+62,GB7XF,FM,430.25000,439.25000,No,12.5,,110.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,ASHTON-UNDER-LYNE · 63.1 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+63,MB7IUK,FM,144.96250,144.96250,No,12.5,,77.0,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,,,,,,OPERATIONAL,ASHTON-UNDER-LYNE · 63.1 km,https://api-beta.rsgb.online/band/2m
+64,GB3PZ,FM,430.90000,438.50000,No,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,DUKINFIELD · 63.3 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+65,GB3MN,FM,145.65000,,Yes,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,off,145.05000,,,,REDUCED OUTPUT,DISLEY · 63.9 km,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+66,GB3MR,FM,433.35000,434.95000,No,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,STOCKPORT · 63.9 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+67,GB3KT,FM,430.85000,438.45000,No,12.5,,74.4,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,KEIGHLEY · 64.7 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+68,G8CZE,FM,430.05000,430.05000,No,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,,,,,,OPERATIONAL,DROYLSDEN · 67.3 km,https://api-beta.rsgb.online/band/70cm
+69,GB3DC,FM,145.68750,145.08750,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,-,,,,,OPERATIONAL,DERBY · 68.4 km,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+70,GB7DC,FM,439.35000,430.35000,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,-,,,,,OPERATIONAL,DERBY · 68.4 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+71,GB3GT,FM,430.87500,438.47500,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,GRIMSBY · 68.8 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+72,GB3DJ,FM,433.23750,438.23750,No,12.5,,88.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,SPONDON · 68.8 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+73,GB3DZ,FM,430.98750,438.58750,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,DERBY · 68.8 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+74,MB7IDX,FM,145.21250,145.21250,No,12.5,,88.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,,,,,,OPERATIONAL,SPONDON · 68.8 km,https://api-beta.rsgb.online/band/2m
+75,MB7ISL,FM,430.06250,430.06250,No,12.5,,77.0,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,,,,,,OPERATIONAL,SLEAFORD · 69.2 km,https://api-beta.rsgb.online/band/70cm
+76,GB3HJ,FM,433.02500,434.62500,No,12.5,,118.8,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,HARROGATE · 69.8 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+77,GB3LC,FM,430.93750,438.53750,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,LOUTH · 70.7 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+78,MB5HF,FM,433.15000,434.75000,No,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,+,,,,,OPERATIONAL,HULL · 74.8 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+79,GB7AT,FM,439.53750,430.53750,No,12.5,,77.0,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,-,,,,,OPERATIONAL,CAULDON LOW · 74.9 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+80,MB7IVX,FM,145.23750,145.23750,No,12.5,,77.0,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 1,,,,,,OPERATIONAL,BURY · 75.5 km,https://api-beta.rsgb.online/band/2m
+81,GB3SM,FM,433.32500,434.92500,No,12.5,,103.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,+,,,,,OPERATIONAL,STOKE ON TRENT · 75.5 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+82,G4FZP,FM,430.02500,430.02500,No,12.5,,88.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,,,,,,OPERATIONAL,BURY · 76.1 km,https://api-beta.rsgb.online/band/70cm
+83,MB7IBC,FM,145.33750,145.33750,No,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,,,,,,OPERATIONAL,BURY · 76.1 km,https://api-beta.rsgb.online/band/2m
+84,MB7IBC U,FM,430.10000,430.10000,No,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,,,,,,OPERATIONAL,BURY · 76.1 km,https://api-beta.rsgb.online/band/70cm
+85,GB3GR,FM,430.85000,438.45000,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,+,,,,,OPERATIONAL,GRANTHAM · 77.4 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+86,MB7IBL,FM,145.26250,145.26250,No,12.5,,103.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,,,,,,OPERATIONAL,BURNLEY · 77.8 km,https://api-beta.rsgb.online/band/2m
+87,GB3HG,FM,145.62500,145.02500,No,12.5,,88.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,-,,,,,OPERATIONAL,THIRSK · 78.5 km,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+88,GB3YC,FM,145.75000,145.15000,No,12.5,,88.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,-,,,,,OPERATIONAL,DRIFFIELD · 79.3 km,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+89,MB7IUR,FM,430.02500,430.02500,No,12.5,,77.0,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,,,,,,OPERATIONAL,LOUGHBOROUGH · 79.7 km,https://api-beta.rsgb.online/band/70cm
+90,GB7SI,FM,430.93750,438.53750,No,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,+,,,,,OPERATIONAL,BIDDUPLH · 79.7 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+91,GB3RO,FM,430.82500,438.42500,No,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,+,,,,,OPERATIONAL,HASLINGDEN · 80.6 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+92,GB3RV,FM,145.73750,145.13750,No,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,-,,,,,OPERATIONAL,HASLINGDEN · 80.6 km,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+93,MB7ITC,FM,145.33750,145.33750,No,12.5,,103.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,,,,,,OPERATIONAL,EARBY · 80.9 km,https://api-beta.rsgb.online/band/2m
+94,GB3ST,FM,433.22500,434.82500,No,12.5,,103.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,+,,,,,OPERATIONAL,STOKE ON TRENT · 84.2 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+95,GB3FR,FM,145.77500,145.17500,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,-,,,,,OPERATIONAL,SPILSBY LINCS. · 84.9 km,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+96,2E0PEU,FM,145.57500,144.97500,No,12.5,,103.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,-,,,,,OPERATIONAL,STOKE-ON-TRENT · 85.0 km,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+97,GB7DZ,FM,433.05000,438.05000,No,12.5,,103.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,+,,,,,OPERATIONAL,CONGLETON · 85.3 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+98,GB3PF,FM,430.92500,438.52500,No,12.5,,94.8,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,+,,,,,OPERATIONAL,ACCRINGTON · 85.5 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+99,GB3RF,FM,145.77500,145.17500,No,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,-,,,,,OPERATIONAL,ACCRINGTON · 85.5 km,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+100,MB7INM,FM,145.28750,145.28750,No,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,,,,,,OPERATIONAL,OSWALDTWISTLE · 86.5 km,https://api-beta.rsgb.online/band/2m
+101,GB7JM,FM,430.88750,438.48750,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,+,,,,,OPERATIONAL,ALFORD · 86.6 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+102,MB7IDY,FM,145.31250,145.31250,No,12.5,,67.0,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,,,,,,OPERATIONAL,SWADLINCOTE · 87.3 km,https://api-beta.rsgb.online/band/2m
+103,MB7ICR,FM,430.06250,430.06250,No,12.5,,118.8,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,,,,,,OPERATIONAL,BRIDLINGTON · 87.6 km,https://api-beta.rsgb.online/band/70cm
+104,MB7IWW,FM,145.33750,145.33750,No,12.5,,88.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,,,,,,OPERATIONAL,BRIDLINGTON · 87.6 km,https://api-beta.rsgb.online/band/2m
+105,MB7ILN,FM,430.10000,430.10000,No,12.5,,103.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,,,,,,OPERATIONAL,LONGTON · 88.3 km,https://api-beta.rsgb.online/band/70cm
+106,GB3SC,FM,430.86250,438.46250,No,12.5,,67.0,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,+,,,,,OPERATIONAL,BURTON-UPON-TRENT · 88.7 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+107,MB7IPL,FM,430.03750,430.03750,No,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,,,,,,OPERATIONAL,ATHERTON · 90.0 km,https://api-beta.rsgb.online/band/70cm
+108,GB7KU,FM,430.96250,438.56250,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,+,,,,,OPERATIONAL,BOURNE · 90.5 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+109,GB3MY,FM,433.27500,434.87500,No,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,+,,,,,OPERATIONAL,ATHERTON · 91.0 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+110,MB7IJF,FM,430.08750,430.08750,No,12.5,,67.0,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,,,,,,OPERATIONAL,STOKE-ON-TRENT · 91.4 km,https://api-beta.rsgb.online/band/70cm
+111,MB7INS,FM,430.03750,430.03750,No,12.5,,77.0,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,,,,,,OPERATIONAL,ALSAGER · 91.4 km,https://api-beta.rsgb.online/band/70cm
+112,M1CNX,FM,145.28750,145.28750,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,,,,,,OPERATIONAL,BOSTON · 92.1 km,https://api-beta.rsgb.online/band/2m
+113,GB7HN,FM,430.87500,438.47500,No,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,+,,,,,OPERATIONAL,LEIGH · 93.1 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+114,GB3CF,FM,145.60000,145.00000,No,12.5,,77.0,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,-,,,,,OPERATIONAL,MARKFIELD · 93.1 km,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+115,GB3LE,FM,433.10000,434.70000,No,12.5,,77.0,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,+,,,,,OPERATIONAL,MARKFIELD · 93.1 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+116,GB3LN,FM,430.92500,438.52500,No,12.5,,118.8,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,+,,,,,OPERATIONAL,COALVILLE · 94.1 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+117,MB7IMA,FM,145.31250,145.31250,No,12.5,,71.9,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,,,,,,OPERATIONAL,MABLETHORPE · 94.2 km,https://api-beta.rsgb.online/band/2m
+118,MB7INL,FM,430.06250,430.06250,No,12.5,,77.0,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,,,,,,OPERATIONAL,NEWCASTLE UNDER LYME · 94.3 km,https://api-beta.rsgb.online/band/70cm
+119,MB7IVT,FM,430.05000,430.05000,No,12.5,,103.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,,,,,,OPERATIONAL,NEWCASTLE UNDER LYME · 94.9 km,https://api-beta.rsgb.online/band/70cm
+120,MB7IST,FM,145.28750,145.28750,No,12.5,,103.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,,,,,,OPERATIONAL,NEWCASTLE-UNDER-LYME · 95.6 km,https://api-beta.rsgb.online/band/2m
+121,MB7IJL,FM,430.01250,430.01250,No,12.5,,88.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,,,,,,OPERATIONAL,WIGAN · 96.1 km,https://api-beta.rsgb.online/band/70cm
+122,MB7INW,FM,430.02500,430.02500,No,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,,,,,,OPERATIONAL,WARRINGTON · 96.9 km,https://api-beta.rsgb.online/band/70cm
+123,GB7MN,FM,430.96250,438.56250,No,12.5,,103.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,+,,,,,OPERATIONAL,TRENTHAM GARDENS · 97.0 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+124,GB3SJ,FM,145.68750,145.08750,No,12.5,,103.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,-,,,,,OPERATIONAL,NORTHWICH · 98.0 km,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+125,GB7SJ,FM,433.17500,434.77500,No,12.5,,103.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,+,,,,,OPERATIONAL,NORTHWICH · 98.0 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+126,GB3EC,FM,433.10000,438.10000,No,12.5,,82.5,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,+,,,,,OPERATIONAL,WARRINGTON · 98.1 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+127,GB3UH,FM,439.32500,430.32500,No,12.5,,77.0,,,,,,,,,,,,RPT ANALOGUE UK,,RPT A UK 2,-,,,,,OPERATIONAL,LEICESTER · 98.7 km,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+128,GB7BW,YSF,439.72500,430.72500,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,-,,,,,OPERATIONAL,WAKEFIELD · 22.3 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+129,GB7SH U,YSF,430.96250,438.56250,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,+,,,,,OPERATIONAL,SHEFFIELD · 23.3 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+130,GB7NN,YSF,439.75000,430.75000,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,-,,,,,OPERATIONAL,WORKSOP · 23.7 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+131,MB5SX,YSF,430.95000,438.55000,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,+,,,,,OPERATIONAL,BARNSLEY · 26.2 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+132,MB5DV,YSF,432.80000,144.97500,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,-,,,,,OPERATIONAL,KIPPAX · 31.2 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+133,GB3DF U,YSF,439.62500,430.62500,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,-,,,,,OPERATIONAL,UPPER DENBY · 35.3 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+134,GB7WY U,YSF,439.51250,430.51250,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,-,,,,,OPERATIONAL,DEWSBURY · 37.0 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+135,GB7HQ V,YSF,145.66250,145.06250,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,-,,,,,OPERATIONAL,HUTHWAITE · 46.1 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+136,GB7HQ 2,YSF,433.02500,434.62500,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,+,,,,,OPERATIONAL,HUTHWAITE · 46.1 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+137,GB3HS V,YSF,145.65000,145.05000,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,-,,,,,OPERATIONAL,HULL · 47.7 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+138,GB3NY U,YSF,430.83750,438.43750,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,+,,,,,OPERATIONAL,HULL · 47.7 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+139,GB3IN V,YSF,145.63750,145.03750,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,-,,,,,OPERATIONAL,TANSLEY NR MATLOCK · 49.0 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+140,GB3LM V,YSF,145.72500,145.12500,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,-,,,,,OPERATIONAL,LINCOLN · 50.8 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+141,GB3HD U,YSF,433.22500,434.82500,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,+,,,,,OPERATIONAL,HUDDERSFIELD · 50.9 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+142,GB7LC U,YSF,438.38750,430.78750,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,-,,,,,OPERATIONAL,LINCOLN · 52.7 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+143,GB7TP,YSF,439.68750,430.68750,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,-,,,,,OPERATIONAL,SHIPLEY · 55.3 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+144,GB3WF U,YSF,433.35000,434.95000,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,+,,,,,OPERATIONAL,OTLEY · 55.5 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+145,GB3NF V,YSF,145.62500,145.02500,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,-,,,,,OPERATIONAL,NOTTINGHAM · 59.7 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+146,GB3MN V,YSF,145.65000,,Yes,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,off,145.05000,,,,REDUCED OUTPUT,DISLEY · 63.9 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+147,GB7DC U,YSF,439.35000,430.35000,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,-,,,,,OPERATIONAL,DERBY · 68.4 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+148,GB7AT U,YSF,439.53750,430.53750,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,-,,,,,OPERATIONAL,CAULDON LOW · 74.9 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+149,GB3HG V,YSF,145.62500,145.02500,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,-,,,,,OPERATIONAL,THIRSK · 78.5 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+150,GB3YC V,YSF,145.75000,145.15000,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,-,,,,,OPERATIONAL,DRIFFIELD · 79.3 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+151,GB3RV V,YSF,145.73750,145.13750,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,-,,,,,OPERATIONAL,HASLINGDEN · 80.6 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+152,GB7DZ U,YSF,433.05000,438.05000,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,+,,,,,OPERATIONAL,CONGLETON · 85.3 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+153,GB7JM U,YSF,430.88750,438.48750,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,+,,,,,OPERATIONAL,ALFORD · 86.6 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+154,GB7AN,YSF,439.46250,430.46250,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,-,,,,,OPERATIONAL,ACCRINGTON · 87.4 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+155,GB7WM,YSF,439.68750,430.68750,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,-,,,,,OPERATIONAL,ASTLEY · 89.0 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+156,GB3MY U,YSF,433.27500,434.87500,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,+,,,,,OPERATIONAL,ATHERTON · 91.0 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+157,GB3CF V,YSF,145.60000,145.00000,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,-,,,,,OPERATIONAL,MARKFIELD · 93.1 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/repeaterlist.html?filter=ALL
+158,GB3LE U,YSF,433.10000,434.70000,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,+,,,,,OPERATIONAL,MARKFIELD · 93.1 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+159,GB7DH,YSF,439.58750,430.58750,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,-,,,,,OPERATIONAL,NORTHWICH · 97.6 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+160,GB3EC U,YSF,433.10000,438.10000,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF UK,,RPT YSF UK,+,,,,,OPERATIONAL,WARRINGTON · 98.1 km · DG-ID nieujęty w ETCC; 00 wyłącznie roboczo,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/repeaterlist.html?filter=ALL
+161,GB7NA-B U,D-STAR,439.45000,,Yes,12.5,,,,,,,,,,,,,,RPT D-STAR UK,,RPT D-STAR UK,off,430.45000,,,,OPERATIONAL,BARNSLEY · 18.7 km · RX-only; moduł B wg znaku RSGB; RPT2 niezweryfikowany,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/my_repeater.php?id=3709
+162,MB5WB-B,D-STAR,439.53750,,Yes,12.5,,,,,,,,,,,,,,RPT D-STAR UK,,RPT D-STAR UK,off,430.53750,,,,OPERATIONAL,WAKEFIELD · 22.3 km · RX-only; moduł B wg znaku RSGB; RPT2 niezweryfikowany,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/my_repeater.php?id=6098
+163,GB7SF-C,D-STAR,145.73750,,Yes,12.5,,,,,,,,,,,,,,RPT D-STAR UK,,RPT D-STAR UK,off,145.13750,,,,OPERATIONAL,SHEFFIELD · 23.3 km · RX-only; moduł C wg znaku RSGB; RPT2 niezweryfikowany,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/my_repeater.php?id=1089
+164,GB7XN,D-STAR,439.56250,,Yes,12.5,,,,,,,,,,,,,,RPT D-STAR UK,,RPT D-STAR UK,off,430.56250,,,,OPERATIONAL,WORKSOP · 23.7 km · RX-only; RPT1/RPT2 niezweryfikowane,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/my_repeater.php?id=5744
+165,GB7SC,D-STAR,439.60000,,Yes,12.5,,,,,,,,,,,,,,RPT D-STAR UK,,RPT D-STAR UK,off,430.60000,,,,OPERATIONAL,SHEFFIELD · 28.2 km · RX-only; RPT1/RPT2 niezweryfikowane,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/my_repeater.php?id=6575
+166,GB3DF 2,D-STAR,439.62500,,Yes,12.5,,,,,,,,,,,,,,RPT D-STAR UK,,RPT D-STAR UK,off,430.62500,,,,OPERATIONAL,UPPER DENBY · 35.3 km · RX-only; RPT1/RPT2 niezweryfikowane,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/my_repeater.php?id=5934
+167,GB7HQ 3,D-STAR,145.66250,,Yes,12.5,,,,,,,,,,,,,,RPT D-STAR UK,,RPT D-STAR UK,off,145.06250,,,,OPERATIONAL,HUTHWAITE · 46.1 km · RX-only; RPT1/RPT2 niezweryfikowane,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/my_repeater.php?id=5421
+168,GB7HQ 4,D-STAR,433.02500,,Yes,12.5,,,,,,,,,,,,,,RPT D-STAR UK,,RPT D-STAR UK,off,434.62500,,,,OPERATIONAL,HUTHWAITE · 46.1 km · RX-only; RPT1/RPT2 niezweryfikowane,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/my_repeater.php?id=5419
+169,GB3HS 2,D-STAR,145.65000,,Yes,12.5,,,,,,,,,,,,,,RPT D-STAR UK,,RPT D-STAR UK,off,145.05000,,,,OPERATIONAL,HULL · 47.7 km · RX-only; RPT1/RPT2 niezweryfikowane,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/my_repeater.php?id=4134
+170,GB3NY 2,D-STAR,430.83750,,Yes,12.5,,,,,,,,,,,,,,RPT D-STAR UK,,RPT D-STAR UK,off,438.43750,,,,OPERATIONAL,HULL · 47.7 km · RX-only; RPT1/RPT2 niezweryfikowane,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/my_repeater.php?id=6923
+171,GB3IN 2,D-STAR,145.63750,,Yes,12.5,,,,,,,,,,,,,,RPT D-STAR UK,,RPT D-STAR UK,off,145.03750,,,,OPERATIONAL,TANSLEY NR MATLOCK · 49.0 km · RX-only; RPT1/RPT2 niezweryfikowane,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/my_repeater.php?id=5448
+172,GB3LM 2,D-STAR,145.72500,,Yes,12.5,,,,,,,,,,,,,,RPT D-STAR UK,,RPT D-STAR UK,off,145.12500,,,,OPERATIONAL,LINCOLN · 50.8 km · RX-only; RPT1/RPT2 niezweryfikowane,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/my_repeater.php?id=2721
+173,GB7HX,D-STAR,439.57500,,Yes,12.5,,,,,,,,,,,,,,RPT D-STAR UK,,RPT D-STAR UK,off,430.57500,,,,OPERATIONAL,HUDDERSFIELD · 50.9 km · RX-only; operator potwierdza D-STAR; RPT1/RPT2 do potwierdzenia,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/my_repeater.php?id=149 | https://gb7hxgb3hd.co.uk/
+174,GB7NV,D-STAR,430.82500,,Yes,12.5,,,,,,,,,,,,,,RPT D-STAR UK,,RPT D-STAR UK,off,438.42500,,,,OPERATIONAL,NOTTINGHAM · 50.9 km · RX-only; RPT1/RPT2 niezweryfikowane,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/my_repeater.php?id=4764
+175,GB7LC 2,D-STAR,438.38750,,Yes,12.5,,,,,,,,,,,,,,RPT D-STAR UK,,RPT D-STAR UK,off,430.78750,,,,OPERATIONAL,LINCOLN · 52.7 km · RX-only; RPT1/RPT2 niezweryfikowane,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/my_repeater.php?id=5354
+176,GB7TP U,D-STAR,439.68750,,Yes,12.5,,,,,,,,,,,,,,RPT D-STAR UK,,RPT D-STAR UK,off,430.68750,,,,OPERATIONAL,SHIPLEY · 55.3 km · RX-only; RPT1/RPT2 niezweryfikowane,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/my_repeater.php?id=6663
+177,MB5KT,D-STAR,430.30000,,Yes,12.5,,,,,,,,,,,,,,RPT D-STAR UK,,RPT D-STAR UK,off,439.30000,,,,OPERATIONAL,KEIGHLEY · 64.7 km · RX-only; RPT1/RPT2 niezweryfikowane,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/my_repeater.php?id=5832
+178,GB7DC 2,D-STAR,439.35000,,Yes,12.5,,,,,,,,,,,CQCQCQ,GB7DC B,GB7DC G,RPT D-STAR UK,,RPT D-STAR UK,off,430.35000,,,,OPERATIONAL,DERBY · 68.4 km · RX-only roboczo; operator publikuje RPT1 GB7DC B i RPT2 GB7DC G,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/my_repeater.php?id=4763 | https://derby-radio.co.uk/gb7dc.htm
+179,MB5HF U,D-STAR,433.15000,,Yes,12.5,,,,,,,,,,,,,,RPT D-STAR UK,,RPT D-STAR UK,off,434.75000,,,,OPERATIONAL,HULL · 74.8 km · RX-only; RPT1/RPT2 niezweryfikowane,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/my_repeater.php?id=6292
+180,GB3VT,D-STAR,145.72500,,Yes,12.5,,,,,,,,,,,,,,RPT D-STAR UK,,RPT D-STAR UK,off,145.12500,,,,OPERATIONAL,STOKE ON TRENT · 84.2 km · RX-only; RPT1/RPT2 niezweryfikowane,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/my_repeater.php?id=2294
+181,GB7JM 2,D-STAR,430.88750,,Yes,12.5,,,,,,,,,,,,,,RPT D-STAR UK,,RPT D-STAR UK,off,438.48750,,,,OPERATIONAL,ALFORD · 86.6 km · RX-only; RPT1/RPT2 niezweryfikowane,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/my_repeater.php?id=5169
+182,M0WTV,D-STAR,145.60000,,Yes,12.5,,,,,,,,,,,,,,RPT D-STAR UK,,RPT D-STAR UK,off,145.00000,,,,OPERATIONAL,WINTER HILL  LANCS · 90.4 km · RX-only; RPT1/RPT2 niezweryfikowane,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/my_repeater.php?id=5499
+183,GB3CF 2,D-STAR,145.60000,,Yes,12.5,,,,,,,,,,,,,,RPT D-STAR UK,,RPT D-STAR UK,off,145.00000,,,,OPERATIONAL,MARKFIELD · 93.1 km · RX-only; RPT1/RPT2 niezweryfikowane,https://api-beta.rsgb.online/band/2m | https://ukrepeater.net/my_repeater.php?id=3653
+184,GB7DH U,D-STAR,439.58750,,Yes,12.5,,,,,,,,,,,,,,RPT D-STAR UK,,RPT D-STAR UK,off,430.58750,,,,OPERATIONAL,NORTHWICH · 97.6 km · RX-only; RPT1/RPT2 niezweryfikowane,https://api-beta.rsgb.online/band/70cm | https://ukrepeater.net/my_repeater.php?id=4449
+185,WPSD DMR,DMR,434.00000,,Yes,12.5,Min,,,,1,2,TG9 Local,,,,,,,HOTSPOT,,HOTSPOT,off,,,9,,WPSD home,Check CC/TS/TG on WPSD; TG9/CC1/TS2 provisional,
+186,WPSD YSF,YSF,434.00000,434.00000,No,12.5,Min,,,,,,,DN,0,0,,,,HOTSPOT,,HOTSPOT,,,,,,WPSD home,"DN, DG-ID 00; verify against WPSD",
+187,WPSD D-STAR,D-STAR,434.00000,,Yes,12.5,Min,,,,,,,,,,,,,HOTSPOT,,HOTSPOT,off,,,,,WPSD home,Set RPT1/RPT2 from WPSD,
+188,WPSD P25,P25,434.00000,,Yes,12.5,Min,,,,,,,,,,,,,HOTSPOT,,HOTSPOT,off,,,,,WPSD home,Check NAC and talkgroup,
+189,WPSD NXDN,NXDN,434.00000,,Yes,12.5,Min,,,,,,,,,,,,,HOTSPOT,,HOTSPOT,off,,,,4800,WPSD home,"NXDN48; check RAN, ID and talkgroup",
+190,WPSD M17,M17,434.00000,,Yes,12.5,Min,,,,,,,,,,,,,HOTSPOT,,HOTSPOT,off,,,,,WPSD home,Check CAN and routing,
+191,MAR 01 Coast,FM,160.65000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+192,MAR 01 Ship,FM,156.05000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+193,MAR 02 Coast,FM,160.70000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+194,MAR 02 Ship,FM,156.10000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+195,MAR 03 Coast,FM,160.75000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+196,MAR 03 Ship,FM,156.15000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+197,MAR 04 Coast,FM,160.80000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+198,MAR 04 Ship,FM,156.20000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+199,MAR 05 Coast,FM,160.85000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+200,MAR 05 Ship,FM,156.25000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+201,MAR 06,FM,156.30000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+202,MAR 07 Coast,FM,160.95000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+203,MAR 07 Ship,FM,156.35000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+204,MAR 08,FM,156.40000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+205,MAR 09,FM,156.45000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+206,MAR 10,FM,156.50000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+207,MAR 11,FM,156.55000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+208,MAR 12,FM,156.60000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+209,MAR 13,FM,156.65000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+210,MAR 14,FM,156.70000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+211,MAR 15,FM,156.75000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+212,MAR 16,FM,156.80000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+213,MAR 17,FM,156.85000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+214,MAR 18 Coast,FM,161.50000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+215,MAR 18 Ship,FM,156.90000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+216,MAR 19 Coast,FM,161.55000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+217,MAR 19 Ship,FM,156.95000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+218,MAR 20 Coast,FM,161.60000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+219,MAR 20 Ship,FM,157.00000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+220,MAR 21 Coast,FM,161.65000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+221,MAR 21 Ship,FM,157.05000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+222,MAR 22 Coast,FM,161.70000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+223,MAR 22 Ship,FM,157.10000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+224,MAR 23 Coast,FM,161.75000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+225,MAR 23 Ship,FM,157.15000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+226,MAR 60 Coast,FM,160.62500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+227,MAR 60 Ship,FM,156.02500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+228,MAR 61 Coast,FM,160.67500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+229,MAR 61 Ship,FM,156.07500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+230,MAR 62 Coast,FM,160.72500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+231,MAR 62 Ship,FM,156.12500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+232,MAR 63 Coast,FM,160.77500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+233,MAR 63 Ship,FM,156.17500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+234,MAR 64 Coast,FM,160.82500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+235,MAR 64 Ship,FM,156.22500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+236,MAR 65 Coast,FM,160.87500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+237,MAR 65 Ship,FM,156.27500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+238,MAR 66 Coast,FM,160.92500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+239,MAR 66 Ship,FM,156.32500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+240,MAR 67,FM,156.37500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+241,MAR 68,FM,156.42500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+242,MAR 69,FM,156.47500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+243,MAR 71,FM,156.57500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+244,MAR 72,FM,156.62500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+245,MAR 73,FM,156.67500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+246,MAR 74,FM,156.72500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+247,MAR 75,FM,156.77500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+248,MAR 76,FM,156.82500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+249,MAR 77,FM,156.87500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+250,MAR 78 Coast,FM,161.52500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+251,MAR 78 Ship,FM,156.92500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+252,MAR 79 Coast,FM,161.57500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+253,MAR 79 Ship,FM,156.97500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+254,MAR 80 Coast,FM,161.62500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+255,MAR 80 Ship,FM,157.02500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+256,MAR 81 Coast,FM,161.67500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+257,MAR 81 Ship,FM,157.07500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+258,MAR 82 Coast,FM,161.72500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+259,MAR 82 Ship,FM,157.12500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+260,MAR 83 Coast,FM,161.77500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+261,MAR 83 Ship,FM,157.17500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+262,MAR 87,FM,157.37500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+263,MAR 88,FM,157.42500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+264,MAR 1027,FM,157.35000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+265,MAR 1028,FM,157.40000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+266,MAR M1,FM,157.85000,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+267,MAR M2,FM,161.42500,,Yes,25,,,,,,,,,,,,,,Marine,,Marine,off,,,,,Published voice plan,,
+268,DSA TWR HIST,AM,128.77500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,128.775,,,Historical,Doncaster Sheffield · archiwum · Doncaster Tower,
+269,DSA APP-RAD HIST,AM,126.22500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,126.225,,,Historical,Doncaster Sheffield · archiwum · Doncaster Radar / APP,
+270,DSA RADAR 2 HIST,AM,129.05000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,129.055,,,Historical,Doncaster Sheffield · archiwum · Doncaster Radar (drugi kanał),
+271,DSA ATIS HIST,AM,134.95000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,134.955,,,Historical,Doncaster Sheffield · archiwum · Doncaster Information,
+272,DSA FIRE HIST,AM,121.60000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,121.600,,,Historical,Doncaster Sheffield · archiwum · Doncaster Fire (łączność awaryjna na ziemi),
+273,LGW DIR,AM,118.95000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,118.950,,,Published,EGKK · Gatwick · GATWICK DIRECTOR,
+274,LGW DIR 2,AM,126.82500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,126.825,,,Published,EGKK · Gatwick · GATWICK DIRECTOR,
+275,LGW DIR 3,AM,129.02500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,129.025,,,Published,EGKK · Gatwick · GATWICK DIRECTOR,
+276,LGW DEL,AM,121.95000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,121.955,,,Published,EGKK · Gatwick · GATWICK DELIVERY,
+277,LGW GND,AM,121.80000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,121.805,,,Published,EGKK · Gatwick · GATWICK GROUND,
+278,LGW TWR,AM,124.22500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,124.230,,,Published,EGKK · Gatwick · GATWICK TOWER,
+279,LGW TWR 2,AM,134.22500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,134.230,,,Published,EGKK · Gatwick · GATWICK TOWER,
+280,LGW ATIS,AM,136.52500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,136.525,,,Published,EGKK · Gatwick · GATWICK INFORMATION,
+281,LHR DIR,AM,119.72500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,119.730,,,Published,EGLL · Heathrow · HEATHROW DIRECTOR,
+282,LHR DIR 2,AM,120.40000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,120.400,,,Published,EGLL · Heathrow · HEATHROW DIRECTOR,
+283,LHR DIR 3,AM,127.52500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,127.525,,,Published,EGLL · Heathrow · HEATHROW DIRECTOR,
+284,LHR DIR 4,AM,134.97500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,134.980,,,Published,EGLL · Heathrow · HEATHROW DIRECTOR,
+285,LHR DEL,AM,121.97500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,121.980,,,Published,EGLL · Heathrow · HEATHROW DELIVERY,
+286,LHR GND,AM,121.70000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,121.705,,,Published,EGLL · Heathrow · HEATHROW GROUND,
+287,LHR GND 2,AM,121.85000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,121.855,,,Published,EGLL · Heathrow · HEATHROW GROUND,
+288,LHR GND 3,AM,121.90000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,121.905,,,Published,EGLL · Heathrow · HEATHROW GROUND,
+289,LHR TWR,AM,118.50000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,118.505,,,Published,EGLL · Heathrow · HEATHROW TOWER,
+290,LHR TWR 2,AM,118.70000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,118.705,,,Published,EGLL · Heathrow · HEATHROW TOWER,
+291,LHR TWR 3,AM,124.47500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,124.480,,,Published,EGLL · Heathrow · HEATHROW TOWER,
+292,LHR RADAR,AM,125.62500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,125.625,,,Published,EGLL · Heathrow · HEATHROW RADAR,
+293,LHR RADAR 2,AM,127.52500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,127.525,,,Published,EGLL · Heathrow · HEATHROW RADAR,
+294,LHR RADAR 3,AM,128.07500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,128.080,,,Published,EGLL · Heathrow · HEATHROW RADAR,
+295,LHR ATIS,AM,121.93333,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,121.935,,,Published,EGLL · Heathrow · HEATHROW INFORMATION,
+296,LCY DIR,AM,132.70000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,132.700,,,Published,EGLC · London City · THAMES DIRECTOR,
+297,LCY GND,AM,121.82500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,121.830,,,Published,EGLC · London City · CITY GROUND,
+298,LCY TWR,AM,118.07500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,118.080,,,Published,EGLC · London City · CITY TOWER,
+299,LCY TWR 2,AM,129.45000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,129.455,,,Published,EGLC · London City · CITY TOWER,
+300,LCY RADAR,AM,125.62500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,125.625,,,Published,EGLC · London City · HEATHROW RADAR,
+301,LCY DIR 2,AM,128.02500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,128.025,,,Published,EGLC · London City · THAMES DIRECTOR,
+302,LCY DIR 3,AM,133.45000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,133.455,,,Published,EGLC · London City · THAMES DIRECTOR,
+303,LCY ATIS,AM,136.35000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,136.355,,,Published,EGLC · London City · CITY INFORMATION,
+304,LTN RADAR,AM,129.55000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,129.550,,,Published,EGGW · Luton · LUTON RADAR,
+305,LTN RADAR 2,AM,132.05000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,132.050,,,Published,EGGW · Luton · LUTON RADAR,
+306,LTN DEL,AM,121.88333,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,121.885,,,Published,EGGW · Luton · LUTON DELIVERY,
+307,LTN GND,AM,121.75000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,121.755,,,Published,EGGW · Luton · LUTON GROUND,
+308,LTN TWR,AM,126.72500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,126.730,,,Published,EGGW · Luton · LUTON TOWER,
+309,LTN TWR 2,AM,132.55000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,132.555,,,Published,EGGW · Luton · LUTON TOWER,
+310,LTN DIR,AM,128.75000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,128.750,,,Published,EGGW · Luton · LUTON DIRECTOR,
+311,LTN ATIS DEP,AM,120.57500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,120.580,,,Published,EGGW · Luton · ARRIVAL AND DEPARTURE INFORMATION,
+312,SEN APP,AM,130.77500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,130.780,,,Published,EGMC · Southend · SOUTHEND APPROACH,
+313,SEN TWR,AM,127.72500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,127.730,,,Published,EGMC · Southend · SOUTHEND TOWER,
+314,SEN DIR,AM,128.96667,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,128.965,,,Published,EGMC · Southend · SOUTHEND DIRECTOR,
+315,SEN RADAR,AM,130.77500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,130.780,,,Published,EGMC · Southend · SOUTHEND RADAR,
+316,SEN ATIS,AM,136.05000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,136.055,,,Published,EGMC · Southend · SOUTHEND INFORMATION,
+317,STN RADAR,AM,120.62500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,120.625,,,Published,EGSS · Stansted · STANSTED RADAR,
+318,STN RADAR 2,AM,132.05000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,132.050,,,Published,EGSS · Stansted · STANSTED RADAR,
+319,STN DEL,AM,121.95000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,121.955,,,Published,EGSS · Stansted · STANSTED DELIVERY,
+320,STN GND,AM,121.72500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,121.730,,,Published,EGSS · Stansted · STANSTED GROUND,
+321,STN TWR,AM,123.80000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,123.805,,,Published,EGSS · Stansted · STANSTED TOWER,
+322,STN TWR 2,AM,125.55000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,125.550,,,Published,EGSS · Stansted · STANSTED TOWER,
+323,STN DIR,AM,136.20000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,136.200,,,Published,EGSS · Stansted · STANSTED DIRECTOR,
+324,STN DIR 2,AM,127.17500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,127.180,,,Published,EGSS · Stansted · STANSTED DIRECTOR,
+325,STN OTHER,AM,121.55000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,121.555,,,Published,EGSS · Stansted · RYANAIR PAD CONTROL,
+326,BQH APP,AM,134.80000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,134.805,,,Published,EGKB · Biggin Hill · BIGGIN,
+327,BQH TWR,AM,134.80000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,134.805,,,Published,EGKB · Biggin Hill · BIGGIN,
+328,BQH GND,AM,121.62500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,121.630,,,Published,EGKB · Biggin Hill · BIGGIN GROUND,
+329,BQH ATIS,AM,135.67500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,135.680,,,Published,EGKB · Biggin Hill · BIGGIN INFORMATION,
+330,BHX DIR,AM,131.00000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,131.005,,,Published,EGBB · Birmingham · BIRMINGHAM DIRECTOR,
+331,BHX RADAR,AM,123.97500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,123.980,,,Published,EGBB · Birmingham · BIRMINGHAM RADAR,
+332,BHX RADAR 2,AM,131.32500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,131.330,,,Published,EGBB · Birmingham · BIRMINGHAM RADAR,
+333,BHX DEL,AM,121.92500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,121.930,,,Published,EGBB · Birmingham · BIRMINGHAM DELIVERY,
+334,BHX GND,AM,121.80000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,121.805,,,Published,EGBB · Birmingham · BIRMINGHAM GROUND,
+335,BHX TWR,AM,118.30000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,118.305,,,Published,EGBB · Birmingham · BIRMINGHAM TOWER,
+336,BHX ATIS,AM,136.02500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,136.030,,,Published,EGBB · Birmingham · BIRMINGHAM INFORMATION,
+337,BLK APP-TWR,AM,119.95000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,119.955,,,Published,EGNH · Blackpool · BLACKPOOL APPROACH/TOWER,
+338,BLK TWR,AM,118.40000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,118.405,,,Published,EGNH · Blackpool · BLACKPOOL TOWER,
+339,BLK ATIS,AM,127.20000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,127.205,,,Published,EGNH · Blackpool · BLACKPOOL INFORMATION,
+340,BOH APP,AM,119.47500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,119.480,,,Published,EGHH · Bournemouth · BOURNEMOUTH APPROACH,
+341,BOH GND,AM,121.70000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,121.705,,,Published,EGHH · Bournemouth · BOURNEMOUTH GROUND,
+342,BOH TWR,AM,125.60000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,125.605,,,Published,EGHH · Bournemouth · BOURNEMOUTH TOWER,
+343,BOH DIR,AM,118.65000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,118.655,,,Published,EGHH · Bournemouth · BOURNEMOUTH DIRECTOR,
+344,BOH RADAR,AM,119.47500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,119.480,,,Published,EGHH · Bournemouth · BOURNEMOUTH RADAR,
+345,BOH ATIS,AM,133.72500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,133.730,,,Published,EGHH · Bournemouth · BOURNEMOUTH INFORMATION,
+346,BOH RADIO,AM,125.60000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 1,off,,125.605,,,Published,EGHH · Bournemouth · BOURNEMOUTH RADIO,
+347,BRS RADAR,AM,125.65000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,125.655,,,Published,EGGD · Bristol · BRISTOL RADAR,
+348,BRS RADAR 2,AM,136.07500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,136.080,,,Published,EGGD · Bristol · BRISTOL RADAR,
+349,BRS GND,AM,121.92500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,121.930,,,Published,EGGD · Bristol · BRISTOL GROUND,
+350,BRS TWR,AM,133.85000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,133.855,,,Published,EGGD · Bristol · BRISTOL TOWER,
+351,BRS TWR 2,AM,136.07500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,136.080,,,Published,EGGD · Bristol · BRISTOL TOWER,
+352,BRS DIR,AM,136.07500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,136.080,,,Published,EGGD · Bristol · BRISTOL DIRECTOR,
+353,BRS ATIS,AM,126.02500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,126.030,,,Published,EGGD · Bristol · BRISTOL INFORMATION,
+354,EMA GND,AM,121.90000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,121.905,,,Published,EGNX · East Midlands · EAST MIDLANDS GROUND,
+355,EMA TWR,AM,124.00000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,124.005,,,Published,EGNX · East Midlands · EAST MIDLANDS TOWER,
+356,EMA DIR,AM,120.12500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,120.130,,,Published,EGNX · East Midlands · EAST MIDLANDS DIRECTOR,
+357,EMA RADAR,AM,126.17500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,126.180,,,Published,EGNX · East Midlands · EAST MIDLANDS RADAR,
+358,EMA LARS,AM,134.17500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,134.180,,,Published,EGNX · East Midlands · EAST MIDLANDS RADAR,
+359,EMA ATIS,AM,122.67500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,122.680,,,Published,EGNX · East Midlands · EAST MIDLANDS INFORMATION,
+360,EXT APP,AM,128.97500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,128.980,,,Published,EGTE · Exeter · EXETER APPROACH,
+361,EXT TWR,AM,119.80000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,119.805,,,Published,EGTE · Exeter · EXETER TOWER,
+362,EXT RADAR,AM,123.57500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,123.580,,,Published,EGTE · Exeter · EXETER RADAR,
+363,EXT RADAR 2,AM,128.97500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,128.980,,,Published,EGTE · Exeter · EXETER RADAR,
+364,EXT ATIS,AM,119.32500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,119.330,,,Published,EGTE · Exeter · EXETER INFORMATION,
+365,FAB GND,AM,121.81667,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,121.815,,,Published,EGLF · Farnborough · FARNBOROUGH GROUND,
+366,FAB TWR,AM,122.77500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,122.780,,,Published,EGLF · Farnborough · FARNBOROUGH TOWER,
+367,FAB DIR,AM,130.05000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,130.055,,,Published,EGLF · Farnborough · FARNBOROUGH DIRECTOR,
+368,FAB RADAR,AM,125.25000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,125.250,,,Published,EGLF · Farnborough · FARNBOROUGH RADAR,
+369,FAB RADAR 2,AM,133.44167,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,133.440,,,Published,EGLF · Farnborough · FARNBOROUGH RADAR,
+370,FAB RADAR 3,AM,134.35000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,134.355,,,Published,EGLF · Farnborough · FARNBOROUGH RADAR,
+371,FAB ATIS,AM,128.40000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,128.405,,,Published,EGLF · Farnborough · FARNBOROUGH INFORMATION,
+372,HUY APP,AM,119.12500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,119.130,,,Published,EGNJ · Humberside · HUMBERSIDE APPROACH,
+373,HUY TWR,AM,119.12500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,119.130,,,Published,EGNJ · Humberside · HUMBERSIDE TOWER,
+374,HUY TWR 2,AM,124.90000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,124.905,,,Published,EGNJ · Humberside · HUMBERSIDE TOWER,
+375,HUY RADAR,AM,119.12500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,119.130,,,Published,EGNJ · Humberside · HUMBERSIDE RADAR,
+376,HUY RADAR 2,AM,129.25000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,129.255,,,Published,EGNJ · Humberside · HUMBERSIDE RADAR,
+377,HUY ATIS,AM,124.12500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,124.130,,,Published,EGNJ · Humberside · HUMBERSIDE INFORMATION,
+378,ISC APP,AM,124.87500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,124.880,,,Published,EGHE · St Marys · SCILLIES APPROACH,
+379,ISC TWR,AM,124.87500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,124.880,,,Published,EGHE · St Marys · SCILLIES TOWER,
+380,ISC RADIO,AM,124.87500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,124.880,,,Published,EGHE · St Marys · SCILLIES RADIO,
+381,LEQ TWR,AM,120.25000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,120.255,,,Published,EGHC · Lands End · LAND'S END TOWER,
+382,LEQ ATIS,AM,122.82500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,122.830,,,Published,EGHC · Lands End · LAND'S END INFORMATION,
+383,LBA APP,AM,134.57500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,134.580,,,Published,EGNM · Leeds Bradford · LEEDS APPROACH,
+384,LBA DEL,AM,121.80000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,121.805,,,Published,EGNM · Leeds Bradford · LEEDS DELIVERY,
+385,LBA TWR,AM,120.30000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,120.305,,,Published,EGNM · Leeds Bradford · LEEDS TOWER,
+386,LBA DIR,AM,125.37500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,125.380,,,Published,EGNM · Leeds Bradford · LEEDS DIRECTOR,
+387,LBA RADAR,AM,134.57500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,134.580,,,Published,EGNM · Leeds Bradford · LEEDS RADAR,
+388,LBA ATIS,AM,118.02500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,118.030,,,Published,EGNM · Leeds Bradford · LEEDS INFORMATION,
+389,LPL APP,AM,119.85000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,119.855,,,Published,EGGP · Liverpool · LIVERPOOL APPROACH,
+390,LPL GND,AM,121.95000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,121.955,,,Published,EGGP · Liverpool · LIVERPOOL GROUND,
+391,LPL TWR,AM,126.35000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,126.355,,,Published,EGGP · Liverpool · LIVERPOOL TOWER,
+392,LPL RADAR,AM,118.45000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,118.455,,,Published,EGGP · Liverpool · LIVERPOOL RADAR,
+393,LPL RADAR 2,AM,119.85000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,119.855,,,Published,EGGP · Liverpool · LIVERPOOL RADAR,
+394,LPL ATIS,AM,124.32500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,124.330,,,Published,EGGP · Liverpool · LIVERPOOL INFORMATION,
+395,LYX APP,AM,120.70000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,120.705,,,Published,EGMD · Lydd · LYDD APPROACH,
+396,LYX TWR,AM,119.37500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,119.380,,,Published,EGMD · Lydd · LYDD TOWER,
+397,LYX ATIS,AM,129.22500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,129.230,,,Published,EGMD · Lydd · LYDD INFORMATION,
+398,MAN DIR,AM,121.35000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,121.355,,,Published,EGCC · Manchester · MANCHESTER DIRECTOR,
+399,MAN RADAR,AM,118.57500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,118.580,,,Published,EGCC · Manchester · MANCHESTER RADAR,
+400,MAN RADAR 2,AM,135.00000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,135.005,,,Published,EGCC · Manchester · MANCHESTER RADAR,
+401,MAN DEL,AM,121.70000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,121.705,,,Published,EGCC · Manchester · MANCHESTER DELIVERY,
+402,MAN GND,AM,121.85000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,121.855,,,Published,EGCC · Manchester · MANCHESTER GROUND,
+403,MAN TWR,AM,118.62500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,118.630,,,Published,EGCC · Manchester · MANCHESTER TOWER,
+404,MAN TWR 2,AM,119.40000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,119.405,,,Published,EGCC · Manchester · MANCHESTER TOWER,
+405,MAN ATIS ARR,AM,128.17500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,128.180,,,Published,EGCC · Manchester · MANCHESTER ARRIVAL INFORMATION,
+406,MAN ATIS DEP,AM,121.97500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,121.980,,,Published,EGCC · Manchester · MANCHESTER DEPARTURE INFORMATION,
+407,NCL APP,AM,124.37500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,124.380,,,Published,EGNT · Newcastle · NEWCASTLE APPROACH,
+408,NCL GND,AM,121.72500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,121.730,,,Published,EGNT · Newcastle · NEWCASTLE GROUND,
+409,NCL TWR,AM,119.70000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,119.705,,,Published,EGNT · Newcastle · NEWCASTLE TOWER,
+410,NCL DIR,AM,125.82500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,125.830,,,Published,EGNT · Newcastle · NEWCASTLE DIRECTOR,
+411,NCL RADAR,AM,124.37500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,124.380,,,Published,EGNT · Newcastle · NEWCASTLE RADAR,
+412,NCL ATIS,AM,118.37500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,118.380,,,Published,EGNT · Newcastle · NEWCASTLE INFORMATION,
+413,NQY APP,AM,133.40000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,133.405,,,Published,EGHQ · Newquay · NEWQUAY APPROACH,
+414,NQY GND,AM,121.95000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,121.955,,,Published,EGHQ · Newquay · NEWQUAY GROUND,
+415,NQY TWR,AM,134.37500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,134.380,,,Published,EGHQ · Newquay · NEWQUAY TOWER,
+416,NQY RADAR,AM,127.92500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,127.930,,,Published,EGHQ · Newquay · NEWQUAY RADAR,
+417,NQY ATIS,AM,127.40000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,127.405,,,Published,EGHQ · Newquay · NEWQUAY INFORMATION,
+418,NWI APP,AM,119.35000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,119.355,,,Published,EGSH · Norwich · NORWICH APPROACH,
+419,NWI TWR,AM,124.25000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,124.255,,,Published,EGSH · Norwich · NORWICH TOWER,
+420,NWI DIR,AM,128.32500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,128.330,,,Published,EGSH · Norwich · NORWICH DIRECTOR,
+421,NWI RADAR,AM,119.35000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,119.355,,,Published,EGSH · Norwich · NORWICH RADAR,
+422,NWI ATIS,AM,128.62500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 2,off,,128.630,,,Published,EGSH · Norwich · NORWICH INFORMATION,
+423,OXF APP,AM,125.09167,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 3,off,,125.090,,,Published,EGTK · Oxford · OXFORD APPROACH,
+424,OXF GND,AM,121.95000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 3,off,,121.955,,,Published,EGTK · Oxford · OXFORD GROUND,
+425,OXF TWR,AM,133.42500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 3,off,,133.430,,,Published,EGTK · Oxford · OXFORD TOWER,
+426,OXF DIR,AM,119.97500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 3,off,,119.980,,,Published,EGTK · Oxford · OXFORD DIRECTOR,
+427,OXF RADAR,AM,125.09167,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 3,off,,125.090,,,Published,EGTK · Oxford · OXFORD RADAR,
+428,OXF ATIS,AM,136.22500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 3,off,,136.230,,,Published,EGTK · Oxford · OXFORD ATIS,
+429,SOU RADAR,AM,120.22500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 3,off,,120.230,,,Published,EGHI · Southampton · SOLENT RADAR,
+430,SOU RADAR 2,AM,122.72500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 3,off,,122.730,,,Published,EGHI · Southampton · SOUTHAMPTON RADAR,
+431,SOU TWR,AM,118.20000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 3,off,,118.205,,,Published,EGHI · Southampton · SOUTHAMPTON TOWER,
+432,SOU ATIS,AM,130.87500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 3,off,,130.880,,,Published,EGHI · Southampton · SOUTHAMPTON INFORMATION,
+433,MME APP,AM,118.85000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 3,off,,118.855,,,Published,EGNV · Teesside · TEESSIDE APPROACH,
+434,MME TWR,AM,119.80000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 3,off,,119.805,,,Published,EGNV · Teesside · TEESSIDE TOWER,
+435,MME DIR,AM,128.85000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 3,off,,128.855,,,Published,EGNV · Teesside · TEESSIDE DIRECTOR,
+436,MME RADAR,AM,118.85000,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 3,off,,118.855,,,Published,EGNV · Teesside · TEESSIDE RADAR,
+437,MME ATIS,AM,132.37500,,Yes,12.5,,,,,,,,,,,,,,AIRPORTS UK,,AIRPORTS UK 3,off,,132.380,,,Published,EGNV · Teesside · TEESSIDE INFORMATION,
+438,ATC 01,AM,118.47500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,118.480,,,Published,ENR 2.1 · LONDON FIR / SOUTHERN CTA · LONDON CONTROL,
+439,ATC 02,AM,118.82500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,118.825,,,Published,ENR 2.1 · LONDON FIR / LONDON TMA 1 / LONDON TMA 16 / LONDON TMA 17 / LONDON TMA 18 / LONDON TMA 3 / LONDON TMA 7 · LONDON CONTROL,
+440,ATC 03,AM,119.77500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,119.780,,,Published,ENR 2.1 · LONDON FIR / LONDON TMA 10 / LONDON TMA 19 / LONDON TMA 4 / LONDON TMA 5 / LONDON TMA 6 · LONDON CONTROL,
+441,ATC 04,AM,120.17500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,120.180,,,Published,ENR 2.1 · LONDON FIR / LONDON TMA 8 · LONDON CONTROL,
+442,ATC 05,AM,120.47500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,120.475,,,Published,ENR 2.1 · LONDON FIR · LONDON CONTROL,
+443,ATC 06,AM,120.52500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,120.530,,,Published,ENR 2.1 · LONDON FIR / LONDON TMA 13 / LONDON TMA 20 · LONDON CONTROL,
+444,ATC 07,AM,121.02500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,121.030,,,Published,ENR 2.1 · DAVENTRY CTA 14 / DAVENTRY CTA 15 / DAVENTRY CTA 16 / DAVENTRY CTA 17 / DAVENTRY CTA 18 / DAVENTRY CTA 19 / DAVENTRY CTA 23 / DAVENTRY CTA 24 / LONDON FIR · LONDON CONTROL,
+445,ATC 08,AM,121.22500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,121.230,,,Published,ENR 2.1 · CLACTON CTA 11 / CLACTON CTA 12 / CLACTON CTA 2 / CLACTON CTA 3 / CLACTON CTA 4 / CLACTON CTA 5 / CLACTON CTA 6 / DAVENTRY CTA 25 / LONDON FIR / LONDON TMA 9 · LONDON CONTROL,
+446,ATC 09,AM,121.27500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,121.280,,,Published,ENR 2.1 · LONDON FIR · LONDON CONTROL,
+447,ATC 10,AM,123.90000,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,123.905,,,Published,ENR 2.1 · LONDON FIR · LONDON CONTROL,
+448,ATC 11,AM,124.92500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,124.930,,,Published,ENR 2.1 · LONDON FIR · LONDON CONTROL,
+449,ATC 12,AM,126.07500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,126.080,,,Published,ENR 2.1 · BERRY HEAD CTA 3 / BERRY HEAD CTA 4 / BERRY HEAD CTA 5 / BERRY HEAD CTA 9 / LONDON FIR / UPPER AIRSPACE CTA / WEST CTA · LONDON CONTROL,
+450,ATC 13,AM,126.77500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,126.780,,,Published,ENR 2.1 · LONDON FIR · LONDON CONTROL,
+451,ATC 14,AM,126.87500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,126.875,,,Published,ENR 2.1 · LONDON FIR · LONDON CONTROL,
+452,ATC 15,AM,127.10000,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,127.105,,,Published,ENR 2.1 · LONDON FIR / MIDLANDS CTA · LONDON CONTROL,
+453,ATC 16,AM,127.42500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,127.430,,,Published,ENR 2.1 · LONDON FIR · LONDON CONTROL,
+454,ATC 17,AM,127.70000,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,127.700,,,Published,ENR 2.1 · LONDON FIR · LONDON CONTROL,
+455,ATC 18,AM,134.75000,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,134.755,,,Published,ENR 2.1 · BERRY HEAD CTA 1 / BERRY HEAD CTA 2 / BERRY HEAD CTA 8 / COTSWOLD CTA 1 / COTSWOLD CTA 11 / COTSWOLD CTA 12 / COTSWOLD CTA 13 / COTSWOLD CTA 14 / COTSWOLD CTA 15 / COTSWOLD CTA 16 / COTSWOLD CTA 18 / COTSWOLD CTA 2 / COTSWOLD CTA 3 / COTSWOLD CTA 4 / COTSWOLD CTA 5 / COTSWOLD CTA 6 / COTSWOLD CTA 7 / COTSWOLD CTA 8 / COTSWOLD CTA 9 / SEVERN CTA 1 / SEVERN CTA 2 · LONDON CONTROL,
+456,ATC 19,AM,132.95000,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,132.955,,,Published,ENR 2.1 · BERRY HEAD CTA 6 / BERRY HEAD CTA 7 · LONDON CONTROL,
+457,ATC 20,AM,123.97500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,123.980,,,Published,ENR 2.1 · BIRMINGHAM CTA 1 / BIRMINGHAM CTA 10 / BIRMINGHAM CTA 2 / BIRMINGHAM CTA 3 / BIRMINGHAM CTA 4 / BIRMINGHAM CTA 5 / BIRMINGHAM CTA 6 / BIRMINGHAM CTA 7 / BIRMINGHAM CTA 8 / BIRMINGHAM CTA 9 · BIRMINGHAM RADAR,
+458,ATC 21,AM,131.32500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,131.330,,,Published,ENR 2.1 · BIRMINGHAM CTA 1 / BIRMINGHAM CTA 2 / BIRMINGHAM CTA 3 / BIRMINGHAM CTA 4 / BIRMINGHAM CTA 5 / BIRMINGHAM CTA 6 / BIRMINGHAM CTA 7 / BIRMINGHAM CTA 8 / BIRMINGHAM CTA 9 · BIRMINGHAM RADAR,
+459,ATC 22,AM,124.82500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,124.825,,,Published,ENR 2.1 · BORDERS CTA 1 / BORDERS CTA 2 / BORDERS CTA 3 / BORDERS CTA 8 / YORKSHIRE CTA 15 / YORKSHIRE CTA 16 / YORKSHIRE CTA 4 / YORKSHIRE CTA 7 · SCOTTISH CONTROL,
+460,ATC 23,AM,126.30000,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,126.300,,,Published,ENR 2.1 · BORDERS CTA 4 / BORDERS CTA 5 · SCOTTISH CONTROL,
+461,ATC 24,AM,124.50000,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,124.500,,,Published,ENR 2.1 · BORDERS CTA 12 / BORDERS CTA 13 / BORDERS CTA 14 / BORDERS CTA 6 / BORDERS CTA 7 · SCOTTISH CONTROL,
+462,ATC 25,AM,124.37500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,124.380,,,Published,ENR 2.1 · BORDERS CTA 10 / BORDERS CTA 11 / BORDERS CTA 9 / NEWCASTLE CTA 1 / NEWCASTLE CTA 2 / NEWCASTLE CTA 3 / NEWCASTLE CTA 4 / NEWCASTLE CTA 5 / NEWCASTLE CTA 6 / NEWCASTLE CTA 7 / YORKSHIRE CTA 17 · NEWCASTLE RADAR,
+463,ATC 26,AM,125.65000,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,125.655,,,Published,ENR 2.1 · BRISTOL CTA 1 / BRISTOL CTA 2 / BRISTOL CTA 3 / BRISTOL CTA 4 / BRISTOL CTA 5 / BRISTOL CTA 6 / BRISTOL CTA 7 / BRISTOL CTA 8 · BRISTOL RADAR,
+464,ATC 27,AM,130.92500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,130.925,,,Published,ENR 2.1 · CLACTON CTA 1 / DAVENTRY CTA 12 / DAVENTRY CTA 13 / DAVENTRY CTA 22 / DAVENTRY CTA 3 / DAVENTRY CTA 4 / DAVENTRY CTA 5 / DAVENTRY CTA 6 / DAVENTRY CTA 9 · LONDON CONTROL,
+465,ATC 28,AM,135.42500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,135.425,,,Published,ENR 2.1 · CLACTON CTA 7 / CLACTON CTA 9 · LONDON CONTROL,
+466,ATC 29,AM,129.27500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,129.280,,,Published,ENR 2.1 · CLACTON CTA 10 · LONDON CONTROL,
+467,ATC 30,AM,133.60000,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,133.600,,,Published,ENR 2.1 · COTSWOLD CTA 17 / PEPZE CTA 10 / PEPZE CTA 11 / PEPZE CTA 12 / PEPZE CTA 13 / PEPZE CTA 14 / PEPZE CTA 7 / PEPZE CTA 8 / PEPZE CTA 9 · LONDON ACC / LONDON CONTROL,
+468,ATC 31,AM,119.52500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,119.530,,,Published,ENR 2.1 · DAVENTRY CTA 1 / DAVENTRY CTA 10 / DAVENTRY CTA 11 / DAVENTRY CTA 2 · SCOTTISH CONTROL,
+469,ATC 32,AM,134.42500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,134.430,,,Published,ENR 2.1 · DAVENTRY CTA 20 / DAVENTRY CTA 7 / DAVENTRY CTA 8 · SCOTTISH CONTROL,
+470,ATC 33,AM,128.47500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,128.480,,,Published,ENR 2.1 · DAVENTRY CTA 21 · LONDON CONTROL,
+471,ATC 34,AM,134.17500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,134.180,,,Published,ENR 2.1 · EAST MIDLANDS CTA 1 / EAST MIDLANDS CTA 10 / EAST MIDLANDS CTA 11 / EAST MIDLANDS CTA 12 / EAST MIDLANDS CTA 13 / EAST MIDLANDS CTA 14 / EAST MIDLANDS CTA 15 / EAST MIDLANDS CTA 16 / EAST MIDLANDS CTA 17 / EAST MIDLANDS CTA 18 / EAST MIDLANDS CTA 19 / EAST MIDLANDS CTA 2 / EAST MIDLANDS CTA 20 / EAST MIDLANDS CTA 21 / EAST MIDLANDS CTA 22 / EAST MIDLANDS CTA 3 / EAST MIDLANDS CTA 4 / EAST MIDLANDS CTA 5 / EAST MIDLANDS CTA 6 / EAST MIDLANDS CTA 7 / EAST MIDLANDS CTA 8 / EAST MIDLANDS CTA 9 · EAST MIDLANDS RADAR,
+472,ATC 35,AM,133.44167,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,133.440,,,Published,ENR 2.1 · FARNBOROUGH CTA 1 / FARNBOROUGH CTA 2 / FARNBOROUGH CTA 3 / FARNBOROUGH CTA 4 / FARNBOROUGH CTA 5 / FARNBOROUGH CTA 6 / FARNBOROUGH CTA 7 · FARNBOROUGH RADAR,
+473,ATC 36,AM,125.25000,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,125.250,,,Published,ENR 2.1 · FARNBOROUGH CTA 8 / FARNBOROUGH CTA 9 · FARNBOROUGH RADAR,
+474,ATC 37,AM,133.05000,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,133.050,,,Published,ENR 2.1 · HOLYHEAD CTA 1 / HOLYHEAD CTA 2 / HOLYHEAD CTA 3 / HOLYHEAD CTA 4 / HOLYHEAD CTA 5 / HOLYHEAD CTA 6 / HOLYHEAD CTA 7 / HOLYHEAD CTA 8 / HOLYHEAD CTA 9 / IRISH SEA CTA 2 / IRISH SEA CTA 3 · SCOTTISH CONTROL,
+475,ATC 38,AM,123.77500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,123.775,,,Published,ENR 2.1 · HOLYHEAD CTA 15 / HOLYHEAD CTA 16 / IRISH SEA CTA 1 · SCOTTISH CONTROL,
+476,ATC 39,AM,128.05000,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,128.055,,,Published,ENR 2.1 · HOLYHEAD CTA 17 / HOLYHEAD CTA 18 / HOLYHEAD CTA 22 / MANCHESTER TMA 1 / MANCHESTER TMA 2 / PEPZE CTA 1 / PEPZE CTA 2 / PEPZE CTA 3 / PEPZE CTA 4 / PEPZE CTA 5 / PEPZE CTA 6 · SCOTTISH CONTROL,
+477,ATC 40,AM,129.37500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,129.380,,,Published,ENR 2.1 · IRISH SEA CTA 7 / STRUMBLE CTA 1 / STRUMBLE CTA 2 / STRUMBLE CTA 3 / STRUMBLE CTA 4 · LONDON CONTROL,
+478,ATC 41,AM,134.57500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,134.580,,,Published,ENR 2.1 · LEEDS BRADFORD CTA 1 / LEEDS BRADFORD CTA 2 / LEEDS BRADFORD CTA 3 · LEEDS RADAR,
+479,ATC 42,AM,133.80000,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,133.800,,,Published,ENR 2.1 · LINCOLNSHIRE CTA 1 / LINCOLNSHIRE CTA 2 / LINCOLNSHIRE CTA 3 / LINCOLNSHIRE CTA 4 / WASH CTA 1 / YORKSHIRE CTA 10 / YORKSHIRE CTA 11 / YORKSHIRE CTA 12 / YORKSHIRE CTA 14 · SCOTTISH CONTROL,
+480,ATC 43,AM,119.85000,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,119.855,,,Published,ENR 2.1 · LIVERPOOL CTA 1 / LIVERPOOL CTA 2 / LIVERPOOL CTA 3 / LIVERPOOL CTA 4 · LIVERPOOL RADAR,
+481,ATC 44,AM,118.95000,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,118.950,,,Published,ENR 2.1 · LONDON GATWICK CTA · GATWICK DIRECTOR,
+482,ATC 45,AM,129.55000,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,129.550,,,Published,ENR 2.1 · LONDON LUTON CTA 1 / LONDON LUTON CTA 2 / LONDON LUTON CTA 3 / LONDON LUTON CTA 4 / LONDON LUTON CTA 5 / LONDON LUTON CTA 6 / LONDON LUTON CTA 7 / LONDON LUTON CTA 8 / LONDON LUTON CTA 9 · LUTON RADAR,
+483,ATC 46,AM,132.05000,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,132.050,,,Published,ENR 2.1 · LONDON LUTON CTA 1 / LONDON LUTON CTA 2 / LONDON LUTON CTA 3 / LONDON LUTON CTA 4 / LONDON LUTON CTA 5 / LONDON LUTON CTA 6 / LONDON LUTON CTA 7 / LONDON LUTON CTA 8 / LONDON LUTON CTA 9 · LUTON RADAR,
+484,ATC 47,AM,120.62500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,120.625,,,Published,ENR 2.1 · LONDON STANSTED CTA 1 / LONDON STANSTED CTA 2 / LONDON STANSTED CTA 3 / LONDON STANSTED CTA 4 · STANSTED RADAR,
+485,ATC 48,AM,125.62500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,125.625,,,Published,ENR 2.1 · LONDON/CITY CTA · HEATHROW RADAR,
+486,ATC 49,AM,128.02500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,128.025,,,Published,ENR 2.1 · LONDON/CITY CTA · THAMES DIRECTOR,
+487,ATC 50,AM,121.35000,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,121.355,,,Published,ENR 2.1 · MANCHESTER CTA 1 / MANCHESTER CTA 2 / MANCHESTER CTA 3 / MANCHESTER CTA 4 / MANCHESTER CTA 5 / MANCHESTER CTA 6 · MANCHESTER DIRECTOR,
+488,ATC 51,AM,118.57500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,118.580,,,Published,ENR 2.1 · MANCHESTER CTA 1 / MANCHESTER CTA 2 / MANCHESTER CTA 3 / MANCHESTER CTA 4 / MANCHESTER CTA 5 / MANCHESTER CTA 6 · MANCHESTER RADAR,
+489,ATC 52,AM,128.12500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,128.130,,,Published,ENR 2.1 · NORTH SEA CTA 1 · LONDON CONTROL,
+490,ATC 53,AM,118.77500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,118.780,,,Published,ENR 2.1 · NORTHERN CTA 1 / NORTHERN CTA 2 · SCOTTISH CONTROL,
+491,ATC 54,AM,119.35000,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,119.355,,,Published,ENR 2.1 · NORWICH CTA 1 / NORWICH CTA 2 / NORWICH CTA 3 · NORWICH RADAR,
+492,ATC 55,AM,129.42500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,129.430,,,Published,ENR 2.1 · PORTSMOUTH CTA 1 / PORTSMOUTH CTA 2 / PORTSMOUTH CTA 7 / PORTSMOUTH CTA 8 / PORTSMOUTH CTA 9 · LONDON CONTROL,
+493,ATC 56,AM,127.82500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,127.830,,,Published,ENR 2.1 · PORTSMOUTH CTA 3 / PORTSMOUTH CTA 4 / PORTSMOUTH CTA 5 · LONDON CONTROL,
+494,ATC 57,AM,120.22500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,120.230,,,Published,ENR 2.1 · PORTSMOUTH CTA 10 / PORTSMOUTH CTA 11 / PORTSMOUTH CTA 13 / PORTSMOUTH CTA 17 / PORTSMOUTH CTA 18 / PORTSMOUTH CTA 6 / SOLENT CTA 1 / SOLENT CTA 2 / SOLENT CTA 3 / SOLENT CTA 4 / SOLENT CTA 5 / SOLENT CTA 6 / SOLENT CTA 7 / SOLENT CTA 8 · LONDON CONTROL / SOLENT RADAR,
+495,ATC 58,AM,129.07500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,129.080,,,Published,ENR 2.1 · LONDON TMA 11 / LONDON TMA 23 / PORTSMOUTH CTA 12 · LONDON CONTROL,
+496,ATC 59,AM,134.12500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,134.125,,,Published,ENR 2.1 · PORTSMOUTH CTA 15 / PORTSMOUTH CTA 16 / WORTHING CTA 1 / WORTHING CTA 2 · LONDON CONTROL,
+497,ATC 60,AM,130.77500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,130.780,,,Published,ENR 2.1 · SOUTHEND CTA 1 / SOUTHEND CTA 10 / SOUTHEND CTA 2 / SOUTHEND CTA 3 / SOUTHEND CTA 4 / SOUTHEND CTA 5 / SOUTHEND CTA 6 / SOUTHEND CTA 7 / SOUTHEND CTA 8 / SOUTHEND CTA 9 · SOUTHEND APPROACH,
+498,ATC 61,AM,118.85000,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,118.855,,,Published,ENR 2.1 · TEESSIDE INTERNATIONAL CTA 1 / TEESSIDE INTERNATIONAL CTA 2 / TEESSIDE INTERNATIONAL CTA 3 · TEESSIDE RADAR,
+499,ATC 62,AM,133.17500,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,133.180,,,Published,ENR 2.1 · LONDON TMA 14 / LONDON TMA 21 / LONDON TMA 24 / WORTHING CTA 3 / WORTHING CTA 4 / WORTHING CTA 5 / WORTHING CTA 7 · LONDON CONTROL,
+500,ATC 63,AM,135.05000,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,135.055,,,Published,ENR 2.1 · WORTHING CTA 6 · LONDON CONTROL,
+501,ATC 64,AM,135.71667,,Yes,12.5,,,,,,,,,,,,,,ATC UK,,ATC UK,off,,135.715,,,Published,ENR 2.1 · YORKSHIRE CTA 1 / YORKSHIRE CTA 13 / YORKSHIRE CTA 2 / YORKSHIRE CTA 3 / YORKSHIRE CTA 5 / YORKSHIRE CTA 6 / YORKSHIRE CTA 8 / YORKSHIRE CTA 9 · SCOTTISH CONTROL,
+502,PMR 01,FM,446.00625,,Yes,12.5,,,,,,,,,,,,,,PMR,,PMR,off,,,,,RX only,,
+503,PMR 02,FM,446.01875,,Yes,12.5,,,,,,,,,,,,,,PMR,,PMR,off,,,,,RX only,,
+504,PMR 03,FM,446.03125,,Yes,12.5,,,,,,,,,,,,,,PMR,,PMR,off,,,,,RX only,,
+505,PMR 04,FM,446.04375,,Yes,12.5,,,,,,,,,,,,,,PMR,,PMR,off,,,,,RX only,,
+506,PMR 05,FM,446.05625,,Yes,12.5,,,,,,,,,,,,,,PMR,,PMR,off,,,,,RX only,,
+507,PMR 06,FM,446.06875,,Yes,12.5,,,,,,,,,,,,,,PMR,,PMR,off,,,,,RX only,,
+508,PMR 07,FM,446.08125,,Yes,12.5,,,,,,,,,,,,,,PMR,,PMR,off,,,,,RX only,,
+509,PMR 08,FM,446.09375,,Yes,12.5,,,,,,,,,,,,,,PMR,,PMR,off,,,,,RX only,,
+510,PMR 09,FM,446.10625,,Yes,12.5,,,,,,,,,,,,,,PMR,,PMR,off,,,,,RX only,,
+511,PMR 10,FM,446.11875,,Yes,12.5,,,,,,,,,,,,,,PMR,,PMR,off,,,,,RX only,,
+512,PMR 11,FM,446.13125,,Yes,12.5,,,,,,,,,,,,,,PMR,,PMR,off,,,,,RX only,,
+513,PMR 12,FM,446.14375,,Yes,12.5,,,,,,,,,,,,,,PMR,,PMR,off,,,,,RX only,,
+514,PMR 13,FM,446.15625,,Yes,12.5,,,,,,,,,,,,,,PMR,,PMR,off,,,,,RX only,,
+515,PMR 14,FM,446.16875,,Yes,12.5,,,,,,,,,,,,,,PMR,,PMR,off,,,,,RX only,,
+516,PMR 15,FM,446.18125,,Yes,12.5,,,,,,,,,,,,,,PMR,,PMR,off,,,,,RX only,,
+517,PMR 16,FM,446.19375,,Yes,12.5,,,,,,,,,,,,,,PMR,,PMR,off,,,,,RX only,,
+518,BLR 01 77.6875,FM,77.68750,,Yes,12.5,,,,,,,,,,,,,,BLR,,BLR,off,,,,,Ofcom Simple UK Light,,
+519,BLR 02 86.3375,FM,86.33750,,Yes,12.5,,,,,,,,,,,,,,BLR,,BLR,off,,,,,Ofcom Simple UK Light,,
+520,BLR 03 86.3500,FM,86.35000,,Yes,12.5,,,,,,,,,,,,,,BLR,,BLR,off,,,,,Ofcom Simple UK Light,,
+521,BLR 04 86.3625,FM,86.36250,,Yes,12.5,,,,,,,,,,,,,,BLR,,BLR,off,,,,,Ofcom Simple UK Light,,
+522,BLR 05 86.3750,FM,86.37500,,Yes,12.5,,,,,,,,,,,,,,BLR,,BLR,off,,,,,Ofcom Simple UK Light,,
+523,BLR 06 164.0500,FM,164.05000,,Yes,12.5,,,,,,,,,,,,,,BLR,,BLR,off,,,,,Ofcom Simple UK Light,,
+524,BLR 07 164.0625,FM,164.06250,,Yes,12.5,,,,,,,,,,,,,,BLR,,BLR,off,,,,,Ofcom Simple UK Light,,
+525,BLR 08 169.0875,FM,169.08750,,Yes,12.5,,,,,,,,,,,,,,BLR,,BLR,off,,,,,Ofcom Simple UK Light,,
+526,BLR 09 169.3125,FM,169.31250,,Yes,12.5,,,,,,,,,,,,,,BLR,,BLR,off,,,,,Ofcom Simple UK Light,,
+527,BLR 10 173.0500,FM,173.05000,,Yes,12.5,,,,,,,,,,,,,,BLR,,BLR,off,,,,,Ofcom Simple UK Light,,
+528,BLR 11 173.0625,FM,173.06250,,Yes,12.5,,,,,,,,,,,,,,BLR,,BLR,off,,,,,Ofcom Simple UK Light,,
+529,BLR 12 173.0875,FM,173.08750,,Yes,12.5,,,,,,,,,,,,,,BLR,,BLR,off,,,,,Ofcom Simple UK Light,,
+530,BLR 13 449.3125,FM,449.31250,,Yes,12.5,,,,,,,,,,,,,,BLR,,BLR,off,,,,,Ofcom Simple UK Light,,
+531,BLR 14 449.4000,FM,449.40000,,Yes,12.5,,,,,,,,,,,,,,BLR,,BLR,off,,,,,Ofcom Simple UK Light,,
+532,BLR 15 449.4750,FM,449.47500,,Yes,12.5,,,,,,,,,,,,,,BLR,,BLR,off,,,,,Ofcom Simple UK Light,,
+533,BLR 16 458.7875,FM,458.78750,,Yes,12.5,,,,,,,,,,,,,,BLR,,BLR,off,,,,,Ofcom Simple UK Light,,
+534,BLR 17 458.8000,FM,458.80000,,Yes,12.5,,,,,,,,,,,,,,BLR,,BLR,off,,,,,Ofcom Simple UK Light,,
+535,BLR 18 458.8125,FM,458.81250,,Yes,12.5,,,,,,,,,,,,,,BLR,,BLR,off,,,,,Ofcom Simple UK Light,,
+536,BLR 19 458.8250,FM,458.82500,,Yes,12.5,,,,,,,,,,,,,,BLR,,BLR,off,,,,,Ofcom Simple UK Light,,
+537,SR0CK,FM,439.06250,431.46250,No,12.5,,77.0,77.0,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Serock · Domyślna TG 2605221,https://mapy73.pl/repeater/sr0ck/
+538,SR2EL,FM,439.55000,,Yes,12.5,,,94.8,,,,,,,,,,,RPT FMPL,,RPT FMPL,off,431.95000,,,,Działający wg Mapy73,Elbląg · TX tone to verify: 94.8; Nośna,https://mapy73.pl/repeater/sr2el/
+539,SR2GA,FM,438.97500,431.37500,No,12.5,,94.8,94.8,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Władysławowo,https://mapy73.pl/repeater/sr2ga/
+540,SR2GD,FM,439.07500,431.47500,No,12.5,,94.8,94.8,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Gdańsk,https://mapy73.pl/repeater/sr2gd/
+541,SR2GDA,FM,439.35000,,Yes,12.5,,,94.8,,,,,,,,,,,RPT FMPL,,RPT FMPL,off,431.75000,,,,Działający wg Mapy73,Smętowo Graniczne · TX tone to verify: 94.8; Nośna,https://mapy73.pl/repeater/sr2gda/
+542,SR2GR,FM,439.20000,431.60000,No,12.5,,94.8,,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Grudziądz · Domyślna TG 260205,https://mapy73.pl/repeater/sr2gr/
+543,SR2PA,FM,439.30000,,Yes,12.5,,,94.8,,,,,,,,,,,RPT FMPL,,RPT FMPL,off,431.70000,,,,Działający wg Mapy73,Pasłęk · TX tone to verify: 94.8; Nośna,https://mapy73.pl/repeater/sr2pa/
+544,SR2PB,FM,145.73750,145.13750,No,12.5,,254.1,,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Brodnica · Domyślna TG 26020,https://mapy73.pl/repeater/sr2pb/
+545,SR2SWR,FM,438.77500,431.17500,No,12.5,,88.5,88.5,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Toruń · Domyślna TG 260201,https://mapy73.pl/repeater/sr2swr/
+546,SR2T,FM,145.77500,145.17500,No,12.5,,,,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Toruń · Domyślna TG 260205,https://mapy73.pl/repeater/sr2t/
+547,SR3SN,FM,439.10000,431.50000,No,12.5,,100.0,100.0,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Świebodzin · Domyślna TG 260391,https://mapy73.pl/repeater/sr3sn/
+548,SR4EL,FM,439.05000,431.45000,No,12.5,,94.8,94.8,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Elbląg · Domyślna TG 260496,https://mapy73.pl/repeater/sr4el/
+549,SR4LG,FM,438.72500,431.12500,No,12.5,,67.0,67.0,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Giełczyn · Domyślna TG 260495,https://mapy73.pl/repeater/sr4lg/
+550,SR4MO,FM,438.45000,,Yes,12.5,,,67.0,,,,,,,,,,,RPT FMPL,,RPT FMPL,off,430.85000,,,,Działający wg Mapy73,Morąg · TX tone to verify: 67.0; Nośna,https://mapy73.pl/repeater/sr4mo/
+551,SR4OS,FM,438.40000,,Yes,12.5,,,67.0,,,,,,,,,,,RPT FMPL,,RPT FMPL,off,430.80000,,,,Działający wg Mapy73,Ostróda · TX tone to verify: 67.0; Nośna,https://mapy73.pl/repeater/sr4os/
+552,SR4RD,FM,438.53750,430.93750,No,12.5,,77.0,,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Ruda · Domyślna TG 26052,https://mapy73.pl/repeater/sr4rd/
+553,SR4ROBI,FM,438.36260,430.76250,No,12.5,,67.0,,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Mońki,https://mapy73.pl/repeater/sr4robi/
+554,SR4WA,FM,438.12500,430.52500,No,12.5,,67.0,67.0,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Wawrowice,https://mapy73.pl/repeater/sr4wa/
+555,SR4X,FM,145.60000,145.00000,No,12.5,,67.0,,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Juchnowiec · Domyślna TG 260493,https://mapy73.pl/repeater/sr4x/
+556,SR5E,FM,439.37500,431.77500,No,12.5,,127.3,127.3,,,,,,,,,,,RPT FMPL,RPT A PL,RPT FMPL | RPT A PL,-,,,,,Działający wg Mapy73,"Warszawa-Ochota, ul. Częstochowska · Domyślna TG 26050",https://mapy73.pl/repeater/sr5e/
+557,SR5GM,FM,439.22500,431.62500,No,12.5,,127.3,127.3,,,,,,,,,,,RPT FMPL,RPT A PL,RPT FMPL | RPT A PL,-,,,,,Działający wg Mapy73,Grodzisk Mazowiecki · Domyślna TG 260509,https://mapy73.pl/repeater/sr5gm/
+558,SR5MM,FM,438.95000,431.35000,No,12.5,,127.3,127.3,,,,,,,,,,,RPT FMPL,RPT A PL,RPT FMPL | RPT A PL,-,,,,,Działający wg Mapy73,Mińsk Mazowiecki,https://mapy73.pl/repeater/sr5mm/
+559,SR5OS,FM,439.05000,431.45000,No,12.5,,67.0,67.0,,,,,,,,,,,RPT FMPL,RPT A PL,RPT FMPL | RPT A PL,-,,,,,Działający wg Mapy73,Ostrołęka,https://mapy73.pl/repeater/sr5os/
+560,SR5PL,FM,439.12500,431.52500,No,12.5,,127.3,127.3,,,,,,,,,,,RPT FMPL,RPT A PL,RPT FMPL | RPT A PL,-,,,,,Działający wg Mapy73,Płock · Domyślna TG 260501,https://mapy73.pl/repeater/sr5pl/
+561,SR5POT,FM,439.15000,431.55000,No,12.5,,127.3,127.3,,,,,,,,,,,RPT FMPL,RPT A PL,RPT FMPL | RPT A PL,-,,,,,Działający wg Mapy73,"Warszawa, ul. Chełmżyńska · Domyślna TG 26050",https://mapy73.pl/repeater/sr5pot/
+562,SR5RAD,FM,145.78750,145.18750,No,12.5,,118.8,118.8,,,,,,,,,,,RPT FMPL,RPT A PL,RPT FMPL | RPT A PL,-,,,,,Działający wg Mapy73,RADOM - maszt Emitel · Domyślna TG 26050,https://mapy73.pl/repeater/sr5rad/
+563,SR5RR,FM,439.27500,431.67500,No,12.5,,127.3,127.3,,,,,,,,,,,RPT FMPL,RPT A PL,RPT FMPL | RPT A PL,-,,,,,Działający wg Mapy73,"Warszawa - Mokotów, ul. Iberyjska · Domyślna TG 26050",https://mapy73.pl/repeater/sr5rr/
+564,SR5S,FM,145.61250,145.01250,No,12.5,,127.3,127.3,,,,,,,,,,,RPT FMPL,RPT A PL,RPT FMPL | RPT A PL,-,,,,,Działający wg Mapy73,Siedlce · Domyślna TG 26050,https://mapy73.pl/repeater/sr5s/
+565,SR6AA,FM,439.40000,431.80000,No,12.5,,67.0,67.0,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Legnica · Domyślna TG 260073,https://mapy73.pl/repeater/sr6aa/
+566,SR6C,FM,439.25000,431.65000,No,12.5,,67.0,67.0,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Bolesławiec,https://mapy73.pl/repeater/sr6c/
+567,SR6L,FM,439.12500,431.52500,No,12.5,,67.0,,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Legnica · Domyślna TG 260073,https://mapy73.pl/repeater/sr6l/
+568,SR6MI,FM,439.33750,431.73750,No,12.5,,67.0,67.0,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Miłkowice · Domyślna TG 260691,https://mapy73.pl/repeater/sr6mi/
+569,SR6ML,FM,438.88750,431.28750,No,12.5,,67.0,,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Sobota · Domyślna TG 260692,https://mapy73.pl/repeater/sr6ml/
+570,SR6RC,FM,438.10000,430.50000,No,12.5,,103.5,103.5,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Wrocław · Domyślna TG 260691,https://mapy73.pl/repeater/sr6rc/
+571,SR6TT,FM,439.22500,,Yes,12.5,,,67.0,,,,,,,,,,,RPT FMPL,,RPT FMPL,off,431.62500,,,,Działający wg Mapy73,BOLKÓW/STARE ROCHOWICE · Domyślna TG 26061 · TX tone to verify: 67.0; Nośna,https://mapy73.pl/repeater/sr6tt/
+572,SR6W,FM,145.66250,145.06250,No,12.5,,94.8,94.8,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Góra Chełmiec,https://mapy73.pl/repeater/sr6w/
+573,SR7ABZ,FM,145.27500,144.67500,No,12.5,,88.5,88.5,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Busko-Zdrój · Domyślna TG 26073,https://mapy73.pl/repeater/sr7abz/
+574,SR7KFX,FM,438.26250,430.66250,No,12.5,,88.5,,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Wielenin,https://mapy73.pl/repeater/sr7kfx/
+575,SR7OS,FM,439.47500,431.87500,No,12.5,,71.9,71.9,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Ostrowiec Świętokrzyski · Domyślna TG 260792,https://mapy73.pl/repeater/sr7os/
+576,SR7WU,FM,439.55000,431.95000,No,12.5,,123.0,,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Wieruszów · Domyślna TG 260794,https://mapy73.pl/repeater/sr7wu/
+577,SR8GDM,FM,439.37500,431.77500,No,12.5,,77.0,,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Garbów · Domyślna TG 26080,https://mapy73.pl/repeater/sr8gdm/
+578,SR8JR,FM,439.25000,431.65000,No,12.5,,67.0,67.0,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Jarosław · Domyślna TG 26081,https://mapy73.pl/repeater/sr8jr/
+579,SR8LBT,FM,430.10000,431.70000,No,12.5,,,,,,,,,,,,,,RPT FMPL,,RPT FMPL,+,,,,,Działający wg Mapy73,Lublin · Domyślna TG 260807,https://mapy73.pl/repeater/sr8lbt/
+580,SR8LSD,FM,438.37500,430.37500,No,12.5,,88.5,,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Swidnik · Domyślna TG 20,https://mapy73.pl/repeater/sr8lsd/
+581,SR8LW,FM,438.70000,431.10000,No,12.5,,67.0,67.0,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Łuków (Zbożowa 2),https://mapy73.pl/repeater/sr8lw/
+582,SR8RZE,FM,439.28750,431.68750,No,12.5,,71.9,,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Rzeszów · Domyślna TG 26081,https://mapy73.pl/repeater/sr8rze/
+583,SR9FMJ,FM,438.40000,430.80000,No,12.5,,,,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Jaworzyna krynicka,https://mapy73.pl/repeater/sr9fmj/
+584,SR9JG,FM,439.46250,431.86250,No,12.5,,71.9,71.9,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Częstochowa · Domyślna TG 260992,https://mapy73.pl/repeater/sr9jg/
+585,SR9NKU,FM,438.36250,430.76250,No,12.5,,71.9,,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,Dąbrowa Górnicza · Domyślna TG 3109312,https://mapy73.pl/repeater/sr9nku/
+586,SR9UVR,FM,439.30000,431.70000,No,12.5,,94.8,,,,,,,,,,,,RPT FMPL,,RPT FMPL,-,,,,,Działający wg Mapy73,OSP Gliczarów górny · Domyślna TG 260998,https://mapy73.pl/repeater/sr9uvr/
+587,SR5CBA,FM,438.72500,431.12500,No,12.5,,127.3,,,,,,,,,,,,RPT A PL,,RPT A PL,-,,,,,Działający wg Mapy73,Pole Mokotowskie,https://mapy73.pl/repeater/sr5cba/
+588,SR5CI,FM,438.43750,430.83750,No,12.5,,127.3,,,,,,,,,,,,RPT A PL,,RPT A PL,-,,,,,Działający wg Mapy73,Ciechanów,https://mapy73.pl/repeater/sr5ci/
+589,SR5FWG,FM,438.25000,430.65000,No,12.5,,127.3,127.3,,,,,,,,,,,RPT A PL,,RPT A PL,-,,,,,Działający wg Mapy73,Garwolin,https://mapy73.pl/repeater/sr5fwg/
+590,SR5ND,FM,439.42500,,Yes,12.5,,,127.3,,,,,,,,,,,RPT A PL,,RPT A PL,off,431.82500,,,,Działający wg Mapy73,Nowy Dwór Mazowiecki · TX tone to verify: 127.3; Nośna,https://mapy73.pl/repeater/sr5nd/
+591,SR5O,FM,145.67500,145.07500,No,12.5,,127.3,127.3,,,,,,,,,,,RPT A PL,,RPT A PL,-,,,,,Działający wg Mapy73,Ostrołęka,https://mapy73.pl/repeater/sr5o/
+592,SR5OK,FM,439.26250,431.66250,No,12.5,,,,,,,,,,,,,,RPT A PL,,RPT A PL,-,,,,,Działający wg Mapy73,Kadzidło,https://mapy73.pl/repeater/sr5ok/
+593,SR5P,FM,145.72500,145.12500,No,12.5,,127.3,,,,,,,,,,,,RPT A PL,,RPT A PL,-,,,,,Działający wg Mapy73,Płock,https://mapy73.pl/repeater/sr5p/
+594,SR5PR,FM,439.17500,431.57500,No,12.5,,,,,,,,,,,,,,RPT A PL,,RPT A PL,-,,,,,Działający wg Mapy73,Pruszków,https://mapy73.pl/repeater/sr5pr/
+595,SR5R,FM,145.60000,145.00000,No,12.5,,127.3,,,,,,,,,,,,RPT A PL,,RPT A PL,-,,,,,Działający wg Mapy73,Pruszków,https://mapy73.pl/repeater/sr5r/
+596,SR5RK,FM,438.75000,431.15000,No,12.5,,118.8,118.8,,,,,,,,,,,RPT A PL,,RPT A PL,-,,,,,Działający wg Mapy73,Kozłowiec - Przysucha RTCN,https://mapy73.pl/repeater/sr5rk/
+597,SR5SE,FM,438.75000,431.15000,No,12.5,,127.3,127.3,,,,,,,,,,,RPT A PL,,RPT A PL,-,,,,,Działający wg Mapy73,Siedlce,https://mapy73.pl/repeater/sr5se/
+598,SR5U,FM,145.77500,145.17500,No,12.5,,,,,,,,,,,,,,RPT A PL,,RPT A PL,-,,,,,Działający wg Mapy73,Warszawa Ursus,https://mapy73.pl/repeater/sr5u/
+599,SR5UR,FM,439.30000,431.70000,No,12.5,,127.3,,,,,,,,,,,,RPT A PL,,RPT A PL,-,,,,,Działający wg Mapy73,Warszawa Ursus,https://mapy73.pl/repeater/sr5ur/
+600,SR5VW,FM,438.82500,431.22500,No,12.5,,67.0,67.0,,,,,,,,,,,RPT A PL,,RPT A PL,-,,,,,Działający wg Mapy73,Różan EMITEL,https://mapy73.pl/repeater/sr5vw/
+601,SR5W,FM,145.75000,145.15000,No,12.5,,127.3,127.3,,,,,,,,,,,RPT A PL,,RPT A PL,-,,,,,Działający wg Mapy73,Warszawa - komin EC Kawęczyn,https://mapy73.pl/repeater/sr5w/
+602,SR5WAD,FM,438.33750,430.73750,No,12.5,,127.3,127.3,,,,,,,,,,,RPT A PL,,RPT A PL,-,,,,,Działający wg Mapy73,Warszawa - komin EC Kawęczyn,https://mapy73.pl/repeater/sr5wad/
+603,SR5WZ,FM,439.00000,431.40000,No,12.5,,127.3,127.3,,,,,,,,,,,RPT A PL,,RPT A PL,-,,,,,Działający wg Mapy73,Moszna-Parcela komin Elektrociepłowni Pruszków II,https://mapy73.pl/repeater/sr5wz/
+604,SR5ZIP,FM,439.25000,431.65000,No,12.5,,127.3,127.3,,,,,,,,,,,RPT A PL,,RPT A PL,-,,,,,Działający wg Mapy73,Warszawa,https://mapy73.pl/repeater/sr5zip/
+605,SR5ZU,FM,438.70000,431.10000,No,12.5,,88.5,88.5,,,,,,,,,,,RPT A PL,,RPT A PL,-,,,,,Działający wg Mapy73,Żuromin,https://mapy73.pl/repeater/sr5zu/
+606,SR5FUS YSF,YSF,438.15000,430.55000,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF PL,,RPT YSF PL,-,,,,,Działający wg Mapy73,Radom · DG-ID niepodany,https://mapy73.pl/repeater/sr5fus/
+607,SR5FWG YSF,YSF,438.25000,430.65000,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF PL,,RPT YSF PL,-,,,,,Działający wg Mapy73,Garwolin · DG-ID niepodany,https://mapy73.pl/repeater/sr5fwg/
+608,SR5O YSF,YSF,145.67500,145.07500,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF PL,,RPT YSF PL,-,,,,,Działający wg Mapy73,Ostrołęka · DG-ID niepodany,https://mapy73.pl/repeater/sr5o/
+609,SR5SE YSF,YSF,438.75000,431.15000,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF PL,,RPT YSF PL,-,,,,,Działający wg Mapy73,Siedlce · DG-ID niepodany,https://mapy73.pl/repeater/sr5se/
+610,SR5WI YSF,YSF,438.90000,431.30000,No,12.5,,,,,,,,DN,0,0,,,,RPT YSF PL,,RPT YSF PL,-,,,,,Działający wg Mapy73,Warszawa · DG-ID niepodany,https://mapy73.pl/repeater/sr5wi/
+611,SR5DMR DMR,DMR,438.21250,,Yes,12.5,,,,,5,,,,,,,,,RPT DMR PL,,RPT DMR PL,off,430.61250,,,,Działający wg Mapy73,"06-461 Koziczyn 46 · CC5 wg pola Mapy73/RadioID, opis CC1; RX-only; TX niepotwierdzony",https://mapy73.pl/repeater/sr5dmr/
+612,SR5DMRC DMR,DMR,145.63750,145.03750,No,12.5,,,,,5,1,TG260 Poland,,,,,,,RPT DMR PL,,RPT DMR PL,-,,,260,,Działający wg Mapy73,06-461 Koziczyn 46,https://mapy73.pl/repeater/sr5dmrc/
+613,SR5DVR DMR,DMR,439.36250,431.76250,No,12.5,,,,,5,1,TG260 Poland,,,,,,,RPT DMR PL,,RPT DMR PL,-,,,260,,Działający wg Mapy73,RADOM - maszt Emitel,https://mapy73.pl/repeater/sr5dvr/
+614,SR5KAB DMR,DMR,439.40000,431.80000,No,12.5,,,,,5,1,TG260 Poland,,,,,,,RPT DMR PL,,RPT DMR PL,-,,,260,,Działający wg Mapy73,Warszawa,https://mapy73.pl/repeater/sr5kab/
+615,SR5O DMR,DMR,145.67500,,Yes,12.5,,,,,5,,,,,,,,,RPT DMR PL,,RPT DMR PL,off,145.07500,,,,Działający wg Mapy73,Ostrołęka,https://mapy73.pl/repeater/sr5o/
+616,SR5OK DMR,DMR,439.26250,,Yes,12.5,,,,,5,,,,,,,,,RPT DMR PL,,RPT DMR PL,off,431.66250,,,,Działający wg Mapy73,Kadzidło,https://mapy73.pl/repeater/sr5ok/
+617,SR5OMZ DMR,DMR,145.73750,,Yes,12.5,,,,,5,,,,,,,,,RPT DMR PL,,RPT DMR PL,off,145.13750,,,,Działający wg Mapy73,Ciechanów,https://mapy73.pl/repeater/sr5omz/
+618,SR5OS DMR,DMR,439.05000,,Yes,12.5,,,,,5,,,,,,,,,RPT DMR PL,,RPT DMR PL,off,431.45000,,,,Działający wg Mapy73,Ostrołęka,https://mapy73.pl/repeater/sr5os/
+619,SR5PLZ DMR,DMR,439.38750,431.78750,No,12.5,,,,,1,1,TG260 Poland,,,,,,,RPT DMR PL,,RPT DMR PL,-,,,260,,Działający wg Mapy73,Płock,https://mapy73.pl/repeater/sr5plz/
+620,SR5QDMR DMR,DMR,438.52500,,Yes,12.5,,,,,5,,,,,,,,,RPT DMR PL,,RPT DMR PL,off,430.92500,,,,Działający wg Mapy73,Siedlce,https://mapy73.pl/repeater/sr5qdmr/
+621,SR5UOS DMR,DMR,438.91250,,Yes,12.5,,,,,5,,,,,,,,,RPT DMR PL,,RPT DMR PL,off,431.31250,,,,Działający wg Mapy73,Ostrołęka,https://mapy73.pl/repeater/sr5uos/
+622,SR5WA DMR,DMR,439.35000,,Yes,12.5,,,,,1,,,,,,,,,RPT DMR PL,,RPT DMR PL,off,431.75000,,,,Działający wg Mapy73,Warszawa - komin EC Kawęczyn,https://mapy73.pl/repeater/sr5wa/
+623,SR5WAD DMR,DMR,438.33750,,Yes,12.5,,,,,5,,,,,,,,,RPT DMR PL,,RPT DMR PL,off,430.73750,,,,Działający wg Mapy73,Warszawa - komin EC Kawęczyn,https://mapy73.pl/repeater/sr5wad/
+624,SR5WU DMR,DMR,438.77500,,Yes,12.5,,,,,5,,,,,,,,,RPT DMR PL,,RPT DMR PL,off,431.17500,,,,Działający wg Mapy73,Warszawa-Ursynów,https://mapy73.pl/repeater/sr5wu/
+625,SR5RK D-STAR,D-STAR,438.75000,,Yes,12.5,,,,,,,,,,,,,,RPT D-STAR PL,,RPT D-STAR PL,off,431.15000,,,,Działający wg Mapy73,Kozłowiec – Przysucha RTCN · RPT1 SR5RK  B; RPT2 niepotwierdzony; RX-only; URCALL CQCQCQ,https://mapy73.pl/repeater/sr5rk/
+626,SR5UOS D-STAR,D-STAR,438.91250,,Yes,12.5,,,,,,,,,,,,,,RPT D-STAR PL,,RPT D-STAR PL,off,431.31250,,,,Działający wg Mapy73,Ostrołęka · RPT1 SR5UOS B; RPT2 niepotwierdzony; RX-only; URCALL CQCQCQ,https://mapy73.pl/repeater/sr5uos/
+627,SR5UVR D-STAR,D-STAR,438.52500,,Yes,12.5,,,,,,,,,,,CQCQCQ,SR5UVR B,SR5UVR G,RPT D-STAR PL,,RPT D-STAR PL,off,430.92500,,,,Działający wg Mapy73,Radom · RPT1 SR5UVR B; RPT2 SR5UVR G; URCALL CQCQCQ,https://mapy73.pl/repeater/sr5uvr/
+628,SR5UZQ D-STAR,D-STAR,438.86250,,Yes,12.5,,,,,,,,,,,,,,RPT D-STAR PL,,RPT D-STAR PL,off,431.26250,,,,Działający wg Mapy73,Krze Duże · RPT1 SR5UZQ B; RPT2 niepotwierdzony; RX-only; URCALL CQCQCQ,https://mapy73.pl/repeater/sr5uzq/
+629,EPWA TWR,AM,118.30000,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,118.305,,,Published,Warszawa-Chopin · TWR,https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/AD%202%20EPWA%201-pl-PL.html
+630,EPWA TWR zap.,AM,120.04167,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,120.040,,,Published,Warszawa-Chopin · TWR zap.,https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/AD%202%20EPWA%201-pl-PL.html
+631,EPWA GND,AM,121.90000,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,121.905,,,Published,Warszawa-Chopin · GND,https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/AD%202%20EPWA%201-pl-PL.html
+632,EPWA DEL,AM,121.60000,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,121.605,,,Published,Warszawa-Chopin · DEL,https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/AD%202%20EPWA%201-pl-PL.html
+633,EPWA ATIS ARR,AM,120.45000,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,120.455,,,Published,Warszawa-Chopin · ATIS ARR,https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/AD%202%20EPWA%201-pl-PL.html
+634,EPWA ATIS DEP,AM,123.42500,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,123.430,,,Published,Warszawa-Chopin · ATIS DEP,https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/AD%202%20EPWA%201-pl-PL.html
+635,EPWA VOLMET,AM,127.60000,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,127.600,,,Published,Warszawa-Chopin · VOLMET,https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/AD%202%20EPWA%201-pl-PL.html
+636,EPMO TWR,AM,123.92500,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,123.930,,,Published,Warszawa-Modlin · TWR,https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/AD%202%20EPMO%201-pl-PL.html
+637,EPMO DEL,AM,119.67500,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,119.680,,,Published,Warszawa-Modlin · DEL,https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/AD%202%20EPMO%201-pl-PL.html
+638,EPMO ATIS,AM,136.55000,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,136.555,,,Published,Warszawa-Modlin · ATIS,https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/AD%202%20EPMO%201-pl-PL.html
+639,EPRA TWR CIV,AM,118.42500,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,118.430,,,Published,Warszawa-Radom · TWR CIV,https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/AD%202%20EPRA%201-pl-PL.html
+640,EPBC AFIS,AM,119.17500,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,119.180,,,Published,Warszawa-Babice · AFIS,https://docs.pansa.pl/ais/eaipvfr/AIRAC%20AMDT%20VFR%2012-26_2026_11_26/eAIP/AD%204%20EPBC%201-pl-PL.html
+641,EPBC RADIO,AM,126.55000,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,126.555,,,Published,Warszawa-Babice · RADIO,https://docs.pansa.pl/ais/eaipvfr/AIRAC%20AMDT%20VFR%2012-26_2026_11_26/eAIP/AD%204%20EPBC%201-pl-PL.html
+642,EPPL RADIO,AM,122.80000,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,122.800,,,Published,Płock · RADIO,https://docs.pansa.pl/ais/eaipvfr/AIRAC%20AMDT%20VFR%2012-26_2026_11_26/eAIP/AD%204%20EPPL%201-pl-PL.html
+643,EPRP RADIO,AM,122.90000,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,122.905,,,Published,Radom-Piastów · RADIO,https://docs.pansa.pl/ais/eaipvfr/AIRAC%20AMDT%20VFR%2012-26_2026_11_26/eAIP/AD%204%20EPRP%201-pl-PL.html
+644,EPPZ RADIO,AM,122.60000,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,122.600,,,Published,Przasnysz-Sierakowo · RADIO,https://docs.pansa.pl/ais/eaipvfr/AIRAC%20AMDT%20VFR%2012-26_2026_11_26/eAIP/AD%204%20EPPZ%201-pl-PL.html
+645,EPNC RADIO,AM,125.94167,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,125.940,,,Published,Chrcynno · RADIO,https://docs.pansa.pl/ais/eaipvfr/AIRAC%20AMDT%20VFR%2012-26_2026_11_26/eAIP/AD%204%20EPNC%201-pl-PL.html
+646,WAW APP 1,AM,125.05000,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,125.055,,,Published,Warszawa TMA / EPWA i EPMO · Warszawa Zbliżanie,https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/ENR%202.1.1-pl-PL.html
+647,WAW APP 2,AM,128.80000,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,128.805,,,Published,Warszawa TMA / EPWA i EPMO · Warszawa Zbliżanie,https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/ENR%202.1.1-pl-PL.html
+648,WAW APP 3,AM,129.37500,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,129.380,,,Published,Warszawa TMA / EPWA i EPMO · Warszawa Zbliżanie,https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/ENR%202.1.1-pl-PL.html
+649,WAW APP 4,AM,135.92500,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,135.930,,,Published,Warszawa TMA / EPWA i EPMO · Warszawa Zbliżanie,https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/ENR%202.1.1-pl-PL.html
+650,FIS Zachod,AM,128.57500,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,128.575,,,Published,Warszawa Zachód · Warszawa Informacja – Zachód,https://docs.pansa.pl/ais/eaipvfr/AIRAC%20AMDT%20VFR%2012-26_2026_11_26/eAIP/GEN%204.1-pl-PL.html
+651,FIS Wschod,AM,119.45000,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,119.450,,,Published,Warszawa Wschód · Warszawa Informacja – Wschód,https://docs.pansa.pl/ais/eaipvfr/AIRAC%20AMDT%20VFR%2012-26_2026_11_26/eAIP/GEN%204.1-pl-PL.html
+652,FIS Ponoc I,AM,123.97500,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,123.975,,,Published,Warszawa Północ I · Warszawa Informacja – Północ I,https://docs.pansa.pl/ais/eaipvfr/AIRAC%20AMDT%20VFR%2012-26_2026_11_26/eAIP/GEN%204.1-pl-PL.html
+653,FIS Ponoc II,AM,118.77500,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,118.775,,,Published,Warszawa Północ II · Warszawa Informacja – Północ II,https://docs.pansa.pl/ais/eaipvfr/AIRAC%20AMDT%20VFR%2012-26_2026_11_26/eAIP/GEN%204.1-pl-PL.html
+654,ACC WAW 01,AM,123.62500,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,123.625,,,Published,"EPWW C-H, E-H, J-H, R-H · Warszawa Radar: podstawowa E-H, J-H, R-H; zapasowa C-H",https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/ENR%202.1.2-pl-PL.html
+655,ACC WAW 02,AM,124.27500,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,124.275,,,Published,"EPWW E-H, G-H, N-H · Warszawa Radar: podstawowa G-H, N-H; zapasowa E-H",https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/ENR%202.1.2-pl-PL.html
+656,ACC WAW 03,AM,124.62500,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,124.625,,,Published,"EPWW E-M, J-H, J-M, R-M · Warszawa Radar: podstawowa J-M; zapasowa E-M, J-H, R-M",https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/ENR%202.1.2-pl-PL.html
+657,ACC WAW 04,AM,125.45000,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,125.450,,,Published,"EPWW C-H, C-M/L, E-H, E-L, E-M, G-H, G-L, G-M, J-H, J-L, J-M, N-H, N-L, N-M, R-H, R-L, R-M · Warszawa Radar: podstawowa –; zapasowa C-H, C-M/L, E-H, E-M, E-L, G-H, G-M, G-L, J-H, J-M, J-L, N-H, N-M, N-L, R-H, R-M, R-L",https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/ENR%202.1.2-pl-PL.html
+658,ACC WAW 05,AM,127.02500,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,127.025,,,Published,"EPWW G-M, N-M · Warszawa Radar: podstawowa –; zapasowa G-M, N-M",https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/ENR%202.1.2-pl-PL.html
+659,ACC WAW 06,AM,127.45000,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,127.450,,,Published,"EPWW E-H, E-L, E-M, N-H, N-L · Warszawa Radar: podstawowa E-M, E-L; zapasowa E-H, N-H, N-L",https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/ENR%202.1.2-pl-PL.html
+660,ACC WAW 07,AM,127.65833,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,127.660,,,Published,EPWW J-L · Warszawa Radar: podstawowa J-L; zapasowa –,https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/ENR%202.1.2-pl-PL.html
+661,ACC WAW 08,AM,128.32500,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,128.325,,,Published,"EPWW C-M/L, J-L, J-M · Warszawa Radar: podstawowa –; zapasowa C-M/L, J-M, J-L",https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/ENR%202.1.2-pl-PL.html
+662,ACC WAW 09,AM,128.76667,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,128.765,,,Published,EPWW C-H · Warszawa Radar: podstawowa C-H; zapasowa –,https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/ENR%202.1.2-pl-PL.html
+663,ACC WAW 10,AM,129.07500,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,129.075,,,Published,"EPWW E-H, E-L, E-M, G-H, G-L, G-M, N-H, N-L, N-M · Warszawa Radar: podstawowa G-M, G-L; zapasowa E-H, E-M, E-L, G-H, N-H, N-M, N-L",https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/ENR%202.1.2-pl-PL.html
+664,ACC WAW 11,AM,130.62500,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,130.625,,,Published,"EPWW E-H, E-M, G-M, N-H, N-L, N-M · Warszawa Radar: podstawowa N-M, N-L; zapasowa E-H, E-M, G-M, N-H",https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/ENR%202.1.2-pl-PL.html
+665,ACC WAW 12,AM,130.67500,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,130.675,,,Published,"EPWW E-H, G-H · Warszawa Radar: podstawowa –; zapasowa E-H, G-H",https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/ENR%202.1.2-pl-PL.html
+666,ACC WAW 13,AM,130.87500,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,130.875,,,Published,"EPWW E-H, E-L, E-M, J-H, J-L, J-M, R-H, R-L, R-M · Warszawa Radar: podstawowa R-L; zapasowa E-H, E-M, E-L, J-H, J-M, J-L, R-H, R-M",https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/ENR%202.1.2-pl-PL.html
+667,ACC WAW 14,AM,132.70000,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,132.700,,,Published,"EPWW C-H, C-M/L, E-H, E-L, E-M, G-H, G-L, G-M, J-H, J-L, J-M, N-H, N-L, N-M, R-H, R-L, R-M · Warszawa Radar: podstawowa –; zapasowa C-H, C-M/L, E-H, E-M, E-L, G-H, G-M, G-L, J-H, J-M, J-L, N-H, N-M, N-L, R-H, R-M, R-L",https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/ENR%202.1.2-pl-PL.html
+668,ACC WAW 15,AM,134.17500,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,134.175,,,Published,"EPWW E-M, R-M · Warszawa Radar: podstawowa R-M; zapasowa E-M",https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/ENR%202.1.2-pl-PL.html
+669,ACC WAW 16,AM,134.87500,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,134.875,,,Published,EPWW C-M/L · Warszawa Radar: podstawowa C-M/L; zapasowa –,https://docs.pansa.pl/ais/eaipifr/AIRAC%20AMDT%2012-26_2026_11_26/eAIP/ENR%202.1.2-pl-PL.html
+670,EPGY RADIO,AM,126.85000,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,126.855,,,Published,Grądy (Antoniewo) · RADIO – operator,https://naszelotnisko.pl/informacje-o-lotnisku/
+671,EPSJ RADIO,AM,119.86667,,Yes,12.5,,,,,,,,,,,,,,AIRBAND PL,,AIRBAND PL,off,,119.865,,,Published,Sobienie Szlacheckie · RADIO – operator,https://fnaviation.pl/airport/
+672,PLK R1,FM,150.10000,,Yes,25,,,,,,,,,,,,,,RAILWAY PL,,RAILWAY PL,off,,,,,Published analogue plan,"FM simplex wg planu pociągowego; UKE: 16 wpisów stacji stałych, 25 kHz. Warszawa Wschodnia; Warszawa Praga",
+673,PLK R2,FM,150.15000,,Yes,25,,,,,,,,,,,,,,RAILWAY PL,,RAILWAY PL,off,,,,,Published analogue plan,"FM simplex wg planu pociągowego; UKE: 25 wpisów stacji stałych, 25 kHz. Centralna; Śródmieście; Zachodnia",
+674,PLK R3,FM,150.22500,,Yes,25,,,,,,,,,,,,,,RAILWAY PL,,RAILWAY PL,off,,,,,Published analogue plan,"FM simplex wg planu pociągowego; UKE: 24 wpisów stacji stałych, 25 kHz. Gdańska; Czyste; Włochy",
+675,PLK R4,FM,150.32500,,Yes,25,,,,,,,,,,,,,,RAILWAY PL,,RAILWAY PL,off,,,,,Published analogue plan,"FM simplex wg planu pociągowego; UKE: 21 wpisów stacji stałych, 25 kHz. Wileńska; Marki; Rembertów",
+676,PLK R5,FM,150.37500,,Yes,25,,,,,,,,,,,,,,RAILWAY PL,,RAILWAY PL,off,,,,,Published analogue plan,"FM simplex wg planu pociągowego; UKE: 13 wpisów stacji stałych, 25 kHz. Główna Osobowa; Zachodnia; Okęcie",
+677,PLK R6,FM,150.45000,,Yes,25,,,,,,,,,,,,,,RAILWAY PL,,RAILWAY PL,off,,,,,Published analogue plan,"FM simplex wg planu pociągowego; UKE: 13 wpisów stacji stałych, 25 kHz. Wschodnia; Wawer; Falenica",
+678,PLK R7,FM,150.57500,,Yes,25,,,,,,,,,,,,,,RAILWAY PL,,RAILWAY PL,off,,,,,Published analogue plan,"FM simplex wg planu pociągowego; UKE: 7 wpisów stacji stałych, 25 kHz. Wschodnia; Rembertów; Mińsk Mazowiecki",
+679,PRM 169 WSP,FM,169.00000,,Yes,12.5,,,,,,,,,,,,,,PRO PL,,PRO PL,off,,,,,Official plan; activity unverified,Kanał współdziałania utrzymany w planie wojewody; nie potwierdzono bieżącej emisji analogowej. Nie jest rutynowym kanałem dyspozytorni.,https://www.gov.pl/attachment/78331936-d97d-443e-b60e-ac4353bfb452#page=25
