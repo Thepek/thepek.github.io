@@ -1,0 +1,24 @@
+G0MMM Codeplug generator — data and modifiable sources
+
+The Poland data file pl.json is derived from the Mapy73 public database,
+at commit bec68ec6d274f9a87a8cffc27b8979e4bb9e3ff6:
+https://github.com/Hotel-Foxtrot-Tango-Echo/przemienniki-mapy73pl/archive/bec68ec6d274f9a87a8cffc27b8979e4bb9e3ff6.zip
+Copyright: Mapy73 project contributors. Licence: GNU AGPL version 3,
+provided in AGPL-3.0-Mapy73.txt. The upstream YAML archive is the original
+preferred editable form. The adjacent build_pl.py regenerates the normalized
+copy: python build_pl.py <archive.zip> --live > pl.json
+Dependencies: PyYAML, lxml, curl and Python 3. Live checked statuses are listed
+in the JSON metadata. Source repository: https://github.com/Hotel-Foxtrot-Tango-Echo/przemienniki-mapy73pl
+This data licence is separate from the codecs and unrelated datasets.
+
+UK repeater source: live RSGB/ETCC API for 2 m and 70 cm; see uk-live.mjs.
+UK Airband source: NATS UK eAIP, effective 24 Dec 2026. Geographic derivative
+(not for operational navigation), compiled via build-air.py. Coverage is civil
+published aerodrome records, not ATC sector geometry. Airport ARP distance is
+not radio coverage.
+UK place names and coordinates: GeoNames, CC BY 4.0, https://www.geonames.org/.
+Dataset transformed to populated place names and rounded coordinates.
+
+CPS codec logic from RadioFoundry and the Capsule+ flasher (W5ADH); MIT
+licence texts adjacent. Only new, user-generated channel data is exported,
+not firmware, calibration or a radio image read from a device.

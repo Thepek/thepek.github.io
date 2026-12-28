@@ -1,0 +1,116 @@
+const modeName=s=>({C4FM:'YSF',DSTAR:'D-STAR',P25C:'P25',NFM:'FM',ANALOG:'FM'}[String(s).toUpperCase()]??String(s).toUpperCase());
+const ALL=['FM','DMR','YSF','D-STAR','P25','NXDN','M17'];
+const AIR=[108000000,137000000];
+const ham=f=> (f>=144000000&&f<=146000000)||(f>=430000000&&f<=440000000);
+const dig=new Set(['DMR','YSF','D-STAR','P25','NXDN','M17']);
+const near=(x,y)=>{const rad=Math.PI/180,u=x[0]*rad,v=y[0]*rad;return 12742.0176*Math.asin(Math.min(1,Math.sqrt(Math.sin((v-u)/2)**2+Math.cos(u)*Math.cos(v)*Math.sin((y[1]-x[1])*rad/2)**2)));};
+const label=x=>String(x??'').normalize('NFD').replace(/\p{M}/gu,'').replace(/[Łł]/g,'L').replace(/[^a-zA-Z0-9_. /+\-]/g,'').replace(/\s+/g,' ').trim();
+const fnum=x=>typeof x==='number'&&Number.isFinite(x);
+const legalTone=x=>/^\d{2,3}(?:\.\d)?$/.test(String(x??''))&&x>=60&&x<270?Number(x).toFixed(1):/^D\d{3}[NI]$/.test(String(x??''))?String(x):'';
+const opr=x=>['operational','reduced output','active','działający','czynny'].includes(String(x.status??'operational').toLowerCase());
+const numMaybe=x=>x!==' '&&x!==''&&x!=null&&Number.isFinite(Number(x))?Number(x):null;
+export const fmText=x=>(x/1e6).toFixed(5);
+const standbyData={
+ Marine:'06:156.300 08:156.400 09:156.450 10:156.500 11:156.550 12:156.600 13:156.650 14:156.700 15:156.750 16:156.800 17:156.850 67:156.375 68:156.425 69:156.475 71:156.575 72:156.625 73:156.675 74:156.725 75:156.775 76:156.825 77:156.875 87:157.375 88:157.425 1027:157.350 1028:157.400 M1:157.850 M2:161.425',
+ Duplex:'01:156.050/160.650 02:156.100/160.700 03:156.150/160.750 04:156.200/160.800 05:156.250/160.850 07:156.350/160.950 18:156.900/161.500 19:156.950/161.550 20:157.000/161.600 21:157.050/161.650 22:157.100/161.700 23:157.150/161.750 60:156.025/160.625 61:156.075/160.675 62:156.125/160.725 63:156.175/160.775 64:156.225/160.825 65:156.275/160.875 66:156.325/160.925 78:156.925/161.525 79:156.975/161.575 80:157.025/161.625 81:157.075/161.675 82:157.125/161.725 83:157.175/161.775',
+ BLR:'77.6875 86.3375 86.3500 86.3625 86.3750 164.0500 164.0625 169.0875 169.3125 173.0500 173.0625 173.0875 449.3125 449.4000 449.4750 458.7875 458.8000 458.8125 458.8250'
+};
+export function assemble(o,db){
+ const include=new Set(o.modes);
+ const available=new Set(o.format==='cap'?ALL:ALL.filter(m=>m!=='D-STAR'&&m!=='M17'));
+ const out=[],skip={}, banks=new Map(),non=[],keySet=new Set();
+ const miss=k=>{skip[k]=(skip[k]??0)+1;};
+ const add=(z,r)=>{
+  const k=[z,r.n,r.m,r.rx,r.tx].join('~');if(keySet.has(k))return;
+  keySet.add(k); if(!banks.has(z))banks.set(z,[]);
+  const c={...r,group:z};out.push(c);banks.get(z).push(c);
+ };
+ function rpt(list,region){
+  list.sort((a,b)=>ALL.indexOf(modeName(a.m))-ALL.indexOf(modeName(b.m))||(a.km??0)-(b.km??0)||String(a.n).localeCompare(String(b.n)));
+  for(const t of list){
+   const m=modeName(t.m);if(!include.has(m))continue;
+   if(!available.has(m)){miss(m);continue;}
+   if(!opr(t)||!fnum(t.rx)||!ham(t.rx))continue;
+   const tone=legalTone(t.tone); const rawTone=t.tone??''; const cc=numMaybe(t.cc);const rawtx=fnum(t.tx)?t.tx:t.rx;
+   const dmrGroups=[t.tg1??[],t.tg2??[]];
+   const slots=dmrGroups.map((g,j)=>Array.isArray(g)&&g.some(v=>Number(v)===260)?j+1:0).filter(Boolean);
+   const allowDMR=m==='DMR'&&region==='PL'&&slots.length===1&&Number.isInteger(cc)&&cc>=0&&cc<=15&&o.dmr>0;
+   const lock=!!t.lock||!ham(rawtx)||!fnum(t.tx)||t.tx===t.rx||['D-STAR','P25','NXDN','M17'].includes(m)||(m==='DMR'&&!allowDMR)||(m==='YSF'&&!o.call)||(m==='FM'&&rawTone!==''&&rawTone!=='Nośna'&&!tone&&String(rawTone)!=='1750');
+   const suffix=m==='D-STAR'?'DV':m;
+   add(region+' '+suffix,{n:t.n+' '+suffix,rx:t.rx,tx:lock?t.rx:rawtx,referenceTx:lock&&rawtx!==t.rx?rawtx:null,m,lock,
+    tone:lock?'':tone,burst:!lock&&(t.burst===true||t.toneBurst===true||String(rawTone)==='1750'),cc:m==='DMR'&&Number.isInteger(cc)&&cc>=0&&cc<=15?cc:null,
+    slot:allowDMR?slots[0]:null,tg:allowDMR?260:null,loc:t.town||t.loc||'',km:t.km,source:t.site||'',ukRow:region==='UK'?t:null,rpt1:t.rpt1||'',rpt2:t.rpt2||'',note:t.note||''});
+  }
+ }
+ if(o.uk){
+  const list=db.uk.filter(t=>fnum(t.lat)&&fnum(t.lon)).map(t=>({...t,km:near(o.point,[t.lat,t.lon])})).filter(t=>t.km<=o.radius);
+  rpt(list,'UK');
+ }
+ if(o.district)rpt(db.pl.filter(t=>Number(t.district)===Number(o.district)), 'SP'+o.district);
+ if(o.air){
+  const aa=db.air.filter(t=>fnum(t.lat)&&fnum(t.lon)&&fnum(t.rx)&&t.rx>=AIR[0]&&t.rx<AIR[1]).map(t=>({...t,km:near(o.point,[t.lat,t.lon])})).filter(t=>t.km<=100).sort((a,b)=>a.km-b.km||a.rx-b.rx||a.n.localeCompare(b.n));
+  for(const t of aa)add('AIRBAND',{n:t.n,m:'AM',rx:t.rx,tx:t.rx,lock:true,km:t.km,loc:t.loc||'',aip:t.designator||'',note:t.note||''});
+ }
+ if(o.hs){
+  for(const m of o.hModes){
+   if(!available.has(m)){miss(m);continue;}
+   const lock=!o.hsTx||!['DMR','YSF'].includes(m);
+   add('HOTSPOT',{n:'HOT '+(m==='D-STAR'?'DSTAR':m),m,rx:o.freq,tx:o.freq,lock,power:1,
+    cc:m==='DMR'?o.cc:null,slot:m==='DMR'?o.slot:null,tg:m==='DMR'?o.tg:null,loc:'',
+    note:lock?'WPSD: confirmation required / konfiguracja do potwierdzenia':''});
+  }
+ }
+ const s=(z,n,rx,bw)=>add(z,{n,m:'FM',rx,tx:rx,bw,lock:true,loc:''});
+ if(o.pmr) for(let i=0;i<16;i++)s('PMR446','PMR '+String(i+1).padStart(2,'0'),446006250+12500*i,12.5);
+ if(o.marine){
+  for(const item of standbyData.Marine.split(' ')){const [n,f]=item.split(':');s('MARINE','MAR '+n,Math.round(Number(f)*1e6),25);}
+  for(const item of standbyData.Duplex.split(' ')){const [n,f]=item.split(':'),[a,b]=f.split('/');s('MARINE','MAR '+n+' COAST',Math.round(Number(b)*1e6),25);s('MARINE','MAR '+n+' SHIP',Math.round(Number(a)*1e6),25);}
+ }
+ if(o.blr)standbyData.BLR.split(' ').forEach((f,i)=>s('UK LIGHT','LIGHT '+String(i+1).padStart(2,'0')+' '+f,Math.round(Number(f)*1e6),12.5));
+ const seen=new Set(); for(const r of out){let n=label(r.n).slice(0,16),j=2;const base=n||'CHANNEL'; n=base;while(seen.has(n))n=base.slice(0,13)+' '+j++;r.name=n;seen.add(n);}
+ for(const [group,rows] of banks){for(let i=0;i<rows.length;i+=80){const name=rows.length>80?group.slice(0,12)+' '+(1+(i/80)):group;const sub=rows.slice(i,i+80);for(const r of sub)r.bank=name;non.push({name,rows:sub});}}
+ return {rows:out,banks:non,skip,format:o.format,call:o.call,dmr:o.dmr};
+}
+const safe=s=>typeof s==='string'&&/^[=+@\-\t\r]/.test(s)?"'"+s:s;
+function quote(v){return '"'+String(safe(v)??'').replace(/"/g,'""')+'"';}
+export function asCSV(q){
+ const h=['Zone','Name','Mode','RX Frequency (MHz)','TX Frequency (MHz)','RX Only','Duplex','Bandwidth (kHz)','TX Tone','Color Code','Timeslot','Talkgroup','Reference TX MHz','AIP Channel','RPT1','RPT2','Location','Distance km','Notes'];
+ const rows=q.rows.map(r=>[r.bank,r.name,r.m,fmText(r.rx),r.lock?'':fmText(r.tx),r.lock?'Yes':'No',r.lock?'off':r.tx===r.rx?'':r.tx>r.rx?'plus':'minus',r.bw??12.5,r.tone,r.cc,r.slot,r.tg,r.referenceTx?fmText(r.referenceTx):'',r.aip,r.rpt1,r.rpt2,r.loc,r.km==null?'':r.km.toFixed(1),r.note]);
+ return [h,...rows].map(r=>r.map(quote).join(',')).join('\r\n')+'\r\n';
+}
+export async function asBIN(q){
+ if(!q.rows.length)throw Error('EMPTY');
+ if(q.rows.length>1024||q.banks.length>68)throw Error('CAPACITY');
+ const E=await (q.format==='cap'?import('./cap-codec.mjs'):import('./rf-codec.mjs'));const m=E.empty();
+ m.general.radioName=q.call||'RADIO';m.general.dmrId=q.dmr||0;
+ m.modeSettings[q.format==='cap'?6:103]=q.format==='cap'?{src:q.call,down:'',up:''}:{callsign:q.call};
+ if(q.format==='cap')m.modeSettings[7]={src:q.call};
+ const contacts=new Map(),rows=new Map();
+ const kind={YSF:q.format==='cap'?6:103,P25:2,NXDN:4,'D-STAR':9,M17:7};
+ for(const r of q.rows){
+  let contact=null;
+  if(r.tg!=null&&r.m==='DMR'){
+   if(!contacts.has(r.tg)){const c=E.newContact({name:'TG '+r.tg,id:r.tg,type:'group'});m.contacts.push(c);contacts.set(r.tg,c);}
+   contact=contacts.get(r.tg);
+  }
+  const c=E.newChannel({name:r.name,mode:r.m==='DMR'?'dmr':'fm',rxHz:r.rx,txHz:r.tx,rxOnly:r.lock,bw:r.bw??12.5,power:r.power??0,txTone:r.tone??'',toneBurst:!!r.burst,colorCode:r.cc??1,timeslot:r.slot??1,contact});
+  // Airband is detected by frequency on the DM-32UV. Encode the safe FM/RX-only base to avoid per-channel tags.
+  if(kind[r.m]){
+   E.setKind(m,c,kind[r.m]); c.tagTx=!r.lock;
+   if(r.m==='YSF'){c.params.rxDgid=0;c.params.txDgid=0;if(q.format==='cap')c.params.dt=2;else c.params.txVw=false;}
+   if(r.m==='NXDN')c.params.rate9600=false;
+   if(r.m==='D-STAR'&&r.rpt1&&r.rpt2){c.params.ur='CQCQCQ';c.params.rpt1=r.rpt1;c.params.rpt2=r.rpt2;}
+  }
+  m.channels.push(c); rows.set(r,c);
+ }
+ m.zones=q.banks.map(z=>({name:z.name,channels:z.rows.map(r=>rows.get(r))}));
+ const v=E.validate(m);const errors=v.filter(x=>x.level==='error');
+ if(errors.length){const e=Error(errors.some(x=>x.code==='settings_area_full')?'SETTINGS_CAPACITY':'ENCODE');e.errors=errors.map(x=>[x.code,x.item?.name]);throw e;}
+ const image=E.encode(m);const rt=E.decode(image);
+ if(rt.channels.length!==q.rows.length||rt.zones.length!==q.banks.length)throw Error('ROUND_TRIP');
+ for(let i=0;i<rt.channels.length;i++){
+  const c=rt.channels[i],spec=q.rows[i];
+  if(c.name!==spec.name||Math.abs(c.rxHz-spec.rx)>5||Math.abs(c.txHz-spec.tx)>5||(c.kind?!c.tagTx:c.rxOnly)!==spec.lock)throw Error('ROUND_TRIP');
+ }
+ return image.bytes;
+}
