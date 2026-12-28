@@ -51,7 +51,7 @@ async function input(){
  return {uk,air,loc:loc.n,point:loc.p,district,format,call,dmr,hs,hsTx,freq,cc,slot,tg,modes:m,hModes:h,radius:Number($('radius').value),pmr:$('pmr').checked,marine:$('marine').checked,blr:$('blr').checked,blrTxVhf:$('blr').checked&&$('blr-tx-vhf').checked,blrTxUhf:$('blr').checked&&$('blr-tx-uhf').checked,fmpl:$('fmpl').checked,sql:$('sql').checked,fm261:$('fm261').checked};
 }
 async function data(o){
- const get=k=>cache[k]??=(k==='uk'?loadUkRepeaters({signal:AbortSignal.timeout(14000)}):fetch('./'+k+'.json',{signal:AbortSignal.timeout(12000)}).then(async r=>{if(!r.ok)throw Error(k);return r.json();})).catch(x=>{delete cache[k];throw x;});
+ const get=k=>cache[k]??=(k==='uk'?loadUkRepeaters({signal:AbortSignal.timeout(14000)}):fetch('./'+k+'.json'+(k==='networks'?'?v=net2':''),{signal:AbortSignal.timeout(12000)}).then(async r=>{if(!r.ok)throw Error(k);return r.json();})).catch(x=>{delete cache[k];throw x;});
  const selected=[['uk',o.uk],['pl',!!o.district],['air',o.air],['networks',o.fmpl||o.sql||o.fm261]], output=await Promise.allSettled(selected.map(([k,on])=>on?get(k):null));
  const db={uk:[],pl:[],air:[],networks:{}},warnings=[];
  for(let j=0;j<selected.length;j++){
