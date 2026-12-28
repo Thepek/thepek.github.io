@@ -22,3 +22,9 @@ Dataset transformed to populated place names and rounded coordinates.
 CPS codec logic from RadioFoundry and the Capsule+ flasher (W5ADH); MIT
 licence texts adjacent. Only new, user-generated channel data is exported,
 not firmware, calibration or a radio image read from a device.
+
+FM network snapshot (28 Dec 2026): public station RF parameters only.
+FM Poland and SQ Link: Przemienniki.eu public exports, operator dashboards
+https://fm-poland.pl/mapa/ and https://sqlink.pl/, Mapy73 for the flagged SR2GG
+discrepancy. FM261: the owner's list of six calls, https://s1.d4a.uk/ and
+RSGB/ETCC. Sources and per-channel uncertainties are shown in the preview.

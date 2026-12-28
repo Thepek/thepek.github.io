@@ -47,6 +47,14 @@ export function assemble(o,db){
   rpt(list,'UK');
  }
  if(o.district)rpt(db.pl.filter(t=>Number(t.district)===Number(o.district)), 'SP'+o.district);
+ for(const [key,zone] of [['fmpl','FM POLAND PL'],['sql','SQ LINK PL'],['fm261','FM261 UK']]){
+  if(!o[key])continue;
+  for(const t of db.networks?.[zone]??[]){
+   if(!ham(t.rx)||!ham(t.tx)||!fnum(t.rx)||!fnum(t.tx))continue;
+   const tone=legalTone(t.tone),lock=t.lock!==false||!!t.tone&&!tone;
+   add(zone,{n:t.n,m:'FM',rx:t.rx,tx:lock?t.rx:t.tx,lock,referenceTx:lock?t.tx:null,tone:lock?'':tone,burst:!lock&&t.burst===true,bw:t.bw??12.5,loc:t.loc,source:t.site,note:t.note});
+  }
+ }
  if(o.air){
   const aa=db.air.filter(t=>fnum(t.lat)&&fnum(t.lon)&&fnum(t.rx)&&t.rx>=AIR[0]&&t.rx<AIR[1]).map(t=>({...t,km:near(o.point,[t.lat,t.lon])})).filter(t=>t.km<=100).sort((a,b)=>a.km-b.km||a.rx-b.rx||a.n.localeCompare(b.n));
   for(const t of aa)add('AIRBAND',{n:t.n,m:'AM',rx:t.rx,tx:t.rx,lock:true,km:t.km,loc:t.loc||'',aip:t.designator||'',note:t.note||''});
@@ -60,13 +68,17 @@ export function assemble(o,db){
     note:lock?'WPSD: confirmation required / konfiguracja do potwierdzenia':''});
   }
  }
- const s=(z,n,rx,bw)=>add(z,{n,m:'FM',rx,tx:rx,bw,lock:true,loc:''});
+ const s=(z,n,rx,bw,{lock=true,referenceTx=null,note=''}={})=>add(z,{n,m:'FM',rx,tx:rx,bw,lock,referenceTx,note,loc:''});
  if(o.pmr) for(let i=0;i<16;i++)s('PMR446','PMR '+String(i+1).padStart(2,'0'),446006250+12500*i,12.5);
  if(o.marine){
   for(const item of standbyData.Marine.split(' ')){const [n,f]=item.split(':');s('MARINE','MAR '+n,Math.round(Number(f)*1e6),25);}
   for(const item of standbyData.Duplex.split(' ')){const [n,f]=item.split(':'),[a,b]=f.split('/');s('MARINE','MAR '+n+' COAST',Math.round(Number(b)*1e6),25);s('MARINE','MAR '+n+' SHIP',Math.round(Number(a)*1e6),25);}
  }
- if(o.blr)standbyData.BLR.split(' ').forEach((f,i)=>s('UK LIGHT','LIGHT '+String(i+1).padStart(2,'0')+' '+f,Math.round(Number(f)*1e6),12.5));
+ if(o.blr)standbyData.BLR.split(' ').forEach((f,i)=>{
+  const rx=Math.round(Number(f)*1e6),vhf=rx>=136e6&&rx<=174e6,uhf=rx>=400e6&&rx<=470e6;
+  const lock=!(o.blrTxVhf===true&&vhf||o.blrTxUhf===true&&uhf);
+  s('UK LIGHT','LIGHT '+String(i+1).padStart(2,'0')+' '+f,rx,12.5,{lock,note:vhf||uhf?(lock?'TX wymaga licencji i zgodnego urządzenia.':'Simple UK Light: simplex FM, do 5 W ERP według licencji.'):'Poza pasmem VHF/UHF radia DM-32UV.'});
+ });
  const seen=new Set(); for(const r of out){let n=label(r.n).slice(0,16),j=2;const base=n||'CHANNEL'; n=base;while(seen.has(n))n=base.slice(0,13)+' '+j++;r.name=n;seen.add(n);}
  for(const [group,rows] of banks){for(let i=0;i<rows.length;i+=80){const name=rows.length>80?group.slice(0,12)+' '+(1+(i/80)):group;const sub=rows.slice(i,i+80);for(const r of sub)r.bank=name;non.push({name,rows:sub});}}
  return {rows:out,banks:non,skip,format:o.format,call:o.call,dmr:o.dmr};

@@ -1,4 +1,4 @@
-import {assemble,asBIN,asCSV,fmText} from './engine.mjs';
+import {assemble,asBIN,asCSV,fmText} from './engine.mjs?v=net1';
 import {loadUkRepeaters,confirmUkDirection} from './uk-live.mjs';
 const $=x=>document.getElementById(x);
 const modes=['FM','DMR','YSF','D-STAR','P25','NXDN','M17'];
@@ -14,9 +14,10 @@ function format(){
  for(const i of document.querySelectorAll('[data-mode]'))i.disabled=!cap&&['D-STAR','M17'].includes(i.dataset.mode);
  $('firmware-help').textContent=cap?'Capsule+ dodaje D-STAR i M17. Użyj edytora Capsule+.':'RadioFoundry: FM, DMR, YSF, P25 i NXDN. D-STAR oraz M17 wymagają tu formatu Capsule+.';
  $('hs-fields').hidden=!$('hs').checked;
+ $('blr-fields').hidden=!$('blr').checked;
 }
 format();
-for(const id of ['hs','format'])$(id).addEventListener('change',format);
+for(const id of ['hs','format','blr'])$(id).addEventListener('change',format);
 function invalid(){epoch++;if(pending){pending=null;$('result').hidden=true;msg('Formularz zmieniony. Utwórz nowy podgląd.');}}
 $('generator').addEventListener('input',invalid);
 $('place').addEventListener('input',()=>{
@@ -47,18 +48,18 @@ async function input(){
   if(hsTx&&h.includes('YSF')&&!call)throw Error('Dla nadawania YSF wpisz znak wywoławczy.');
   if(h.includes('DMR')&&(!$('cc').value||!Number.isInteger(cc)||cc<0||cc>15||!Number.isInteger(tg)||tg<1||tg>16777215))throw Error('Podaj Colour Code 0–15 i poprawny Talkgroup.');
  }
- return {uk,air,loc:loc.n,point:loc.p,district,format,call,dmr,hs,hsTx,freq,cc,slot,tg,modes:m,hModes:h,radius:Number($('radius').value),pmr:$('pmr').checked,marine:$('marine').checked,blr:$('blr').checked};
+ return {uk,air,loc:loc.n,point:loc.p,district,format,call,dmr,hs,hsTx,freq,cc,slot,tg,modes:m,hModes:h,radius:Number($('radius').value),pmr:$('pmr').checked,marine:$('marine').checked,blr:$('blr').checked,blrTxVhf:$('blr').checked&&$('blr-tx-vhf').checked,blrTxUhf:$('blr').checked&&$('blr-tx-uhf').checked,fmpl:$('fmpl').checked,sql:$('sql').checked,fm261:$('fm261').checked};
 }
 async function data(o){
  const get=k=>cache[k]??=(k==='uk'?loadUkRepeaters({signal:AbortSignal.timeout(14000)}):fetch('./'+k+'.json',{signal:AbortSignal.timeout(12000)}).then(async r=>{if(!r.ok)throw Error(k);return r.json();})).catch(x=>{delete cache[k];throw x;});
- const selected=[['uk',o.uk],['pl',!!o.district],['air',o.air]], output=await Promise.allSettled(selected.map(([k,on])=>on?get(k):null));
- const db={uk:[],pl:[],air:[]},warnings=[];
+ const selected=[['uk',o.uk],['pl',!!o.district],['air',o.air],['networks',o.fmpl||o.sql||o.fm261]], output=await Promise.allSettled(selected.map(([k,on])=>on?get(k):null));
+ const db={uk:[],pl:[],air:[],networks:{}},warnings=[];
  for(let j=0;j<selected.length;j++){
   const [k,on]=selected[j],x=output[j];if(!on)continue;
   if(x.status==='rejected'){warnings.push('Brak danych '+k.toUpperCase()+' – tę część pominięto.');continue;}
-  const v=x.value;db[k]=k==='uk'?v.rows.filter(r=>r.t==='rpt'):v.rows;
+  const v=x.value;db[k]=k==='uk'?v.rows.filter(r=>r.t==='rpt'):k==='networks'?v.groups:v.rows;
   if(v.partial)warnings.push('Brak części pasm RSGB: '+v.failedBands.join(', ')+'.');
-  if(k!=='uk'&&v.date)warnings.push('Stan '+k.toUpperCase()+': '+v.date+'.');
+  if(k!=='uk'&&v.date)warnings.push('Stan '+(k==='networks'?'sieci FM':k.toUpperCase())+': '+v.date+'.');
  }
  return {db,warnings};
 }
@@ -75,7 +76,10 @@ function render(){
  const body=document.createDocumentFragment();
  for(const r of q.rows){
   const tr=el('tr');
-  for(const t of [r.bank,r.name,r.m,fmText(r.rx),r.lock?'RX-only'+(r.referenceTx?' · para '+fmText(r.referenceTx):''):fmText(r.tx),[r.loc,r.km==null?'':r.km.toFixed(1)+' km',r.aip?'AIP '+r.aip:''].filter(Boolean).join(' · ')])tr.append(el('td',t));
+  for(const t of [r.bank,r.name,r.m,fmText(r.rx),r.lock?'RX-only'+(r.referenceTx?' · para '+fmText(r.referenceTx):''):fmText(r.tx),[r.loc,r.km==null?'':r.km.toFixed(1)+' km',r.aip?'AIP '+r.aip:'',r.note].filter(Boolean).join(' · ')])tr.append(el('td',t));
+  if(!r.ukRow&&r.source?.startsWith('https://')){
+   const a=el('a','Źródło ↗');a.href=r.source;a.target='_blank';a.rel='noopener noreferrer';tr.lastElementChild.append(' · ',a);
+  }
   if(r.ukRow&&r.m==='FM'&&!r.ukRow.okDir&&r.source.startsWith('https://ukrepeater.net/')&&!r.ukRow.toneUnknown){
    const c=tr.lastElementChild,a=el('a','ETCC ↗');a.href=r.source;a.target='_blank';a.rel='noopener noreferrer';c.append(' · ',a);
    for(const [swap,t] of [[false,'Potwierdź parę'],[true,'Zamień i potwierdź']]){
