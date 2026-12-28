@@ -20,24 +20,27 @@ Tylko Polska|Poland only
 Polska i UK|Poland and UK
 Wielka Brytania|United Kingdom
 Przemienniki UK|UK repeaters
-Lotniska UK · Airband|UK airports · Airband
+Główne lotniska z całego kraju|Major airports nationwide
+Archiwum|Historical
+Zaznacz dowolne lotniska. Dodam wszystkie dostępne kanały z bazy, niezależnie od promienia.|Select any airports. Every available channel in the database is added regardless of radius.
+Lotniska UK w promieniu|UK airports within radius
 Kontrola obszaru UK · ACC|UK area control · ACC
 Lokalizacja w UK|UK location
 np. Doncaster albo 53.522, -1.129|e.g. Doncaster or 53.522, -1.129
 Promień w UK|UK radius
-Ten sam promień dla przemienników, lotnisk i sektorów ACC w UK.|The same radius applies to UK repeaters, airports and ACC sectors.
+Promień dotyczy przemienników, lotnisk wybranych według odległości i sektorów ACC w UK.|The radius applies to UK repeaters, airports selected by distance and ACC sectors.
 Polska|Poland
 Plik sektorów ACC Polski|Polish ACC sector file
 Załaduj własny plik GeoJSON z poligonami oraz polami name i rx (Hz), maks. 2 MB. Plik pozostaje w przeglądarce. Zestaw sektorów Polski nie jest dołączony; rozpowszechnianie danych PANSA wymaga zgody.|Load your own GeoJSON file (up to 2 MB) with polygons and name and rx (Hz) fields. The file stays in your browser. No Polish sectors are bundled; redistributing PANSA data requires permission.
 (sektory UK, 26.11.2026);|(UK sectors, 26 November 2026);
 (lotniska PL, 28.12.2026; dane społecznościowe, nie oficjalny AIP).|(Polish airports, 28 December 2026; community data, not the official AIP).
 Przemienniki w Polsce|Polish repeaters
-Lotniska PL · Airband|Polish airports · Airband
+Lotniska PL w promieniu|Polish airports within radius
 Kontrola obszaru PL · ACC|Polish area control · ACC
 Miasto w Polsce|Polish town or city
 np. Warszawa, Łomianki albo 52.23, 21.01|e.g. Warszawa, Łomianki or 52.23, 21.01
 Promień w Polsce|Polish radius
-Ten sam promień dla przemienników, lotnisk i sektorów ACC w Polsce. FM Poland, SQ Link i FM-LINK można dodać niezależnie od promienia.|The same radius applies to Polish repeaters, airports and ACC sectors. You can add FM Poland, SQ Link and FM-LINK regardless of radius.
+Promień dotyczy przemienników, lotnisk wybranych według odległości i sektorów ACC w Polsce. FM Poland, SQ Link i FM-LINK można dodać niezależnie od promienia.|The radius applies to Polish repeaters, airports selected by distance and ACC sectors. You can add FM Poland, SQ Link and FM-LINK regardless of radius.
 Airband jest tylko do odbioru. Dla lotnisk liczę dystans do punktu odniesienia lotniska (ARP). Dla ACC liczę dystans do granicy sektora (0 km wewnątrz). To nie jest mapa zasięgu nadajników ani wykaz częstotliwości aktywnych w danej chwili.|Airband is receive-only. Airport distances use the aerodrome reference point (ARP). ACC distances are measured to the sector boundary (0 km inside the sector). This is not a coverage map or a live list of active frequencies.
 Przykład: Doncaster + Warszawa|Example: Doncaster + Warsaw
 03 / Tryby przemienników|03 / Repeater modes

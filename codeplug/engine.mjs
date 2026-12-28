@@ -157,15 +157,21 @@ export function assemble(o,db){
  if(o.brandmeister){
   for(const t of net['UK BM DMR']??[])addDmr('UK BM DMR',t);
  }
- for(const [enabled,list,zone,point,radius,sectors] of [
-  [o.air,db.air,'Airports UK',o.point,o.radius,false],
+ const missingAirports=[];
+ for(const [enabled,list,zone,point,radius,sectors,picks] of [
+  [o.air,db.air,'Airports UK',o.point,o.radius,false,o.airportsUk],
   [o.accUk,db['air-sector-uk'],'UK ACC',o.point,o.radius,true],
-  [o.airPl,db['air-airport-pl'],'Lotniska',o.plPoint,o.plRadius,false],
+  [o.airPl,db['air-airport-pl'],'Lotniska',o.plPoint,o.plRadius,false,o.airportsPl],
   [o.accPl,db['air-sector-pl'],'PL ACC',o.plPoint,o.plRadius,true]
  ]){
-  if(!enabled||!point)continue;
-  const aa=(list??[]).filter(t=>fnum(t.rx)&&t.rx>=AIR[0]&&t.rx<AIR[1]).map(t=>({...t,km:sectors?sectorKm(point,t.polygons):fnum(t.lat)&&fnum(t.lon)?near(point,[t.lat,t.lon]):Infinity})).filter(t=>t.km<=radius).sort((a,b)=>a.km-b.km||a.rx-b.rx||a.n.localeCompare(b.n));
-  for(const t of aa)add(zone,{n:t.n,m:'AM',rx:t.rx,tx:t.rx,lock:true,km:t.km,loc:t.loc||'',aip:t.designator||'',source:t.site||'',note:t.note||''});
+  const named=new Set(picks??[]);
+  if(!named.size&&(!enabled||!point))continue;
+  const aa=(list??[]).filter(t=>fnum(t.rx)&&t.rx>=AIR[0]&&t.rx<AIR[1]).map(t=>({...t,km:point?(sectors?sectorKm(point,t.polygons):fnum(t.lat)&&fnum(t.lon)?near(point,[t.lat,t.lon]):Infinity):Infinity})).filter(t=>named.has(t.icao)||(enabled&&point&&!t.archive&&t.km<=radius)).sort((a,b)=>{
+   const pa=named.has(a.icao),pb=named.has(b.icao);
+   return pa!==pb?Number(pb)-Number(pa):pa?a.icao.localeCompare(b.icao)||a.rx-b.rx||a.n.localeCompare(b.n):a.km-b.km||a.rx-b.rx||a.n.localeCompare(b.n);
+  });
+  for(const code of named)if(!aa.some(t=>t.icao===code))missingAirports.push(code);
+  for(const t of aa)add(zone,{n:t.n,m:'AM',rx:t.rx,tx:t.rx,lock:true,km:Number.isFinite(t.km)?t.km:null,icao:t.icao||'',loc:t.loc||'',aip:t.designator||'',source:t.site||t.source||'',note:t.note||''});
  }
  if(o.hs){
   for(const m of o.hModes){
@@ -216,7 +222,7 @@ export function assemble(o,db){
   const name=prefix+group.slice(0,16-prefix.length-part.length).trimEnd()+part;
   const sub=rows.slice(i,i+80);for(const r of sub)r.bank=name;non.push({name,rows:sub});
  }}
- return {rows:out,banks:non,skip,omitted,format:o.format,call:o.call,dmr:o.dmr};
+ return {rows:out,banks:non,skip,omitted,missingAirports,format:o.format,call:o.call,dmr:o.dmr};
 }
 const safe=s=>typeof s==='string'&&/^[=+@\-\t\r]/.test(s)?"'"+s:s;
 function quote(v){return '"'+String(safe(v)??'').replace(/"/g,'""')+'"';}

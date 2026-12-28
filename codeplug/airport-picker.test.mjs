@@ -1,0 +1,31 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {assemble,asBIN,asCSV} from './engine.mjs';
+import {decode as rf} from './rf-codec.mjs';
+import {decode as cap} from './cap-codec.mjs';
+
+const load=f=>JSON.parse(readFileSync(new URL(f,import.meta.url))).rows;
+const uk=load('./air.json'),pl=load('./air-airport-pl.json');
+const donc=[53.52,-1.13],warsaw=[52.23,21.01];
+const sector={n:'WEST TEST ACC',rx:130000000,polygons:[[[53,-2],[54,-2],[54,0],[53,0]]]};
+const far={...sector,n:'FAR TEST ACC',polygons:[[[56,-2],[57,-2],[57,0],[56,0]]]};
+const db={uk:[],pl:[],air:uk,'air-airport-pl':pl,'air-sector-uk':[sector,far]};
+const named=['EGCC','EGCN','EGNM','EGGW'];
+for(const [format,decode] of [['rf',rf],['cap',cap]])test(format+': named airports independent of radius, ACC unchanged',async()=>{
+ const q=assemble({format,modes:[],airportsUk:named,airportsPl:['EPMO','EPLB']},db);
+ assert.equal(q.rows.length,32);
+ assert.ok(q.rows.every(c=>c.lock&&c.m==='AM'&&c.km===null));
+ assert.deepEqual(q.banks.map(b=>b.name),['01 Airports UK','02 Lotniska']);
+ assert.equal(q.rows.filter(r=>r.icao==='EGCN').length,5);
+ assert.equal(q.rows.find(r=>r.n==='EGCN ATIS').rx,134950000);
+ assert.equal(decode({bytes:await asBIN(q)}).channels.filter(c=>c.kind?!c.tagTx:c.rxOnly).length,32);
+ assert.equal(asCSV(q).trimEnd().split('\n').length,33);
+ const b=assemble({format,modes:[],air:true,point:donc,radius:5,accUk:true,airportsUk:['EGGW']},db);
+ assert.equal(b.rows.filter(r=>r.icao==='EGGW').length,8);
+ assert.ok(!b.rows.some(r=>r.icao==='EGCN'));
+ assert.deepEqual(b.rows.filter(r=>r.group==='UK ACC').map(r=>r.n),['WEST TEST ACC']);
+ const c=assemble({format,modes:[],airPl:true,plPoint:warsaw,plRadius:100,airportsPl:['EPMO','XXXX']},db);
+ assert.equal(c.rows.filter(r=>r.icao==='EPMO').length,2);
+ assert.deepEqual(c.missingAirports,['XXXX']);
+});
