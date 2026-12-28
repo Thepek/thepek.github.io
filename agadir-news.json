@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T15:56:40Z",
+  "updated": "2026-12-28T19:59:08Z",
   "items": [
     {
       "date": "2026-12-28",
@@ -79,17 +79,6 @@
       "summary_ro": "Potrivit rezultatelor actualizate pe 27 decembrie la 21:50 GMT, Wydad AC – Hassania Agadir 2–2, Amal Tiznit – Raja Casablanca 2–1."
     },
     {
-      "date": "2026-12-27",
-      "source": "Institut français d’Agadir",
-      "url": "https://if-maroc.org/agadir/evenements/villes-flottantes-opus-maroc-au-fil-de-leau-et-du-sacre/",
-      "title_pl": "Agadir: wystawa Villes flottantes do 28 grudnia",
-      "title_en": "Agadir: Floating Cities exhibition until 28 December",
-      "title_ro": "Agadir: expoziția Orașe plutitoare până la 28 decembrie",
-      "summary_pl": "Institut français d’Agadir, Rue de l’Entraide, Talborjt: wystawa łącząca haft, rozszerzoną rzeczywistość i poezję dźwiękową trwa do 28 grudnia 2026. Wstęp bezpłatny.",
-      "summary_en": "Institut français d’Agadir, Rue de l’Entraide, Talborjt: an exhibition combining embroidery, augmented reality and sound poetry runs until 28 December 2026. Free admission.",
-      "summary_ro": "Institut français d’Agadir, Rue de l’Entraide, Talborjt: expoziția care combină broderia, realitatea augmentată și poezia sonoră durează până la 28 decembrie 2026. Intrare gratuită."
-    },
-    {
       "date": "2026-12-18",
       "source": "Azul Agadir / ACPA",
       "url": "https://azul-agadir.com/evenements",
@@ -101,15 +90,26 @@
       "summary_ro": "Între 15 decembrie 2026 și 15 ianuarie 2027, clubul de fotografie din Agadir organizează expoziții, întâlniri și ateliere în opt orașe din regiune: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout și Tata. Expoziția lui Houcine Boumayla are loc la Centrul de Informare Turistică de pe Corniche, între 21 decembrie și 15 ianuarie."
     },
     {
-      "date": "2026-12-27",
-      "source": "Souss Actualités",
-      "url": "https://souss-actualites.com/2026/11/18/souss-massa-agadir-au-rythme-dun-mois-de-novembre-et-decembre-riche-en-evenements/",
-      "title_pl": "Taghazout Bay: spektakl komediowy 28 grudnia",
-      "title_en": "Taghazout Bay: comedy show on 28 December",
-      "title_ro": "Taghazout Bay: spectacol de comedie pe 28 decembrie",
-      "summary_pl": "Regionalny kalendarz zapowiada występ ComediaBlanca 28 grudnia oraz wieczór sylwestrowy w Chems Ayour 31 grudnia. Godziny i dostępność biletów wymagają potwierdzenia u organizatorów.",
-      "summary_en": "The regional calendar lists a ComediaBlanca show on 28 December and a New Year's Eve event at Chems Ayour on 31 December. Confirm times and ticket availability with organisers.",
-      "summary_ro": "Calendarul regional anunță un spectacol ComediaBlanca pe 28 decembrie și o seară de Revelion la Chems Ayour pe 31 decembrie. Confirmați orele și disponibilitatea biletelor cu organizatorii."
+      "date": "2026-12-28",
+      "source": "Chems Ayour / iTicket",
+      "url": "https://fantasia.chemsayour.com/",
+      "title_pl": "Sylwester w Chems Ayour – 31 grudnia",
+      "title_en": "New Year's Eve at Chems Ayour – 31 December",
+      "title_ro": "Revelion la Chems Ayour – 31 decembrie",
+      "summary_pl": "Organizator zapowiada kolację marokańską, pokaz Fantasia i DJ-a 31 grudnia od 20:30. Oferta organizatora od 900 MAD obejmuje transport w obie strony. Sprawdź dostępność.",
+      "summary_en": "The organiser announces a Moroccan dinner, Fantasia show and DJ on 31 December from 20:30. The organiser's offer starts at MAD 900 including return transport. Check availability.",
+      "summary_ro": "Organizatorul anunță o cină marocană, un spectacol Fantasia și DJ pe 31 decembrie, de la 20:30. Oferta organizatorului pornește de la 900 MAD și include transport dus-întors. Verificați disponibilitatea."
+    },
+    {
+      "date": "2026-12-28",
+      "source": "Agadir24",
+      "url": "https://agadir24.info/%D8%B3%D9%88%D8%B3-%D9%85%D8%A7%D8%B3%D8%A9-%D9%81%D9%8A-%D8%A3%D8%B3%D8%A8%D9%88%D8%B9-%D8%B1%D8%A6%D9%8A%D8%B3-%D8%AC%D8%AF%D9%8A%D8%AF-%D9%84%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D8%B1%D8%8C-%D9%85.html",
+      "title_pl": "Lotnisko Agadir: ponad 3,45 mln pasażerów",
+      "title_en": "Agadir airport: over 3.45 million passengers",
+      "title_ro": "Aeroportul Agadir: peste 3,45 milioane de pasageri",
+      "summary_pl": "Według Agadir24 lotnisko Al Massira obsłużyło ponad 3,45 mln pasażerów w pierwszych 11 miesiącach 2026 r., zajmując trzecie miejsce w Maroku.",
+      "summary_en": "According to Agadir24, Al Massira airport handled over 3.45 million passengers in the first 11 months of 2026, ranking third in Morocco.",
+      "summary_ro": "Potrivit Agadir24, aeroportul Al Massira a deservit peste 3,45 milioane de pasageri în primele 11 luni din 2026, ocupând locul al treilea în Maroc."
     }
   ]
 }
