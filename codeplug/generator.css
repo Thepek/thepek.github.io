@@ -56,3 +56,13 @@ body.foundry{background:#080a09}
 .foundry .bank-list li{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;padding:.45rem .65rem;border-radius:7px;background:#141d16;color:#e8fff3}
 .foundry .bank-list small{color:#9af1ce;white-space:nowrap}
 @media(max-width:420px){.foundry .result-stats>div{padding:.55rem .35rem}.foundry .result-stats dt{font-size:.74rem}}
+
+.foundry .editor-next{margin:1rem 0;padding:clamp(.75rem,2vw,1.15rem);border:1px solid #68533b;border-radius:12px;background:#211811}
+.foundry .editor-next h3{margin:0 0 .4rem;color:#ffcf81}
+.foundry .editor-next p{margin:.5rem 0}
+.foundry .editor-next p:last-child{margin-bottom:0}
+.foundry .editor-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;margin:.8rem 0}
+.foundry .editor-link{display:flex;align-items:center;justify-content:space-between;gap:.4rem;min-height:44px;padding:.45rem .7rem;border:1px solid #5a8f77;border-radius:8px;background:#141d16;color:#aaf3d6;text-decoration:none;font-weight:750}
+.foundry .editor-link:hover,.foundry .editor-link:focus-visible{background:#203729;color:#e3fff3}
+.foundry .editor-link:focus-visible{outline:2px solid #ffcf81;outline-offset:2px}
+@media(max-width:640px){.foundry .editor-links{grid-template-columns:repeat(2,minmax(0,1fr))}}

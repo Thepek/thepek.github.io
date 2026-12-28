@@ -132,6 +132,10 @@ Kanały w strefach|Channels per zone
 16 kanałów analogowych · RX|16 analogue channels · RX
 UK/INT · kanały głosowe · RX|UK/INT · voice channels · RX
 · Ofcom|· Ofcom
+Po pobraniu BIN: wgraj codeplug do radia|After downloading the BIN: write your codeplug to the radio
+Otwórz edytor zgodny z firmware’em zainstalowanym w radiu. Zrób kopię obecnego codepluga, otwórz pobrany plik BIN w edytorze, sprawdź kanały i wybierz Write to Radio.|Open the editor for the firmware installed on your radio. Back up your current codeplug, open the downloaded BIN in the editor, review the channels and choose Write to Radio.
+Użyj kabla programującego i przeglądarki Chrome lub Edge na komputerze. Każdy przycisk otwiera edytor w nowej karcie.|Use a programming cable and Chrome or Edge on a computer. Each button opens the editor in a new tab.
+BIN to codeplug, nie plik firmware’u. CSV może wymagać przypisania kolumn w innym CPS.|The BIN is a codeplug, not a firmware file. The CSV may require column mapping in other programming software.
 `.trim().split('\n').map(line => line.split('|')));
 const key = 'codeplugfoundry-language';
 let current = 'pl';
