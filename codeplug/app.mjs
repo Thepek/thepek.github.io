@@ -1,7 +1,7 @@
-import { t, languageControls } from './i18n.mjs?v=footer1';
+import { t, languageControls } from './i18n.mjs?v=ukfix1';
 import {readSectorData} from './local-acc.mjs';
-import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS} from './engine.mjs?v=talkgroups1';
-import {loadUkRepeaters,confirmUkDirection} from './uk-live.mjs';
+import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS} from './engine.mjs?v=ukfix1';
+import {loadUkRepeaters,confirmUkDirection} from './uk-live.mjs?v=ukfix1';
 const $=x=>document.getElementById(x);
 const modes=['FM','DMR','YSF','D-STAR','P25','NXDN','M17'];
 let pending=null,epoch=0;
@@ -119,7 +119,7 @@ async function loadPolishAcc(){
 }
 async function data(o){
  const get=k=>cache[k]??=(k==='uk'?loadUkRepeaters({signal:AbortSignal.timeout(14000)}):fetch('./'+k+'.json'+(k==='networks'?'?v=sections1':''),{signal:AbortSignal.timeout(12000)}).then(async r=>{if(!r.ok)throw Error(k);return r.json();})).catch(x=>{delete cache[k];throw x;});
- const selected=[['uk',o.uk],['pl',o.pl],['air',o.air],['air-airport-pl',o.airPl],['air-sector-uk',o.accUk],['air-sector-pl',o.accPl],['networks',o.fmpl||o.sql||o.fmlink||o.fm261||o.ukwide||o.hubnet||o.allstar||o.brandmeister]], output=await Promise.allSettled(selected.map(([k,on])=>on?(k==='air-sector-pl'?loadPolishAcc():get(k)):null));
+ const selected=[['uk',o.uk],['pl',o.pl],['air',o.air],['air-airport-pl',o.airPl],['air-sector-uk',o.accUk],['air-sector-pl',o.accPl],['networks',o.uk||o.fmpl||o.sql||o.fmlink||o.fm261||o.ukwide||o.hubnet||o.allstar||o.brandmeister]], output=await Promise.allSettled(selected.map(([k,on])=>on?(k==='air-sector-pl'?loadPolishAcc():get(k)):null));
  const db={uk:[],pl:[],air:[],networks:{}},warnings=[];
  const namesEn={uk:'UK repeaters',pl:'Polish repeaters',air:'UK airports','air-airport-pl':'Polish airports','air-sector-uk':'UK ACC','air-sector-pl':'Polish ACC',networks:'radio networks'};
  const names={uk:'przemienniki UK',pl:'przemienniki PL',air:'lotniska UK','air-airport-pl':'lotniska PL','air-sector-uk':'ACC UK','air-sector-pl':'ACC PL',networks:'sieci radiowe'};
@@ -149,6 +149,8 @@ function render(rebuild=false){
  }
  if(excess)notes.push(t('Za dużo kanałów lub stref na BIN; zmniejsz promień lub wybierz mniej trybów. CSV pozostaje dostępny.','Too many channels or zones for BIN export. Reduce the radius or select fewer modes. CSV remains available.'));
  if(Object.keys(q.skip).length)notes.push(t('Tryby pominięte w tym formacie: ','Modes skipped in this format: ')+Object.entries(q.skip).map(([m,n])=>m+' ('+n+')').join(', ')+'.');
+ const missingDmr=q.rows.filter(r=>r.needsMonitor).length;
+ if(missingDmr)notes.push(t('Kanały UK DMR bez potwierdzonej grupy i slotu: '+missingDmr+'. Są tylko do odbioru; do nasłuchu grup włącz Digital Monitor na radiu.','UK DMR: '+missingDmr+' receive-only channel(s) lack a verified talkgroup and slot. Enable Digital Monitor on the radio to hear group traffic.'));
  if(o.uk&&db.uk.length)notes.push(t('Pary UK bez potwierdzonego kierunku są RX-only. W tabeli porównaj wpis z ETCC i ręcznie potwierdź kierunek FM.','UK frequency pairs with an unconfirmed direction are RX-only. Compare the row with the ETCC listing and confirm the FM direction manually.'));
  $('notices').textContent=notes.map(phrase).join(' ');$('notices').hidden=!notes.length;$('getbin').disabled=excess;
  $('banks').replaceChildren(...q.banks.map(z=>{
@@ -159,7 +161,7 @@ function render(rebuild=false){
  const body=document.createDocumentFragment();
  for(const r of q.rows){
   const row=el('tr');
-  for(const cell of [r.bank,r.name,r.m,fmText(r.rx),r.lock?'RX-only'+(r.referenceTx?t(' · para ',' · pair ')+fmText(r.referenceTx):''):fmText(r.tx),[r.loc,r.km==null?'':r.km.toFixed(1)+' km',r.aip?'AIP '+r.aip:'',r.hotGroup?'TG '+r.tg+' · CC '+r.cc+' · TS'+r.slot:'',r.note].filter(Boolean).join(' · ')])row.append(el('td',cell));
+  for(const cell of [r.bank,r.name,r.m,fmText(r.rx),r.lock?'RX-only'+(r.referenceTx?t(' · para ',' · pair ')+fmText(r.referenceTx):''):fmText(r.tx),[r.loc,r.km==null?'':r.km.toFixed(1)+' km',r.aip?'AIP '+r.aip:'',r.hotGroup||r.knownDmr?'TG '+r.tg+' · CC '+r.cc+' · TS'+r.slot:'',r.needsMonitor?t('Tylko odbiór: włącz Digital Monitor','Receive only: enable Digital Monitor'):r.note].filter(Boolean).join(' · ')])row.append(el('td',cell));
   if(!r.ukRow&&r.source?.startsWith('https://')){
    const a=el('a',t('Źródło ↗','Source ↗'));a.href=r.source;a.target='_blank';a.rel='noopener noreferrer';row.lastElementChild.append(' · ',a);
   }

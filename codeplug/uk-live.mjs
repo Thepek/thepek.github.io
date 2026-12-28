@@ -25,7 +25,15 @@ export function ukDirection(band,x,y) {
     return {rx:hi,tx:lo,dir:'band-plan estimate',okDir:false};
   if(band==='70cm'&&[1600000,5000000].includes(d)&&433000000<=lo&&lo<=433387500)
     return {rx:lo,tx:hi,dir:'band-plan estimate',okDir:false};
-  if(band==='70cm'&&d===9000000&&439000000<=hi&&hi<=439987500)
+  // RSGB 2026 UHF plan: RU65–RU78 low outputs, UR63 reverse. A band-plan
+  // estimate selects the more useful RX only; it does not authorise TX.
+  if(band==='70cm'&&d===7600000&&lo>=430812500&&lo<=430975000)
+    return {rx:lo,tx:hi,dir:'band-plan estimate',okDir:false};
+  if(band==='70cm'&&d===7600000&&lo===430787500)
+    return {rx:hi,tx:lo,dir:'band-plan estimate',okDir:false};
+  if(band==='70cm'&&d===9000000&&lo>=430250000&&lo<=430300000)
+    return {rx:lo,tx:hi,dir:'band-plan estimate',okDir:false};
+  if(band==='70cm'&&d===9000000&&((lo>=430125000&&lo<=430137500)||(lo>=430400000&&lo<=430775000)))
     return {rx:hi,tx:lo,dir:'band-plan estimate',okDir:false};
   return {rx:x,tx:y,dir:'unverified live API direction',okDir:false};
 }

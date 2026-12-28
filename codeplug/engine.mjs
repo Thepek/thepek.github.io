@@ -62,17 +62,57 @@ export function assemble(o,db){
  const available=new Set(o.format==='cap'?ALL:ALL.filter(m=>m!=='D-STAR'&&m!=='M17'));
  const out=[],skip={}, banks=new Map(),non=[],keySet=new Set();
  const miss=k=>{skip[k]=(skip[k]??0)+1;};
+ const net=db.networks??{};
+ const callOf=s=>String(s??'').trim().toUpperCase().split(/\s+/)[0];
+ const pairKey=r=>[callOf(r.n),Math.min(r.rx,r.tx),Math.max(r.rx,r.tx)].join('|');
+ const fmRefs=new Map(),dmrRefs=new Map();
+ function index(map,row){const key=pairKey(row);if(!map.has(key))map.set(key,[]);map.get(key).push(row);}
+ for(const zone of ['FM261 UK','UK WIDE','HUBNET UK','ALLSTAR UK']){
+  for(const r of net[zone]??[])if(fnum(r.rx)&&fnum(r.tx)&&r.rx!==r.tx&&ham(r.rx)&&ham(r.tx))index(fmRefs,r);
+ }
+ const validDmr=r=>fnum(r.rx)&&fnum(r.tx)&&ham(r.rx)&&ham(r.tx)&&r.rx!==r.tx&&[1,2].includes(r.slot)&&Number.isInteger(r.cc)&&r.cc>=0&&r.cc<=15&&Number.isInteger(r.tg)&&r.tg>=1&&r.tg<16777215;
+ for(const r of net['UK BM DMR']??[])if(validDmr(r))index(dmrRefs,r);
+ const ownDmr=Number.isInteger(o.dmr)&&o.dmr>=1000000&&o.dmr<=9999999;
+ const dmrMonitorNote='Brak potwierdzonego TG/TS: Digital Monitor / No verified TG/TS: Digital Monitor';
+ const resolveFM=t=>{
+  if(t.okDir)return t; // Preserve an explicit manual correction.
+  const rows=fmRefs.get(pairKey(t))??[], verified=rows.find(r=>r.lock===false);
+  if(!verified||rows.some(r=>r.rx!==verified.rx||r.tx!==verified.tx))return t;
+  const refTone=legalTone(verified.tone),refBurst=verified.burst===true;
+  const disagrees=rows.some(r=>r.lock!==false||legalTone(r.tone)!==refTone||(r.burst===true)!==refBurst)
+    ||(!t.toneUnknown&&(legalTone(t.tone)!==refTone||(t.toneBurst===true)!==refBurst));
+  return {...t,rx:verified.rx,tx:verified.tx,tone:refTone,toneBurst:refBurst,okDir:true,
+   lock:disagrees,dir:'confirmed network and matching ETCC pair',
+   note:disagrees?'Kierunek potwierdzony, parametry dostępu niezgodne: RX-only / Direction verified, access settings conflict: RX-only':t.note};
+ };
+ const addDmr=(zone,t,{name=t.n,rxOnly=!ownDmr,km=null,loc=t.loc}={})=>{
+  if(!validDmr(t))return;
+  add(zone,{n:name,m:'DMR',rx:t.rx,tx:rxOnly?t.rx:t.tx,referenceTx:rxOnly?t.tx:null,bw:12.5,
+   cc:t.cc,slot:t.slot,tg:t.tg,lock:rxOnly,knownDmr:true,loc,km,source:t.site,note:'BrandMeister'});
+ };
  const add=(z,r)=>{
-  const k=[z,r.n,r.m,r.rx,r.tx].join('~');if(keySet.has(k))return;
+  const k=[z,r.n,r.m,r.rx,r.tx,r.slot??'',r.tg??''].join('~');if(keySet.has(k))return;
   keySet.add(k); if(!banks.has(z))banks.set(z,[]);
   const c={...r,group:z};out.push(c);banks.get(z).push(c);
  };
  function rpt(list,region){
   list.sort((a,b)=>ALL.indexOf(modeName(a.m))-ALL.indexOf(modeName(b.m))||(a.km??0)-(b.km??0)||String(a.n).localeCompare(String(b.n)));
-  for(const t of list){
-   const m=modeName(t.m);if(!include.has(m))continue;
+  for(const row of list){
+   const m=modeName(row.m),t=region==='UK'&&m==='FM'?resolveFM(row):row;if(!include.has(m))continue;
    if(!available.has(m)){miss(m);continue;}
    if(!opr(t)||!fnum(t.rx)||!ham(t.rx))continue;
+   if(region==='UK'&&m==='DMR'){
+    const refs=dmrRefs.get(pairKey(t))??[];
+    const first=refs[0], liveCC=numMaybe(t.cc);
+    if(first&&refs.every(r=>r.rx===first.rx&&r.tx===first.tx&&r.cc===first.cc)){
+     // An explicit conflict must not enable TX. Do not attach a stale CC/TG.
+     if(liveCC===null||liveCC===first.cc){
+      for(const r of refs)addDmr('UK DMR',r,{name:t.n+' '+r.tg,km:t.km,loc:t.town||r.loc});
+      continue;
+     }
+     Object.assign(t,{rx:first.rx,tx:first.tx}); // Direction still corroborated.
+    }
+   }
    const tone=legalTone(t.tone); const rawTone=t.tone??''; const cc=numMaybe(t.cc);const rawtx=fnum(t.tx)?t.tx:t.rx;
    const dmrGroups=[t.tg1??[],t.tg2??[]];
    const slots=dmrGroups.map((g,j)=>Array.isArray(g)&&g.some(v=>Number(v)===260)?j+1:0).filter(Boolean);
@@ -81,7 +121,7 @@ export function assemble(o,db){
    const suffix=m==='D-STAR'?'DV':m;
    add(region+' '+suffix,{n:t.n+' '+suffix,rx:t.rx,tx:lock?t.rx:rawtx,referenceTx:lock&&rawtx!==t.rx?rawtx:null,m,lock,
     tone:lock?'':tone,burst:!lock&&(t.burst===true||t.toneBurst===true||String(rawTone)==='1750'),cc:m==='DMR'&&Number.isInteger(cc)&&cc>=0&&cc<=15?cc:null,
-    slot:allowDMR?slots[0]:null,tg:allowDMR?260:null,loc:t.town||t.loc||'',km:t.km,source:t.site||'',ukRow:region==='UK'?t:null,rpt1:t.rpt1||'',rpt2:t.rpt2||'',note:t.note||''});
+    slot:allowDMR?slots[0]:null,tg:allowDMR?260:null,loc:t.town||t.loc||'',km:t.km,source:t.site||'',ukRow:region==='UK'?t:null,rpt1:t.rpt1||'',rpt2:t.rpt2||'',note:region==='UK'&&m==='DMR'?dmrMonitorNote:t.note||'',needsMonitor:region==='UK'&&m==='DMR'});
   }
  }
  if(o.uk){
@@ -101,11 +141,7 @@ export function assemble(o,db){
   }
  }
  if(o.brandmeister){
-  for(const t of db.networks?.['UK BM DMR']??[]){
-   if(!fnum(t.rx)||!fnum(t.tx)||!ham(t.rx)||!ham(t.tx)||t.rx===t.tx||![1,2].includes(t.slot)||!Number.isInteger(t.cc)||t.cc<0||t.cc>15||!Number.isInteger(t.tg)||t.tg<1||t.tg>16777215)continue;
-   const lock=!(Number.isInteger(o.dmr)&&o.dmr>=1000000&&o.dmr<=9999999);
-   add('UK BM DMR',{n:t.n,m:'DMR',rx:t.rx,tx:lock?t.rx:t.tx,referenceTx:lock?t.tx:null,bw:12.5,cc:t.cc,slot:t.slot,tg:t.tg,lock,loc:t.loc,source:t.site,note:'BrandMeister'});
-  }
+  for(const t of net['UK BM DMR']??[])addDmr('UK BM DMR',t);
  }
  for(const [enabled,list,zone,point,radius,sectors] of [
   [o.air,db.air,'UK LOTNISKA',o.point,o.radius,false],
@@ -165,16 +201,22 @@ export async function asBIN(q){
  m.modeSettings[q.format==='cap'?6:103]=q.format==='cap'?{src:q.call,down:'',up:''}:{callsign:q.call};
  if(q.format==='cap')m.modeSettings[7]={src:q.call};
  const contacts=new Map(),rxLists=new Map(),rows=new Map();
+ const mustHaveList=new Set(q.rows.filter(r=>r.hotGroup).map(r=>r.tg));
+ let unassignedMandatory=mustHaveList.size;
  const kind={YSF:q.format==='cap'?6:103,P25:2,NXDN:4,'D-STAR':9,M17:7};
  for(const r of q.rows){
   let contact=null,rxList=null;
   if(r.tg!=null&&r.m==='DMR'){
    if(!contacts.has(r.tg)){const c=E.newContact({name:'TG '+r.tg,id:r.tg,type:'group'});m.contacts.push(c);contacts.set(r.tg,c);}
    contact=contacts.get(r.tg);
-   if(r.hotGroup){
-    if(!rxLists.has(r.tg)){const list={number:null,name:'RX TG '+r.tg,contacts:[contact]};m.rxLists.push(list);rxLists.set(r.tg,list);}
-    rxList=rxLists.get(r.tg);
+   if((r.hotGroup||r.knownDmr)&&!rxLists.has(r.tg)){
+    const mandatory=mustHaveList.has(r.tg);
+    if(mandatory||m.rxLists.length+unassignedMandatory<MAX_HOTSPOT_GROUPS){
+     const list={number:null,name:'RX TG '+r.tg,contacts:[contact]};m.rxLists.push(list);rxLists.set(r.tg,list);
+     if(mandatory)unassignedMandatory--;
+    }
    }
+   if(r.hotGroup||r.knownDmr)rxList=rxLists.get(r.tg)??null;
   }
   const c=E.newChannel({name:r.name,mode:r.m==='DMR'?'dmr':'fm',rxHz:r.rx,txHz:r.tx,rxOnly:r.lock,bw:r.bw??12.5,power:r.power??0,txTone:r.tone??'',toneBurst:!!r.burst,colorCode:r.cc??1,timeslot:r.slot??1,contact,rxList});
   // Airband is detected by frequency on the DM-32UV. Encode the safe FM/RX-only base to avoid per-channel tags.
@@ -193,7 +235,8 @@ export async function asBIN(q){
  if(rt.channels.length!==q.rows.length||rt.zones.length!==q.banks.length)throw Error('ROUND_TRIP');
  for(let i=0;i<rt.channels.length;i++){
   const c=rt.channels[i],spec=q.rows[i];
-  if(spec.hotGroup&&(c.mode!=='dmr'||c.colorCode!==spec.cc||c.timeslot!==spec.slot||c.contact?.type!=='group'||c.contact.id!==spec.tg||c.rxList?.contacts?.length!==1||c.rxList.contacts[0]?.id!==spec.tg||c.rxList.contacts[0]?.type!=='group'))throw Error('ROUND_TRIP_DMR');
+  if((spec.hotGroup||spec.knownDmr)&&(c.mode!=='dmr'||c.colorCode!==spec.cc||c.timeslot!==spec.slot||c.contact?.type!=='group'||c.contact.id!==spec.tg))throw Error('ROUND_TRIP_DMR');
+  if((spec.hotGroup||spec.knownDmr&&rxLists.has(spec.tg))&&(c.rxList?.contacts?.length!==1||c.rxList.contacts[0]?.id!==spec.tg||c.rxList.contacts[0]?.type!=='group'))throw Error('ROUND_TRIP_DMR');
   if(c.name!==spec.name||Math.abs(c.rxHz-spec.rx)>5||Math.abs(c.txHz-spec.tx)>5||(c.kind?!c.tagTx:c.rxOnly)!==spec.lock)throw Error('ROUND_TRIP');
  }
  return image.bytes;

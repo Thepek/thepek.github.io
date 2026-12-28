@@ -150,6 +150,7 @@ Ustaw Colour Code zgodny z hotspotem. WPSD simplex używa TS2. Kanały w radiu n
 Ustawienia nadawania DMR i YSF|DMR and YSF transmit settings
 Generator jest przeznaczony do użytku amatorskiego. Autor nie ponosi odpowiedzialności za błędy popełnione podczas programowania radia. Używasz go na własne ryzyko.|This generator is for amateur use. The author is not responsible for errors made while programming your radio. Use it at your own risk.
 Pozdrawiam, 73!|Best wishes, 73!
+BrandMeister UK tworzy osobną strefę zamiast ogólnej UK DMR. Bez tego wyboru generator dodaje potwierdzone grupy lokalnych przemienników do UK DMR, a pozostałe oznacza jako RX-only (Digital Monitor). TX wymaga własnego 7-cyfrowego DMR ID.|BrandMeister UK creates a separate zone instead of general UK DMR. When not selected, verified local repeater talkgroups go into UK DMR and the remaining channels are marked RX-only (Digital Monitor). TX requires your own seven-digit DMR ID.
 `.trim().split('\n').map(line => line.split('|')));
 const key = 'codeplugfoundry-language';
 let current = 'pl';
