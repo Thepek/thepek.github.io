@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T13:56:00Z",
+  "updated": "2026-12-28T15:56:40Z",
   "items": [
     {
       "date": "2026-12-28",
@@ -19,9 +19,9 @@
       "title_pl": "Żółty alert morski na 28 grudnia",
       "title_en": "Yellow marine warning for 28 December",
       "title_ro": "Avertizare maritimă galbenă pentru 28 decembrie",
-      "summary_pl": "Biuletyn DGM z 27 grudnia, godz. 09:10, obejmuje 15 stref wybrzeża, w tym Cap Tafelney–Cap Ghir, Cap Ghir–Agadir i Agadir–Aglou. Zagrożenia w biuletynie: silny wiatr i niebezpieczne falowanie; nie ustalono przypisania zjawisk do poszczególnych stref. Zachowaj ostrożność nad morzem. Najnowszej mapy morskiej nie udało się ponownie odczytać.",
-      "summary_en": "The DGM bulletin issued on 27 December at 09:10 covers 15 coastal zones, including Cap Tafelney–Cap Ghir, Cap Ghir–Agadir and Agadir–Aglou. Hazards listed are strong winds and dangerous swell; the hazard for each individual zone could not be established. Exercise caution by the sea. The latest marine map could not be read again.",
-      "summary_ro": "Buletinul DGM emis pe 27 decembrie la 09:10 acoperă 15 zone de coastă, inclusiv Cap Tafelney–Cap Ghir, Cap Ghir–Agadir și Agadir–Aglou. Fenomenele menționate sunt vântul puternic și hula periculoasă; nu s-a putut stabili fenomenul pentru fiecare zonă în parte. Fiți prudenți în apropierea mării. Cea mai recentă hartă maritimă nu a putut fi consultată din nou."
+      "summary_pl": "Biuletyn DGM z 27 grudnia, godz. 09:10, obejmuje 15 stref wybrzeża, w tym Cap Tafelney–Cap Ghir, Cap Ghir–Agadir i Agadir–Aglou. Zagrożenia w biuletynie: silny wiatr i niebezpieczne falowanie; nie ustalono przypisania zjawisk do poszczególnych stref. Zachowaj ostrożność nad morzem. Wykaz stref potwierdzono ponownie 28 grudnia.",
+      "summary_en": "The DGM bulletin issued on 27 December at 09:10 covers 15 coastal zones, including Cap Tafelney–Cap Ghir, Cap Ghir–Agadir and Agadir–Aglou. Hazards listed are strong winds and dangerous swell; the hazard for each individual zone could not be established. Exercise caution by the sea. The list of zones was confirmed again on 28 December.",
+      "summary_ro": "Buletinul DGM emis pe 27 decembrie la 09:10 acoperă 15 zone de coastă, inclusiv Cap Tafelney–Cap Ghir, Cap Ghir–Agadir și Agadir–Aglou. Fenomenele menționate sunt vântul puternic și hula periculoasă; nu s-a putut stabili fenomenul pentru fiecare zonă în parte. Fiți prudenți în apropierea mării. Lista zonelor a fost reconfirmată pe 28 decembrie."
     },
     {
       "date": "2026-12-28",
@@ -58,14 +58,14 @@
     },
     {
       "date": "2026-12-28",
-      "source": "Aujourd’hui le Maroc",
-      "url": "https://aujourdhui.ma/faits-divers/deux-fugitifs-internationaux-arretes-coup-sur-coup-a-agadir-et-casablanca",
-      "title_pl": "Agadir: zatrzymanie osoby poszukiwanej międzynarodowo",
-      "title_en": "Agadir: arrest of internationally wanted suspect",
-      "title_ro": "Agadir: arestarea unui suspect căutat internațional",
-      "summary_pl": "Według informacji opublikowanej 28 grudnia policja zatrzymała 24 grudnia w Agadirze 38-letniego obywatela Mauretanii poszukiwanego w związku z podejrzeniem oszustw. Nie jest to ostrzeżenie o bieżącym zagrożeniu.",
-      "summary_en": "According to a report published on 28 December, police arrested a 38-year-old Mauritanian national in Agadir on 24 December, wanted in connection with suspected fraud. This is not a current threat warning.",
-      "summary_ro": "Potrivit unei informații publicate pe 28 decembrie, poliția a arestat pe 24 decembrie în Agadir un cetățean mauritan de 38 de ani, căutat în legătură cu suspiciuni de fraudă. Aceasta nu este o avertizare privind un pericol actual."
+      "source": "Azul Agadir",
+      "url": "https://azul-agadir.com/news/6b3235082b772a34cdcbd7ce",
+      "title_pl": "Souss-Massa: plan inwestycji w usługi komunalne",
+      "title_en": "Souss-Massa: utility investment plan",
+      "title_ro": "Souss-Massa: plan de investiții în utilități",
+      "summary_pl": "Na posiedzeniu 25 grudnia omówiono proponowany budżet SRM na 2027 r. w wysokości 1,56 mld MAD oraz plan inwestycji na lata 2027–2031 o wartości 10,17 mld MAD.",
+      "summary_en": "The 25 December meeting reviewed SRM’s proposed 2027 budget of MAD 1.56 billion and its 2027–2031 investment plan worth MAD 10.17 billion.",
+      "summary_ro": "La ședința din 25 decembrie au fost analizate bugetul propus al SRM pentru 2027, de 1,56 miliarde MAD, și planul de investiții pentru 2027–2031, în valoare de 10,17 miliarde MAD."
     },
     {
       "date": "2026-12-27",
