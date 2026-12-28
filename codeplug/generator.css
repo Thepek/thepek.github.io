@@ -88,3 +88,8 @@ body.foundry{background:#080a09}
 .foundry .hot-dmr-options[hidden]{display:none}
 .foundry .hot-dmr-options h3{margin:0 0 .5rem;color:#9af1ce}
 .foundry .hot-dmr-options textarea{display:block;box-sizing:border-box;width:100%;resize:vertical;min-height:5.5rem;margin:.25rem 0 0;padding:.6rem;border:1px solid #456454;border-radius:8px;background:#121916;color:inherit;font:inherit;line-height:1.45}
+
+/* Numbered panels and numeric controls sit above the dark forge background. */
+.foundry #generator fieldset,.foundry #result{background:#191e1b;border-color:#405347}
+.foundry #generator :is(input[inputmode="numeric"],input[inputmode="decimal"],input[type="number"],#radius,#pl-radius,#slot,#tg){background:#232e28;border-color:#506959}
+.foundry #result .result-stats>div{background:#2a241b}
