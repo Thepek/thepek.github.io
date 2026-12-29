@@ -1,11 +1,13 @@
 import {assemble} from '../codeplug/engine.mjs?v=airportiata1';
 import {loadUkRepeaters} from '../codeplug/uk-live.mjs?v=txpolicy1';
 import {readSectorData} from '../codeplug/local-acc.mjs';
-import {plan,csv,TX_TONES} from './ferrite.mjs?v=2';
-import {readBase,nativeCodeplug,MAX_BASE} from './native.mjs?v=1';
+import {plan,csv,TX_TONES} from './ferrite.mjs?v=3';
+import {readBase,nativeCodeplug,MAX_BASE} from './native.mjs?v=2';
+import {cbRows,broadcastRows} from './hf-broadcast.mjs?v=1';
 const $=id=>document.getElementById(id);
 const dict={lead:'FM repeaters, radio networks and airband scanning in one place. Select channels and download one .ferrite file with zones already set up.',how:'How to use the generator',how1:'Choose your countries, towns and radii. You can also choose specific airports outside those radii.',how2:'Select zones, generate the list and review RX, TX and access tones.',how3:'Back up in Ferrite Console, open the downloaded .ferrite file with Open…, review the zones, then write it to the radio.',manual:'Ferrite manual ↗',location:'Country and location',country:'Frequency country',ukOnly:'UK only',plOnly:'Poland only',both:'Poland and UK',uk:'United Kingdom',pl:'Poland',place:'Town or coordinates',radius:'Radius',rpt:'FM repeaters and gateways',air:'Airports within the radius',acc:'Area control (ACC)',accPl:'Area control (ACC) from your own GeoJSON',geo:'GeoJSON file · up to 2 MB',airportPick:'Choose airports nationwide',airHint:'Airband is always receive-only. Airport channel names start with the IATA code where available.',networks:'FM networks',netHint:'Networks are separate zones and are not limited by radius.',extras:'Hotspot and fixed zones',hot:'Analogue hotspot',freq:'Frequency [MHz]',tone:'TX CTCSS tone [Hz] (optional)',txHint:'A codeplug does not authorise transmission. Check the settings and the suitability of your radio before writing.',go:'Generate Codeplug',result:'Export ready',csv:'Download all channels as CSV',merge:'To keep zones, import the files below one by one, choosing to add a new zone. The combined CSV is for review or importing into existing zones with matching names.',preview:'Show channels and RX/TX settings',bank:'Zone',channel:'Channel',setting:'Mode / tone',sources:'Sources and coverage',sourceNote:'Data shared with DM-32UV CodeplugFoundry. Missing or ambiguous values are reported, not guessed. Polish ACC sectors are not bundled.'};
 Object.assign(dict,{native:'Download .ferrite codeplug',console:'Open Ferrite Console ↗',nativeHint:'In Ferrite Console, choose Open… and open this one file. Zones and channels are already arranged. Writing it to the radio replaces its channel and zone table, so make a backup first.',base:'Keep settings and other data from a Ferrite backup (optional)',baseFile:'Choose a .ferrite file saved in Ferrite Console',baseHint:'Your backup never leaves the browser. Foundry replaces the channels and zones and preserves other saved parts, such as Radio Settings, APRS, contacts and scan presets. Without a backup, the file contains only channels and zones.',csvOptional:'CSV (optional export)'});
+Object.assign(dict,{broadcast:'FM broadcast (WFM) within the radius',cbHint:'CB: three independent zones, narrow-band FM. Actual transmission depends on the device and its region settings. Broadcast WFM is receive-only.',ukeNotice:'Source: UKE, FM reservations dated 13 December 2026, retrieved 29 December 2026. Filtered by validity; coordinates transformed to WGS84.',broadcastSource:'Broadcast: straight-line distance to the transmitter, not a reception guarantee. UK data lists on-air transmitters; Polish reservations may include stations not yet on air.'});
 const originals=new Map([...document.querySelectorAll('[data-i]')].map(e=>[e,e.textContent]));
 const pair=(a,b)=>[a,b];
 const t=(a,b)=>lang==='pl'?a:b;
@@ -91,8 +93,9 @@ async function collect(){
   if(s&&(!/^\d{2,3}(?:\.\d)?$/.test(s)||!TX_TONES.has(tone)))throw fail('Podaj poprawny ton CTCSS.','Enter a valid CTCSS tone.');
   o.fmFreq=hz;o.fmTone=tone;
  }
+ o.cbUK=checked('cb-uk');o.cbEU=checked('cb-eu');o.cbPL=checked('cb-pl');o.broadcastUk=u&&checked('uk-broadcast');o.broadcastPl=p&&checked('pl-broadcast');
  const ukTown=$('uk-town').value,plTown=$('pl-town').value,file=$('pl-file').files[0];
- [o.point,o.plPoint]=await Promise.all([o.uk||o.air||o.accUk?point('uk',ukTown):null,o.pl||o.airPl||o.accPl?point('pl',plTown):null]);
+ [o.point,o.plPoint]=await Promise.all([o.uk||o.air||o.accUk||o.broadcastUk?point('uk',ukTown):null,o.pl||o.airPl||o.accPl||o.broadcastPl?point('pl',plTown):null]);
  return {o,file};
 }
 const dateTag=k=>k==='uk-live'?'RSGB/ETCC':k;
@@ -111,6 +114,13 @@ async function load(o,file){
    if(!file||file.size>2e6)throw Error('file');
    db['air-sector-pl']=readSectorData(JSON.parse(await file.text())).rows;
   }catch{notes.push(pair('ACC Polski pominięte: potrzebny poprawny plik GeoJSON (do 2 MB).','Polish ACC skipped: select a valid GeoJSON file up to 2 MB.'));}
+ }
+ if(o.broadcastUk||o.broadcastPl){
+  try{
+   if(!cache.has('broadcast'))cache.set('broadcast',fetch('./broadcast-data.json?v=1',{signal:AbortSignal.timeout(12000)}).then(r=>{if(!r.ok)throw Error('broadcast');return r.json()}).catch(e=>{cache.delete('broadcast');throw e;}));
+   const b=await cache.get('broadcast');db.broadcast=b.rows;
+   if(o.broadcastPl)notes.push(pair('Radiofonia PL: rezerwacje UKE nie gwarantują czynnej emisji.','PL broadcast: UKE reservations do not guarantee on-air status.'));
+  }catch{notes.push(pair('Nie pobrano bazy radiofonii FM.','FM broadcast data not loaded.'));}
  }
  return {db,notes};
 }
@@ -154,7 +164,7 @@ function render(r){
  $('download-all').onclick=()=>download(rows,'RT950PRO-Ferrite.csv',false);
  $('banks').replaceChildren(...banks.map(b=>{const a=add('button',b.name+' · '+b.rows.length+' · CSV');a.type='button';a.onclick=()=>download(b.rows,b.name.replaceAll(' ','_')+'.csv',true);return a;}));
  $('rows').replaceChildren(...rows.map(r=>{
-  const tr=add('tr'),mode=r.m==='AM'?(r.air833?'NAM':'AM'):(r.bw>=20?'FM':'NFM');
+  const tr=add('tr'),mode=r.m==='WFM'?'WFM':r.m==='AM'?(r.air833?'NAM':'AM'):(r.bw>=20?'FM':'NFM');
   for(const s of [r.zone,r.name,fmtMHz(r.rx),r.lock?'RX only':fmtMHz(r.tx),mode+(r.tone?' · '+r.tone:'')])tr.append(add('td',s));
   return tr;
  }));
@@ -170,7 +180,10 @@ $('generator').addEventListener('submit',async e=>{
  try{
   const {o,file}=await collect(),{db,notes}=await load(o,file);
   if(ticket!==epoch)return;
-  const r=plan(assemble(o,db));
+  const q=assemble(o,db), br=broadcastRows(o,db.broadcast);
+  q.rows.push(...cbRows(o),...br);
+  if((o.broadcastUk||o.broadcastPl)&&!br.length)notes.push(pair('Brak nadajników radiofonii w wybranym promieniu lub niedostępne dane.','No FM broadcast transmitters in the selected radius or data unavailable.'));
+  const r=plan(q);
   if(!r.rows.length)throw fail('Nie utworzono kanałów. '+notes.map(n=>n[0]).join(' '),'No channels generated. '+notes.map(n=>n[1]).join(' '));
   report={...r,notes};render(report);showStatus('');
  }catch(e){
