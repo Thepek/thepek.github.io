@@ -135,7 +135,12 @@ function applyLanguage(){
 }
 for(const b of document.querySelectorAll("[data-lang]"))b.addEventListener("click",()=>{lang=b.dataset.lang;setLocal("dm32-language",lang);applyLanguage();});
 function github(path){return fetch("https://api.github.com/repos/"+path,{headers:{Accept:"application/vnd.github+json"},signal:AbortSignal.timeout(8000)}).then(async r=>{if(!r.ok){const e=Error(String(r.status));e.rateLimited=r.status===429||(r.status===403&&r.headers.get("x-ratelimit-remaining")==="0");throw e;}return r.json()})}
-const releaseForModel=(repo,tag)=>repo!=="w5adh/CAPSULE-PLUS"||/^CapsulePlus_v\d/i.test(tag??"");
+const releaseForModel=(repo,tag)=>{
+ const t=tag??"";
+ if(repo==="w5adh/CAPSULE-PLUS")return /^CapsulePlus_v\d/i.test(t);
+ if(repo==="SillySmoll/WTDW-CPS-Android")return t==="app-latest";
+ return true;
+};
 function chooseRelease(list,repo){
  if(!Array.isArray(list))throw Error("release response");
  return list.filter(x=>!x.draft&&isoDate(x.published_at)&&releaseForModel(repo,x.tag_name)).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at))[0];
@@ -157,7 +162,7 @@ async function check(x){
   return {kind:"siteRelease",date:info.built,tag:safe(info.release)};
  }
  const newest=chooseRelease(await github(repo+"/releases?per_page=20"),repo);
- if(newest)return {kind:newest.prerelease?"preview":"release",date:newest.published_at,tag:safe(newest.tag_name||newest.name)};
+ if(newest)return {kind:(newest.prerelease||repo==="VK2Fox/FrankenFox"||repo==="KB5ELV/RadioFoundry-Eyes-Free")?"preview":"release",date:newest.published_at,tag:safe(newest.tag_name||newest.name)};
  if(kind==="commit"){
   const c=(await github(repo+"/commits?per_page=1"))[0];
   if(isoDate(c?.commit?.committer?.date))return {kind:"commit",date:c.commit.committer.date,tag:safe(c.sha).slice(0,8)};
