@@ -117,8 +117,8 @@ export function channelsPart(report,saved,radio={}){
  const channels=report.rows.map((r)=>{
   if(!Number.isInteger(r.number)||r.number<1||r.number>4000||seen.has(r.number)||!zoneIds.has(r.zone))throw Error('CHANNEL_NUMBER');
   seen.add(r.number);
-  const air=r.m==='AM',broadcast=r.m==='WFM',receiveOnly=air||broadcast;
-  if((r.m!=='FM'&&!receiveOnly)||receiveOnly!==r.lock||!Number.isSafeInteger(r.rx)||r.rx<=0||(!receiveOnly&&(!Number.isSafeInteger(r.tx)||r.tx<=0)))throw Error('CHANNEL');
+  const air=r.m==='AM',broadcast=r.m==='WFM',receiveOnly=r.lock;
+  if((!['FM','AM','WFM'].includes(r.m))||((air||broadcast)&&!receiveOnly)||!Number.isSafeInteger(r.rx)||r.rx<=0||(!receiveOnly&&(!Number.isSafeInteger(r.tx)||r.tx<=0)))throw Error('CHANNEL');
   const b=new Uint8Array(41),v=view(b);
   v.setUint16(0,r.number-1,true);v.setUint16(2,zoneIds.get(r.zone),true);v.setUint32(4,Math.round(r.rx/10),true);
   nameInto(b,8,r.name);
@@ -135,7 +135,7 @@ export function channelsPart(report,saved,radio={}){
 export function nativeCodeplug(report,base=null,now=new Date()){
  const saved=now.toISOString(),radio=base?.radio??{},carry=base?.parts??new Map();
  const parts=[...order.filter(p=>p==='channels'||carry.has(p)),...[...carry.keys()].filter(p=>!order.includes(p))];
- const manifest={format:'ferrite-codeplug',version:2,created:saved,console:'RT950PRO Foundry 1.2',radio,
+ const manifest={format:'ferrite-codeplug',version:2,created:saved,console:'RT950PRO Foundry 1.3',radio,
   ...(base?.fingerprint?{radio_fingerprint:base.fingerprint}:{}),parts};
  const output=new Map([['manifest.json',json(manifest)]]);
  for(const p of parts)output.set(p+'.json',p==='channels'?json(channelsPart(report,saved,radio)):carry.get(p));

@@ -75,3 +75,16 @@ th{background:#102641;position:sticky;top:0}
 .radio-stage{height:300px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+/* Distinct numbered modules with generous tap targets. */
+.module{position:relative;border-left:3px solid #247dc1}
+.module h2{color:var(--cyan);font-size:clamp(1.15rem,3vw,1.42rem)}
+.module .check{min-height:2.45rem;padding:.35rem .5rem;border-radius:.35rem;background:#10213a;border:1px solid #203e60}
+.module .check:hover{border-color:#5badf1}
+.vertical{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.35rem .6rem}
+.vertical .check{margin:0}
+.hotspot-row{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:.6rem;align-items:end;padding:.7rem;background:#07101d;border:1px solid var(--line);border-radius:.55rem;margin:.65rem 0}
+.hotspot-row label{min-width:0}
+.hotspot-row button{margin-bottom:.36rem}
+#add-hotspot{color:var(--cyan)}
+#uk-air-list,#pl-air-list{max-height:28rem;overflow:auto;padding:.15rem}
+@media(max-width:680px){.hotspot-row{grid-template-columns:1fr 1fr}.hotspot-row label:first-child{grid-column:1/-1}.hotspot-row button{grid-column:1/-1;justify-self:start}}
