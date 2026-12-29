@@ -25,7 +25,7 @@ export function plan(q){
   for(let i=0;i<list.length;i+=LIMITS.perZone){
    const prefix=String(banks.length+1).padStart(2,'0')+' ';
    const suffix=list.length>LIMITS.perZone?' '+(1+i/LIMITS.perZone):'';
-   const name=prefix+fmt(group).slice(0,16-prefix.length-suffix.length).trimEnd()+suffix;
+   const name=group==='Broadcast Radio'?(suffix?'Broadcast FM'+suffix:'Broadcast Radio'):prefix+fmt(group).slice(0,16-prefix.length-suffix.length).trimEnd()+suffix;
    const block=list.slice(i,i+LIMITS.perZone).map(r=>({...r,zone:name,air833:is833(r)}));
    for(const r of block){r.number=rows.length+1;rows.push(r);}
    banks.push({name,rows:block});

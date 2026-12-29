@@ -88,3 +88,8 @@ th{background:#102641;position:sticky;top:0}
 #add-hotspot{color:var(--cyan)}
 #uk-air-list,#pl-air-list{max-height:28rem;overflow:auto;padding:.15rem}
 @media(max-width:680px){.hotspot-row{grid-template-columns:1fr 1fr}.hotspot-row label:first-child{grid-column:1/-1}.hotspot-row button{grid-column:1/-1;justify-self:start}}
+.city-selected{display:flex;flex-wrap:wrap;gap:.4rem;margin:.65rem 0}
+.city-count{width:100%;font-weight:700;color:var(--cyan);font-size:.88rem}
+.city-chip{background:#103454;border-color:#3688c5;color:#d7f6ff;padding:.35rem .6rem;font-size:.88rem}
+.city-list{max-height:23rem;overflow:auto;padding:.15rem}
+.city-list .check:has(input:checked){background:#17466c;border-color:var(--blue)}

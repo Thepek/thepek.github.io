@@ -18,18 +18,50 @@ export function distance(a,b) {
  const v=Math.sin(lat/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(lon/2)**2;
  return 6371*2*Math.asin(Math.sqrt(Math.min(1,v)));
 }
-export function broadcastRows(o, rows=[]) {
- const unique=new Map();
- for(const s of rows) {
-  const p=s.country==='uk'&&o.broadcastUk?o.point:s.country==='pl'&&o.broadcastPl?o.plPoint:null;
-  const radius=s.country==='uk'?o.radius:o.plRadius;
-  if(!p||!Number.isFinite(s.lat)||!Number.isFinite(s.lon)||!Number.isInteger(s.rx)||s.rx<87500000||s.rx>108000000||!s.name)continue;
-  const km=distance(p,[s.lat,s.lon]);if(km>radius)continue;
-  const key=[s.country,norm(s.name).toLowerCase(),s.rx].join('|');
-  const old=unique.get(key);if(old&&old.km<=km)continue;
-  // Preserve a distinguishable frequency suffix within the 16-byte display field.
+// Screening estimate, not a terrain/field-strength coverage map. Ofcom's usual
+// community allocation of ~5 km at 25 W anchors the power term; the horizon
+// term uses antenna height and a modest allowance for raised transmitter sites.
+function bearing(a,b){
+ const r=Math.PI/180,p=a[0]*r,q=b[0]*r,d=(b[1]-a[1])*r;
+ return (Math.atan2(Math.sin(d)*Math.cos(q),Math.cos(p)*Math.sin(q)-Math.sin(p)*Math.cos(q)*Math.cos(d))/r+360)%360;
+}
+function attenuation(pattern,az){
+ if(!Array.isArray(pattern)||pattern.length!==36)return 0;
+ const f=az/10,i=Math.floor(f),x=pattern[i],y=pattern[(i+1)%36];
+ return x+(y-x)*(f-i);
+}
+export function reception(s,p){
+ const tx=[s.lat,s.lon],km=distance(p,tx),az=bearing(tx,p);
+ const raw=s.country==='uk'?Math.max((s.erpH||0)*10**(-attenuation(s.dirH,az)/10),(s.erpV||0)*10**(-attenuation(s.dirV,az)/10)):s.erp;
+ const known=Number.isFinite(raw)&&raw>0;
+ const h=Number.isFinite(s.h)&&s.h>0?s.h:20,alt=Number.isFinite(s.alt)?s.alt:0;
+ const effectiveHeight=h+Math.min(200,Math.max(0,alt-100)*.5);
+ const horizon=4.12*(Math.sqrt(effectiveHeight)+Math.sqrt(2));
+ const reach=known?Math.min(150,1.5*horizon,10*Math.sqrt(raw/.025)):15;
+ return {km,reach,score:km/Math.max(reach,.01),known};
+}
+export function broadcastRows(o,rows=[]){
+ const unique=new Map(),cities=o.broadcastCities??[];
+ for(const s of rows){
+  if(!Number.isFinite(s.lat)||!Number.isFinite(s.lon)||!Number.isInteger(s.rx)||s.rx<87500000||s.rx>108000000||!s.name)continue;
+  const matches=cities.filter(c=>c.country===s.country).map(c=>({city:c,...reception(s,c.point)})).filter(m=>m.km<=m.reach);
+  if(!matches.length)continue;
+  const key=[s.country,norm(s.name).toLowerCase(),s.rx].join('|'),best=matches.sort((a,b)=>a.score-b.score)[0];
   const freq=(s.rx/1e6).toFixed(1),name=norm(s.name).replace(/[^a-zA-Z0-9 ._/-]/g,'-').slice(0,15-freq.length).trimEnd()+' '+freq;
-  unique.set(key,make('Broadcast FM',name,s.rx,'WFM',true,100,{km,loc:s.site??'',station:s.name,country:s.country}));
+  let old=unique.get(key);
+  if(!old){old=make('Broadcast Radio',name,s.rx,'WFM',true,100,{km:best.km,loc:s.site??'',station:s.name,country:s.country,score:best.score,cities:new Map()});unique.set(key,old);}
+  if(best.score<old.score){old.km=best.km;old.loc=s.site??'';old.score=best.score;}
+  for(const m of matches){const label=m.city.name,prev=old.cities.get(label);if(!prev||m.score<prev.score)old.cities.set(label,m);}
  }
- return [...unique.values()].sort((a,b)=>a.km-b.km||a.rx-b.rx||a.name.localeCompare(b.name));
+ const result=[...unique.values()].sort((a,b)=>a.rx-b.rx||a.name.localeCompare(b.name)||a.country.localeCompare(b.country));
+ const used=new Set();
+ for(const row of result){
+  const freq=(row.rx/1e6).toFixed(1),base=row.name.slice(0,-freq.length).trimEnd();
+  let n=row.name,i=2;
+  while(used.has(n)){const suffix=' '+i+++' '+freq;n=base.slice(0,16-suffix.length).trimEnd()+suffix;}
+  used.add(n);row.name=n;row.n=n;
+  const labels=[...row.cities.keys()].sort().join(', ');
+  row.description=[row.station+' · '+labels,row.station+' · '+labels];row.broadcastCities=[...row.cities.keys()];delete row.cities;
+ }
+ return result;
 }
