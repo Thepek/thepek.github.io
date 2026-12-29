@@ -110,3 +110,11 @@ th{background:#102641;position:sticky;top:0}
 .module.air-module input[type=checkbox]{accent-color:#aaa6ff}
 .legal-note{margin-top:.8rem;padding:.7rem .8rem;border:1px solid #846331;border-left:3px solid #ffce80;border-radius:.5rem;background:#281e13;color:#f2d6ae;font-size:.88rem}
 .legal-note strong{color:#ffcf89;display:block;margin-bottom:.25rem}.legal-note p{margin:0}.legal-sources{margin-top:.35rem;font-size:.8rem}.legal-sources a{color:#ffd49c}
+/* Uniform high-contrast headings while keeping each service-family background. */
+.panel h2,.module h2,.module.ham-module h2,.module.air-module h2 {
+ color:#ffdc73;font-size:clamp(1.35rem,3.2vw,1.68rem);line-height:1.25;font-weight:800;
+}
+.hero h1{font-size:clamp(2.15rem,5.4vw,4.05rem);overflow-wrap:normal;letter-spacing:-.045em}
+.hero h1 em{display:block}
+.brand{max-width:100%;font-size:1rem;letter-spacing:.015em}
+.brand span{min-width:0}

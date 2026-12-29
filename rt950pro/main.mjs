@@ -122,7 +122,7 @@ function localize(){
  document.documentElement.lang=lang; $('user-callsign').placeholder=t('np. G0MMM','e.g. G0MMM');
  $('lang-pl').setAttribute('aria-pressed',String(lang==='pl'));$('lang-en').setAttribute('aria-pressed',String(lang==='en'));
  for(const [e,pl] of originals){
-  if(e.dataset.i==='hero'){e.replaceChildren(t('Kuźnia ','Codeplug '),add('em','Ferrite'));continue;}
+  if(e.dataset.i==='hero'){e.replaceChildren('Ferrite ',add('em','Codeplug Generator'));continue;}
   e.textContent=lang==='pl'?pl:dict[e.dataset.i]??pl;
  }
  for(const e of document.querySelectorAll('[data-pl][data-en]'))e.textContent=e.dataset[lang];
