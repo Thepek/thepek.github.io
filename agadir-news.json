@@ -1,6 +1,17 @@
 {
-  "updated": "2026-12-29T02:03:20Z",
+  "updated": "2026-12-29T03:58:24Z",
   "items": [
+    {
+      "date": "2026-12-28",
+      "source": "Medias24 / DGM",
+      "url": "https://medias24.com/2026/12/28/meteo-maroc-jour-1808337/",
+      "title_pl": "29 grudnia: lokalny mróz w Atlasie i wzburzone morze",
+      "title_en": "29 December: local frost in the Atlas and rough seas",
+      "title_ro": "29 decembrie: îngheț local în Atlas și mare agitată",
+      "summary_pl": "Prognoza DGM na 29 grudnia przewiduje lokalny mróz w Atlasie, minima od −1 do 5°C w górach oraz wzburzone do silnie wzburzonego morze między Mohammedią a Tan-Tan. W Agadirze 8–16°C. To prognoza, nie potwierdzony nowy alert; aktualny poziom ostrzeżeń i stan dróg nie zostały potwierdzone.",
+      "summary_en": "The DGM forecast for 29 December predicts local frost in the Atlas, mountain lows of −1 to 5°C and rough to very rough seas between Mohammedia and Tan-Tan. Agadir: 8–16°C. This is a forecast, not a confirmed new alert; current warning levels and road conditions have not been confirmed.",
+      "summary_ro": "Prognoza DGM pentru 29 decembrie indică îngheț local în Atlas, minime montane între −1 și 5°C și mare agitată până la foarte agitată între Mohammedia și Tan-Tan. Agadir: 8–16°C. Este o prognoză, nu o nouă alertă confirmată; nivelurile actuale de avertizare și starea drumurilor nu au fost confirmate."
+    },
     {
       "date": "2026-12-28",
       "source": "Al Yaoum24 / Ministerstwo ds. islamskich",
@@ -55,17 +66,6 @@
       "summary_pl": "DGSN zapowiedziała wdrożenie od weekendu 26–27 grudnia patroli wykorzystujących sztuczną inteligencję do nadzoru i kontroli ruchu drogowego.",
       "summary_en": "DGSN announced the deployment from the weekend of 26–27 December of patrols using artificial intelligence for surveillance and traffic enforcement.",
       "summary_ro": "DGSN a anunțat introducerea, începând cu weekendul 26–27 decembrie, a patrulelor care utilizează inteligența artificială pentru supraveghere și control rutier."
-    },
-    {
-      "date": "2026-12-28",
-      "source": "TelQuel",
-      "url": "https://telquel.ma/instant-t/2026/12/28/criminalite-un-mauritanien-et-un-franco-algerien-arretes-a-agadir-et-casablanca_2024921/",
-      "title_pl": "Agadir: zatrzymanie osoby poszukiwanej międzynarodowo",
-      "title_en": "Agadir: internationally wanted suspect arrested",
-      "title_ro": "Agadir: suspect urmărit internațional, arestat",
-      "summary_pl": "24 grudnia policja zatrzymała 38-letniego obywatela Mauretanii poszukiwanego w związku z podejrzeniem oszustw. Wszczęto procedurę ekstradycyjną.",
-      "summary_en": "On 24 December police arrested a 38-year-old Mauritanian national wanted over suspected fraud. Extradition proceedings were initiated.",
-      "summary_ro": "Pe 24 decembrie poliția a arestat un cetățean mauritanian de 38 de ani, căutat pentru suspiciuni de fraudă. Au fost inițiate procedurile de extrădare."
     },
     {
       "date": "2026-12-28",
