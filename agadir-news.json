@@ -1,38 +1,16 @@
 {
-  "updated": "2026-12-28T22:04:19Z",
+  "updated": "2026-12-29T02:03:20Z",
   "items": [
     {
       "date": "2026-12-28",
-      "source": "DGM – Maroc Météo",
-      "url": "https://www.marocmeteo.ma/fr/vigilance/generale",
-      "title_pl": "Taroudant: żółty alert przed chłodem",
-      "title_en": "Taroudant: yellow cold-weather warning",
-      "title_ro": "Taroudant: avertizare galbenă de frig",
-      "summary_pl": "Biuletyn DGM z 28 grudnia, godz. 09:42, obejmuje 19 prowincji, w tym Taroudant. Ostrzeżenie dotyczy fali chłodu i obowiązuje 28 grudnia. Zachowaj ostrożność podczas podróży w góry.",
-      "summary_en": "The DGM bulletin issued on 28 December at 09:42 covers 19 provinces, including Taroudant. The cold-wave warning applies on 28 December. Exercise caution when travelling in the mountains.",
-      "summary_ro": "Buletinul DGM emis pe 28 decembrie la 09:42 vizează 19 provincii, inclusiv Taroudant. Avertizarea de val de frig este valabilă pe 28 decembrie. Fiți prudenți când călătoriți în munți."
-    },
-    {
-      "date": "2026-12-28",
-      "source": "DGM – Maroc Météo",
-      "url": "https://www.marocmeteo.ma/fr/vigilance/marine",
-      "title_pl": "Żółty alert morski na 28 grudnia",
-      "title_en": "Yellow marine warning for 28 December",
-      "title_ro": "Avertizare maritimă galbenă pentru 28 decembrie",
-      "summary_pl": "Biuletyn DGM z 27 grudnia, godz. 09:10, obejmuje 15 stref wybrzeża, w tym Cap Tafelney–Cap Ghir, Cap Ghir–Agadir i Agadir–Aglou. Zagrożenia w biuletynie: silny wiatr i niebezpieczne falowanie; nie ustalono przypisania zjawisk do poszczególnych stref. Zachowaj ostrożność nad morzem. Wykaz stref potwierdzono ponownie 28 grudnia.",
-      "summary_en": "The DGM bulletin issued on 27 December at 09:10 covers 15 coastal zones, including Cap Tafelney–Cap Ghir, Cap Ghir–Agadir and Agadir–Aglou. Hazards listed are strong winds and dangerous swell; the hazard for each individual zone could not be established. Exercise caution by the sea. The list of zones was confirmed again on 28 December.",
-      "summary_ro": "Buletinul DGM emis pe 27 decembrie la 09:10 acoperă 15 zone de coastă, inclusiv Cap Tafelney–Cap Ghir, Cap Ghir–Agadir și Agadir–Aglou. Fenomenele menționate sunt vântul puternic și hula periculoasă; nu s-a putut stabili fenomenul pentru fiecare zonă în parte. Fiți prudenți în apropierea mării. Lista zonelor a fost reconfirmată pe 28 decembrie."
-    },
-    {
-      "date": "2026-12-28",
-      "source": "Agadir24",
-      "url": "https://agadir24.info/page/5482/",
-      "title_pl": "Wypadek na moście nad Oued Souss",
-      "title_en": "Crash on the Oued Souss bridge",
-      "title_ro": "Accident pe podul peste Oued Souss",
-      "summary_pl": "Agadir24 informuje 28 grudnia o śmiertelnym wypadku między Aït Melloul a Inezgane: jedna osoba zginęła, druga została ranna. Nie potwierdzono aktualnego zamknięcia drogi ani korków.",
-      "summary_en": "On 28 December Agadir24 reported a fatal crash between Aït Melloul and Inezgane: one person died and another was injured. No current road closure or congestion has been confirmed.",
-      "summary_ro": "Pe 28 decembrie, Agadir24 a relatat un accident mortal între Aït Melloul și Inezgane: o persoană a murit și alta a fost rănită. Nu au fost confirmate închideri actuale ale drumului sau ambuteiaje."
+      "source": "Al Yaoum24 / Ministerstwo ds. islamskich",
+      "url": "https://alyaoum24.com/2067781.html",
+      "title_pl": "Taghazout: zamknięcie centralnego meczetu od 29 grudnia",
+      "title_en": "Taghazout: central mosque closes from 29 December",
+      "title_ro": "Taghazout: moscheea centrală se închide din 29 decembrie",
+      "summary_pl": "Delegatura ministerstwa ogłosiła zamknięcie od 29 grudnia 2026 z powodu zagrożenia konstrukcyjnego. Meczet pozostanie zamknięty do zakończenia odbudowy.",
+      "summary_en": "The ministry's regional office announced closure from 29 December 2026 due to structural safety concerns. The mosque will remain closed until rebuilding is complete.",
+      "summary_ro": "Delegația ministerului a anunțat închiderea din 29 decembrie 2026 din cauza riscurilor structurale. Moscheea va rămâne închisă până la finalizarea reconstrucției."
     },
     {
       "date": "2026-12-27",
@@ -58,6 +36,17 @@
     },
     {
       "date": "2026-12-28",
+      "source": "Agadir24",
+      "url": "https://agadir24.info/page/5482/",
+      "title_pl": "Wypadek na moście nad Oued Souss",
+      "title_en": "Crash on the Oued Souss bridge",
+      "title_ro": "Accident pe podul peste Oued Souss",
+      "summary_pl": "Agadir24 informuje 28 grudnia o śmiertelnym wypadku między Aït Melloul a Inezgane: jedna osoba zginęła, druga została ranna. Nie potwierdzono aktualnego zamknięcia drogi ani korków.",
+      "summary_en": "On 28 December Agadir24 reported a fatal crash between Aït Melloul and Inezgane: one person died and another was injured. No current road closure or congestion has been confirmed.",
+      "summary_ro": "Pe 28 decembrie, Agadir24 a relatat un accident mortal între Aït Melloul și Inezgane: o persoană a murit și alta a fost rănită. Nu au fost confirmate închideri actuale ale drumului sau ambuteiaje."
+    },
+    {
+      "date": "2026-12-28",
       "source": "Azul Agadir / DGSN",
       "url": "https://azul-agadir.com/news/6b3238162b772a34cdcbd7d0",
       "title_pl": "Agadir: nowe patrole policyjne Amane i Madar",
@@ -69,25 +58,36 @@
     },
     {
       "date": "2026-12-28",
-      "source": "Azul Agadir",
-      "url": "https://azul-agadir.com/news/6b3274b82b772a34cdcbd7dd",
-      "title_pl": "Hay Salam: działania porządkowe",
-      "title_en": "Hay Salam: public-space enforcement operation",
-      "title_ro": "Hay Salam: operațiune de eliberare a spațiului public",
-      "summary_pl": "26 grudnia od 18:00 do północy lokalne służby usuwały przeszkody z ulic i placu Salam. Informacja dotyczy zakończonej akcji, nie aktualnego zamknięcia ulic.",
-      "summary_en": "On 26 December from 18:00 to midnight, local authorities removed obstructions from streets and Salam Square. This concerns a completed operation, not a current street closure.",
-      "summary_ro": "Pe 26 decembrie, între orele 18:00 și miezul nopții, autoritățile locale au îndepărtat obstacolele de pe străzi și din piața Salam. Informația privește o operațiune încheiată, nu o închidere actuală a străzilor."
+      "source": "TelQuel",
+      "url": "https://telquel.ma/instant-t/2026/12/28/criminalite-un-mauritanien-et-un-franco-algerien-arretes-a-agadir-et-casablanca_2024921/",
+      "title_pl": "Agadir: zatrzymanie osoby poszukiwanej międzynarodowo",
+      "title_en": "Agadir: internationally wanted suspect arrested",
+      "title_ro": "Agadir: suspect urmărit internațional, arestat",
+      "summary_pl": "24 grudnia policja zatrzymała 38-letniego obywatela Mauretanii poszukiwanego w związku z podejrzeniem oszustw. Wszczęto procedurę ekstradycyjną.",
+      "summary_en": "On 24 December police arrested a 38-year-old Mauritanian national wanted over suspected fraud. Extradition proceedings were initiated.",
+      "summary_ro": "Pe 24 decembrie poliția a arestat un cetățean mauritanian de 38 de ani, căutat pentru suspiciuni de fraudă. Au fost inițiate procedurile de extrădare."
     },
     {
-      "date": "2026-12-27",
-      "source": "Sport News Africa",
-      "url": "https://sportnewsafrica.com/calendrier/botola-pro/",
-      "title_pl": "Botola: remis Hassanii, zwycięstwo Amal Tiznit",
-      "title_en": "Botola: Hassania draw, Amal Tiznit win",
-      "title_ro": "Botola: egal pentru Hassania, victorie pentru Amal Tiznit",
-      "summary_pl": "Według wyników zaktualizowanych 27 grudnia o 21:50 GMT Wydad AC – Hassania Agadir 2:2, Amal Tiznit – Raja Casablanca 2:1.",
-      "summary_en": "According to scores updated on 27 December at 21:50 GMT, Wydad AC – Hassania Agadir 2–2, Amal Tiznit – Raja Casablanca 2–1.",
-      "summary_ro": "Potrivit rezultatelor actualizate pe 27 decembrie la 21:50 GMT, Wydad AC – Hassania Agadir 2–2, Amal Tiznit – Raja Casablanca 2–1."
+      "date": "2026-12-28",
+      "source": "Azul Agadir",
+      "url": "https://azul-agadir.com/news",
+      "title_pl": "Souss Agadir zdobywa Puchar Tronu",
+      "title_en": "Souss Agadir wins Throne Cup",
+      "title_ro": "Souss Agadir câștigă Cupa Tronului",
+      "summary_pl": "26 grudnia drużyna koszykówki na wózkach pokonała Attahaddi z Rabatu 54:40, zdobywając dziewiąty tytuł w tych rozgrywkach.",
+      "summary_en": "On 26 December the wheelchair basketball team defeated Rabat's Attahaddi 54–40, winning its ninth title in the competition.",
+      "summary_ro": "Pe 26 decembrie echipa de baschet în scaun rulant a învins Attahaddi din Rabat cu 54–40, câștigând al nouălea titlu în competiție."
+    },
+    {
+      "date": "2026-12-28",
+      "source": "Flashscore / Soccerway",
+      "url": "https://www.flashscore.com/match/football/amal-tiznit-Q1Nl5eWC/hassania-agadir-04t7zgjb/?mid=0v0jPuJG",
+      "title_pl": "Derby Souss: Hassania – Amal Tiznit 2 stycznia",
+      "title_en": "Souss derby: Hassania – Amal Tiznit on 2 January",
+      "title_ro": "Derby-ul Souss: Hassania – Amal Tiznit pe 2 ianuarie",
+      "summary_pl": "Mecz zaplanowano na 2 stycznia 2027 na Stade Adrar w Agadirze. Serwisy podają różne godziny; sprawdź godzinę przed wyjazdem.",
+      "summary_en": "The match is scheduled for 2 January 2027 at Stade Adrar in Agadir. Listings show different kickoff times; check before travelling.",
+      "summary_ro": "Meciul este programat pe 2 ianuarie 2027 pe Stade Adrar din Agadir. Site-urile afișează ore diferite; verificați ora înainte de deplasare."
     },
     {
       "date": "2026-12-18",
