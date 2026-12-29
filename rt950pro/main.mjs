@@ -13,11 +13,16 @@ Object.assign(dict,{location:'Country, location and radius',rptTitle:'FM repeate
 Object.assign(dict,{broadcastTitle:'FM Radio Stations',broadcastSearch:'Find a city',loadingCities:'Loading cities…',broadcastChoose:'Select as many cities as you like. Search also finds smaller towns. Each city creates a separate zone, e.g. London Radio or Cambridge Radio. Repeated entries for the same station and frequency are removed within each city.',broadcastHint:'Independent of the radius in module 01. Reception is estimated using transmitter power, aerial height and, in the UK, directional patterns. This is a list of potentially receivable stations, not a guarantee. WFM, receive-only. Each city with more than 256 channels will be split into banks; long city names are shortened to fit the radio.',broadcastSource:'Broadcast: coverage screening uses coordinates, ERP, aerial height and available UK directional patterns. Approximate model without terrain or interference maps; no reception guarantee. UK data lists on-air transmitters; Polish reservations may include stations not yet on air.'});
 Object.assign(dict,{"rptTitle":"Amateur repeaters and simplex gateways","rpt":"Add repeaters and amateur simplex gateways","networks":"Amateur FM networks","hotTitle":"FM Hotspot","legalTitle":"Legal notice","marineLegal":"Transmitting without the required maritime station licence and operator qualifications is unlawful. Use equipment approved for the service and comply with your licence conditions.","pmrLegal":"PMR446 is licence-exempt only when using compliant handheld equipment with an integral antenna and no more than 0.5 W ERP. The RT‑950 PRO with a detachable antenna does not meet that condition; the codeplug does not authorise transmission.","lightLegal":"Transmitting on UK Simple Light channels requires a valid Ofcom Simple UK Light licence or authorisation from its holder. The licence's technical parameters and conditions must be followed."});
 Object.assign(dict,{rptHint:"Search within the radius selected in module 01. Channel names: callsign + town; long names are shortened to fit the radio.",netHint:"Each selected network is a separate nationwide zone, independent of the radius. Channels use callsign + town."});
+Object.assign(dict,{callsignTitle:'Enter your callsign',callsignLabel:'Callsign (optional)',callsignHint:'The callsign is used only in downloaded filenames. It does not change the radio settings.',fileExample:'Example filename:'});
 const originals=new Map([...document.querySelectorAll('[data-i]')].map(e=>[e,e.textContent]));
 const pair=(a,b)=>[a,b];
 const t=(a,b)=>lang==='pl'?a:b;
 let lang='pl', epoch=0, report=null, status=null, base=null, baseRev=0, baseState='empty';
 try{if(localStorage.getItem('rt950pro-language')==='en')lang='en'}catch{}
+const fileToken=s=>String(s??'').trim().toUpperCase().replace(/[\s/]+/g,'-').replace(/[^A-Z0-9-]/g,'').replace(/-+/g,'-').replace(/^-+|-+$/g,'');
+const fileStem=()=>[fileToken($('user-callsign').value),'RT950PRO',new Date().toISOString().slice(0,10)].filter(Boolean).join('-');
+const updateFilename=()=>{$('filename-preview').textContent=fileStem()+'.ferrite';};
+$('user-callsign').addEventListener('input',updateFilename);updateFilename();
 const add=(tag,txt='')=>Object.assign(document.createElement(tag),{textContent:txt});
 const clean=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ł','l').trim();
 const cache=new Map();
@@ -114,7 +119,7 @@ const visible=()=>{
  $('pl-file-label').hidden=!checked('pl-acc');
 };
 function localize(){
- document.documentElement.lang=lang;
+ document.documentElement.lang=lang; $('user-callsign').placeholder=t('np. G0MMM','e.g. G0MMM');
  $('lang-pl').setAttribute('aria-pressed',String(lang==='pl'));$('lang-en').setAttribute('aria-pressed',String(lang==='en'));
  for(const [e,pl] of originals){
   if(e.dataset.i==='hero'){e.replaceChildren(t('Kuźnia ','Codeplug '),add('em','Ferrite'));continue;}
@@ -217,14 +222,14 @@ $('base-file').addEventListener('change',async e=>{
 });
 $('download-native').onclick=()=>{
  if(!report||$('download-native').disabled)return;
- try{downloadBlob(nativeCodeplug(report,base),'RT950PRO-'+new Date().toISOString().slice(0,10)+'.ferrite');}
+ try{downloadBlob(nativeCodeplug(report,base),fileStem()+'.ferrite');}
  catch(e){$('base-status').textContent=t('Nie udało się zbudować pliku .ferrite.','Could not build the .ferrite codeplug.');$('base-status').classList.add('error');}
 };
 function render(r){
  const {banks,rows,omitted,missingAirports,notes}=r;
  $('counts').textContent=t(banks.length+' stref · '+rows.length+' kanałów',banks.length+' zones · '+rows.length+' channels');
- $('download-all').onclick=()=>download(rows,'RT950PRO-Ferrite.csv',false);
- $('banks').replaceChildren(...banks.map(b=>{const a=add('button',b.name+' · '+b.rows.length+' · CSV');a.type='button';a.onclick=()=>download(b.rows,b.name.replaceAll(' ','_')+'.csv',true);return a;}));
+ $('download-all').onclick=()=>download(rows,fileStem()+'.csv',false);
+ $('banks').replaceChildren(...banks.map(b=>{const a=add('button',b.name+' · '+b.rows.length+' · CSV');a.type='button';a.onclick=()=>download(b.rows,fileStem()+'-'+fileToken(b.name)+'.csv',true);return a;}));
  $('rows').replaceChildren(...rows.map(r=>{
   const tr=add('tr'),mode=r.m==='WFM'?'WFM':r.m==='AM'?(r.air833?'NAM':'AM'):(r.bw>=20?'FM':'NFM');
   for(const s of [r.zone,r.name,fmtMHz(r.rx),r.lock?'RX only':fmtMHz(r.tx),mode+(r.tone?' · '+r.tone:''),r.description?t(...r.description):r.loc||''])tr.append(add('td',s));
