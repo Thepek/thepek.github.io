@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T07:58:40Z",
+  "updated": "2026-12-29T10:02:42Z",
   "items": [
     {
       "date": "2026-12-28",
@@ -59,17 +59,6 @@
     {
       "date": "2026-12-28",
       "source": "Azul Agadir",
-      "url": "https://azul-agadir.com/news/6b3274b82b772a34cdcbd7dd",
-      "title_pl": "Hay Salam: działania porządkowe na ulicach",
-      "title_en": "Hay Salam: public-space enforcement operation",
-      "title_ro": "Hay Salam: acțiune de eliberare a spațiului public",
-      "summary_pl": "26 grudnia od 18:00 do północy lokalne służby usuwały przeszkody z ulic i chodników w Hay Salam. Nie potwierdzono aktualnych zamknięć dróg.",
-      "summary_en": "On 26 December from 18:00 to midnight, local authorities removed obstructions from streets and pavements in Hay Salam. Current road closures have not been confirmed.",
-      "summary_ro": "Pe 26 decembrie, între orele 18:00 și miezul nopții, autoritățile locale au îndepărtat obstacolele de pe străzile și trotuarele din Hay Salam. Nu au fost confirmate închideri actuale de drumuri."
-    },
-    {
-      "date": "2026-12-28",
-      "source": "Azul Agadir",
       "url": "https://azul-agadir.com/news",
       "title_pl": "Souss Agadir zdobywa Puchar Tronu",
       "title_en": "Souss Agadir wins Throne Cup",
@@ -91,8 +80,8 @@
     },
     {
       "date": "2026-12-18",
-      "source": "Azul Agadir / ACPA",
-      "url": "https://azul-agadir.com/evenements",
+      "source": "AGADIRNA / ACPA",
+      "url": "https://agadirna.ma/evenement/le-mois-de-la-photographie-de-la-region-souss-massa-la-photographie-au-service-du-developpement",
       "title_pl": "Miesiąc fotografii Souss-Massa do 15 stycznia",
       "title_en": "Souss-Massa Photography Month until 15 January",
       "title_ro": "Luna Fotografiei din Souss-Massa până la 15 ianuarie",
@@ -110,6 +99,17 @@
       "summary_pl": "Organizator zapowiada kolację marokańską, pokaz Fantasia i DJ-a 31 grudnia od 20:30. Oferta organizatora od 900 MAD obejmuje transport w obie strony. Sprawdź dostępność.",
       "summary_en": "The organiser announces a Moroccan dinner, Fantasia show and DJ on 31 December from 20:30. The organiser's offer starts at MAD 900 including return transport. Check availability.",
       "summary_ro": "Organizatorul anunță o cină marocană, un spectacol Fantasia și DJ pe 31 decembrie, de la 20:30. Oferta organizatorului pornește de la 900 MAD și include transport dus-întors. Verificați disponibilitatea."
+    },
+    {
+      "date": "2026-12-28",
+      "source": "Azul Agadir",
+      "url": "https://azul-agadir.com/news/6b3235082b772a34cdcbd7ce",
+      "title_pl": "Souss-Massa: plan inwestycji w usługi komunalne",
+      "title_en": "Souss-Massa: investment plan for utility services",
+      "title_ro": "Souss-Massa: plan de investiții în servicii de utilități",
+      "summary_pl": "Na posiedzeniu 25 grudnia omówiono projekt budżetu SRM na 2027 r. w wysokości 1,56 mld MAD oraz plan inwestycji na lata 2027–2031 o wartości 10,17 mld MAD.",
+      "summary_en": "The 25 December meeting reviewed the proposed SRM budget of MAD 1.56 billion for 2027 and the MAD 10.17 billion investment plan for 2027–2031.",
+      "summary_ro": "La ședința din 25 decembrie au fost analizate proiectul de buget al SRM pentru 2027, de 1,56 miliarde MAD, și planul de investiții pentru 2027–2031, de 10,17 miliarde MAD."
     }
   ]
 }
