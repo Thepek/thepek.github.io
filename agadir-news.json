@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T18:03:00Z",
+  "updated": "2026-12-29T22:00:55Z",
   "items": [
     {
       "date": "2026-12-29",
@@ -11,17 +11,6 @@
       "summary_pl": "Biuletyn na 29 grudnia, wydany o 09:22 czasu lokalnego, obejmuje 23 prowincje, w tym Taroudant. Zachowaj ostrożność w górach; aktualny stan dróg nie został potwierdzony.",
       "summary_en": "The bulletin for 29 December, issued at 09:22 local time, covers 23 provinces including Taroudant. Exercise caution in the mountains; current road conditions have not been confirmed.",
       "summary_ro": "Buletinul pentru 29 decembrie, emis la 09:22, ora locală, vizează 23 de provincii, inclusiv Taroudant. Fiți prudenți în munți; starea actuală a drumurilor nu a fost confirmată."
-    },
-    {
-      "date": "2026-12-29",
-      "source": "DGM",
-      "url": "https://www.marocmeteo.ma/fr/vigilance/marine",
-      "title_pl": "Żółty alert morski na północ od Cap Ghir",
-      "title_en": "Yellow marine warning north of Cap Ghir",
-      "title_ro": "Avertizare marină galbenă la nord de Cap Ghir",
-      "summary_pl": "Biuletyn na 29 grudnia, wydany 28 grudnia o 09:24 czasu lokalnego, obejmuje 9 odcinków wybrzeża, w tym Cap Tafelney–Cap Ghir. Ostrzeżenia dotyczą silnego wiatru lub niebezpiecznego falowania. Zachowaj ostrożność nad oceanem; alert nie obejmuje w tym wykazie odcinka Cap Ghir–Agadir.",
-      "summary_en": "The bulletin for 29 December, issued on 28 December at 09:24 local time, covers 9 coastal sections including Cap Tafelney–Cap Ghir. Warnings concern strong winds or dangerous swell. Exercise caution by the ocean; the Cap Ghir–Agadir section is not listed in this bulletin.",
-      "summary_ro": "Buletinul pentru 29 decembrie, emis pe 28 decembrie la 09:24, ora locală, vizează 9 sectoare de coastă, inclusiv Cap Tafelney–Cap Ghir. Avertizările privesc vântul puternic sau hula periculoasă. Fiți prudenți lângă ocean; sectorul Cap Ghir–Agadir nu figurează în acest buletin."
     },
     {
       "date": "2026-12-29",
@@ -68,15 +57,15 @@
       "summary_ro": "Agadir24 a publicat lista a 20 de farmacii de gardă începând cu 26 decembrie, cu adrese și numere de telefon. Majoritatea listelor sunt valabile până la 2 ianuarie 2027; data finală pentru centrul Agadirului necesită confirmare. Sunați înainte de deplasare."
     },
     {
-      "date": "2026-12-29",
-      "source": "Medi1news",
-      "url": "https://www.medi1news.com/fr/article/421322.html",
-      "title_pl": "Hassania Agadir: skarga ligi do komisji etyki",
-      "title_en": "Hassania Agadir: league files ethics complaint",
-      "title_ro": "Hassania Agadir: liga depune o sesizare la comisia de etică",
-      "summary_pl": "29 grudnia zawodowa liga piłkarska LNFP poinformowała o złożeniu skargi do komisji etyki przeciwko prezesowi Hassania Agadir. Samo złożenie skargi nie oznacza stwierdzenia naruszenia.",
-      "summary_en": "On 29 December the professional football league LNFP announced an ethics complaint against the president of Hassania Agadir. Filing a complaint does not establish a violation.",
-      "summary_ro": "Pe 29 decembrie, liga profesionistă de fotbal LNFP a anunțat depunerea unei sesizări la comisia de etică împotriva președintelui Hassania Agadir. Depunerea sesizării nu dovedește existența unei încălcări."
+      "date": "2026-12-28",
+      "source": "Agadir News",
+      "url": "https://agadirnews.com/13710/",
+      "title_pl": "Agadir: zapowiedziany protest pracowników przedszkoli 2 stycznia",
+      "title_en": "Agadir: preschool workers announce protest on 2 January",
+      "title_ro": "Agadir: angajații din învățământul preșcolar anunță un protest pe 2 ianuarie",
+      "summary_pl": "Związek zawodowy z Taroudant zapowiedział pokojowy protest 2 stycznia 2027 przed regionalną akademią edukacji w Agadirze. Nie potwierdzono zamknięć dróg.",
+      "summary_en": "A Taroudant union announced a peaceful protest on 2 January 2027 outside the regional education academy in Agadir. Road closures have not been confirmed.",
+      "summary_ro": "Un sindicat din Taroudant a anunțat un protest pașnic pe 2 ianuarie 2027 în fața academiei regionale de educație din Agadir. Nu au fost confirmate închideri de drumuri."
     },
     {
       "date": "2026-12-28",
@@ -110,6 +99,17 @@
       "summary_pl": "Organizator zapowiada kolację marokańską, pokaz Fantasia i DJ-a 31 grudnia od 20:30. Oferta organizatora od 900 MAD obejmuje transport w obie strony. Sprawdź dostępność.",
       "summary_en": "The organiser announces a Moroccan dinner, Fantasia show and DJ on 31 December from 20:30. The organiser's offer starts at MAD 900 including return transport. Check availability.",
       "summary_ro": "Organizatorul anunță o cină marocană, un spectacol Fantasia și DJ pe 31 decembrie, de la 20:30. Oferta organizatorului pornește de la 900 MAD și include transport dus-întors. Verificați disponibilitatea."
+    },
+    {
+      "date": "2026-12-29",
+      "source": "LesEco",
+      "url": "https://leseco.ma/maroc/transport-maritime-boluda-lines-relie-agadir-a-las-palmas-et-cadix.html",
+      "title_pl": "Nowa linia towarowa Agadir–Las Palmas–Kadyks",
+      "title_en": "New Agadir–Las Palmas–Cadiz freight service",
+      "title_ro": "Nouă linie de transport maritim de marfă Agadir–Las Palmas–Cádiz",
+      "summary_pl": "Boluda Lines ogłosiła uruchomienie regularnego połączenia towarowego między trzema portami. Nie jest to zapowiedź połączenia pasażerskiego.",
+      "summary_en": "Boluda Lines announced a regular freight service connecting the three ports. This is not an announcement of a passenger service.",
+      "summary_ro": "Boluda Lines a anunțat o linie regulată de transport de marfă între cele trei porturi. Nu este un anunț privind transportul de pasageri."
     }
   ]
 }
