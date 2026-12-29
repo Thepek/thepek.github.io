@@ -20,12 +20,25 @@ export function plan(q){
   if(!groups.has(r.group))groups.set(r.group,[]);
   groups.get(r.group).push(r);
  }
- const banks=[], rows=[];
+ const banks=[], rows=[], zoneNames=new Set();
  for(const [group,list] of groups){
   for(let i=0;i<list.length;i+=LIMITS.perZone){
    const prefix=String(banks.length+1).padStart(2,'0')+' ';
    const suffix=list.length>LIMITS.perZone?' '+(1+i/LIMITS.perZone):'';
-   const name=group==='Broadcast Radio'?(suffix?'Broadcast FM'+suffix:'Broadcast Radio'):prefix+fmt(group).slice(0,16-prefix.length-suffix.length).trimEnd()+suffix;
+   let name;
+   if(list[0].broadcastCity){
+    // The native display field permits 16 ASCII bytes. Keep Radio at the end;
+    // abbreviate only long city names or add a number for collisions/extra banks.
+    const base=fmt(list[0].broadcastCity.replace(/\s*\([^)]*\)\s*$/,'')).trim()||'City';
+    const part=suffix.trim();let serial=1;
+    do{
+     const marker=[part,serial>1?String(serial):''].filter(Boolean).join('-');
+     const tail=(marker?' '+marker:'')+' Radio';
+     name=base.slice(0,16-tail.length).trimEnd()+tail;
+     serial++;
+    }while(zoneNames.has(name.toLowerCase()));
+   }else name=prefix+fmt(group).slice(0,16-prefix.length-suffix.length).trimEnd()+suffix;
+   zoneNames.add(name.toLowerCase());
    const block=list.slice(i,i+LIMITS.perZone).map(r=>({...r,zone:name,air833:is833(r)}));
    for(const r of block){r.number=rows.length+1;rows.push(r);}
    banks.push({name,rows:block});

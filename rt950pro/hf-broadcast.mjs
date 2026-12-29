@@ -41,27 +41,26 @@ export function reception(s,p){
  return {km,reach,score:km/Math.max(reach,.01),known};
 }
 export function broadcastRows(o,rows=[]){
- const unique=new Map(),cities=o.broadcastCities??[];
- for(const s of rows){
-  if(!Number.isFinite(s.lat)||!Number.isFinite(s.lon)||!Number.isInteger(s.rx)||s.rx<87500000||s.rx>108000000||!s.name)continue;
-  const matches=cities.filter(c=>c.country===s.country).map(c=>({city:c,...reception(s,c.point)})).filter(m=>m.km<=m.reach);
-  if(!matches.length)continue;
-  const key=[s.country,norm(s.name).toLowerCase(),s.rx].join('|'),best=matches.sort((a,b)=>a.score-b.score)[0];
-  const freq=(s.rx/1e6).toFixed(1),name=norm(s.name).replace(/[^a-zA-Z0-9 ._/-]/g,'-').slice(0,15-freq.length).trimEnd()+' '+freq;
-  let old=unique.get(key);
-  if(!old){old=make('Broadcast Radio',name,s.rx,'WFM',true,100,{km:best.km,loc:s.site??'',station:s.name,country:s.country,score:best.score,cities:new Map()});unique.set(key,old);}
-  if(best.score<old.score){old.km=best.km;old.loc=s.site??'';old.score=best.score;}
-  for(const m of matches){const label=m.city.name,prev=old.cities.get(label);if(!prev||m.score<prev.score)old.cities.set(label,m);}
- }
- const result=[...unique.values()].sort((a,b)=>a.rx-b.rx||a.name.localeCompare(b.name)||a.country.localeCompare(b.country));
- const used=new Set();
- for(const row of result){
-  const freq=(row.rx/1e6).toFixed(1),base=row.name.slice(0,-freq.length).trimEnd();
-  let n=row.name,i=2;
-  while(used.has(n)){const suffix=' '+i+++' '+freq;n=base.slice(0,16-suffix.length).trimEnd()+suffix;}
-  used.add(n);row.name=n;row.n=n;
-  const labels=[...row.cities.keys()].sort().join(', ');
-  row.description=[row.station+' · '+labels,row.station+' · '+labels];row.broadcastCities=[...row.cities.keys()];delete row.cities;
+ const result=[];
+ for(const city of o.broadcastCities??[]){
+  const unique=new Map(),group='FM city '+JSON.stringify([city.country,city.name,city.point]);
+  for(const s of rows){
+   if(s.country!==city.country||!Number.isFinite(s.lat)||!Number.isFinite(s.lon)||!Number.isInteger(s.rx)||s.rx<87500000||s.rx>108000000||!s.name)continue;
+   const match=reception(s,city.point);
+   if(match.km>match.reach)continue;
+   const key=[norm(s.name).toLowerCase(),s.rx].join('|'),old=unique.get(key);
+   if(old&&old.score<=match.score)continue;
+   const freq=(s.rx/1e6).toFixed(1),name=norm(s.name).replace(/[^a-zA-Z0-9 ._/-]/g,'-').slice(0,15-freq.length).trimEnd()+' '+freq;
+   unique.set(key,make(group,name,s.rx,'WFM',true,100,{km:match.km,loc:s.site??'',station:s.name,country:s.country,score:match.score,broadcastCity:city.name,broadcastCities:[city.name],description:[s.name+' · '+city.name,s.name+' · '+city.name]}));
+  }
+  const channels=[...unique.values()].sort((a,b)=>a.rx-b.rx||a.name.localeCompare(b.name)),used=new Set();
+  for(const row of channels){
+   const freq=(row.rx/1e6).toFixed(1),base=row.name.slice(0,-freq.length).trimEnd();
+   let n=row.name,i=2;
+   while(used.has(n)){const suffix=' '+i+++' '+freq;n=base.slice(0,16-suffix.length).trimEnd()+suffix;}
+   used.add(n);row.name=n;row.n=n;
+  }
+  result.push(...channels);
  }
  return result;
 }
