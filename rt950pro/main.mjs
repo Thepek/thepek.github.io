@@ -2,12 +2,14 @@ import {assemble} from '../codeplug/engine.mjs?v=airportiata1';
 import {loadUkRepeaters} from '../codeplug/uk-live.mjs?v=txpolicy1';
 import {readSectorData} from '../codeplug/local-acc.mjs';
 import {plan,csv,TX_TONES} from './ferrite.mjs?v=2';
+import {readBase,nativeCodeplug,MAX_BASE} from './native.mjs?v=1';
 const $=id=>document.getElementById(id);
-const dict={lead:'FM repeaters, radio networks and airband scanning in one place. Select your zones and download channels for Ferrite Console.',how:'How to use the generator',how1:'Choose your countries, towns and radii. You can also choose specific airports outside those radii.',how2:'Select zones, generate the list and review RX, TX and access tones.',how3:'Back up in Ferrite Console. Import each CSV as a new zone, review it, then write it to the radio.',manual:'Ferrite manual ↗',location:'Country and location',country:'Frequency country',ukOnly:'UK only',plOnly:'Poland only',both:'Poland and UK',uk:'United Kingdom',pl:'Poland',place:'Town or coordinates',radius:'Radius',rpt:'FM repeaters and gateways',air:'Airports within the radius',acc:'Area control (ACC)',accPl:'Area control (ACC) from your own GeoJSON',geo:'GeoJSON file · up to 2 MB',airportPick:'Choose airports nationwide',airHint:'Airband is always receive-only. Airport channel names start with the IATA code where available.',networks:'FM networks',netHint:'Networks are separate zones and are not limited by radius.',extras:'Hotspot and fixed zones',hot:'Analogue hotspot',freq:'Frequency [MHz]',tone:'TX CTCSS tone [Hz] (optional)',txHint:'A codeplug does not authorise transmission. Check the settings and the suitability of your radio before writing.',go:'Generate Codeplug',result:'Export ready',csv:'Download all channels as CSV',merge:'To keep zones, import the files below one by one, choosing to add a new zone. The combined CSV is for review or importing into existing zones with matching names.',preview:'Show channels and RX/TX settings',bank:'Zone',channel:'Channel',setting:'Mode / tone',sources:'Sources and coverage',sourceNote:'Data shared with DM-32UV CodeplugFoundry. Missing or ambiguous values are reported, not guessed. Polish ACC sectors are not bundled.'};
+const dict={lead:'FM repeaters, radio networks and airband scanning in one place. Select channels and download one .ferrite file with zones already set up.',how:'How to use the generator',how1:'Choose your countries, towns and radii. You can also choose specific airports outside those radii.',how2:'Select zones, generate the list and review RX, TX and access tones.',how3:'Back up in Ferrite Console, open the downloaded .ferrite file with Open…, review the zones, then write it to the radio.',manual:'Ferrite manual ↗',location:'Country and location',country:'Frequency country',ukOnly:'UK only',plOnly:'Poland only',both:'Poland and UK',uk:'United Kingdom',pl:'Poland',place:'Town or coordinates',radius:'Radius',rpt:'FM repeaters and gateways',air:'Airports within the radius',acc:'Area control (ACC)',accPl:'Area control (ACC) from your own GeoJSON',geo:'GeoJSON file · up to 2 MB',airportPick:'Choose airports nationwide',airHint:'Airband is always receive-only. Airport channel names start with the IATA code where available.',networks:'FM networks',netHint:'Networks are separate zones and are not limited by radius.',extras:'Hotspot and fixed zones',hot:'Analogue hotspot',freq:'Frequency [MHz]',tone:'TX CTCSS tone [Hz] (optional)',txHint:'A codeplug does not authorise transmission. Check the settings and the suitability of your radio before writing.',go:'Generate Codeplug',result:'Export ready',csv:'Download all channels as CSV',merge:'To keep zones, import the files below one by one, choosing to add a new zone. The combined CSV is for review or importing into existing zones with matching names.',preview:'Show channels and RX/TX settings',bank:'Zone',channel:'Channel',setting:'Mode / tone',sources:'Sources and coverage',sourceNote:'Data shared with DM-32UV CodeplugFoundry. Missing or ambiguous values are reported, not guessed. Polish ACC sectors are not bundled.'};
+Object.assign(dict,{native:'Download .ferrite codeplug',console:'Open Ferrite Console ↗',nativeHint:'In Ferrite Console, choose Open… and open this one file. Zones and channels are already arranged. Writing it to the radio replaces its channel and zone table, so make a backup first.',base:'Keep settings and other data from a Ferrite backup (optional)',baseFile:'Choose a .ferrite file saved in Ferrite Console',baseHint:'Your backup never leaves the browser. Foundry replaces the channels and zones and preserves other saved parts, such as Radio Settings, APRS, contacts and scan presets. Without a backup, the file contains only channels and zones.',csvOptional:'CSV (optional export)'});
 const originals=new Map([...document.querySelectorAll('[data-i]')].map(e=>[e,e.textContent]));
 const pair=(a,b)=>[a,b];
 const t=(a,b)=>lang==='pl'?a:b;
-let lang='pl', epoch=0, report=null, status=null;
+let lang='pl', epoch=0, report=null, status=null, base=null, baseRev=0, baseState='empty';
 try{if(localStorage.getItem('rt950pro-language')==='en')lang='en'}catch{}
 const add=(tag,txt='')=>Object.assign(document.createElement(tag),{textContent:txt});
 const clean=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ł','l').trim();
@@ -61,10 +63,10 @@ function localize(){
   if(e.dataset.i==='hero'){e.replaceChildren(t('Kuźnia ','Codeplug '),add('em','Ferrite'));continue;}
   e.textContent=lang==='pl'?pl:dict[e.dataset.i]??pl;
  }
- if(status)showStatus(...status);if(report)render(report);
+ if(status)showStatus(...status); showBase(); if(report)render(report);
 }
 for(const k of ['pl','en'])$('lang-'+k).onclick=()=>{lang=k;try{localStorage.setItem('rt950pro-language',k);}catch{}localize();};
-visible();localize();
+visible();
 $('generator').addEventListener('input',()=>{
  epoch++;visible();if(report){report=null;$('result').hidden=true;showStatus(pair('Wybór zmieniony. Wygeneruj ponownie.','Selection changed. Generate again.'));}
 });
@@ -112,9 +114,40 @@ async function load(o,file){
  }
  return {db,notes};
 }
-function download(rows,name,reset){
- const url=URL.createObjectURL(new Blob([csv(rows,reset)],{type:'text/csv;charset=utf-8'}));const a=add('a');a.download=name;a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+function downloadBlob(blob,name){
+ const url=URL.createObjectURL(blob),a=add('a');a.download=name;a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
+function download(rows,name,reset){
+ downloadBlob(new Blob([csv(rows,reset)],{type:'text/csv;charset=utf-8'}),name);
+}
+const partLabel={
+ presets:pair('presety skanowania','scan presets'),settings:pair('ustawienia radia','radio settings'),aprs:pair('ustawienia APRS','APRS settings'),
+ contacts:pair('kontakty','contacts'),quick:pair('szybkie wiadomości','quick messages'),waypoints:pair('punkty GPS','waypoints'),
+ dtmf:pair('pamięci DTMF','DTMF memories'),pager:pair('nazwy pagera','pager names'),satellites:pair('satelity','satellites')};
+function showBase(){
+ const e=$('base-status');$('download-native').disabled=['loading','invalid','newer','size'].includes(baseState);
+ e.classList.toggle('error',['invalid','newer','size'].includes(baseState));
+ e.textContent=baseState==='loading'?t('Sprawdzam kopię…','Checking the backup…'):
+  baseState==='size'?t('Kopia przekracza 16 MiB. Wybierz mniejszy plik .ferrite.','The backup exceeds 16 MiB. Select a smaller .ferrite file.'):
+  baseState==='newer'?t('Kopia pochodzi z nowszego formatu Ferrite. Usuń ją z wyboru, aby pobrać same kanały i strefy.','This backup uses a newer Ferrite format. Clear it to download channels and zones only.'):
+  baseState==='invalid'?t('Nie udało się odczytać poprawnej kopii .ferrite. Wybierz inny plik lub wyczyść to pole.','Not a valid .ferrite backup. Choose another file or clear this field.'):
+  baseState==='ready'?(base.parts.size?t('Zachowam: ','Will preserve: ')+[...base.parts.keys()].map(p=>partLabel[p]?t(...partLabel[p]):p).join(', '):
+  t('Kopia nie zawiera innych części poza kanałami i strefami.','The backup has no other parts beyond channels and zones.')):'';
+}
+$('base-file').addEventListener('change',async e=>{
+ const rev=++baseRev,file=e.currentTarget.files[0];base=null;
+ baseState=!file?'empty':file.size>MAX_BASE?'size':'loading';showBase();
+ if(baseState!=='loading')return;
+ try{
+  const got=await readBase(file);if(rev!==baseRev)return;base=got;baseState='ready';
+ }catch(err){if(rev!==baseRev)return;baseState=err.message==='BASE_NEWER'?'newer':'invalid';}
+ showBase();
+});
+$('download-native').onclick=()=>{
+ if(!report||$('download-native').disabled)return;
+ try{downloadBlob(nativeCodeplug(report,base),'RT950PRO-'+new Date().toISOString().slice(0,10)+'.ferrite');}
+ catch(e){$('base-status').textContent=t('Nie udało się zbudować pliku .ferrite.','Could not build the .ferrite codeplug.');$('base-status').classList.add('error');}
+};
 function render(r){
  const {banks,rows,omitted,missingAirports,notes}=r;
  $('counts').textContent=t(banks.length+' stref · '+rows.length+' kanałów',banks.length+' zones · '+rows.length+' channels');
@@ -125,11 +158,12 @@ function render(r){
   for(const s of [r.zone,r.name,fmtMHz(r.rx),r.lock?'RX only':fmtMHz(r.tx),mode+(r.tone?' · '+r.tone:'')])tr.append(add('td',s));
   return tr;
  }));
- const lists=[...notes.map(x=>t(...x)),...missingAirports.map(x=>t('Brak kanałów lotniska: ','No channels for airport: ')+x),...omitted.map(r=>r.n+' · '+(r.reason==='burst'?t('ton 1750 Hz nie jest zapisywany w CHIRP CSV','1750 Hz burst not carried by CHIRP CSV'):r.reason?t('nieobsługiwane ustawienie','unsupported setting'):r.note||t('brak zweryfikowanego TX lub kanał poza profilem','unverified TX or outside the profile')))];
+ const lists=[...notes.map(x=>t(...x)),...missingAirports.map(x=>t('Brak kanałów lotniska: ','No channels for airport: ')+x),...omitted.map(r=>r.n+' · '+(r.reason==='burst'?t('brak pola tonu 1750 Hz w rekordzie kanału','no 1750 Hz burst field in a channel record'):r.reason?t('nieobsługiwane ustawienie','unsupported setting'):r.note||t('brak zweryfikowanego TX lub kanał poza profilem','unverified TX or outside the profile')))];
  $('not-title').textContent=t('Uwagi i pominięcia','Warnings and omissions')+' · '+lists.length;
  $('omitted').replaceChildren(...lists.map(x=>add('li',x)));$('not-exported').hidden=!lists.length;
  $('result').hidden=false;
 }
+localize();
 $('generator').addEventListener('submit',async e=>{
  e.preventDefault();const ticket=++epoch;report=null;$('result').hidden=true;$('generate').disabled=true;
  showStatus(pair('Pobieram dane…','Loading data…'));
