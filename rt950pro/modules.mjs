@@ -38,7 +38,7 @@ export function hotspotRows(hotspots){
   return {group:'HOTSPOT FM',name,n:name,rx:h.hz,tx:h.hz,m:'FM',lock:false,bw:12.5,power:1,tone:h.tone};
  });
 }
-const order=['UK FM','PL FM','FM261 UK','UK WIDE','HUBNET UK','ALLSTAR UK','FM POLAND PL','SQ LINK PL','FM-LINK PL','CB UK FM','CB EU FM','CB PL AM','MARINE','PMR446','UK LIGHT','HOTSPOT FM','UK ACC','PL ACC','Airports UK','Lotniska','Broadcast Radio'];
+const order=['HOTSPOT FM','UK FM','PL FM','FM261 UK','UK WIDE','HUBNET UK','ALLSTAR UK','FM POLAND PL','SQ LINK PL','FM-LINK PL','CB UK FM','CB EU FM','CB PL AM','MARINE','PMR446','UK LIGHT','UK ACC','PL ACC','Airports UK','Lotniska','Broadcast Radio'];
 export function orderRows(rows){
  const rank=g=>{const i=order.indexOf(g);return i<0?order.length:i;};
  return rows.sort((a,b)=>rank(a.group)-rank(b.group));

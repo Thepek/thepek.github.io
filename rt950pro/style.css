@@ -93,3 +93,20 @@ th{background:#102641;position:sticky;top:0}
 .city-chip{background:#103454;border-color:#3688c5;color:#d7f6ff;padding:.35rem .6rem;font-size:.88rem}
 .city-list{max-height:23rem;overflow:auto;padding:.15rem}
 .city-list .check:has(input:checked){background:#17466c;border-color:var(--blue)}
+
+/* Service families: amateur radio in dark petrol green; aeronautical in indigo. */
+.module.ham-module{background:linear-gradient(140deg,#102a25,#091b20);border-color:#285e53;border-left-color:#43d4ad;box-shadow:0 0 16px #2dc9a211}
+.module.ham-module h2,.module.ham-module h3{color:#84efce}
+.module.ham-module>.kicker{background:#164438;border-color:#357c68;color:#a2f8db}
+.module.ham-module .subpanel,.module.ham-module .hotspot-row{background:#0a2222;border-color:#2b574d}
+.module.ham-module .check,.module.ham-module input:not([type=checkbox]),.module.ham-module select{background:#143832;border-color:#31685b}
+.module.ham-module input[type=checkbox]{accent-color:#52d8ad}
+.module.ham-module #add-hotspot{color:#92f4d5}
+.module.air-module{background:linear-gradient(140deg,#202440,#0e142a);border-color:#414e85;border-left-color:#9c9dff;box-shadow:0 0 16px #8d88ff10}
+.module.air-module h2,.module.air-module h3{color:#bdb9ff}
+.module.air-module>.kicker{background:#30335d;border-color:#5e60a0;color:#d7d4ff}
+.module.air-module .subpanel{background:#111a34;border-color:#414b7b}
+.module.air-module .check{background:#232c4e;border-color:#485483}
+.module.air-module input[type=checkbox]{accent-color:#aaa6ff}
+.legal-note{margin-top:.8rem;padding:.7rem .8rem;border:1px solid #846331;border-left:3px solid #ffce80;border-radius:.5rem;background:#281e13;color:#f2d6ae;font-size:.88rem}
+.legal-note strong{color:#ffcf89;display:block;margin-bottom:.25rem}.legal-note p{margin:0}.legal-sources{margin-top:.35rem;font-size:.8rem}.legal-sources a{color:#ffd49c}
