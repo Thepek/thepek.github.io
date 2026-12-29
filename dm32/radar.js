@@ -69,6 +69,26 @@ function addDescription(parent, value){
   else {bullets=null;if(line.trim())parent.append(el("p","project-description",line));}
  }
 }
+function addScreens(parent,repo,name){
+ const data=typeof firmwareScreens!=="undefined"&&firmwareScreens[repo];
+ if(!data?.length)return;
+ const section=el("figure","firmware-screens"), bar=el("figcaption","screen-credit"), grid=el("div","screen-grid");
+ const en=lang==="en", title=en?"Screens from the project":"Ekrany z projektu";
+ bar.append(el("strong","",title));
+ section.append(bar,grid);
+ for(const [src,original,labelPl,labelEn,width,height] of data.slice(0,2)){
+  const caption=en?labelEn:labelPl, tile=link(original,"");
+  tile.className="screen-tile";
+  tile.title=en?"Open the original at the source":"Otwórz oryginał u źródła";
+  const image=el("img"), frame=el("span","screen-frame");
+  image.loading="lazy";image.decoding="async";image.width=width;image.height=height;
+  image.alt=name+" · "+caption;
+  image.addEventListener("error",()=>{tile.remove();if(!grid.children.length)section.remove();},{once:true});
+  frame.append(image);tile.append(frame,el("span","screen-label",caption));
+  grid.append(tile);image.src=src;
+ }
+ parent.append(section);
+}
 function draw(){
  const term=norm($("#search").value.trim());
  const selected=catalog.filter(x=>(active==="all"||x[2]===active)&&norm(x.slice(0,4).join(" ")+" "+englishDescriptions[catalogueIndex.get(x)]).includes(term));
@@ -88,6 +108,7 @@ function draw(){
   project.append(emblem,el("span","project-title",name));heading.append(project);
   details.append(el("span","badge",tr(cat)),heading);
   addDescription(details,lang==="en"?englishDescriptions[idx]:desc);
+  addScreens(details,repo,name);
   if(gh)links.append(link(gh,tr("repoLink")));
   if(web)links.append(link(web,(lang==="en"?enLinks[webLabel]:webLabel)||tr("site")));
   if(flasher)links.append(link(flasher,lang==="en"?"Web flasher":"Flasher WWW"));
