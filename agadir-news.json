@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T14:04:58Z",
+  "updated": "2026-12-29T15:56:53Z",
   "items": [
     {
       "date": "2026-12-29",
@@ -22,6 +22,17 @@
       "summary_pl": "Biuletyn na 29 grudnia, wydany 28 grudnia o 09:24 czasu lokalnego, obejmuje 9 odcinków wybrzeża, w tym Cap Tafelney–Cap Ghir. Ostrzeżenia dotyczą silnego wiatru lub niebezpiecznego falowania. Zachowaj ostrożność nad oceanem; alert nie obejmuje w tym wykazie odcinka Cap Ghir–Agadir.",
       "summary_en": "The bulletin for 29 December, issued on 28 December at 09:24 local time, covers 9 coastal sections including Cap Tafelney–Cap Ghir. Warnings concern strong winds or dangerous swell. Exercise caution by the ocean; the Cap Ghir–Agadir section is not listed in this bulletin.",
       "summary_ro": "Buletinul pentru 29 decembrie, emis pe 28 decembrie la 09:24, ora locală, vizează 9 sectoare de coastă, inclusiv Cap Tafelney–Cap Ghir. Avertizările privesc vântul puternic sau hula periculoasă. Fiți prudenți lângă ocean; sectorul Cap Ghir–Agadir nu figurează în acest buletin."
+    },
+    {
+      "date": "2026-12-29",
+      "source": "Agadir24",
+      "url": "https://agadir24.info/%D8%A7%D8%B3%D8%AA%D9%86%D9%81%D8%A7%D8%B1-%D8%A7%D8%B3%D8%AA%D8%A8%D8%A7%D9%82%D9%8A-%D8%A8%D8%B3%D9%88%D8%B3-%D9%85%D8%A7%D8%B3%D8%A9-%D8%A3%D9%85%D8%B2%D8%A7%D8%B2%D9%8A-%D9%8A%D8%B1%D9%81%D8%B9.html",
+      "title_pl": "Souss-Massa: zwiększona gotowość przeciwpowodziowa",
+      "title_en": "Souss-Massa: increased flood preparedness",
+      "title_ro": "Souss-Massa: pregătire sporită împotriva inundațiilor",
+      "summary_pl": "29 grudnia regionalny komitet w Agadirze zalecił monitorowanie sytuacji hydrologicznej i wzmocnienie wczesnego ostrzegania. Program ochrony obejmuje inwestycje przekraczające 600 mln MAD. To działania zapobiegawcze, nie komunikat o trwającej powodzi ani zamknięciu dróg.",
+      "summary_en": "On 29 December the regional committee in Agadir called for hydrological monitoring and stronger early warning. The protection programme involves investment exceeding MAD 600 million. These are preventive measures, not a report of ongoing flooding or road closures.",
+      "summary_ro": "Pe 29 decembrie, comitetul regional din Agadir a solicitat monitorizarea situației hidrologice și consolidarea avertizării timpurii. Programul de protecție include investiții de peste 600 de milioane MAD. Sunt măsuri preventive, nu un anunț privind inundații în desfășurare sau închideri de drumuri."
     },
     {
       "date": "2026-12-28",
@@ -57,15 +68,15 @@
       "summary_ro": "Agadir24 a publicat lista a 20 de farmacii de gardă începând cu 26 decembrie, cu adrese și numere de telefon. Majoritatea listelor sunt valabile până la 2 ianuarie 2027; data finală pentru centrul Agadirului necesită confirmare. Sunați înainte de deplasare."
     },
     {
-      "date": "2026-12-28",
-      "source": "Azul Agadir / DGSN",
-      "url": "https://azul-agadir.com/news/6b3238162b772a34cdcbd7d0",
-      "title_pl": "Agadir: nowe patrole policyjne Amane i Madar",
-      "title_en": "Agadir: new Amane and Madar police patrols",
-      "title_ro": "Agadir: noi patrule de poliție Amane și Madar",
-      "summary_pl": "DGSN zapowiedziała wdrożenie od weekendu 26–27 grudnia patroli wykorzystujących sztuczną inteligencję do nadzoru i kontroli ruchu drogowego.",
-      "summary_en": "DGSN announced the deployment from the weekend of 26–27 December of patrols using artificial intelligence for surveillance and traffic enforcement.",
-      "summary_ro": "DGSN a anunțat introducerea, începând cu weekendul 26–27 decembrie, a patrulelor care utilizează inteligența artificială pentru supraveghere și control rutier."
+      "date": "2026-12-29",
+      "source": "Azul Agadir",
+      "url": "https://azul-agadir.com/",
+      "title_pl": "Dziś: otwarcie klubu filmowego w Cinéma Sahara",
+      "title_en": "Today: film club opening at Cinéma Sahara",
+      "title_ro": "Astăzi: inaugurarea clubului de film la Cinéma Sahara",
+      "summary_pl": "29 grudnia 18:00–20:00 czasu lokalnego, Cinéma Sahara w Talborjt: pokaz nagradzanych filmów studenckich i koncert Djaw Band. Wstęp bezpłatny.",
+      "summary_en": "29 December, 18:00–20:00 local time, Cinéma Sahara in Talborjt: award-winning student short films and a Djaw Band concert. Free entry.",
+      "summary_ro": "Pe 29 decembrie, între 18:00 și 20:00, ora locală, la Cinéma Sahara din Talborjt: proiecții de scurtmetraje studențești premiate și concert Djaw Band. Intrare gratuită."
     },
     {
       "date": "2026-12-28",
@@ -99,17 +110,6 @@
       "summary_pl": "Organizator zapowiada kolację marokańską, pokaz Fantasia i DJ-a 31 grudnia od 20:30. Oferta organizatora od 900 MAD obejmuje transport w obie strony. Sprawdź dostępność.",
       "summary_en": "The organiser announces a Moroccan dinner, Fantasia show and DJ on 31 December from 20:30. The organiser's offer starts at MAD 900 including return transport. Check availability.",
       "summary_ro": "Organizatorul anunță o cină marocană, un spectacol Fantasia și DJ pe 31 decembrie, de la 20:30. Oferta organizatorului pornește de la 900 MAD și include transport dus-întors. Verificați disponibilitatea."
-    },
-    {
-      "date": "2026-12-29",
-      "source": "Le360 Sport",
-      "url": "https://sport.le360.ma/football/botola/botola-pro-la-lnfp-porte-plainte-contre-le-hassania-dagadir_L7T2FXTS6NFMXPH3PNYWGUWNNM/",
-      "title_pl": "Hassania Agadir: sprawa trafiła do komisji etyki",
-      "title_en": "Hassania Agadir: case referred to ethics committee",
-      "title_ro": "Hassania Agadir: cazul a fost trimis comisiei de etică",
-      "summary_pl": "29 grudnia LNFP poinformowała o skierowaniu sprawy do komisji etyki po proteście klubu dotyczącym sędziowania meczu z Wydadem (2:2) z 27 grudnia. Nie ogłoszono rozstrzygnięcia.",
-      "summary_en": "On 29 December the LNFP announced a referral to the ethics committee following the club's protest over refereeing in the 27 December match against Wydad (2–2). No ruling has been announced.",
-      "summary_ro": "Pe 29 decembrie, LNFP a anunțat sesizarea comisiei de etică după protestul clubului privind arbitrajul meciului cu Wydad din 27 decembrie (2–2). Nu a fost anunțată nicio decizie."
     }
   ]
 }
