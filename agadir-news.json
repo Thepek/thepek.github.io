@@ -1,16 +1,27 @@
 {
-  "updated": "2026-12-29T10:02:42Z",
+  "updated": "2026-12-29T14:04:58Z",
   "items": [
     {
-      "date": "2026-12-28",
-      "source": "Medias24 / DGM",
-      "url": "https://medias24.com/2026/12/28/meteo-maroc-jour-1808337/",
-      "title_pl": "29 grudnia: lokalny mróz w Atlasie i wzburzone morze",
-      "title_en": "29 December: local frost in the Atlas and rough seas",
-      "title_ro": "29 decembrie: îngheț local în Atlas și mare agitată",
-      "summary_pl": "Prognoza DGM na 29 grudnia przewiduje lokalny mróz w Atlasie, minima od −1 do 5°C w górach oraz wzburzone do silnie wzburzonego morze między Mohammedią a Tan-Tan. W Agadirze 8–16°C. To prognoza, nie potwierdzony nowy alert; aktualny poziom ostrzeżeń i stan dróg nie zostały potwierdzone.",
-      "summary_en": "The DGM forecast for 29 December predicts local frost in the Atlas, mountain lows of −1 to 5°C and rough to very rough seas between Mohammedia and Tan-Tan. Agadir: 8–16°C. This is a forecast, not a confirmed new alert; current warning levels and road conditions have not been confirmed.",
-      "summary_ro": "Prognoza DGM pentru 29 decembrie indică îngheț local în Atlas, minime montane între −1 și 5°C și mare agitată până la foarte agitată între Mohammedia și Tan-Tan. Agadir: 8–16°C. Este o prognoză, nu o nouă alertă confirmată; nivelurile actuale de avertizare și starea drumurilor nu au fost confirmate."
+      "date": "2026-12-29",
+      "source": "DGM",
+      "url": "https://www.marocmeteo.ma/fr/vigilance/generale",
+      "title_pl": "Taroudant: żółty alert przed falą chłodu",
+      "title_en": "Taroudant: yellow cold-wave warning",
+      "title_ro": "Taroudant: avertizare galbenă de val de frig",
+      "summary_pl": "Biuletyn na 29 grudnia, wydany o 09:22 czasu lokalnego, obejmuje 23 prowincje, w tym Taroudant. Zachowaj ostrożność w górach; aktualny stan dróg nie został potwierdzony.",
+      "summary_en": "The bulletin for 29 December, issued at 09:22 local time, covers 23 provinces including Taroudant. Exercise caution in the mountains; current road conditions have not been confirmed.",
+      "summary_ro": "Buletinul pentru 29 decembrie, emis la 09:22, ora locală, vizează 23 de provincii, inclusiv Taroudant. Fiți prudenți în munți; starea actuală a drumurilor nu a fost confirmată."
+    },
+    {
+      "date": "2026-12-29",
+      "source": "DGM",
+      "url": "https://www.marocmeteo.ma/fr/vigilance/marine",
+      "title_pl": "Żółty alert morski na północ od Cap Ghir",
+      "title_en": "Yellow marine warning north of Cap Ghir",
+      "title_ro": "Avertizare marină galbenă la nord de Cap Ghir",
+      "summary_pl": "Biuletyn na 29 grudnia, wydany 28 grudnia o 09:24 czasu lokalnego, obejmuje 9 odcinków wybrzeża, w tym Cap Tafelney–Cap Ghir. Ostrzeżenia dotyczą silnego wiatru lub niebezpiecznego falowania. Zachowaj ostrożność nad oceanem; alert nie obejmuje w tym wykazie odcinka Cap Ghir–Agadir.",
+      "summary_en": "The bulletin for 29 December, issued on 28 December at 09:24 local time, covers 9 coastal sections including Cap Tafelney–Cap Ghir. Warnings concern strong winds or dangerous swell. Exercise caution by the ocean; the Cap Ghir–Agadir section is not listed in this bulletin.",
+      "summary_ro": "Buletinul pentru 29 decembrie, emis pe 28 decembrie la 09:24, ora locală, vizează 9 sectoare de coastă, inclusiv Cap Tafelney–Cap Ghir. Avertizările privesc vântul puternic sau hula periculoasă. Fiți prudenți lângă ocean; sectorul Cap Ghir–Agadir nu figurează în acest buletin."
     },
     {
       "date": "2026-12-28",
@@ -58,17 +69,6 @@
     },
     {
       "date": "2026-12-28",
-      "source": "Azul Agadir",
-      "url": "https://azul-agadir.com/news",
-      "title_pl": "Souss Agadir zdobywa Puchar Tronu",
-      "title_en": "Souss Agadir wins Throne Cup",
-      "title_ro": "Souss Agadir câștigă Cupa Tronului",
-      "summary_pl": "26 grudnia drużyna koszykówki na wózkach pokonała Attahaddi z Rabatu 54:40, zdobywając dziewiąty tytuł w tych rozgrywkach.",
-      "summary_en": "On 26 December the wheelchair basketball team defeated Rabat's Attahaddi 54–40, winning its ninth title in the competition.",
-      "summary_ro": "Pe 26 decembrie echipa de baschet în scaun rulant a învins Attahaddi din Rabat cu 54–40, câștigând al nouălea titlu în competiție."
-    },
-    {
-      "date": "2026-12-28",
       "source": "Flashscore / Soccerway",
       "url": "https://www.flashscore.com/match/football/amal-tiznit-Q1Nl5eWC/hassania-agadir-04t7zgjb/?mid=0v0jPuJG",
       "title_pl": "Derby Souss: Hassania – Amal Tiznit 2 stycznia",
@@ -101,15 +101,15 @@
       "summary_ro": "Organizatorul anunță o cină marocană, un spectacol Fantasia și DJ pe 31 decembrie, de la 20:30. Oferta organizatorului pornește de la 900 MAD și include transport dus-întors. Verificați disponibilitatea."
     },
     {
-      "date": "2026-12-28",
-      "source": "Azul Agadir",
-      "url": "https://azul-agadir.com/news/6b3235082b772a34cdcbd7ce",
-      "title_pl": "Souss-Massa: plan inwestycji w usługi komunalne",
-      "title_en": "Souss-Massa: investment plan for utility services",
-      "title_ro": "Souss-Massa: plan de investiții în servicii de utilități",
-      "summary_pl": "Na posiedzeniu 25 grudnia omówiono projekt budżetu SRM na 2027 r. w wysokości 1,56 mld MAD oraz plan inwestycji na lata 2027–2031 o wartości 10,17 mld MAD.",
-      "summary_en": "The 25 December meeting reviewed the proposed SRM budget of MAD 1.56 billion for 2027 and the MAD 10.17 billion investment plan for 2027–2031.",
-      "summary_ro": "La ședința din 25 decembrie au fost analizate proiectul de buget al SRM pentru 2027, de 1,56 miliarde MAD, și planul de investiții pentru 2027–2031, de 10,17 miliarde MAD."
+      "date": "2026-12-29",
+      "source": "Le360 Sport",
+      "url": "https://sport.le360.ma/football/botola/botola-pro-la-lnfp-porte-plainte-contre-le-hassania-dagadir_L7T2FXTS6NFMXPH3PNYWGUWNNM/",
+      "title_pl": "Hassania Agadir: sprawa trafiła do komisji etyki",
+      "title_en": "Hassania Agadir: case referred to ethics committee",
+      "title_ro": "Hassania Agadir: cazul a fost trimis comisiei de etică",
+      "summary_pl": "29 grudnia LNFP poinformowała o skierowaniu sprawy do komisji etyki po proteście klubu dotyczącym sędziowania meczu z Wydadem (2:2) z 27 grudnia. Nie ogłoszono rozstrzygnięcia.",
+      "summary_en": "On 29 December the LNFP announced a referral to the ethics committee following the club's protest over refereeing in the 27 December match against Wydad (2–2). No ruling has been announced.",
+      "summary_ro": "Pe 29 decembrie, LNFP a anunțat sesizarea comisiei de etică după protestul clubului privind arbitrajul meciului cu Wydad din 27 decembrie (2–2). Nu a fost anunțată nicio decizie."
     }
   ]
 }
