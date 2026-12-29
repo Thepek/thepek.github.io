@@ -1,6 +1,7 @@
 export const LIMITS = Object.freeze({channels:4000,zones:512,perZone:256});
 export const headline = ['Location','Name','Frequency','Duplex','Offset','Tone','rToneFreq','cToneFreq','DtcsCode','DtcsPolarity','RxDtcsCode','CrossMode','Mode','TStep','Skip','Power','Comment'];
-const mhz = x => (x/1e6).toFixed(6);
+// Ferrite Console stores frequencies in 10 Hz units and rejects more than five significant decimal places.
+const mhz = x => (x/1e6).toFixed(5);
 const fmt = s => String(s).normalize('NFD').replace(/\p{M}/gu,'').replace(/ł/g,'l').replace(/Ł/g,'L').replace(/[^a-zA-Z0-9 ._/-]/g,'-').trim();
 const quote = s => /[",\r\n]/.test(String(s)) ? '"'+String(s).replaceAll('"','""')+'"' : String(s);
 const sequence = f=>Number.isSafeInteger(f)&&f>0;
@@ -38,7 +39,7 @@ export function csv(rows, reset=false){
   const dt=String(r.tone??'').match(/^D([0-7]{3})([NI])$/), tone=String(r.tone??'');
   // Explicit TX for repeater pairs; Ferrite's importer interprets Offset as the TX frequency when Duplex=split.
   const duplex=r.lock?'off':r.tx===r.rx?'':'split';
-  return [reset?i+1:r.number,fmt(r.name).slice(0,16),mhz(r.rx),duplex,duplex==='split'?mhz(r.tx):'0.000000',
+  return [reset?i+1:r.number,fmt(r.name).slice(0,16),mhz(r.rx),duplex,duplex==='split'?mhz(r.tx):'0.00000',
     dt?'Cross':tone?'Tone':'',dt?'88.5':tone||'88.5','88.5',dt?dt[1]:'023',dt?.[2]==='I'?'RN':'NN','023',
     dt?'DTCS->':'Tone->Tone',r.m==='AM'?(r.air833?'NAM':'AM'):(r.bw>=20?'FM':'NFM'),
     r.m==='AM'?(r.air833?'8.33':'25.00'):(r.bw>=20?'25.00':'12.50'),'',r.power===1?'1W':'',r.zone];
