@@ -45,3 +45,35 @@ export function orderRows(rows){
 }
 // Main scheduled-passenger airports, plus archived Doncaster and regional passenger airports.
 export const airportCodes={uk:{EGAA:'BFS',EGAC:'BHD',EGAE:'LDY',EGBB:'BHX',EGCC:'MAN',EGCN:'DSA',EGFF:'CWL',EGGD:'BRS',EGGP:'LPL',EGGW:'LTN',EGHH:'BOH',EGHI:'SOU',EGHQ:'NQY',EGHE:'ISC',EGHC:'LEQ',EGKK:'LGW',EGLC:'LCY',EGLL:'LHR',EGMC:'SEN',EGNJ:'HUY',EGNM:'LBA',EGNT:'NCL',EGNV:'MME',EGNX:'EMA',EGPA:'KOI',EGPB:'LSI',EGPD:'ABZ',EGPE:'INV',EGPF:'GLA',EGPH:'EDI',EGPK:'PIK',EGPN:'DND',EGPO:'SYY',EGSH:'NWI',EGSS:'STN',EGTE:'EXT',EGEC:'CAL',EGEO:'OBN',EGPI:'ILY',EGPL:'BEB',EGPR:'BRR',EGPU:'TRE',EGPC:'WIC'},pl:{EPBY:'BZG',EPGD:'GDN',EPKK:'KRK',EPKT:'KTW',EPLB:'LUZ',EPLL:'LCJ',EPMO:'WMI',EPPO:'POZ',EPRA:'RDO',EPRZ:'RZE',EPSC:'SZZ',EPSY:'SZY',EPWA:'WAW',EPWR:'WRO',EPZG:'IEG'}};
+
+// Radio-name policy for all amateur repeater/gateway zones; never alter RF settings.
+// Ferrite's channel-name field is 16 bytes (ASCII in this exporter).
+const amateurGroups=new Set(['UK FM','PL FM','FM261 UK','UK WIDE','HUBNET UK','ALLSTAR UK','FM POLAND PL','SQ LINK PL','FM-LINK PL']);
+const asciiName=s=>String(s??'').normalize('NFD').replace(/\p{M}/gu,'').replace(/[łŁ]/g,m=>m==='ł'?'l':'L').replace(/[^a-zA-Z0-9 ._/-]/g,' ').replace(/\s+/g,' ').trim();
+function cityCase(s){
+ const city=String(s??'').trim().replace(/\s+/g,' ');
+ return city===city.toUpperCase()||city===city.toLowerCase()?city.toLowerCase().replace(/(^|[\s/-])(\p{L})/gu,(_,a,b)=>a+b.toUpperCase()):city;
+}
+export function nameAmateurRows(rows){
+ const groups=new Map();
+ for(const r of rows)if(r.m==='FM'&&amateurGroups.has(r.group)){
+  const call=asciiName(String(r.n??r.name??'').trim().split(/\s+/)[0]).toUpperCase();
+  if(!call)continue;
+  const city=asciiName(cityCase(r.loc)),base=[call,city].filter(Boolean).join(' ');
+  if(!groups.has(r.group))groups.set(r.group,[]);
+  groups.get(r.group).push({r,base});
+ }
+ for(const entries of groups.values()){
+  const counts=new Map(),used=new Set();
+  for(const {base} of entries){const key=base.slice(0,16).toUpperCase();counts.set(key,(counts.get(key)||0)+1);}
+  for(const {r,base} of entries){
+   const key=base.slice(0,16).toUpperCase(),band=r.rx<300e6?'V':'U';
+   let tail=counts.get(key)>1?' '+band:'',name=base.slice(0,16-tail.length).trimEnd()+tail,i=2;
+   while(used.has(name.toUpperCase())){
+    tail=' '+band+i++;name=base.slice(0,16-tail.length).trimEnd()+tail;
+   }
+   used.add(name.toUpperCase());r.name=name;
+  }
+ }
+ return rows;
+}
