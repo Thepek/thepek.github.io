@@ -1,0 +1,145 @@
+import {assemble} from '../codeplug/engine.mjs?v=airportiata1';
+import {loadUkRepeaters} from '../codeplug/uk-live.mjs?v=txpolicy1';
+import {readSectorData} from '../codeplug/local-acc.mjs';
+import {plan,csv,TX_TONES} from './ferrite.mjs?v=1';
+const $=id=>document.getElementById(id);
+const dict={lead:'FM repeaters, radio networks and airband scanning in one place. Select your zones and download channels for Ferrite Console.',how:'How to use the generator',how1:'Choose your countries, towns and radii. You can also choose specific airports outside those radii.',how2:'Select zones, generate the list and review RX, TX and access tones.',how3:'Back up in Ferrite Console. Import each CSV as a new zone, review it, then write it to the radio.',manual:'Ferrite manual ↗',location:'Country and location',country:'Frequency country',ukOnly:'UK only',plOnly:'Poland only',both:'Poland and UK',uk:'United Kingdom',pl:'Poland',place:'Town or coordinates',radius:'Radius',rpt:'FM repeaters and gateways',air:'Airports within the radius',acc:'Area control (ACC)',accPl:'Area control (ACC) from your own GeoJSON',geo:'GeoJSON file · up to 2 MB',airportPick:'Choose airports nationwide',airHint:'Airband is always receive-only. Airport channel names start with the IATA code where available.',networks:'FM networks',netHint:'Networks are separate zones and are not limited by radius.',extras:'Hotspot and fixed zones',hot:'Analogue hotspot',freq:'Frequency [MHz]',tone:'TX CTCSS tone [Hz] (optional)',txHint:'A codeplug does not authorise transmission. Check the settings and the suitability of your radio before writing.',go:'Generate Codeplug',result:'Export ready',csv:'Download all channels as CSV',merge:'To keep zones, import the files below one by one, choosing to add a new zone. The combined CSV is for review or importing into existing zones with matching names.',preview:'Show channels and RX/TX settings',bank:'Zone',channel:'Channel',setting:'Mode / tone',sources:'Sources and coverage',sourceNote:'Data shared with DM-32UV CodeplugFoundry. Missing or ambiguous values are reported, not guessed. Polish ACC sectors are not bundled.'};
+const originals=new Map([...document.querySelectorAll('[data-i]')].map(e=>[e,e.textContent]));
+const pair=(a,b)=>[a,b];
+const t=(a,b)=>lang==='pl'?a:b;
+let lang='pl', epoch=0, report=null, status=null;
+try{if(localStorage.getItem('rt950pro-language')==='en')lang='en'}catch{}
+const add=(tag,txt='')=>Object.assign(document.createElement(tag),{textContent:txt});
+const clean=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ł','l').trim();
+const cache=new Map();
+const networkIds={uk:{fm261:'FM261 SVXLINK',ukwide:'UK WIDE SVXLINK',hubnet:'HUBNet',allstar:'ALL-STAR'},pl:{fmpl:'FM Poland SVXLINK',sql:'SQ Link SVXLINK',fmlink:'FM Link'}};
+const checked=id=>$(id).checked;
+const scope=k=>$('country').value===k||$('country').value==='both';
+const nameFor=(k)=>k==='uk'?t('UK','UK'):t('Polska','Poland');
+const showStatus=(m='',bad=false)=>{status=[m,bad];$('status').textContent=Array.isArray(m)?t(...m):m;$('status').classList.toggle('error',bad);};
+const fmtMHz=x=>(x/1e6).toFixed(6).replace(/0$/,'');
+const fail=(a,b)=>Object.assign(Error(a),{labels:pair(a,b)});
+const data=k=>{
+ if(!cache.has(k)){
+  const job= k==='uk-live'? loadUkRepeaters({signal:AbortSignal.timeout(13000)}):
+    fetch('../codeplug/'+k+'.json',{signal:AbortSignal.timeout(12000)}).then(r=>{if(!r.ok)throw Error(k);return r.json();});
+  cache.set(k,job.catch(e=>{cache.delete(k);throw e;}));
+ }
+ return cache.get(k);
+};
+function label(parent,id,title,value=''){
+ const l=add('label'),i=add('input'); l.className='check';i.id=id;i.type='checkbox';i.value=value;l.append(i,add('span',title));parent.append(l);
+}
+for(const k of ['uk','pl']){
+ for(const [id,title] of Object.entries(networkIds[k]))label($(k+'-choices'),id,title);
+ for(const n of [5,25,50,100,150]){const o=add('option',n+' km');o.value=n;o.selected=n===100;$(k+'-radius').append(o);}
+ $(k+'-town').addEventListener('input',async()=>{
+  const q=clean($(k+'-town').value),list=$(k+'-towns');list.replaceChildren();if(q.length<2)return;
+  try{const places=await data(k+'-towns');if(q!==clean($(k+'-town').value))return;for(const [n] of places.filter(([n])=>clean(n).startsWith(q)).slice(0,35)){const o=add('option');o.value=n;list.append(o);}}catch{}
+ });
+ $(k+'-air-pick').addEventListener('toggle',async()=>{
+  const panel=$(k+'-air-pick'),out=$(k+'-air-list');if(!panel.open||out.dataset.ready)return;
+  out.textContent=t('Ładowanie…','Loading…');
+  try{
+   const source=await data(k==='uk'?'air':'air-airport-pl'), airports=new Map();
+   for(const r of source.rows){if(r.icao&&!airports.has(r.icao))airports.set(r.icao,r);}
+   out.replaceChildren();
+   for(const [icao,r] of [...airports].sort((a,b)=>(a[1].loc||a[0]).localeCompare(b[1].loc||b[0])))label(out,'pick-'+icao,(r.loc||icao)+' · '+icao+(r.archive?' · archive':''),icao);
+   out.dataset.ready='1';
+  }catch{out.textContent=t('Nie udało się załadować. Zamknij i otwórz listę ponownie.','Could not load airports. Reopen the list to retry.');}
+ });
+}
+const visible=()=>{
+ for(const k of ['uk','pl']){$(k+'-block').hidden=$(k+'-net').hidden=!scope(k);}
+ $('marine-row').hidden=$('light-row').hidden=!scope('uk');
+ $('hot-fields').hidden=!checked('hs');$('pl-file-label').hidden=!checked('pl-acc');
+};
+function localize(){
+ document.documentElement.lang=lang;
+ $('lang-pl').setAttribute('aria-pressed',String(lang==='pl'));$('lang-en').setAttribute('aria-pressed',String(lang==='en'));
+ for(const [e,pl] of originals){
+  if(e.dataset.i==='hero'){e.replaceChildren(t('Kuźnia ','Codeplug '),add('em','Ferrite'));continue;}
+  e.textContent=lang==='pl'?pl:dict[e.dataset.i]??pl;
+ }
+ if(status)showStatus(...status);if(report)render(report);
+}
+for(const k of ['pl','en'])$('lang-'+k).onclick=()=>{lang=k;try{localStorage.setItem('rt950pro-language',k);}catch{}localize();};
+visible();localize();
+$('generator').addEventListener('input',()=>{
+ epoch++;visible();if(report){report=null;$('result').hidden=true;showStatus(pair('Wybór zmieniony. Wygeneruj ponownie.','Selection changed. Generate again.'));}
+});
+async function point(k, descriptor){
+ const s=descriptor.trim(), m=s.match(/^(-?\d+(?:\.\d+)?)\s*[,; ]\s*(-?\d+(?:\.\d+)?)$/);
+ if(m){
+  const [a,b]=m.slice(1).map(Number),valid=k==='pl'?a>=49&&a<=55&&b>=14&&b<=24.3:a>=49&&a<=61&&b>=-11&&b<=3;
+  if(valid)return [a,b];
+ }else if(s){
+  try{const p=(await data(k+'-towns')).find(([n])=>clean(n)===clean(k==='pl'&&clean(s)==='warsaw'?'Warszawa':s));if(p)return p.slice(1,3);}catch{}
+ }
+ throw fail('Wybierz miejscowość z listy albo wpisz współrzędne ('+k.toUpperCase()+').','Choose a listed town or enter coordinates ('+k.toUpperCase()+').');
+}
+const picks=k=>[...$(k+'-air-list').querySelectorAll('input:checked')].map(e=>e.value);
+async function collect(){
+ const u=scope('uk'),p=scope('pl'),o={uk:u&&checked('uk-rpt'),pl:p&&checked('pl-rpt'),air:u&&checked('uk-air'),airPl:p&&checked('pl-air'),accUk:u&&checked('uk-acc'),accPl:p&&checked('pl-acc'),airportsUk:u?picks('uk'):[],airportsPl:p?picks('pl'):[],radius:Number($('uk-radius').value),plRadius:Number($('pl-radius').value),hsFm:checked('hs'),fmTx:true,pmr:checked('pmr'),marine:u&&checked('marine'),blr:u&&checked('light'),blrTxVhf:true,blrTxUhf:true,modes:['FM'],format:'rf'};
+ for(const k of ['uk','pl'])for(const id of Object.keys(networkIds[k]))o[id]=scope(k)&&checked(id);
+ if(o.hsFm){
+  const f=$('frequency').value.trim().replace(',','.'),hz=Math.round(Number(f)*1e6);
+  if(!/^\d{3}(?:\.\d{1,6})?$/.test(f)||!((hz>=144e6&&hz<=146e6)||(hz>=430e6&&hz<=440e6)))throw fail('Hotspot: wpisz częstotliwość 144–146 lub 430–440 MHz.','Hotspot: enter a frequency from 144–146 or 430–440 MHz.');
+  const s=$('hot-tone').value.trim().replace(',','.'),tone=s?Number(s).toFixed(1):'';
+  if(s&&(!/^\d{2,3}(?:\.\d)?$/.test(s)||!TX_TONES.has(tone)))throw fail('Podaj poprawny ton CTCSS.','Enter a valid CTCSS tone.');
+  o.fmFreq=hz;o.fmTone=tone;
+ }
+ const ukTown=$('uk-town').value,plTown=$('pl-town').value,file=$('pl-file').files[0];
+ [o.point,o.plPoint]=await Promise.all([o.uk||o.air||o.accUk?point('uk',ukTown):null,o.pl||o.airPl||o.accPl?point('pl',plTown):null]);
+ return {o,file};
+}
+const dateTag=k=>k==='uk-live'?'RSGB/ETCC':k;
+async function load(o,file){
+ const db={uk:[],pl:[],networks:{}},notes=[];
+ const req=[['uk-live','uk',o.uk],['pl','pl',o.pl],['air','air',o.air||o.airportsUk.length],['air-airport-pl','air-airport-pl',o.airPl||o.airportsPl.length],['air-sector-uk','air-sector-uk',o.accUk],['networks','networks',o.uk||Object.values(networkIds).some(n=>Object.keys(n).some(k=>o[k]))]];
+ await Promise.all(req.filter(x=>x[2]).map(async([k,id])=>{
+  try{
+   const v=await data(k);db[id]=id==='networks'?v.groups:id==='uk'?v.rows.filter(r=>['rpt','gw'].includes(r.t)):v.rows;
+   if(v.partial)notes.push(pair('Brak części pasm ETCC: '+v.failedBands.join(', '),'Some ETCC bands unavailable: '+v.failedBands.join(', ')));
+   if(v.coverageNote)notes.push(pair(v.coverageNote,v.coverageNoteEn??v.coverageNote));
+  }catch{notes.push(pair('Nie pobrano danych: '+dateTag(k),'Data not loaded: '+dateTag(k)));}
+ }));
+ if(o.accPl){
+  try{
+   if(!file||file.size>2e6)throw Error('file');
+   db['air-sector-pl']=readSectorData(JSON.parse(await file.text())).rows;
+  }catch{notes.push(pair('ACC Polski pominięte: potrzebny poprawny plik GeoJSON (do 2 MB).','Polish ACC skipped: select a valid GeoJSON file up to 2 MB.'));}
+ }
+ return {db,notes};
+}
+function download(rows,name,reset){
+ const url=URL.createObjectURL(new Blob([csv(rows,reset)],{type:'text/csv;charset=utf-8'}));const a=add('a');a.download=name;a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function render(r){
+ const {banks,rows,omitted,missingAirports,notes}=r;
+ $('counts').textContent=t(banks.length+' stref · '+rows.length+' kanałów',banks.length+' zones · '+rows.length+' channels');
+ $('download-all').onclick=()=>download(rows,'RT950PRO-Ferrite.csv',false);
+ $('banks').replaceChildren(...banks.map(b=>{const a=add('button',b.name+' · '+b.rows.length+' · CSV');a.type='button';a.onclick=()=>download(b.rows,b.name.replaceAll(' ','_')+'.csv',true);return a;}));
+ $('rows').replaceChildren(...rows.map(r=>{
+  const tr=add('tr'),mode=r.m==='AM'?(r.air833?'NAM':'AM'):(r.bw>=20?'FM':'NFM');
+  for(const s of [r.zone,r.name,fmtMHz(r.rx),r.lock?'RX only':fmtMHz(r.tx),mode+(r.tone?' · '+r.tone:'')])tr.append(add('td',s));
+  return tr;
+ }));
+ const lists=[...notes.map(x=>t(...x)),...missingAirports.map(x=>t('Brak kanałów lotniska: ','No channels for airport: ')+x),...omitted.map(r=>r.n+' · '+(r.reason==='burst'?t('ton 1750 Hz nie jest zapisywany w CHIRP CSV','1750 Hz burst not carried by CHIRP CSV'):r.reason?t('nieobsługiwane ustawienie','unsupported setting'):r.note||t('brak zweryfikowanego TX lub kanał poza profilem','unverified TX or outside the profile')))];
+ $('not-title').textContent=t('Uwagi i pominięcia','Warnings and omissions')+' · '+lists.length;
+ $('omitted').replaceChildren(...lists.map(x=>add('li',x)));$('not-exported').hidden=!lists.length;
+ $('result').hidden=false;
+}
+$('generator').addEventListener('submit',async e=>{
+ e.preventDefault();const ticket=++epoch;report=null;$('result').hidden=true;$('generate').disabled=true;
+ showStatus(pair('Pobieram dane…','Loading data…'));
+ try{
+  const {o,file}=await collect(),{db,notes}=await load(o,file);
+  if(ticket!==epoch)return;
+  const r=plan(assemble(o,db));
+  if(!r.rows.length)throw fail('Nie utworzono kanałów. '+notes.map(n=>n[0]).join(' '),'No channels generated. '+notes.map(n=>n[1]).join(' '));
+  report={...r,notes};render(report);showStatus('');
+ }catch(e){
+  if(ticket===epoch)showStatus(e.labels||(e.message==='CAPACITY'?pair('Przekroczono limit Ferrite. Zmniejsz zakres.','Ferrite capacity exceeded. Reduce the selection.'):pair('Nie udało się wygenerować pliku.','Could not generate the export.')),true);
+ }finally{ $('generate').disabled=false;if(ticket!==epoch)showStatus(''); }
+});
