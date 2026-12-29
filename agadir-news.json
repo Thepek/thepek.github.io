@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T03:58:24Z",
+  "updated": "2026-12-29T05:56:44Z",
   "items": [
     {
       "date": "2026-12-28",
@@ -47,17 +47,6 @@
     },
     {
       "date": "2026-12-28",
-      "source": "Agadir24",
-      "url": "https://agadir24.info/page/5482/",
-      "title_pl": "Wypadek na moście nad Oued Souss",
-      "title_en": "Crash on the Oued Souss bridge",
-      "title_ro": "Accident pe podul peste Oued Souss",
-      "summary_pl": "Agadir24 informuje 28 grudnia o śmiertelnym wypadku między Aït Melloul a Inezgane: jedna osoba zginęła, druga została ranna. Nie potwierdzono aktualnego zamknięcia drogi ani korków.",
-      "summary_en": "On 28 December Agadir24 reported a fatal crash between Aït Melloul and Inezgane: one person died and another was injured. No current road closure or congestion has been confirmed.",
-      "summary_ro": "Pe 28 decembrie, Agadir24 a relatat un accident mortal între Aït Melloul și Inezgane: o persoană a murit și alta a fost rănită. Nu au fost confirmate închideri actuale ale drumului sau ambuteiaje."
-    },
-    {
-      "date": "2026-12-28",
       "source": "Azul Agadir / DGSN",
       "url": "https://azul-agadir.com/news/6b3238162b772a34cdcbd7d0",
       "title_pl": "Agadir: nowe patrole policyjne Amane i Madar",
@@ -66,6 +55,17 @@
       "summary_pl": "DGSN zapowiedziała wdrożenie od weekendu 26–27 grudnia patroli wykorzystujących sztuczną inteligencję do nadzoru i kontroli ruchu drogowego.",
       "summary_en": "DGSN announced the deployment from the weekend of 26–27 December of patrols using artificial intelligence for surveillance and traffic enforcement.",
       "summary_ro": "DGSN a anunțat introducerea, începând cu weekendul 26–27 decembrie, a patrulelor care utilizează inteligența artificială pentru supraveghere și control rutier."
+    },
+    {
+      "date": "2026-12-28",
+      "source": "Aujourd'hui le Maroc",
+      "url": "https://aujourdhui.ma/faits-divers/deux-fugitifs-internationaux-arretes-coup-sur-coup-a-agadir-et-casablanca",
+      "title_pl": "Agadir: zatrzymanie osoby poszukiwanej międzynarodowo",
+      "title_en": "Agadir: arrest of internationally wanted suspect",
+      "title_ro": "Agadir: arestarea unui suspect urmărit internațional",
+      "summary_pl": "24 grudnia policja zatrzymała w Agadirze 38-letniego mężczyznę poszukiwanego przez władze Mauretanii w związku z podejrzeniem oszustw. Media poinformowały o sprawie 28 grudnia.",
+      "summary_en": "On 24 December police arrested a 38-year-old man in Agadir wanted by Mauritanian authorities over suspected fraud. Media reported the case on 28 December.",
+      "summary_ro": "Pe 24 decembrie, poliția a arestat în Agadir un bărbat de 38 de ani căutat de autoritățile mauritane pentru suspiciuni de fraudă. Presa a relatat cazul pe 28 decembrie."
     },
     {
       "date": "2026-12-28",
