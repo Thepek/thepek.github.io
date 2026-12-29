@@ -1,17 +1,6 @@
 {
-  "updated": "2026-12-29T22:00:55Z",
+  "updated": "2026-12-29T23:59:23Z",
   "items": [
-    {
-      "date": "2026-12-29",
-      "source": "DGM",
-      "url": "https://www.marocmeteo.ma/fr/vigilance/generale",
-      "title_pl": "Taroudant: żółty alert przed falą chłodu",
-      "title_en": "Taroudant: yellow cold-wave warning",
-      "title_ro": "Taroudant: avertizare galbenă de val de frig",
-      "summary_pl": "Biuletyn na 29 grudnia, wydany o 09:22 czasu lokalnego, obejmuje 23 prowincje, w tym Taroudant. Zachowaj ostrożność w górach; aktualny stan dróg nie został potwierdzony.",
-      "summary_en": "The bulletin for 29 December, issued at 09:22 local time, covers 23 provinces including Taroudant. Exercise caution in the mountains; current road conditions have not been confirmed.",
-      "summary_ro": "Buletinul pentru 29 decembrie, emis la 09:22, ora locală, vizează 23 de provincii, inclusiv Taroudant. Fiți prudenți în munți; starea actuală a drumurilor nu a fost confirmată."
-    },
     {
       "date": "2026-12-29",
       "source": "Agadir24",
@@ -44,6 +33,17 @@
       "summary_pl": "SRM zapowiada prace w siedmiu osiedlach: 28 grudnia 09:00–16:00, 29 i 30 grudnia 09:00–12:00 czasu lokalnego. Komunikat na 30 grudnia podaje sprzeczny czas trwania (5 godzin); potwierdź zakończenie prac pod numerem 05 28 82 96 00.",
       "summary_en": "SRM announces work in seven residential developments: 28 December 09:00–16:00, 29 and 30 December 09:00–12:00 local time. The notice for 30 December gives a conflicting duration (5 hours); confirm the end time at 05 28 82 96 00.",
       "summary_ro": "SRM anunță lucrări în șapte ansambluri rezidențiale: 28 decembrie 09:00–16:00, 29 și 30 decembrie 09:00–12:00, ora locală. Anunțul pentru 30 decembrie indică o durată contradictorie (5 ore); confirmați ora finalizării la 05 28 82 96 00."
+    },
+    {
+      "date": "2026-12-29",
+      "source": "Waey",
+      "url": "https://ma.waey.org/2026/12/29/home/676b44ca1017a8db8203676bea86c3dd",
+      "title_pl": "Agadir: czasowe zamknięcie 24 lokali z sziszą",
+      "title_en": "Agadir: temporary closure of 24 shisha cafés",
+      "title_ro": "Agadir: închiderea temporară a 24 de cafenele cu narghilea",
+      "summary_pl": "Według lokalnych mediów władze zarządziły zamknięcie 24 lokali na 30 dni od 29 grudnia 2026 po kontrolach. Okres może zostać przedłużony w razie nieprzestrzegania decyzji.",
+      "summary_en": "According to local media, authorities ordered 24 venues to close for 30 days from 29 December 2026 following inspections. The period may be extended if the decision is not complied with.",
+      "summary_ro": "Potrivit presei locale, autoritățile au dispus închiderea a 24 de localuri pentru 30 de zile începând cu 29 decembrie 2026, în urma controalelor. Perioada poate fi prelungită în caz de nerespectare a deciziei."
     },
     {
       "date": "2026-12-26",
