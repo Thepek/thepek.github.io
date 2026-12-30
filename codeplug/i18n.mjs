@@ -129,7 +129,9 @@ Dodaj analogowy hotspot simplex (FM)|Add an analogue FM simplex hotspot
 Częstotliwość w MHz|Frequency in MHz
 Ton CTCSS nadawania w Hz (opcjonalnie)|Transmit CTCSS tone in Hz (optional)
 Włącz TX na częstotliwości, na której masz prawo nadawać|Enable TX on a frequency you are authorised to use
-Osobna strefa FM. Domyślnie tylko odbiór, bez wymogu DMR ID.|Separate FM zone. Receive-only by default; no DMR ID required.
+Wybierz modulacje i skonfiguruj każdą niezależnie. Każda tworzy własną strefę.|Select each digital mode and configure it independently. Each creates its own zone.
++ Dodaj kolejny hotspot|+ Add another hotspot
+Każdy hotspot tworzy kanał w strefie HOTSPOT FM. Nadawanie i odbiór, opcjonalny ton CTCSS.|Each hotspot creates a channel in the HOTSPOT FM zone. Transmit and receive, optional CTCSS tone.
 04 / Sieci radiowe FM i DMR|04 / FM and DMR radio networks
 Polska (PL)|Poland (PL)
 Sieci są niezależne od promienia i wybranych trybów przemienników.|Networks are independent of the radius and selected repeater modes.
@@ -218,7 +220,9 @@ Poszukiwanie i ratownictwo (19)|Search and rescue (19)
 Źródło: wersja z 23.12.2026; aktualność emisji wymaga sprawdzenia.|Source snapshot 23 Dec 2026; current activity must be checked.
 Oryginalny projekt na GitHubie ↗|Original project on GitHub ↗
 Dodaję tylko tryby udokumentowane dla danej stacji i obsługiwane przez wybrany format. Przemienniki amatorskie z potwierdzonymi parametrami są zapisywane z RX/TX; pozostałe pomijam. Lotnictwo, radiofonia FM i dodatkowe strefy specjalistyczne M1HAX są tylko do odbioru. TETRA i dPMR nie są uwzględniane.|Only modes documented for a station and supported by the selected format are included. Amateur repeaters with verified settings are saved with TX/RX; the rest are omitted. Aviation, FM broadcasting and additional M1HAX specialist zones are receive-only. TETRA and dPMR are not included.
-Osobna strefa FM. Domyślnie tylko odbiór, bez wymogu DMR ID.|Separate FM zone. Receive-only by default; no DMR ID required.
+Wybierz modulacje i skonfiguruj każdą niezależnie. Każda tworzy własną strefę.|Select each digital mode and configure it independently. Each creates its own zone.
++ Dodaj kolejny hotspot|+ Add another hotspot
+Każdy hotspot tworzy kanał w strefie HOTSPOT FM. Nadawanie i odbiór, opcjonalny ton CTCSS.|Each hotspot creates a channel in the HOTSPOT FM zone. Transmit and receive, optional CTCSS tone.
 
 Sam codeplug nie daje uprawnień do korzystania z|A codeplug does not authorise use of
 . Marine stosuje kierunek od strony jednostki pływającej, a nadawanie wymaga stosownej licencji.|. Marine channels use the ship-station direction and transmission requires the appropriate licence.

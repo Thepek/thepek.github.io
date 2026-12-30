@@ -165,3 +165,16 @@ html[lang="pl"] .foundry-views [lang="en"],html[lang="en"] .foundry-views [lang=
 .foundry .m1hax-credit ul{columns:2;line-height:1.65}
 .foundry .m1hax-credit li{break-inside:avoid}
 @media(max-width:680px){.foundry .family-heading{min-height:118px;padding:1rem .85rem;background-image:linear-gradient(90deg,#05080dfa 0%,#05080de0 38%,#05080d70 76%,#05080d40 100%),var(--banner-image);background-size:cover,auto 130%}.foundry .family-heading p{font-size:.9rem;max-width:94%}.foundry .m1hax-credit ul{columns:1}}
+
+/* Individual hotspot controls */
+.hotspot-card{padding:12px;margin:12px 0;border:1px solid #427361;border-radius:13px;background:rgba(12,34,28,.72)}
+.hotspot-card h3{margin:0;color:#83e8bc;font-size:1.12rem}
+.hotspot-card h3 .check{margin:0}
+.hotspot-content{margin-top:12px}
+.hotspot-grid,.hotspot-tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hotspot-grid label,.hotspot-tg label{min-width:0;display:flex;flex-direction:column;gap:5px}
+.hotspot-entry{border:1px solid #3f6556;background:rgba(13,29,25,.8);padding:10px;border-radius:10px;margin:8px 0}
+.hotspot-entry button{justify-self:start;align-self:end}
+.hotspot-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.hotspot-card textarea{width:100%;margin:4px 0 8px;min-height:70px}
+@media(max-width:420px){.hotspot-grid,.hotspot-tg{grid-template-columns:1fr}}

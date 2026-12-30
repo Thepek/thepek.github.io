@@ -1,7 +1,8 @@
 import {decorateCountryUI} from './country-flags.mjs?v=1';
-import { t, languageControls } from './i18n.mjs?v=airpick2';
+import { t, languageControls } from './i18n.mjs?v=hotspots1';
+import {mountHotspots} from './hotspots.mjs?v=1';
 import {readSectorData} from './local-acc.mjs';
-import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS} from './engine.mjs?v=m1hax1';
+import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS} from './engine.mjs?v=hotspots1';
 import {loadUkRepeaters,confirmUkDirection} from './uk-live.mjs?v=txpolicy1';
 const $=x=>document.getElementById(x);
 const modes=['FM','DMR','YSF','D-STAR','P25','NXDN','M17'];
@@ -17,27 +18,15 @@ const ascii=s=>s.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/\p{M
 const gazettes={};
 const townsFor=key=>gazettes[key]??=fetch('./'+key+'-towns.json',{signal:AbortSignal.timeout(10000)}).then(r=>{if(!r.ok)throw Error('gazetteer');return r.json();}).catch(()=>{delete gazettes[key];return [];});
 const cityFields={uk:['place','town-list'],pl:['pl-place','pl-town-list']};
-for(const id of ['modes','hmodes'])for(const m of (id==='hmodes'?modes.filter(m=>m!=='FM'):modes)){const i=el('input'),l=el('label');i.type='checkbox';i.checked=true;i.dataset.mode=m;l.append(i,m);$(id).append(l);}
+for(const id of ['modes'])for(const m of modes){const i=el('input'),l=el('label');i.type='checkbox';i.checked=true;i.dataset.mode=m;l.append(i,m);$(id).append(l);}
+const hotUI=mountHotspots(t,invalid);
 function format(){
  const cap=$('format').value==='cap';
  for(const i of document.querySelectorAll('[data-mode]'))i.disabled=!cap&&['D-STAR','M17'].includes(i.dataset.mode);
  $('firmware-help').textContent=cap?t('Wspólny profil generatora dla Capsule, Capsule+ i Lyra (DM-32UV), także dla D-STAR i M17. Użyj edytora swojego firmware’u.','Shared DM-32UV profile for Capsule, Capsule+ and Lyra, including D-STAR and M17. Use the editor for your own firmware.'):t('RadioFoundry: FM, DMR, YSF, P25 i NXDN. D-STAR oraz M17 są dostępne w profilu Capsule / Capsule+ / Lyra.','RadioFoundry: FM, DMR, YSF, P25 and NXDN. D-STAR and M17 are available in the Capsule / Capsule+ / Lyra profile.');
- $('hs-fields').hidden=!$('hs').checked;
- $('hot-dmr-options').hidden=!$('hmodes').querySelector('[data-mode="DMR"]').checked;
- $('hs-fm-fields').hidden=!$('hs-fm').checked;
+ hotUI.refresh($('format').value);
 }
 format();
-$('hmodes').addEventListener('change',format);
-$('tg-preset').onclick=()=>{
- const box=$('tg'),preset=[[260,'Polska'],[235,'UK'],[91,'Worldwide']];
- let existing;
- try{existing=new Set(box.value.trim()?parseHotspotGroups(box.value).map(g=>g.id):[]);}
- catch{msg(['Popraw listę Talk Groups przed dodaniem zestawu.','Fix the talkgroup list before adding the preset.'],true);return;}
- const add=preset.filter(([id])=>!existing.has(id));
- if(existing.size+add.length>MAX_HOTSPOT_GROUPS){msg(['Limit listy Talk Groups: '+MAX_HOTSPOT_GROUPS+'.','Talkgroup list limit: '+MAX_HOTSPOT_GROUPS+'.'],true);return;}
- if(add.length){box.value=[box.value.trim(),...add.map(([id,n])=>id+' '+n)].filter(Boolean).join('\n');invalid();}
- box.focus();
-};
 const scope=()=>({uk:$('country').value!=='pl',pl:$('country').value!=='uk'});
 const broadcastTowns={uk:null,pl:null},broadcastSelections={uk:new Map(),pl:new Map()},broadcastLoading=new Set();
 const major={uk:['London','Cambridge (England, 52.200°)','Doncaster','Manchester','Birmingham','Leeds','Sheffield','Liverpool','Bristol','Nottingham','Leicester','Coventry','Oxford','Reading','Southampton','Brighton','Newcastle upon Tyne','York','Cardiff','Swansea','Edinburgh','Glasgow','Belfast','Aberdeen','Dundee','Norwich','Hull','Peterborough','Luton','Milton Keynes'],pl:['Warszawa','Łomianki','Kraków','Łódź','Wrocław','Poznań','Gdańsk','Gdynia','Szczecin','Lublin','Katowice','Bydgoszcz','Białystok','Rzeszów','Olsztyn','Toruń','Opole','Kielce','Radom','Częstochowa','Zielona Góra','Sopot','Gliwice','Bielsko-Biała','Płock']};
@@ -81,7 +70,7 @@ function region(){
 }
 region();
 for(const id of ['country','uk','pl-nearby','air-acc-uk','air-acc-pl'])$(id).addEventListener('change',region);
-for(const id of ['hs','hs-fm','format'])$(id).addEventListener('change',format);
+for(const id of ['format'])$(id).addEventListener('change',format);
 function invalid(){epoch++;if(pending){pending=null;$('result').hidden=true;msg(['Formularz zmieniony. Kliknij „Wygeneruj Codeplug”.','The form has changed. Click “Generate Codeplug”.']);}}
 $('generator').addEventListener('input',invalid);
 for(const [key,[id,list]] of Object.entries(cityFields)){
@@ -108,41 +97,19 @@ async function getPoint(key){
  if(hits.length===1)return {p:[hits[0][1],hits[0][2]],n:hits[0][0]};
  throw rows.length?error('Wybierz miejscowość w '+country+' z listy podpowiedzi albo wpisz współrzędne.','Choose a '+(inPL?'Polish':'UK')+' town from the suggestions or enter coordinates.'):error('Baza miejscowości nie odpowiedziała. Możesz wpisać współrzędne.','The place-name database did not respond. You can enter coordinates instead.');
 }
-const hotspotHz=s=>{
- const r=s.trim().replace(',','.'), hz=Math.round(Number(r)*1e6);
- return /^\d{3}(\.\d{1,6})?$/.test(r)&&((hz>=144e6&&hz<=146e6)||(hz>=430e6&&hz<=440e6))?hz:0;
-};
-const ctcss=new Set('67.0 69.3 71.9 74.4 77.0 79.7 82.5 85.4 88.5 91.5 94.8 97.4 100.0 103.5 107.2 110.9 114.8 118.8 123.0 127.3 131.8 136.5 141.3 146.2 151.4 156.7 159.8 162.2 165.5 167.9 171.3 173.8 177.3 179.9 183.5 186.2 189.9 192.8 196.6 199.5 203.5 206.5 210.7 218.1 225.7 229.1 233.6 241.8 250.3 254.1'.split(' '));
 const selectedAirports=key=>[...$('airport-'+key+'-choices').querySelectorAll('input:checked')].map(e=>e.value);
 async function input(){
  const geo=scope(),uk=geo.uk&&$('uk').checked,air=false,accUk=geo.uk&&$('air-acc-uk').checked,pl=geo.pl&&$('pl-nearby').checked,airPl=false,accPl=geo.pl&&$('air-acc-pl').checked;
  const airportsUk=geo.uk?selectedAirports('uk'):[],airportsPl=geo.pl?selectedAirports('pl'):[];
  const [loc,plLoc]=await Promise.all([uk||air||accUk?getPoint('uk'):{p:null,n:''},pl||airPl||accPl?getPoint('pl'):{p:null,n:''}]);
  const format=$('format').value,call=$('call').value.trim().toUpperCase(),id=$('dmr').value.trim(),dmr=Number(id)||0;
- const hs=$('hs').checked,hsTx=$('hstx').checked,freq=hotspotHz($('freq').value),cc=Number($('cc').value),slot=Number($('slot').value),m=selected('modes'),h=selected('hmodes');
+ const m=selected('modes');
  if(call&&!/^[A-Z0-9]{3,8}$/.test(call))throw error('Znak: od 3 do 8 liter lub cyfr.','Callsign: enter 3 to 8 letters or digits.');
  if(id&&(!/^[1-9]\d{0,7}$/.test(id)||dmr>16777215))throw error('Wpisz poprawny DMR ID (1–16777215).','Enter a valid DMR ID (1–16777215).');
  if((uk||pl)&&!m.length)throw error('Zaznacz przynajmniej jeden tryb przemiennika.','Select at least one repeater mode.');
- let hotGroups=[];
- if(hs){
-  if(!freq)throw error('Częstotliwość hotspota: 144–146 lub 430–440 MHz.','Hotspot frequency: 144–146 or 430–440 MHz.');
-  if(h.includes('DMR')&&!/^[1-9]\d{6}$/.test(id))throw error('Dla hotspota DMR wpisz własny 7-cyfrowy DMR ID w sekcji 01.','For a DMR hotspot, enter your own seven-digit DMR ID in section 01.');
-  if(!h.length)throw error('Zaznacz co najmniej jeden tryb hotspota.','Select at least one hotspot mode.');
-  if(hsTx&&h.includes('YSF')&&!call)throw error('Dla nadawania YSF wpisz znak wywoławczy.','Enter a callsign to transmit in YSF.');
-  if(h.includes('DMR')){
-   if(!$('cc').value||!Number.isInteger(cc)||cc<0||cc>15||![1,2].includes(slot))throw error('Wpisz Colour Code 0–15 i wybierz Time Slot 1 lub 2.','Enter Colour Code 0–15 and choose Time Slot 1 or 2.');
-   try{hotGroups=parseHotspotGroups($('tg').value);}
-   catch(x){
-    if(x.message==='TOO_MANY_TALKGROUPS')throw error('Maksymalnie '+MAX_HOTSPOT_GROUPS+' różnych grup DMR.', 'Choose up to '+MAX_HOTSPOT_GROUPS+' different DMR talkgroups.');
-    throw error('Wpisz co najmniej jeden poprawny numer Talk Group (1–16777214, bez All Call). Przykład: 260 Polska.','Enter at least one valid talkgroup number (1–16777214, excluding All Call). Example: 260 Poland.');
-   }
-  }
- }
- const hsFm=$('hs-fm').checked,fmFreq=hotspotHz($('fm-freq').value),rawTone=$('fm-tone').value.trim().replace(',','.'),fmTone=rawTone?Number(rawTone).toFixed(1):'',fmTx=$('fm-tx').checked;
- if(hsFm&&!fmFreq)throw error('Hotspot analogowy: podaj częstotliwość 144–146 lub 430–440 MHz.','Analogue hotspot: enter a frequency in 144–146 or 430–440 MHz.');
- if(hsFm&&rawTone&&(!/^\d{2,3}(\.\d)?$/.test(rawTone)||!ctcss.has(fmTone)))throw error('Hotspot analogowy: podaj poprawny ton CTCSS, np. 77,0 Hz.','Analogue hotspot: enter a valid CTCSS tone, e.g. 77.0 Hz.');
+ const {digital,analog}=hotUI.values(format,call,dmr);
  const broadcastCities=['uk','pl'].filter(k=>geo[k]).flatMap(k=>[...broadcastSelections[k].values()].map(([name,lat,lon])=>({country:k,name:broadcastName(name),point:[lat,lon]})));
- return {includeM1HAXDM32:true,m1haxZones:[...document.querySelectorAll('input[data-m1hax]:checked:not(:disabled)')].map(e=>e.dataset.m1hax),includeBroadcastDM32:true,broadcastCities,airportsUk,airportsPl,hsFm,fmFreq,fmTone,fmTx,allstar:geo.uk&&$('allstar').checked,uk,air,airPl,accUk,accPl,loc:loc.n,point:loc.p,pl,plPoint:plLoc.p,plName:plLoc.n,plRadius:Number($('pl-radius').value),format,call,dmr,hs,hsTx,freq,cc,slot,hotGroups,modes:m,hModes:h,radius:Number($('radius').value),pmr:$('pmr').checked,marine:geo.uk&&$('marine').checked,blr:geo.uk&&['tx','vhf','uhf','rx'].includes($('blr').value),blrTxVhf:geo.uk&&['tx','vhf'].includes($('blr').value),blrTxUhf:geo.uk&&['tx','uhf'].includes($('blr').value),fmpl:geo.pl&&$('fmpl').checked,sql:geo.pl&&$('sql').checked,fmlink:geo.pl&&$('fmlink').checked,fm261:geo.uk&&$('fm261').checked,ukwide:geo.uk&&$('ukwide').checked,hubnet:geo.uk&&$('hubnet').checked,brandmeister:geo.uk&&$('brandmeister').checked};
+ return {includeM1HAXDM32:true,m1haxZones:[...document.querySelectorAll('input[data-m1hax]:checked:not(:disabled)')].map(e=>e.dataset.m1hax),includeBroadcastDM32:true,broadcastCities,airportsUk,airportsPl,digitalHotspots:digital,analogHotspots:analog,allstar:geo.uk&&$('allstar').checked,uk,air,airPl,accUk,accPl,loc:loc.n,point:loc.p,pl,plPoint:plLoc.p,plName:plLoc.n,plRadius:Number($('pl-radius').value),format,call,dmr,modes:m,radius:Number($('radius').value),pmr:$('pmr').checked,marine:geo.uk&&$('marine').checked,blr:geo.uk&&['tx','vhf','uhf','rx'].includes($('blr').value),blrTxVhf:geo.uk&&['tx','vhf'].includes($('blr').value),blrTxUhf:geo.uk&&['tx','uhf'].includes($('blr').value),fmpl:geo.pl&&$('fmpl').checked,sql:geo.pl&&$('sql').checked,fmlink:geo.pl&&$('fmlink').checked,fm261:geo.uk&&$('fm261').checked,ukwide:geo.uk&&$('ukwide').checked,hubnet:geo.uk&&$('hubnet').checked,brandmeister:geo.uk&&$('brandmeister').checked};
 }
 async function loadPolishAcc(){
  const f=$('pl-acc-file').files[0];
@@ -228,7 +195,7 @@ function render(rebuild=false){
  const body=document.createDocumentFragment();
  for(const r of q.rows){
   const row=el('tr');
-  for(const cell of [r.bank,r.name,r.m,fmText(r.rx),r.lock?'RX-only'+(r.referenceTx?t(' · para ',' · pair ')+fmText(r.referenceTx):''):fmText(r.tx),[r.loc,r.km==null?'':(r.ukRow?.approx?'~':'')+r.km.toFixed(1)+' km',r.aip?'AIP '+r.aip:'',r.hotGroup||r.knownDmr?'TG '+r.tg+' · CC '+r.cc+' · TS'+r.slot:'',r.needsMonitor?t('Tylko odbiór: włącz Digital Monitor','Receive only: enable Digital Monitor'):r.note].filter(Boolean).join(' · ')])row.append(el('td',cell));
+  for(const cell of [r.bank,r.name,r.m,fmText(r.rx),r.lock?'RX-only'+(r.referenceTx?t(' · para ',' · pair ')+fmText(r.referenceTx):''):fmText(r.tx),[r.loc,r.km==null?'':(r.ukRow?.approx?'~':'')+r.km.toFixed(1)+' km',r.aip?'AIP '+r.aip:'',r.hotGroup||r.knownDmr?'TG '+r.tg+' · CC '+r.cc+' · TS'+r.slot:r.hotParams?([r.tg?'TG '+r.tg:'',r.unitId?'Unit ID '+r.unitId:'',...Object.entries(r.hotParams).map(([k,v])=>k+' '+v)].filter(Boolean).join(' · ')):'',r.needsMonitor?t('Tylko odbiór: włącz Digital Monitor','Receive only: enable Digital Monitor'):r.note].filter(Boolean).join(' · ')])row.append(el('td',cell));
   appendStationControls(row.lastElementChild,r,db);
   body.append(row);
  }

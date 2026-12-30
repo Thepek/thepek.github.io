@@ -113,7 +113,7 @@ export function assemble(o,db){
  };
  const add=(z,r)=>{
   if(r.lock&&!listenOnly(r)){omitted.push({...r,group:z});return;}
-  const k=[z,r.n,r.m,r.rx,r.tx,r.slot??'',r.tg??''].join('~');if(keySet.has(k))return;
+  const k=[z,r.n,r.m,r.rx,r.tx,r.slot??'',r.tg??'',r.cc??'',r.hotMode?JSON.stringify(r.hotParams??{}):''].join('~');if(keySet.has(k))return;
   keySet.add(k); if(!banks.has(z))banks.set(z,[]);
   const c={...r,group:z};banks.get(z).push(c);
  };
@@ -188,6 +188,20 @@ export function assemble(o,db){
   for(const code of named)if(!aa.some(t=>t.icao===code))missingAirports.push(code);
   for(const t of aa)add(zone,{n:sectors?t.n:airportChannelName(t),m:'AM',rx:t.rx,tx:t.rx,lock:true,km:Number.isFinite(t.km)?t.km:null,icao:t.icao||'',loc:t.loc||'',aip:t.designator||'',source:t.site||t.source||'',note:t.note||''});
  }
+ if(Array.isArray(o.digitalHotspots)){
+  for(const h of o.digitalHotspots){
+   if(!available.has(h.m)){miss(h.m);continue;}
+   if(!ham(h.rx)||!ham(h.tx)||h.lock)throw Error('HOTSPOT_SETTINGS');
+   const zone=h.m==='D-STAR'?'HOTSPOT DSTAR':'HOTSPOT '+h.m;
+   add(zone,{...h,hotParams:h.params,hotMode:true});
+  }
+ }
+ if(Array.isArray(o.analogHotspots)){
+  for(const h of o.analogHotspots){
+   if(!ham(h.rx)||!ham(h.tx)||h.lock)throw Error('HOTSPOT_SETTINGS');
+   add('HOTSPOT FM',{...h,hotMode:true});
+  }
+ }
  if(o.hs){
   for(const m of o.hModes){
    if(!available.has(m)){miss(m);continue;}
@@ -255,8 +269,8 @@ function quote(v){return '"'+String(safe(v)??'').replace(/"/g,'""')+'"';}
 function checkTxPolicy(rows){if(rows.some(r=>r.lock!==listenOnly(r)||(listenOnly(r)&&r.tx!==r.rx)||(r.m==='WFM'&&!listenOnly(r))))throw Error('TX_POLICY');}
 export function asCSV(q){
  checkTxPolicy(q.rows);
- const h=['Zone','Name','Mode','RX Frequency (MHz)','TX Frequency (MHz)','RX Only','Duplex','Bandwidth (kHz)','TX Tone','Color Code','Timeslot','Talkgroup','Reference TX MHz','AIP Channel','RPT1','RPT2','Location','Distance km','Notes'];
- const rows=q.rows.map(r=>[r.bank,r.name,r.m,fmText(r.rx),r.lock?'':fmText(r.tx),r.lock?'Yes':'No',r.lock?'off':r.tx===r.rx?'':r.tx>r.rx?'plus':'minus',r.bw??12.5,r.tone,r.cc,r.slot,r.tg,r.referenceTx?fmText(r.referenceTx):'',r.aip,r.rpt1,r.rpt2,r.loc,r.km==null?'':r.km.toFixed(1),r.note]);
+ const h=['Zone','Name','Mode','RX Frequency (MHz)','TX Frequency (MHz)','RX Only','Duplex','Bandwidth (kHz)','TX Tone','Color Code','Timeslot','Talkgroup','Reference TX MHz','AIP Channel','RPT1','RPT2','Location','Distance km','Notes','Digital mode parameters','P25/NXDN Unit ID','YSF reflector (hotspot setting)'];
+ const rows=q.rows.map(r=>[r.bank,r.name,r.m,fmText(r.rx),r.lock?'':fmText(r.tx),r.lock?'Yes':'No',r.lock?'off':r.tx===r.rx?'':r.tx>r.rx?'plus':'minus',r.bw??12.5,r.tone,r.cc,r.slot,r.tg,r.referenceTx?fmText(r.referenceTx):'',r.aip,r.rpt1,r.rpt2,r.loc,r.km==null?'':r.km.toFixed(1),r.note,r.hotParams?JSON.stringify(r.hotParams):'',r.unitId,r.reflector]);
  return [h,...rows].map(r=>r.map(quote).join(',')).join('\r\n')+'\r\n';
 }
 export async function asBIN(q){
@@ -273,17 +287,17 @@ export async function asBIN(q){
  const kind={YSF:q.format==='cap'?6:103,P25:2,NXDN:4,'D-STAR':9,M17:7};
  for(const r of q.rows){
   let contact=null,rxList=null;
-  if(r.tg!=null&&r.m==='DMR'){
-   if(!contacts.has(r.tg)){const c=E.newContact({name:'TG '+r.tg,id:r.tg,type:'group'});m.contacts.push(c);contacts.set(r.tg,c);}
+  if(r.tg!=null&&['DMR','P25','NXDN'].includes(r.m)){
+   if(!contacts.has(r.tg)){const c=E.newContact({name:label(r.contactName||'TG '+r.tg).slice(0,16),id:r.tg,type:'group'});m.contacts.push(c);contacts.set(r.tg,c);}
    contact=contacts.get(r.tg);
-   if((r.hotGroup||r.knownDmr)&&!rxLists.has(r.tg)){
+   if(r.m==='DMR'&&(r.hotGroup||r.knownDmr)&&!rxLists.has(r.tg)){
     const mandatory=mustHaveList.has(r.tg);
     if(mandatory||m.rxLists.length+unassignedMandatory<MAX_HOTSPOT_GROUPS){
      const list={number:null,name:'RX TG '+r.tg,contacts:[contact]};m.rxLists.push(list);rxLists.set(r.tg,list);
      if(mandatory)unassignedMandatory--;
     }
    }
-   if(r.hotGroup||r.knownDmr)rxList=rxLists.get(r.tg)??null;
+   if(r.m==='DMR'&&(r.hotGroup||r.knownDmr))rxList=rxLists.get(r.tg)??null;
   }
   const c=E.newChannel({name:r.name,mode:r.m==='DMR'?'dmr':'fm',rxHz:r.rx,txHz:r.tx,rxOnly:r.lock,bw:r.m==='WFM'?25:(r.bw??12.5),power:r.power??0,txTone:r.tone??'',toneBurst:!!r.burst,colorCode:r.cc??1,timeslot:r.slot??1,contact,rxList});
   // Airband and broadcast WFM use the ordinary FM record with RX-only set: mode is derived from frequency.
@@ -292,6 +306,10 @@ export async function asBIN(q){
    if(r.m==='YSF'){c.params.rxDgid=0;c.params.txDgid=0;if(q.format==='cap')c.params.dt=2;else c.params.txVw=false;}
    if(r.m==='NXDN')c.params.rate9600=false;
    if(r.m==='D-STAR'&&r.rpt1&&r.rpt2){c.params.ur='CQCQCQ';c.params.rpt1=r.rpt1;c.params.rpt2=r.rpt2;}
+  }
+  if(r.hotMode&&r.hotParams){
+   Object.assign(c.params,r.hotParams);
+   if(r.unitId){m.modeSettings[kind[r.m]]={unitId:r.unitId};}
   }
   m.channels.push(c); rows.set(r,c);
  }
@@ -308,6 +326,10 @@ export async function asBIN(q){
   const c=rt.channels[i],spec=q.rows[i];
   if((spec.hotGroup||spec.knownDmr)&&(c.mode!=='dmr'||c.colorCode!==spec.cc||c.timeslot!==spec.slot||c.contact?.type!=='group'||c.contact.id!==spec.tg))throw Error('ROUND_TRIP_DMR');
   if((spec.hotGroup||spec.knownDmr&&rxLists.has(spec.tg))&&(c.rxList?.contacts?.length!==1||c.rxList.contacts[0]?.id!==spec.tg||c.rxList.contacts[0]?.type!=='group'))throw Error('ROUND_TRIP_DMR');
+  if(spec.hotMode&&spec.hotParams){
+   if(c.kind!==kind[spec.m]||!c.tagTx||Object.entries(spec.hotParams).some(([k,v])=>c.params?.[k]!==v))throw Error('ROUND_TRIP_HOTSPOT');
+   if(spec.unitId&&(rt.modeSettings[kind[spec.m]]?.unitId!==spec.unitId||c.contact?.id!==spec.tg||c.contact?.type!=='group'))throw Error('ROUND_TRIP_HOTSPOT_ID');
+  }
   if(spec.m==='WFM'&&(c.mode!=='fm'||c.kind||c.bw!==25||!c.rxOnly||c.txTone||c.rxTone||c.toneBurst))throw Error('ROUND_TRIP_WFM');
   if(spec.m==='FM'&&(c.bw!==(spec.bw??12.5)||(c.txTone??'')!==(spec.tone??'')||(c.rxTone??'')!==''||!!c.toneBurst!==!!spec.burst))throw Error('ROUND_TRIP_FM');
   if(c.name!==spec.name||Math.abs(c.rxHz-spec.rx)>5||Math.abs(c.txHz-spec.tx)>5||(c.kind?!c.tagTx:c.rxOnly)!==spec.lock)throw Error('ROUND_TRIP');
