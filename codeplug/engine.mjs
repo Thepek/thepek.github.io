@@ -1,9 +1,12 @@
+import {zonePacks} from './m1hax-dm32.mjs?v=1';
 import {broadcastRows} from '../rt950pro/hf-broadcast.mjs?v=3';
 const modeName=s=>({C4FM:'YSF',DSTAR:'D-STAR',P25C:'P25',NFM:'FM',ANALOG:'FM'}[String(s).toUpperCase()]??String(s).toUpperCase());
 const ALL=['FM','DMR','YSF','D-STAR','P25','NXDN','M17'];
 const AIR=[108000000,137000000];
 const broadcastBand=f=>Number.isInteger(f)&&f>=87500000&&f<108000000;
-const listenOnly=r=>(r.m==='AM'&&r.rx>=AIR[0]&&r.rx<AIR[1])||(r.m==='WFM'&&!!r.broadcastCity&&broadcastBand(r.rx));
+const m1RxIds=new Set(['BR_Suppliers','Decoders','Paging','Search_Rescue','Fireground']);
+const m1Rx=r=>m1RxIds.has(r.m1hax)&&r.m==='FM'&&((r.rx>=136e6&&r.rx<=174e6)||(r.rx>=400e6&&r.rx<=470e6));
+const listenOnly=r=>m1Rx(r)||(r.m==='AM'&&r.rx>=AIR[0]&&r.rx<AIR[1])||(r.m==='WFM'&&!!r.broadcastCity&&broadcastBand(r.rx));
 // Prefixes from OurAirports public-domain airport data; DSA is the historical UK DfT designation.
 const airportIata=Object.freeze({"EGAA":"BFS", "EGAB":"ENK", "EGAC":"BHD", "EGAE":"LDY", "EGBB":"BHX", "EGBJ":"GLO", "EGBN":"NQT", "EGBP":"GBA", "EGCC":"MAN", "EGCN":"DSA", "EGEC":"CAL", "EGEF":"FIE", "EGEL":"COL", "EGEO":"OBN", "EGET":"LWK", "EGEY":"CSA", "EGFE":"HAW", "EGFF":"CWL", "EGFH":"SWS", "EGGD":"BRS", "EGGP":"LPL", "EGGW":"LTN", "EGHC":"LEQ", "EGHE":"ISC", "EGHH":"BOH", "EGHI":"SOU", "EGHQ":"NQY", "EGHR":"QUG", "EGKA":"ESH", "EGKB":"BQH", "EGKK":"LGW", "EGLC":"LCY", "EGLF":"FAB", "EGLK":"BBS", "EGLL":"LHR", "EGMC":"SEN", "EGMD":"LYX", "EGNH":"BLK", "EGNJ":"HUY", "EGNL":"BWF", "EGNM":"LBA", "EGNO":"WRT", "EGNR":"CEG", "EGNT":"NCL", "EGNV":"MME", "EGNX":"EMA", "EGPA":"KOI", "EGPB":"LSI", "EGPC":"WIC", "EGPD":"ABZ", "EGPE":"INV", "EGPF":"GLA", "EGPH":"EDI", "EGPI":"ILY", "EGPK":"PIK", "EGPL":"BEB", "EGPN":"DND", "EGPO":"SYY", "EGPR":"BRR", "EGPT":"PSL", "EGPU":"TRE", "EGSC":"CBG", "EGSH":"NWI", "EGSS":"STN", "EGTB":"HYC", "EGTE":"EXT", "EGTK":"OXF", "EGTO":"RCS", "EPBY":"BZG", "EPGD":"GDN", "EPKK":"KRK", "EPKT":"KTW", "EPLB":"LUZ", "EPLL":"LCJ", "EPMO":"WMI", "EPPO":"POZ", "EPRA":"RDO", "EPRZ":"RZE", "EPSC":"SZZ", "EPSY":"SZY", "EPWA":"WAW", "EPWR":"WRO", "EPZG":"IEG"});
 function airportChannelName(row){
@@ -229,6 +232,8 @@ export function assemble(o,db){
  const br=broadcastRows(broadcastOptions,db.broadcast??[]).filter(r=>broadcastBand(r.rx));
  const missingBroadcastCities=(broadcastOptions.broadcastCities??[]).filter(city=>!br.some(r=>r.country===city.country&&r.broadcastCity===city.name)).map(city=>city.name);
  for(const r of br)add(r.group,{...r,tx:r.rx,lock:true,tone:'',burst:false,n:r.name,note:r.station+' · '+r.broadcastCity});
+ // M1HAX nationwide, explicitly independent of country/radius; no unverified service TX.
+ if(o.includeM1HAXDM32===true)for(const p of zonePacks)if((o.m1haxZones??[]).includes(p.id))for(const r of p.rows)add(p.group,{...r});
  // Marine and UK Light are offered only for the UK; hotspots and PMR are shared.
  const regionRank=group=>group==='Airports UK'||group==='MARINE'||/^UK | UK$/.test(group)?0:group==='Lotniska'||/^PL | PL$/.test(group)?1:2;
  const rank=([group,rows])=>rows[0]?.broadcastCity?(rows[0].country==='uk'?0:1):regionRank(group);

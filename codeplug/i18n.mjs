@@ -161,6 +161,68 @@ Ustawienia nadawania DMR i YSF|DMR and YSF transmit settings
 Generator jest przeznaczony do użytku amatorskiego. Autor nie ponosi odpowiedzialności za błędy popełnione podczas programowania radia. Używasz go na własne ryzyko.|This generator is for amateur use. The author is not responsible for errors made while programming your radio. Use it at your own risk.
 Pozdrawiam, 73!|Best wishes, 73!
 BrandMeister UK tworzy osobną strefę zamiast ogólnej UK DMR. Bez tego wyboru generator dodaje potwierdzone grupy lokalnych przemienników do UK DMR, a pozostałe pomija. TX wymaga własnego 7-cyfrowego DMR ID.|BrandMeister UK creates a separate zone instead of general UK DMR. When not selected, verified local repeater talkgroups go into UK DMR and the remaining channels are omitted. TX requires your own seven-digit DMR ID.
+
+Radioamatorstwo|Ham radio
+Przemienniki, sieci, hotspoty i zakresy amatorskie.|Amateur repeaters, networks, hotspots and bands.
+Pełne zestawy M1HAX zgodne z DM‑32UV, niezależne od lokalizacji i promienia.|Complete M1HAX sets compatible with the DM‑32UV, independent of location and radius.
+EMCOMM · Łączność kryzysowa|EMCOMM · Emergency communications
+17 kanałów · TX/RX|17 channels · TX/RX
+Częstotliwości aktywności amatorskiej|Amateur activity
+9 kanałów · TX/RX|9 channels · TX/RX
+07 / Dodatkowe strefy amatorskie|07 / Additional amateur zones
+Lotnictwo / Airband|Aviation / Airband
+Lotniska, kontrola obszaru oraz cywilne i wojskowe pasma nasłuchowe.|Airports, area control, civil and military receive-only bands.
+08 / Lotniska i kontrola obszaru|08 / Airports and area control
+Pełne zestawy M1HAX zgodne z DM‑32UV, niezależne od lokalizacji i promienia.|Complete M1HAX sets compatible with the DM‑32UV, independent of location and radius.
+Ogólne kanały lotnicze|Common aviation channels
+24 kanały · RX only|24 channels · RX only
+Swanwick Military – VHF|Swanwick Military – VHF
+8 kanałów · RX only|8 channels · RX only
+Strefa wymaga UHF AM (243–363 MHz), którego obecne profile nie zapisują w formacie codeplug. Nie jest eksportowana. Można wybrać ją w generatorze Ferrite.|This zone requires UHF AM (243–363 MHz), which the current profiles cannot encode in their codeplug format. It is not exported. It is available in the Ferrite generator.
+Zgłoszenie obsługi AM|AM support request
+09 / Dodatkowe strefy lotnicze|09 / Additional aviation zones
+Łączność morska|Marine radio
+Kanały VHF.|VHF channels.
+10 / Marine|10 / Marine
+Łączność osobista|Personal radio
+Kanały PMR446.|PMR446 channels.
+Nadawanie bez licencji wymaga zgodnego urządzenia PMR446. DM‑32UV nie spełnia tych wymagań.|Licence-exempt transmission requires compliant PMR446 equipment. The DM‑32UV does not meet those requirements.
+11 / PMR446|11 / PMR446
+Łączność specjalistyczna|Specialist radio
+Kanały użytkowe, dane, służby i ratownictwo.|Business radio, data, services and rescue.
+12 / UK Simple Light|12 / UK Simple Light
+Pełne zestawy M1HAX zgodne z DM‑32UV, niezależne od lokalizacji i promienia.|Complete M1HAX sets compatible with the DM‑32UV, independent of location and radius.
+Business Radio Suppliers|Business Radio Suppliers
+46 kanałów · RX only|46 channels · RX only
+Sygnały i transmisje danych|Signals and data transmissions
+8 kanałów · RX only|8 channels · RX only
+Przywoływanie (Paging)|Paging
+24 kanały · RX only|24 channels · RX only
+Poszukiwanie i ratownictwo|Search and rescue
+19 kanałów · RX only|19 channels · RX only
+Łączność strażacka|Fireground
+8 kanałów · RX only|8 channels · RX only
+Odbiór sygnałów nie gwarantuje dekodowania danych (AIS, DSC, ACARS, Paging).|Signal reception does not guarantee data decoding (AIS, DSC, ACARS, Paging).
+13 / Dodatkowe strefy specjalistyczne|13 / Additional specialist zones
+Radiofonia|Broadcast radio
+Rozgłośnie FM według wybranych miast.|FM stations by selected city.
+14 / Rozgłośnie radiowe FM|14 / FM Broadcasting
+15 / TWÓJ WYNIK|15 / YOUR RESULT
+Podziękowania dla Richarda M1HAX|Acknowledgements to Richard M1HAX
+Dziewięć dodatkowych stref (163 kanały) pochodzi z codepluga Richarda M1HAX dla Ferrite. To jego praca przy opracowaniu zestawów; dostosowaliśmy je do pasm i formatu DM‑32UV. Dziękujemy za wkład w społeczność krótkofalarską! 73, Richard!|Nine additional zones (163 channels) originate from Richard M1HAX’s Ferrite codeplug. Richard compiled the original channel sets; we adapted them to the DM‑32UV frequency ranges and codeplug format. Thank you for your contribution to the amateur radio community! 73, Richard!
+EMCOMM – Łączność kryzysowa (17)|EMCOMM – Emergency communications (17)
+Częstotliwości aktywności amatorskiej (9)|Amateur activity (9)
+Ogólne kanały lotnicze (24)|Common aviation channels (24)
+Swanwick Military – VHF (8)|Swanwick Military – VHF (8)
+Business Radio Suppliers (46)|Business Radio Suppliers (46)
+Sygnały i transmisje danych (8)|Signals and data transmissions (8)
+Przywoływanie (Paging) (24)|Paging (24)
+Poszukiwanie i ratownictwo (19)|Search and rescue (19)
+Łączność strażacka (8)|Fireground (8)
+Źródło: wersja z 23.12.2026; aktualność emisji wymaga sprawdzenia. Military Air Common (6) nie jest eksportowana w DM‑32UV.|Source snapshot 23 Dec 2026; current activity must be checked. Military Air Common (6) is not exported for the DM‑32UV.
+Oryginalny projekt na GitHubie|Original project on GitHub
+Dodaję tylko tryby udokumentowane dla danej stacji i obsługiwane przez wybrany format. Przemienniki amatorskie z potwierdzonymi parametrami są zapisywane z RX/TX; pozostałe pomijam. Lotnictwo, radiofonia FM i dodatkowe strefy specjalistyczne M1HAX są tylko do odbioru. TETRA i dPMR nie są uwzględniane.|Only modes documented for a station and supported by the selected format are included. Amateur repeaters with verified settings are saved with TX/RX; the rest are omitted. Aviation, FM broadcasting and additional M1HAX specialist zones are receive-only. TETRA and dPMR are not included.
+Osobna strefa FM. Domyślnie tylko odbiór, bez wymogu DMR ID.|Separate FM zone. Receive-only by default; no DMR ID required.
 `.trim().split('\n').map(line => line.split('|')));
 const key = 'codeplugfoundry-language';
 let current = 'pl';
