@@ -1,5 +1,5 @@
 import {decorateCountryUI} from './country-flags.mjs?v=1';
-import { t, languageControls } from './i18n.mjs?v=hotspots1';
+import { t, languageControls } from './i18n.mjs?v=familylayout1';
 import {mountHotspots} from './hotspots.mjs?v=1';
 import {readSectorData} from './local-acc.mjs';
 import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS} from './engine.mjs?v=hotspots1';

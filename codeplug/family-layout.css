@@ -1,0 +1,100 @@
+/* CodeplugFoundry shares the Ferrite design system (../rt950pro/style.css).
+   Only the forge identity and controls unique to DM-32UV are defined here. */
+body.foundry{background:radial-gradient(ellipse at 50% 0,#2d1c0e 0,transparent 38rem),#04070d}
+.foundry .top{background:#0c0b08e8;border-color:#5c432a;box-shadow:0 1px 20px #ff9c4213}
+.foundry .brand b,.foundry .top nav a{color:#ffcf8a}
+.foundry .brand img{filter:drop-shadow(0 0 7px #ffa65355)}
+.foundry .install-app,.foundry .foundry-views{background:#261b11;border-color:#7a5732;color:#ffcf8a}
+.foundry .languages button[aria-pressed=true]{color:#ffdc92;border-color:#db9955;background:#362718}
+.foundry .skip{position:absolute;left:1rem;top:-5rem;padding:1rem;z-index:3;background:var(--panel)}
+.foundry .skip:focus{top:1rem}
+.foundry .mast{grid-template-columns:minmax(0,1.6fr) minmax(230px,.9fr);border-color:#694b31;background:#100c08;box-shadow:0 0 28px #ff882214,inset 0 1px #ffcc831c}
+.foundry .mast:after{background:linear-gradient(90deg,#ffbc70,transparent);box-shadow:0 0 15px #ff922b}
+.foundry .mast .kicker,.foundry .mast h1 em{color:#ffbf78;text-shadow:0 0 24px #ff9d4048}
+.foundry .mast .hero-copy{z-index:1}
+.foundry .mast .forge-tagline{font-weight:650;color:#f7dbb7}
+.foundry .mast .intro{color:#e2d9cc}
+.foundry .mast .pills span{background:#291a0e;border-color:#75512f;color:#ffdcaa}
+.forge-fire{z-index:-1;position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#100c08f7 5%,#100c08e3 34%,#100c08a0 62%,#100c085f 100%),url("forge.webp") right 45%/cover no-repeat;filter:blur(1px)}
+.foundry-visual{display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem}
+.foundry .mast-radio{height:clamp(175px,25vw,280px);border-color:#674a30;background:#080b0d;box-shadow:0 0 24px #ff9b2420}
+.foundry .mast-radio img{object-fit:contain}
+.firmware-marks{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}
+.firmware-marks li{display:flex;align-items:center;gap:.45rem;min-width:0;padding:.45rem .5rem;border:1px solid #745234;border-radius:.55rem;background:#1d140eea;color:#fff0df;font-size:.82rem;font-weight:650;overflow-wrap:anywhere}
+.firmware-marks img{width:29px;height:29px;object-fit:contain;flex:none}
+.foundry .grid{display:block}
+.foundry .module{min-width:0}
+.foundry .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;align-items:end}
+.foundry .fields label,.foundry .subpanel{min-width:0}
+.foundry small{color:var(--muted);font-size:.83rem}
+.foundry .hint{color:var(--muted);font-size:.92rem;line-height:1.5;margin:.65rem 0 0}
+.foundry .region-card h3{font-size:1.17rem}
+.foundry .regions:has(>[hidden]){grid-template-columns:1fr}
+.foundry .pick{display:flex;flex-wrap:wrap;gap:.45rem .8rem;margin:.65rem 0}
+.foundry .modes label,.foundry .network-options label,.foundry .airport-options label,.foundry .fixed-zones label{display:inline-flex;align-items:center;gap:.4rem;min-height:2.45rem;padding:.35rem .5rem;border-radius:.35rem;border:1px solid #203e60;background:#10213a;margin:0}
+.foundry .ham-module :is(.modes,.network-options,.fixed-zones) label{background:#143832;border-color:#31685b}
+.foundry .air-module :is(.airport-options,.fixed-zones) label{background:#232c4e;border-color:#485483}
+.foundry .marine-module .fixed-zones label{background:#123a4c;border-color:#297389}
+.foundry .personal-module .fixed-zones label{background:#3a2b1c;border-color:#81643b}
+.foundry .service-module .fixed-zones label{background:#41283c;border-color:#8f5079}
+.foundry .modes label:has(:disabled){opacity:.45}
+.foundry .network-options{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.35rem .6rem}
+.foundry .network-options label{width:100%;font-weight:650}
+.foundry .airport-options,.foundry .m1hax-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.35rem .6rem;margin:.65rem 0}
+.foundry .airport-options{max-height:28rem;overflow:auto;padding:.15rem}
+.foundry .airport-options label{min-width:0;overflow-wrap:anywhere}
+.foundry .country-mark-text{min-width:0}
+.foundry .zone-name{font-size:1rem;font-weight:750}
+.foundry .fixed-zones small{display:block;margin-top:.15rem}
+.foundry .m1hax-options label{min-height:3.3rem}
+.foundry .city-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.35rem .6rem}
+.foundry .city-list label{margin:0}
+.foundry .city-chip{font-size:.88rem}
+.foundry .small{margin:.36rem 0;color:var(--cyan)}
+.foundry .hotspot-card{padding:.8rem;background:#0a2222;border:1px solid #2b574d;border-radius:.65rem;margin:.65rem 0}
+.foundry .hotspot-card h3{font-size:1.17rem;margin:0}
+.foundry .hotspot-card h3 .check{margin:0}
+.foundry .hotspot-content{margin-top:.6rem}
+.foundry .hotspot-grid,.foundry .hotspot-tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;align-items:end}
+.foundry .hotspot-entry{padding:.7rem;border:1px solid #2b574d;border-radius:.55rem;background:#0a2222;margin:.65rem 0}
+.foundry .hotspot-entry label{min-width:0}
+.foundry .hotspot-entry button{justify-self:start;margin-bottom:.36rem}
+.foundry .hotspot-tg{grid-template-columns:1fr 1.25fr 1fr .8fr auto}
+.foundry .hotspot-actions{display:flex;flex-wrap:wrap;gap:.45rem}
+.foundry textarea{width:100%;font:inherit;color:var(--ink);background:#143832;border:1px solid #31685b;border-radius:.55rem;padding:.49rem .72rem;resize:vertical}
+.foundry .actions #status{margin:0;font-size:.92rem;color:var(--muted)}
+.foundry .actions #status.error{color:#ffafab}
+.foundry .download{min-height:2.65rem;padding:.55rem .85rem;text-decoration:none;font-weight:750}
+.foundry .actions .primary{color:#03101c}
+.foundry .result-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:.8rem 0}
+.foundry .result-stats>div{min-width:0;padding:.7rem;background:#102641;border:1px solid var(--line);border-radius:.55rem}
+.foundry .result-stats dt{font-size:.88rem;color:var(--muted)}
+.foundry .result-stats dd{margin:.2rem 0 0;font-size:1.5rem;font-weight:750;color:var(--cyan);font-variant-numeric:tabular-nums}
+.foundry .bank-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.35rem .6rem}
+.foundry .bank-list li{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;padding:.4rem .6rem;border-radius:.35rem;border:1px solid var(--line);background:#10213a}
+.foundry .bank-list small{white-space:nowrap}
+.foundry .editor-next{margin:1rem 0;padding:.8rem;background:#07101d;border:1px solid var(--line);border-radius:.65rem}
+.foundry .editor-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}
+.foundry .editor-link{display:flex;align-items:center;justify-content:space-between;gap:.4rem;padding:.45rem .65rem;background:#102942;border:1px solid #376e9d;border-radius:.55rem;color:#9ae3ff;text-decoration:none;font-weight:650;min-height:2.45rem;overflow-wrap:anywhere}
+.foundry .table-scroll{overflow:auto;max-height:60vh}
+.foundry table{font-size:.92rem}
+.foundry #result:focus{outline:0}
+.foundry .sources p{color:var(--muted);font-size:.92rem;margin:.65rem 0}
+.foundry .m1hax-credit{margin-top:1.25rem;padding:1.15rem;border-left:4px solid #60bfff;background:linear-gradient(140deg,#0b1c2f,#080d16)}
+.foundry .m1hax-credit ul{columns:2;line-height:1.6;color:#d7e4f3;font-size:.93rem}
+.foundry .m1hax-credit li{break-inside:avoid}
+.foundry .amateur-note{display:block;max-width:85ch;line-height:1.5;margin-top:.35rem}
+.foundry .forge-credit{display:block;margin-top:.4rem;font-size:.8rem}
+@media(max-width:680px){
+ .foundry .mast{grid-template-columns:1fr;gap:1rem;padding:1.1rem}
+ .foundry .foundry-visual{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;max-width:440px;gap:.65rem}
+ .foundry .mast-radio{height:auto;aspect-ratio:1}
+ .firmware-marks{gap:.3rem}
+ .firmware-marks li{flex-direction:column;justify-content:center;text-align:center;padding:.35rem;font-size:.72rem}
+ .foundry .hotspot-tg{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .foundry .editor-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .foundry .m1hax-credit ul{columns:1}
+ .foundry .result-stats>div{padding:.55rem .4rem}
+ .foundry .result-stats dt{font-size:.78rem}
+}
+@media(max-width:360px){.foundry .fields,.foundry .hotspot-grid{grid-template-columns:1fr}}

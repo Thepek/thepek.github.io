@@ -226,6 +226,20 @@ Każdy hotspot tworzy kanał w strefie HOTSPOT FM. Nadawanie i odbiór, opcjonal
 
 Sam codeplug nie daje uprawnień do korzystania z|A codeplug does not authorise use of
 . Marine stosuje kierunek od strony jednostki pływającej, a nadawanie wymaga stosownej licencji.|. Marine channels use the ship-station direction and transmission requires the appropriate licence.
+Wybierz swoją wersję firmware|Choose your firmware version
+Twoja lokalizacja|Your location
+Przemienniki amatorskie|Amateur repeaters
+Sieci radiowe FM i DMR|FM and DMR radio networks
+Hotspot cyfrowy|Digital hotspot
+Hotspot analogowy|Analogue hotspot
+Dodatkowe strefy amatorskie|Additional amateur zones
+Lotniska i kontrola obszaru|Airports and area control
+Dodatkowe strefy lotnicze|Additional aviation zones
+Marine|Marine
+PMR446|PMR446
+UK Simple Light|UK Simple Light
+Dodatkowe strefy specjalistyczne|Additional specialist zones
+Rozgłośnie radiowe FM|FM Broadcasting
 `.trim().split('\n').map(line => line.split('|')));
 const key = 'codeplugfoundry-language';
 let current = 'pl';
