@@ -89,6 +89,42 @@ export function assemble(o,db){
  const validDmr=r=>fnum(r.rx)&&fnum(r.tx)&&ham(r.rx)&&ham(r.tx)&&r.rx!==r.tx&&[1,2].includes(r.slot)&&Number.isInteger(r.cc)&&r.cc>=0&&r.cc<=15&&Number.isInteger(r.tg)&&r.tg>=1&&r.tg<16777215;
  for(const r of net['UK BM DMR']??[])if(validDmr(r))index(dmrRefs,r);
  const ownDmr=Number.isInteger(o.dmr)&&o.dmr>=1000000&&o.dmr<=9999999;
+ // DM32 local digital repeater channels: official frequency pair, station-specific
+ // parameters where available; otherwise clearly labelled editable starting profiles.
+ const digitalProfile=o.digitalRepeaterProfiles===true;
+ const profileDefaults='Profil startowy: parametry dostępu sprawdź u opiekuna / Starting profile: verify access settings with keeper';
+ const digitalPair=t=>{
+  if(t.planConflict&&!t.okDir)return null;
+  const rx=t.okDir?t.rx:(t.etccRx??t.rx),tx=t.okDir?t.tx:(t.etccTx??t.tx);
+  if(!fnum(rx)||!fnum(tx)||!ham(rx)||!ham(tx))return null;
+  if(rx===tx&&t.t!=='gw')return null;
+  return {rx,tx};
+ };
+ const digitalRoute=(t,m,region)=>{
+  const pair=digitalPair(t);
+  if(!pair)return null;
+  const name=t.n+' '+m,base={n:name,m,...pair,lock:false,bw:12.5,loc:t.town||t.loc||'',km:t.km,source:t.site||t.ref||'',ukRow:region==='UK'?t:null};
+  const defaults=o.repeaterDefaults??{};
+  if(m==='DMR'){
+   const cc=numMaybe(t.cc);if(!Number.isInteger(cc)||cc<0||cc>15)return null;
+   const groups=[t.tg1??[],t.tg2??[]], preferred=region==='PL'?260:9;
+   const found=groups.flatMap((g,j)=>Array.isArray(g)?g.filter(v=>Number.isInteger(Number(v))&&Number(v)>0&&Number(v)<16777215).map(v=>({tg:Number(v),slot:j+1})):[]);
+   const route=found.find(r=>r.tg===preferred)||found[0]||{tg:defaults.dmrTg??9,slot:defaults.dmrSlot??2};
+   return {...base,...route,cc,knownDmr:true,note:[found.length?'TG/TS: '+route.tg+'/'+route.slot:profileDefaults,!ownDmr?'Ustaw własny DMR ID / Set your own DMR ID':''].filter(Boolean).join(' · ')};
+  }
+  if(m==='YSF')return {...base,digitalParams:{rxDgid:0,txDgid:defaults.ysfDgid??0,...(o.format==='cap'?{dt:2,dest:'ALL'}:{txVw:false})},note:profileDefaults};
+  if(m==='D-STAR'){
+   const call=t.n.replace(/-[ABC]$/,'');
+   if(!/^[A-Z0-9]{3,7}$/.test(call))return null;
+   const mod=t.mod|| (pair.rx<200e6?'C':'B');
+   const rpt1=t.rpt1||call.padEnd(7)+mod,rpt2=t.rpt2||call.padEnd(7)+'G';
+   return {...base,rpt1,rpt2,digitalParams:{ur:'CQCQCQ',rpt1,rpt2},note:profileDefaults};
+  }
+  if(m==='P25')return {...base,tg:defaults.p25Tg??1,digitalParams:{rxNac:0xf7e,txNac:defaults.p25Nac??0x293,squelch:0},note:profileDefaults};
+  if(m==='NXDN')return {...base,tg:defaults.nxdnTg??1,digitalParams:{rxRan:0,txRan:defaults.nxdnRan??1,rate9600:defaults.nxdnRate!==4800,squelch:0},note:profileDefaults};
+  if(m==='M17')return {...base,digitalParams:{can:defaults.m17Can??0,dest:'ALL'},note:profileDefaults};
+  return null;
+ };
  const dmrMonitorNote='Brak potwierdzonego TG/TS: Digital Monitor / No verified TG/TS: Digital Monitor';
  const resolveFM=t=>{
   if(t.okDir)return t; // Preserve an explicit manual correction.
@@ -130,11 +166,17 @@ export function assemble(o,db){
     if(first&&refs.every(r=>r.rx===first.rx&&r.tx===first.tx&&r.cc===first.cc)){
      // An explicit conflict must not enable TX. Do not attach a stale CC/TG.
      if(liveCC===null||liveCC===first.cc){
-      for(const r of refs)addDmr('UK DMR',r,{name:t.n+' '+r.tg,km:t.km,loc:t.town||r.loc});
+      for(const r of refs)addDmr('UK DMR',r,{name:t.n+' '+r.tg,km:t.km,loc:t.town||r.loc,rxOnly:digitalProfile?false:!ownDmr});
       continue;
      }
-     Object.assign(t,{rx:first.rx,tx:first.tx}); // Direction still corroborated.
+     Object.assign(t,{rx:first.rx,tx:first.tx,digitalConflict:true}); // Direction still corroborated.
     }
+   }
+   if(digitalProfile&&dig.has(m)){
+    const r=!t.digitalConflict&&digitalRoute(t,m,region);
+    if(r)add(region+' '+m,r);
+    else omitted.push({...t,group:region+' '+m,n:t.n+' '+m,note:'Brak poprawnej pary lub wymaganych danych dostępu / Missing valid pair or required access data'});
+    continue;
    }
    const tone=legalTone(t.tone); const rawTone=t.tone??''; const cc=numMaybe(t.cc);const rawtx=fnum(t.tx)?t.tx:t.rx;
    const dmrGroups=[t.tg1??[],t.tg2??[]];
@@ -156,7 +198,7 @@ export function assemble(o,db){
  }
  if(o.uk){
   const list=db.uk.filter(t=>fnum(t.lat)&&fnum(t.lon)).map(t=>({...t,km:near(o.point,[t.lat,t.lon])})).filter(t=>t.km<=o.radius);
-  rpt(o.brandmeister?list.filter(t=>modeName(t.m)!=='DMR'):list,'UK');
+  rpt(o.brandmeister&&!digitalProfile?list.filter(t=>modeName(t.m)!=='DMR'):list,'UK');
  }
  if(o.pl){
   const local=db.pl.filter(t=>fnum(t.lat)&&fnum(t.lon)).map(t=>({...t,km:near(o.plPoint,[t.lat,t.lon])})).filter(t=>t.km<=o.plRadius);
@@ -273,7 +315,7 @@ function checkTxPolicy(rows){if(rows.some(r=>r.railway&&(!railwayRx(r)||r.lock!=
 export function asCSV(q){
  checkTxPolicy(q.rows);
  const h=['Zone','Name','Mode','RX Frequency (MHz)','TX Frequency (MHz)','RX Only','Duplex','Bandwidth (kHz)','TX Tone','Color Code','Timeslot','Talkgroup','Reference TX MHz','AIP Channel','RPT1','RPT2','Location','Distance km','Notes','Digital mode parameters','P25/NXDN Unit ID','YSF reflector (hotspot setting)'];
- const rows=q.rows.map(r=>[r.bank,r.name,r.m,fmText(r.rx),r.lock?'':fmText(r.tx),r.lock?'Yes':'No',r.lock?'off':r.tx===r.rx?'':r.tx>r.rx?'plus':'minus',r.bw??12.5,r.tone,r.cc,r.slot,r.tg,r.referenceTx?fmText(r.referenceTx):'',r.aip,r.rpt1,r.rpt2,r.loc,r.km==null?'':r.km.toFixed(1),r.note,r.hotParams?JSON.stringify(r.hotParams):'',r.unitId,r.reflector]);
+ const rows=q.rows.map(r=>[r.bank,r.name,r.m,fmText(r.rx),r.lock?'':fmText(r.tx),r.lock?'Yes':'No',r.lock?'off':r.tx===r.rx?'':r.tx>r.rx?'plus':'minus',r.bw??12.5,r.tone,r.cc,r.slot,r.tg,r.referenceTx?fmText(r.referenceTx):'',r.aip,r.rpt1,r.rpt2,r.loc,r.km==null?'':r.km.toFixed(1),r.note,(r.hotParams||r.digitalParams)?JSON.stringify(r.hotParams||r.digitalParams):'',r.unitId,r.reflector]);
  return [h,...rows].map(r=>r.map(quote).join(',')).join('\r\n')+'\r\n';
 }
 export async function asBIN(q){
@@ -310,6 +352,7 @@ export async function asBIN(q){
    if(r.m==='NXDN')c.params.rate9600=false;
    if(r.m==='D-STAR'&&r.rpt1&&r.rpt2){c.params.ur='CQCQCQ';c.params.rpt1=r.rpt1;c.params.rpt2=r.rpt2;}
   }
+  if(r.digitalParams)Object.assign(c.params,r.digitalParams);
   if(r.hotMode&&r.hotParams){
    Object.assign(c.params,r.hotParams);
    if(r.unitId){m.modeSettings[kind[r.m]]={unitId:r.unitId};}
@@ -329,6 +372,7 @@ export async function asBIN(q){
   const c=rt.channels[i],spec=q.rows[i];
   if((spec.hotGroup||spec.knownDmr)&&(c.mode!=='dmr'||c.colorCode!==spec.cc||c.timeslot!==spec.slot||c.contact?.type!=='group'||c.contact.id!==spec.tg))throw Error('ROUND_TRIP_DMR');
   if((spec.hotGroup||spec.knownDmr&&rxLists.has(spec.tg))&&(c.rxList?.contacts?.length!==1||c.rxList.contacts[0]?.id!==spec.tg||c.rxList.contacts[0]?.type!=='group'))throw Error('ROUND_TRIP_DMR');
+  if(spec.digitalParams&&(c.kind!==kind[spec.m]||!c.tagTx||Object.entries(spec.digitalParams).some(([k,v])=>c.params?.[k]!==v)))throw Error('ROUND_TRIP_REPEATER_MODE');
   if(spec.hotMode&&spec.hotParams){
    if(c.kind!==kind[spec.m]||!c.tagTx||Object.entries(spec.hotParams).some(([k,v])=>c.params?.[k]!==v))throw Error('ROUND_TRIP_HOTSPOT');
    if(spec.unitId&&(rt.modeSettings[kind[spec.m]]?.unitId!==spec.unitId||c.contact?.id!==spec.tg||c.contact?.type!=='group'))throw Error('ROUND_TRIP_HOTSPOT_ID');

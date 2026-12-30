@@ -2,11 +2,11 @@
 // This module contains no republished repeater table.
 export const UK_SOURCE = 'RSGB ETCC';
 export const UK_API = 'https://api-beta.rsgb.online/band/';
-export const UK_MODES = ['FM','DMR','YSF','D-STAR','NXDN','P25'];
+export const UK_MODES = ['FM','DMR','YSF','D-STAR','NXDN','P25','M17'];
 const BANDS = {'2m':[144000000,146000000],'70cm':[430000000,440000000]};
 const onRaster=(f,first,last)=>f>=first&&f<=last&&(f-first)%12500===0;
 const VOICE = new Set(['AG','DG','AV','DV','DM']);
-const MODES = new Map([['A','FM'],['M','DMR'],['F','YSF'],['D','D-STAR'],['N','NXDN'],['P','P25']]);
+const MODES = new Map([['A','FM'],['M','DMR'],['F','YSF'],['D','D-STAR'],['N','NXDN'],['P','P25'],['7','M17']]);
 const TONES = new Set([67,69.3,71.9,74.4,77,79.7,82.5,85.4,88.5,91.5,94.8,97.4,100,103.5,107.2,110.9,114.8,118.8,123,127.3,131.8,136.5,141.3,146.2,151.4,156.7,159.8,162.2,165.5,167.9,171.3,173.8,177.3,179.9,183.5,186.2,189.9,192.8,196.6,199.5,203.5,206.5,210.7,218.1,225.7,229.1,233.6,241.8,250.3,254.1]);
 const a = c => c.charCodeAt(0)-65;
 const round = (x,d=5)=>Math.round(x*10**d)/10**d;
@@ -70,7 +70,7 @@ export function normalizeUkBands(bands) {
         const verified88=n==='MB7IDB'&&x===145287500&&y===145287500&&q===88;
         const tone=TONES.has(q)||verified88?q:null, toneBurst=q===1750;
         const site=Number.isInteger(r.id)?`https://ukrepeater.net/my_repeater.php?id=${r.id}`:'https://ukrepeater.net/repeaterlist.html?filter=ALL';
-        const row={n,m,...pos,...dir,t:kind,status,band,town,site};
+        const row={n,m,...pos,...dir,etccRx:y,etccTx:x,t:kind,status,band,town,site};
         const bw=Number(r.txbw);
         if(m==='FM'&&(bw===12.5||bw===25))row.bw=bw;
         const toneKnown=m!=='FM'||(Number.isFinite(q)&&(q===0||tone!=null||toneBurst));

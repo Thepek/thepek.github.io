@@ -229,6 +229,11 @@ Sam codeplug nie daje uprawnień do korzystania z|A codeplug does not authorise 
 Wybierz swoją wersję firmware|Choose your firmware version
 Twoja lokalizacja|Your location
 Przemienniki amatorskie|Amateur repeaters
+Parametry startowe cyfrowych przemienników|Digital repeater starting profiles
+Ustawienia stosowane tylko tam, gdzie rejestr nie podaje parametrów dostępu. Sprawdź profil u opiekuna przed nadawaniem.|Settings used only where the directory does not specify access parameters. Verify the profile with the keeper before transmitting.
+NXDN prędkość|NXDN rate
+Każdy zaznaczony tryb tworzy osobną strefę UK lub PL. FM i cyfrowe kanały z prawidłową parą RX/TX są zapisywane z nadawaniem. Parametry cyfrowe z rejestru mają pierwszeństwo; brakujące ustawienia otrzymują opisany profil startowy do sprawdzenia u opiekuna. Lotnictwo, radiofonia FM i dodatkowe strefy specjalistyczne M1HAX są tylko do odbioru. TETRA i dPMR nie są uwzględniane.|Each selected mode creates its own UK or PL zone. FM and digital channels with a valid RX/TX pair are transmit-enabled. Registered digital settings take precedence; missing settings use a labelled starting profile to verify with the keeper. Aviation, FM broadcasting and M1HAX specialist zones are receive-only. TETRA and dPMR are not included.
+BrandMeister UK tworzy dodatkową strefę ogólnokrajową. Lokalna UK DMR pozostaje niezależna. TX wymaga własnego 7-cyfrowego DMR ID.|BrandMeister UK creates an additional nationwide zone. Local UK DMR remains independent. TX requires your own seven-digit DMR ID.
 Sieci radiowe FM i DMR|FM and DMR radio networks
 Hotspot cyfrowy|Digital hotspot
 Hotspot analogowy|Analogue hotspot

@@ -1,9 +1,9 @@
 import {decorateCountryUI} from './country-flags.mjs?v=1';
-import { t, languageControls } from './i18n.mjs?v=railway2';
+import { t, languageControls } from './i18n.mjs?v=digitalrpt1';
 import {mountHotspots} from './hotspots.mjs?v=1';
 import {readSectorData} from './local-acc.mjs';
-import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS} from './engine.mjs?v=railway2';
-import {loadUkRepeaters,confirmUkDirection} from './uk-live.mjs?v=txpolicy1';
+import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS} from './engine.mjs?v=digitalrpt1';
+import {loadUkRepeaters,confirmUkDirection} from './uk-live.mjs?v=digitalrpt1';
 const $=x=>document.getElementById(x);
 const modes=['FM','DMR','YSF','D-STAR','P25','NXDN','M17'];
 let pending=null,epoch=0;
@@ -107,9 +107,18 @@ async function input(){
  if(call&&!/^[A-Z0-9]{3,8}$/.test(call))throw error('Znak: od 3 do 8 liter lub cyfr.','Callsign: enter 3 to 8 letters or digits.');
  if(id&&(!/^[1-9]\d{0,7}$/.test(id)||dmr>16777215))throw error('Wpisz poprawny DMR ID (1–16777215).','Enter a valid DMR ID (1–16777215).');
  if((uk||pl)&&!m.length)throw error('Zaznacz przynajmniej jeden tryb przemiennika.','Select at least one repeater mode.');
+ const nr=(id,min,max)=>{const x=Number($(id).value);if(!$(id).value.trim()||!Number.isInteger(x)||x<min||x>max)throw error('Niepoprawna wartość: '+id,'Invalid value: '+id);return x;};
+ const repeaterDefaults={};
+ if(uk||pl){
+  if(m.includes('DMR')){repeaterDefaults.dmrTg=nr('rpt-dmr-tg',1,16777214);repeaterDefaults.dmrSlot=nr('rpt-dmr-ts',1,2);}
+  if(m.includes('YSF'))repeaterDefaults.ysfDgid=nr('rpt-ysf-dgid',0,99);
+  if(m.includes('P25')){const raw=$('rpt-p25-nac').value.trim();if(!/^[0-9a-f]{1,3}$/i.test(raw)||[0xf7e,0xf7f].includes(parseInt(raw,16)))throw error('Niepoprawny P25 TX NAC.','Invalid P25 TX NAC.');repeaterDefaults.p25Nac=parseInt(raw,16);repeaterDefaults.p25Tg=nr('rpt-p25-tg',1,65535);}
+  if(m.includes('NXDN')){repeaterDefaults.nxdnTg=nr('rpt-nxdn-tg',1,65535);repeaterDefaults.nxdnRan=nr('rpt-nxdn-ran',0,63);repeaterDefaults.nxdnRate=nr('rpt-nxdn-rate',4800,9600);}
+  if(m.includes('M17'))repeaterDefaults.m17Can=nr('rpt-m17-can',0,15);
+ }
  const {digital,analog}=hotUI.values(format,call,dmr);
  const broadcastCities=['uk','pl'].filter(k=>geo[k]).flatMap(k=>[...broadcastSelections[k].values()].map(([name,lat,lon])=>({country:k,name:broadcastName(name),point:[lat,lon]})));
- return {railwayPl:geo.pl&&$('railway-pl').checked,railwayRegionalPl:geo.pl&&$('railway-regional-pl').checked,includeM1HAXDM32:true,m1haxZones:[...document.querySelectorAll('input[data-m1hax]:checked:not(:disabled)')].map(e=>e.dataset.m1hax),includeBroadcastDM32:true,broadcastCities,airportsUk,airportsPl,digitalHotspots:digital,analogHotspots:analog,allstar:geo.uk&&$('allstar').checked,uk,air,airPl,accUk,accPl,loc:loc.n,point:loc.p,pl,plPoint:plLoc.p,plName:plLoc.n,plRadius:Number($('pl-radius').value),format,call,dmr,modes:m,radius:Number($('radius').value),pmr:$('pmr').checked,marine:geo.uk&&$('marine').checked,blr:geo.uk&&['tx','vhf','uhf','rx'].includes($('blr').value),blrTxVhf:geo.uk&&['tx','vhf'].includes($('blr').value),blrTxUhf:geo.uk&&['tx','uhf'].includes($('blr').value),fmpl:geo.pl&&$('fmpl').checked,sql:geo.pl&&$('sql').checked,fmlink:geo.pl&&$('fmlink').checked,fm261:geo.uk&&$('fm261').checked,ukwide:geo.uk&&$('ukwide').checked,hubnet:geo.uk&&$('hubnet').checked,brandmeister:geo.uk&&$('brandmeister').checked};
+ return {digitalRepeaterProfiles:true,repeaterDefaults,railwayPl:geo.pl&&$('railway-pl').checked,railwayRegionalPl:geo.pl&&$('railway-regional-pl').checked,includeM1HAXDM32:true,m1haxZones:[...document.querySelectorAll('input[data-m1hax]:checked:not(:disabled)')].map(e=>e.dataset.m1hax),includeBroadcastDM32:true,broadcastCities,airportsUk,airportsPl,digitalHotspots:digital,analogHotspots:analog,allstar:geo.uk&&$('allstar').checked,uk,air,airPl,accUk,accPl,loc:loc.n,point:loc.p,pl,plPoint:plLoc.p,plName:plLoc.n,plRadius:Number($('pl-radius').value),format,call,dmr,modes:m,radius:Number($('radius').value),pmr:$('pmr').checked,marine:geo.uk&&$('marine').checked,blr:geo.uk&&['tx','vhf','uhf','rx'].includes($('blr').value),blrTxVhf:geo.uk&&['tx','vhf'].includes($('blr').value),blrTxUhf:geo.uk&&['tx','uhf'].includes($('blr').value),fmpl:geo.pl&&$('fmpl').checked,sql:geo.pl&&$('sql').checked,fmlink:geo.pl&&$('fmlink').checked,fm261:geo.uk&&$('fm261').checked,ukwide:geo.uk&&$('ukwide').checked,hubnet:geo.uk&&$('hubnet').checked,brandmeister:geo.uk&&$('brandmeister').checked};
 }
 async function loadPolishAcc(){
  const f=$('pl-acc-file').files[0];
@@ -127,7 +136,7 @@ async function data(o){
  for(let j=0;j<selected.length;j++){
   const [k,on]=selected[j],x=output[j];if(!on)continue;
   if(x.status==='rejected'){warnings.push(x.reason?.copy||['Brak danych: '+names[k]+' – tę część pominięto.','No data for '+namesEn[k]+'; this section was skipped.']);continue;}
-  const v=x.value;db[k]=k==='uk'?v.rows.filter(r=>r.t==='rpt'):k==='networks'?v.groups:v.rows;
+  const v=x.value;db[k]=k==='uk'?v.rows.filter(r=>r.t==='rpt'||r.t==='gw'):k==='networks'?v.groups:v.rows;
   if(k==='uk'&&v.partial)warnings.push(['Brak części pasm RSGB: '+v.failedBands.join(', ')+'.','Some RSGB bands could not be loaded: '+v.failedBands.join(', ')+'.']);
   if(v.coverageNote)warnings.push(v.coverageNoteEn?[v.coverageNote,v.coverageNoteEn]:v.coverageNote);
   if(k!=='uk'&&v.date)warnings.push(['Stan '+names[k]+': '+v.date+'.',namesEn[k]+' dataset date: '+v.date+'.']);
@@ -179,6 +188,13 @@ function render(rebuild=false){
  for(const [on,zone,label,en] of [[o.air,'Airports UK','lotniska UK','UK airports'],[o.airPl,'Lotniska','lotniska PL','Polish airports'],[o.accUk,'UK ACC','sektory ACC UK','UK ACC sectors'],[o.accPl,'PL ACC','sektory ACC PL','Polish ACC sectors']]){
   if(on&&(zone!=='PL ACC'||db['air-sector-pl']?.length)&&!q.rows.some(r=>r.group===zone))notes.push(t('Brak dopasowań w promieniu: '+label+'.','No matches within the radius: '+en+'.'));
  }
+ for(const [country,on] of [['UK',o.uk],['PL',o.pl]])if(on)for(const m of o.modes){
+  const count=q.rows.filter(r=>r.group===country+' '+m).length;
+  if(!count)notes.push(t('Brak kanałów '+country+' '+m+' w wybranym promieniu lub danych dostępu.','No '+country+' '+m+' channels within radius or access data.'));
+ }
+ if(q.rows.some(r=>r.note?.includes('Profil startowy')))notes.push(t('Cyfrowe profile startowe: częstotliwości z rejestru; DG-ID, RPT, TG/TS, NAC, RAN, CAN wymagają sprawdzenia z konfiguracją stacji.','Digital starting profiles: registered frequencies; verify DG-ID, routing, TG/TS, NAC, RAN and CAN against the station settings.'));
+ if(q.rows.some(r=>r.m==='DMR')&&!o.dmr)notes.push(t('Uzupełnij własny DMR ID w radiu przed nadawaniem.','Set your own DMR ID in the radio before transmitting.'));
+ if(q.rows.some(r=>['YSF','D-STAR','M17'].includes(r.m))&&!o.call)notes.push(t('Uzupełnij własny znak w radiu przed nadawaniem.','Set your own callsign in the radio before transmitting.'));
  if(excess)notes.push(t('Za dużo kanałów lub stref na BIN; zmniejsz promień, liczbę miast lub wybierz mniej trybów. CSV pozostaje dostępny.','Too many channels or zones for BIN export. Reduce the radius, number of cities or select fewer modes. CSV remains available.'));
  if(Object.keys(q.skip).length)notes.push(t('Tryby pominięte w tym formacie: ','Modes skipped in this format: ')+Object.entries(q.skip).map(([m,n])=>m+' ('+n+')').join(', ')+'.');
  if(q.rows.some(r=>r.ukRow&&r.m==='FM'&&r.lock))notes.push(t('W tabeli są powody pozostałych blokad FM. Porównaj te wpisy z kartami ETCC.','The table explains the remaining FM transmit locks. Compare those entries with their ETCC station records.'));
@@ -195,7 +211,7 @@ function render(rebuild=false){
  const body=document.createDocumentFragment();
  for(const r of q.rows){
   const row=el('tr');
-  for(const cell of [r.bank,r.name,r.m,fmText(r.rx),r.lock?'RX-only'+(r.referenceTx?t(' · para ',' · pair ')+fmText(r.referenceTx):''):fmText(r.tx),[r.loc,r.km==null?'':(r.ukRow?.approx?'~':'')+r.km.toFixed(1)+' km',r.aip?'AIP '+r.aip:'',r.hotGroup||r.knownDmr?'TG '+r.tg+' · CC '+r.cc+' · TS'+r.slot:r.hotParams?([r.tg?'TG '+r.tg:'',r.unitId?'Unit ID '+r.unitId:'',...Object.entries(r.hotParams).map(([k,v])=>k+' '+v)].filter(Boolean).join(' · ')):'',r.needsMonitor?t('Tylko odbiór: włącz Digital Monitor','Receive only: enable Digital Monitor'):r.note].filter(Boolean).join(' · ')])row.append(el('td',cell));
+  for(const cell of [r.bank,r.name,r.m,fmText(r.rx),r.lock?'RX-only'+(r.referenceTx?t(' · para ',' · pair ')+fmText(r.referenceTx):''):fmText(r.tx),[r.loc,r.km==null?'':(r.ukRow?.approx?'~':'')+r.km.toFixed(1)+' km',r.aip?'AIP '+r.aip:'',r.hotGroup||r.knownDmr?'TG '+r.tg+' · CC '+r.cc+' · TS'+r.slot:(r.hotParams||r.digitalParams)?([r.tg?'TG '+r.tg:'',r.unitId?'Unit ID '+r.unitId:'',...Object.entries(r.hotParams||r.digitalParams).map(([k,v])=>k+' '+v)].filter(Boolean).join(' · ')):'',r.needsMonitor?t('Tylko odbiór: włącz Digital Monitor','Receive only: enable Digital Monitor'):r.note].filter(Boolean).join(' · ')])row.append(el('td',cell));
   appendStationControls(row.lastElementChild,r,db);
   body.append(row);
  }
