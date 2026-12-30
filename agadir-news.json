@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T18:02:11Z",
+  "updated": "2026-12-30T20:00:01Z",
   "items": [
     {
       "date": "2026-12-30",
@@ -8,9 +8,9 @@
       "title_pl": "Taroudant: żółty alert meteorologiczny na 30 grudnia",
       "title_en": "Taroudant: yellow weather warning for 30 December",
       "title_ro": "Taroudant: avertizare meteorologică galbenă pentru 30 decembrie",
-      "summary_pl": "Biuletyn DGM z 10:50 czasu lokalnego obejmuje Taroudant żółtym poziomem ostrzegawczym. Prognoza przewiduje lokalne przymrozki w Atlasie. Zachowaj ostrożność na górskich drogach. Nie potwierdzono nowych zamknięć dróg; aktualnej mapy ostrzeżeń morskich nie udało się odczytać.",
-      "summary_en": "The DGM bulletin issued at 10:50 local time includes Taroudant under yellow vigilance. Local frost is forecast in the Atlas. Exercise caution on mountain roads. No new road closures were confirmed; the current marine warning map could not be read.",
-      "summary_ro": "Buletinul DGM emis la ora 10:50, ora locală, include Taroudant sub avertizare galbenă. În Atlas este prognozat îngheț local. Circulați cu prudență pe drumurile montane. Nu au fost confirmate noi închideri de drumuri; harta actuală a avertizărilor maritime nu a putut fi consultată."
+      "summary_pl": "Biuletyn DGM z 10:50 czasu lokalnego obejmuje Taroudant żółtym poziomem ostrzegawczym na 30 grudnia. Zachowaj ostrożność na górskich drogach. Wieczorem nie udało się odczytać mapy ostrzeżeń morskich ani oficjalnego serwisu drogowego; nie potwierdzono nowych zamknięć.",
+      "summary_en": "The DGM bulletin issued at 10:50 local time includes Taroudant under yellow vigilance for 30 December. Exercise caution on mountain roads. The marine warning map and official road information service could not be accessed in the evening; no new closures were confirmed.",
+      "summary_ro": "Buletinul DGM emis la ora 10:50, ora locală, include Taroudant sub avertizare galbenă pentru 30 decembrie. Circulați cu prudență pe drumurile montane. Seara, harta avertizărilor maritime și serviciul oficial de informații rutiere nu au putut fi consultate; nu au fost confirmate noi închideri."
     },
     {
       "date": "2026-12-29",
