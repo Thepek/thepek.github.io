@@ -2,7 +2,7 @@ import {decorateCountryUI} from './country-flags.mjs?v=1';
 import { t, languageControls } from './i18n.mjs?v=digitalrpt1';
 import {mountHotspots} from './hotspots.mjs?v=1';
 import {readSectorData} from './local-acc.mjs';
-import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS} from './engine.mjs?v=digitalrpt1';
+import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS} from './engine.mjs?v=digitalrpt2';
 import {loadUkRepeaters,confirmUkDirection} from './uk-live.mjs?v=digitalrpt1';
 const $=x=>document.getElementById(x);
 const modes=['FM','DMR','YSF','D-STAR','P25','NXDN','M17'];

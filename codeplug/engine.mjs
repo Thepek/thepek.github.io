@@ -191,7 +191,7 @@ export function assemble(o,db){
    else if(plDmr&&lock)note=[note,dmrRoute?'Wpisz własny 7-cyfrowy DMR ID / Enter your seven-digit DMR ID':'Brak jednoznacznego CC lub slotu dla TG260 / No confirmed CC or unique slot for TG260'].filter(Boolean).join(' · ');
    else if(lock&&!note)note=m==='FM'?(t.toneUnknown?'Brak potwierdzonego tonu dostępu / Access tone unknown':'Niepotwierdzone parametry nadawania FM / Unverified FM transmit settings'):'Niepotwierdzona konfiguracja cyfrowa / Digital transmit settings unverified';
    const suffix=m==='D-STAR'?'DV':m;
-   add(region+' '+suffix,{n:t.n+' '+suffix,rx:t.rx,tx:lock?t.rx:rawtx,referenceTx:lock&&rawtx!==t.rx?rawtx:null,m,lock,
+   add(region+' '+suffix,{n:digitalProfile&&m==='FM'?t.n:t.n+' '+suffix,rx:t.rx,tx:lock?t.rx:rawtx,referenceTx:lock&&rawtx!==t.rx?rawtx:null,m,lock,
     bw:t.bw??12.5,tone:lock?'':tone,burst:!lock&&(t.burst===true||t.toneBurst===true||String(rawTone)==='1750'),cc:m==='DMR'&&Number.isInteger(cc)&&cc>=0&&cc<=15?cc:null,
     slot:dmrRoute?slots[0]:null,tg:dmrRoute?260:null,knownDmr:dmrRoute,loc:t.town||t.loc||'',km:t.km,source:t.site||'',ukRow:region==='UK'?t:null,rpt1:t.rpt1||'',rpt2:t.rpt2||'',note,needsMonitor:region==='UK'&&m==='DMR'});
   }

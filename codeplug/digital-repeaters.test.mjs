@@ -14,6 +14,7 @@ for(const [format,decode] of [['rf',readRF],['cap',readCap]])for(const [useUK,us
  const available=modes.filter(m=>format==='cap'||!['D-STAR','M17'].includes(m));
  assert.deepEqual(q.banks.map(b=>b.rows[0].group),[...(useUK?available.map(m=>'UK '+m):[]),...(usePL?available.map(m=>'PL '+m):[])]);
  assert.ok(q.rows.every(r=>!r.lock&&r.rx!==r.tx));
+ assert.ok(q.rows.filter(r=>r.m==='FM').every(r=>!r.name.includes(' FM')));
  const b=decode({bytes:await asBIN(q)});
  assert.equal(b.channels.length,q.rows.length);
  for(const [i,c] of b.channels.entries()){const r=q.rows[i];assert.equal(c.rxHz,r.rx);assert.equal(c.txHz,r.tx);assert.equal(c.kind?!c.tagTx:c.rxOnly,false);}
