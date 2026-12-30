@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T14:02:40Z",
+  "updated": "2026-12-30T16:00:49Z",
   "items": [
     {
       "date": "2026-12-30",
@@ -33,17 +33,6 @@
       "summary_pl": "Delegatura ministerstwa ogłosiła zamknięcie od 29 grudnia 2026 z powodu zagrożenia konstrukcyjnego. Meczet pozostanie zamknięty do zakończenia odbudowy.",
       "summary_en": "The ministry's regional office announced closure from 29 December 2026 due to structural safety concerns. The mosque will remain closed until rebuilding is complete.",
       "summary_ro": "Delegația ministerului a anunțat închiderea din 29 decembrie 2026 din cauza riscurilor structurale. Moscheea va rămâne închisă până la finalizarea reconstrucției."
-    },
-    {
-      "date": "2026-12-30",
-      "source": "Hadatpress / Agadir24 / SRM Souss-Massa",
-      "url": "https://www.hadatpress.ma/%D8%A7%D9%86%D9%82%D8%B7%D8%A7%D8%B9-%D9%85%D8%A8%D8%B1%D9%85%D8%AC-%D9%84%D9%84%D8%AA%D9%8A%D8%A7%D8%B1-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A-%D8%A8%D8%A3%D9%83%D8%A7%D8%AF%D9%8A/",
-      "title_pl": "Agadir: planowana przerwa w dostawie prądu do 16:00",
-      "title_en": "Agadir: planned power outage until 16:00",
-      "title_ro": "Agadir: întrerupere programată a curentului până la 16:00",
-      "summary_pl": "30 grudnia w Hay Farah (stacja transformatorowa nr 8) zaplanowano prace od 08:00 do 16:00 czasu lokalnego. Zasilanie może powrócić wcześniej.",
-      "summary_en": "On 30 December, maintenance in Hay Farah (transformer station No. 8) is scheduled from 08:00 to 16:00 local time. Power may return earlier.",
-      "summary_ro": "Pe 30 decembrie, în Hay Farah (postul de transformare nr. 8), sunt programate lucrări între 08:00 și 16:00, ora locală. Alimentarea poate fi reluată mai devreme."
     },
     {
       "date": "2026-12-29",
@@ -110,6 +99,17 @@
       "summary_pl": "31 grudnia 2026, 20:30–23:55 czasu lokalnego: kolacja marokańska, Fantasia i DJ. Bilety: 900 MAD dla dorosłych, 450 MAD dla dzieci w wieku 2–12 lat. Napoje dodatkowo płatne; dostępny transport w obie strony, warunki do potwierdzenia.",
       "summary_en": "31 December 2026, 20:30–23:55 local time: Moroccan dinner, Fantasia and DJ. Tickets: MAD 900 for adults, MAD 450 for children aged 2–12. Drinks cost extra; return transport is available, terms to be confirmed.",
       "summary_ro": "31 decembrie 2026, 20:30–23:55, ora locală: cină marocană, Fantasia și DJ. Bilete: 900 MAD pentru adulți, 450 MAD pentru copiii de 2–12 ani. Băuturile se plătesc separat; transportul dus-întors este disponibil, condițiile trebuie confirmate."
+    },
+    {
+      "date": "2026-12-30",
+      "source": "Agadir24",
+      "url": "https://agadir24.info/%D9%88%D8%A7%D9%84%D9%8A-%D8%B3%D9%88%D8%B3-%D9%85%D8%A7%D8%B3%D8%A9-%D9%8A%D8%B3%D8%AA%D8%B9%D8%B1%D8%B6-%D8%B7%D9%81%D8%B1%D8%A9-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9-%D8%A8%D8%A7%D9%84%D8%AC.html",
+      "title_pl": "Souss-Massa: 206 projektów turystycznych",
+      "title_en": "Souss-Massa: 206 tourism projects",
+      "title_ro": "Souss-Massa: 206 proiecte turistice",
+      "summary_pl": "30 grudnia w Agadirze przedstawiono program wsparcia małych przedsiębiorstw turystycznych obejmujący 206 projektów i inwestycje rzędu 444 mln MAD do 2032 roku.",
+      "summary_en": "On 30 December in Agadir, a support programme for small tourism businesses was presented, covering 206 projects and investments of around MAD 444 million by 2032.",
+      "summary_ro": "Pe 30 decembrie, la Agadir, a fost prezentat un program de sprijin pentru micile întreprinderi turistice, care cuprinde 206 proiecte și investiții de aproximativ 444 milioane MAD până în 2032."
     }
   ]
 }
