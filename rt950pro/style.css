@@ -136,3 +136,13 @@ html[lang="pl"] .ferrite-footer [lang="en"],html[lang="en"] .ferrite-footer [lan
 .install-help{padding:.65rem .85rem;margin-bottom:.8rem;background:#0b213b;border:1px solid #275480;border-radius:.55rem;color:var(--muted);font-size:.9rem}
 .install-help p{margin:0;line-height:1.55}
 html[lang="pl"] .install-app [lang="en"],html[lang="en"] .install-app [lang="pl"],html[lang="pl"] .install-help [lang="en"],html[lang="en"] .install-help [lang="pl"]{display:none}
+
+/* Distinct service families; preserve responsive panels and control sizes. */
+.family-heading{margin:2rem 0 .65rem;padding:.85rem 1rem;border:1px solid var(--line);border-left:5px solid var(--cyan);border-radius:.65rem;background:#10243a}
+.family-heading h2{font-size:clamp(1.25rem,3vw,1.65rem);margin:0;color:#e9f5ff}.family-heading p{margin:.25rem 0 0;color:#c3d3e4;font-size:.93rem}
+.ham-heading{background:#10342b;border-color:#3d927d}.air-heading{background:#24274a;border-color:#8788d9}
+.marine-heading,.module.marine-module{background:#0a2637;border-color:#298bab}.module.marine-module .check{background:#123a4c;border-color:#297389}
+.personal-heading,.module.personal-module{background:#30251b;border-color:#a67c43}.module.personal-module .check{background:#3a2b1c;border-color:#81643b}
+.service-heading,.module.service-module{background:#30202d;border-color:#aa628d}.module.service-module .check{background:#41283c;border-color:#8f5079}
+.broadcast-heading,.module.broadcast-module{background:#172c20;border-color:#598d59}.module.broadcast-module .check,.module.broadcast-module .subpanel{background:#233b2b;border-color:#4d7750}
+.m1-credit{padding:.7rem .85rem;background:#0d2034;border:1px solid #315775;border-radius:.5rem}

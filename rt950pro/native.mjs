@@ -1,3 +1,4 @@
+import {license as m1License} from './m1hax-data.mjs?v=1';
 // Native Ferrite codeplug v2. Format and record layout: https://ferritefw.dev/dev/codeplug/
 // NAM uses mode 7 with the narrow flag (Ferrite's slot.rs), verified against Console.
 const order=['channels','presets','settings','aprs','contacts','quick','waypoints','dtmf','pager','satellites'];
@@ -118,15 +119,15 @@ export function channelsPart(report,saved,radio={}){
   if(!Number.isInteger(r.number)||r.number<1||r.number>4000||seen.has(r.number)||!zoneIds.has(r.zone))throw Error('CHANNEL_NUMBER');
   seen.add(r.number);
   const air=r.m==='AM',broadcast=r.m==='WFM',receiveOnly=r.lock;
-  if((!['FM','AM','WFM'].includes(r.m))||((air||broadcast)&&!receiveOnly)||!Number.isSafeInteger(r.rx)||r.rx<=0||(!receiveOnly&&(!Number.isSafeInteger(r.tx)||r.tx<=0)))throw Error('CHANNEL');
+  if((!['FM','AM','WFM','USB','LSB','CW'].includes(r.m))||(r.m!=='FM'&&!receiveOnly)||!Number.isSafeInteger(r.rx)||r.rx<=0||(!receiveOnly&&(!Number.isSafeInteger(r.tx)||r.tx<=0)))throw Error('CHANNEL');
   const b=new Uint8Array(41),v=view(b);
   v.setUint16(0,r.number-1,true);v.setUint16(2,zoneIds.get(r.zone),true);v.setUint32(4,Math.round(r.rx/10),true);
   nameInto(b,8,r.name);
-  const mode=broadcast?6:air?(r.air833?7:2):(r.bw>=20?0:1);
+  const mode=r.m==='USB'?3:r.m==='LSB'?4:r.m==='CW'?5:broadcast?6:air?(r.air833?7:2):(r.bw>=20?0:1);
   b[24]=mode;b[25]=Number(mode===1||mode===7);
   v.setUint16(28,receiveOnly?0:toneWord(r.tone),true);
   if(!r.lock&&r.tx!==r.rx){v.setInt32(30,Math.round(r.tx/10),true);b[38]=2}
-  b[34]=0;b[35]=r.step===100?13:r.step===10?9:mode===7?8:mode===1?10:11;b[36]=10;
+  b[34]=0;b[35]=r.step!=null?[.01,.05,.1,.5,1,2.5,5,6.25,8.33,10,12.5,25,50,100].indexOf(r.step):mode===7?8:mode===1?10:11;if(b[35]===255)throw Error('STEP');b[36]=10;
   if(r.lock)b[39]=4;
   return {number:r.number,name:ascii(r.name),record:hex(b)};
  });
@@ -139,5 +140,6 @@ export function nativeCodeplug(report,base=null,now=new Date()){
   ...(base?.fingerprint?{radio_fingerprint:base.fingerprint}:{}),parts};
  const output=new Map([['manifest.json',json(manifest)]]);
  for(const p of parts)output.set(p+'.json',p==='channels'?json(channelsPart(report,saved,radio)):carry.get(p));
+ if(report.rows.some(r=>r.source==='M1HAX'))output.set('M1HAX-LICENSE.txt',enc.encode(m1License));
  return pack(output);
 }

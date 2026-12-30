@@ -1,8 +1,9 @@
+import {packs,selectedPacks} from './m1hax-data.mjs?v=1';
 import {assemble} from '../codeplug/engine.mjs?v=airportiata1';
 import {loadUkRepeaters} from '../codeplug/uk-live.mjs?v=txpolicy1';
 import {readSectorData} from '../codeplug/local-acc.mjs';
-import {plan,csv,TX_TONES} from './ferrite.mjs?v=5';
-import {readBase,nativeCodeplug,MAX_BASE} from './native.mjs?v=3';
+import {plan,csv,TX_TONES} from './ferrite.mjs?v=6';
+import {readBase,nativeCodeplug,MAX_BASE} from './native.mjs?v=4';
 import {cbRows,broadcastRows} from './hf-broadcast.mjs?v=3';
 import {marineRows,hotspotRows,orderRows,airportCodes,nameAmateurRows} from './modules.mjs?v=4';
 import {friendlyAccRows} from "./acc-names.mjs?v=1";
@@ -45,6 +46,12 @@ const data=k=>{
 };
 function label(parent,id,title,value=''){
  const l=add('label'),i=add('input'); l.className='check';i.id=id;i.type='checkbox';i.value=value;l.append(i,add('span',title));parent.append(l);
+}
+for(const p of packs){
+ const box=$('m1hax-'+p.category), l=add('label'), i=add('input'), span=add('span',p.pl+' · '+p.rows.length);
+ l.className='check';i.type='checkbox';i.id='m1hax-'+p.id;
+ span.dataset.pl=p.pl+' · '+p.rows.length;span.dataset.en=p.en+' · '+p.rows.length;
+ l.append(i,span);box.append(l);
 }
 for(const k of ['uk','pl']){
  for(const [id,title] of Object.entries(networkIds[k]))label($(k+'-choices'),id,title);
@@ -151,7 +158,7 @@ const picks=k=>[...$(k+'-air-list').querySelectorAll('input:checked')].map(e=>e.
 async function collect(){
  const u=scope('uk'),p=scope('pl'),o={uk:u&&checked('uk-rpt'),pl:p&&checked('pl-rpt'),air:false,airPl:false,accUk:u&&checked('uk-acc'),accPl:p&&checked('pl-acc'),airportsUk:u?picks('uk'):[],airportsPl:p?picks('pl'):[],radius:Number($('uk-radius').value),plRadius:Number($('pl-radius').value),hsFm:false,fmTx:true,pmr:checked('pmr'),marine:false,blr:checked('light'),blrTxVhf:true,blrTxUhf:true,modes:['FM'],format:'rf'};
  for(const k of ['uk','pl'])for(const id of Object.keys(networkIds[k]))o[id]=scope(k)&&checked(id);
- o.marineSelected=checked('marine');o.marineUk=u;o.hotspots=[];
+ o.m1hax=packs.filter(p=>checked('m1hax-'+p.id)).map(p=>p.id);o.marineSelected=checked('marine');o.marineUk=u;o.hotspots=[];
  if(checked('hs')){
   for(const [idx,row] of [...$('hotspot-list').children].entries()){
    const get=k=>row.querySelector('[data-field="'+k+'"]').value.trim();
@@ -233,7 +240,7 @@ function render(r){
  $('download-all').onclick=()=>download(rows,fileStem()+'.csv',false);
  $('banks').replaceChildren(...banks.map(b=>{const a=add('button',b.name+' · '+b.rows.length+' · CSV');a.type='button';a.onclick=()=>download(b.rows,fileStem()+'-'+fileToken(b.name)+'.csv',true);return a;}));
  $('rows').replaceChildren(...rows.map(r=>{
-  const tr=add('tr'),mode=r.m==='WFM'?'WFM':r.m==='AM'?(r.air833?'NAM':'AM'):(r.bw>=20?'FM':'NFM');
+  const tr=add('tr'),mode=r.originalMode??(r.m==='WFM'?'WFM':r.m==='AM'?(r.air833?'NAM':'AM'):(r.bw>=20?'FM':'NFM'));
   for(const s of [r.zone,r.name,fmtMHz(r.rx),r.lock?'RX only':fmtMHz(r.tx),mode+(r.tone?' · '+r.tone:''),r.description?t(...r.description):r.loc||''])tr.append(add('td',s));
   return tr;
  }));
@@ -253,7 +260,7 @@ $('generator').addEventListener('submit',async e=>{
   // Keep low-band Simple Light positions as listen-only, rather than silently dropping them.
   const lightRx=q.omitted.filter(r=>r.group==='UK LIGHT'&&r.rx<136e6).map(r=>({...r,tx:r.rx,lock:true,name:r.n.slice(0,16),description:pair('Poza potwierdzonym pasmem TX','Outside confirmed TX band')}));
   q.omitted=q.omitted.filter(r=>!(r.group==='UK LIGHT'&&r.rx<136e6));
-  q.rows.push(...cbRows(o),...marineRows({...o,marine:o.marineSelected}),...hotspotRows(o.hotspots),...lightRx,...br);
+  q.rows.push(...selectedPacks(o.m1hax),...cbRows(o),...marineRows({...o,marine:o.marineSelected}),...hotspotRows(o.hotspots),...lightRx,...br);
   q.rows=friendlyAccRows(q.rows);
   nameAmateurRows(q.rows);
   orderRows(q.rows);
