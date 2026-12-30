@@ -1,3 +1,4 @@
+import {restoreValue} from './form-memory.mjs?v=1';
 import {searchCatalog,canAddCatalogGroup,loadCatalog} from './bm-catalog.mjs?v=1';
 // Hotspot form: mode-specific fields, translated without discarding user selections.
 export const MAX_GROUPS=76;
@@ -55,7 +56,7 @@ export function normalizeHotspots(raw,format,call,dmr){
  }
  return {digital,analog};
 }
-export function mountHotspots(t,changed){
+export function mountHotspots(t,changed,remember=()=>{}){
  const $=id=>document.getElementById(id),el=(tag,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;return e;};
  const local=(node,pl,en)=>{node.dataset.hotPl=pl;node.dataset.hotEn=en;node.textContent=t(pl,en);return node;};
  const line=(pl,en)=>local(el('p','hint'),pl,en);
@@ -69,7 +70,7 @@ export function mountHotspots(t,changed){
  const cards=new Map(),fmList=$('hotspot-fm-list');
 
  // The catalog only changes the editable TG rows, so all firmware profiles use the same export path.
- let bmPicker=null;
+ let bmPicker=null,bulkInput=null;
  function mountCatalog(content,groups){
   const panel=el('section','hotspot-entry bm-catalog'),title=local(el('h4'),'Katalog BrandMeister','BrandMeister directory');
   const search=el('input');search.type='search';search.autocomplete='off';
@@ -108,9 +109,9 @@ export function mountHotspots(t,changed){
    try{await loadCatalog(result=>{data=result;loading=result.loading;render();});}
    catch{loading=false;render();}
   }
-  for(const i of [search,scope]){i.addEventListener('input',e=>{e.stopPropagation();page=0;render();});i.addEventListener('change',e=>{e.stopPropagation();page=0;render();});}
+  for(const i of [search,scope]){i.addEventListener('input',e=>{e.stopPropagation();page=0;render();remember();});i.addEventListener('change',e=>{e.stopPropagation();page=0;render();remember();});}
   groups.addEventListener('input',render);groups.addEventListener('change',render);
-  render();return {load,render};
+  render();return {load,render,snapshot:()=>({search:search.value,scope:scope.value}),restore:s=>{restoreValue(search,s?.search);restoreValue(scope,s?.scope);page=0;render();}};
  }
 
  const freqFields=(p,mode)=>{field(p,'freq','RX / częstotliwość [MHz]','RX / frequency [MHz]','',null,'434.000');field(p,'tx','TX [MHz] (puste = RX)','TX [MHz] (blank = RX)','',null,'434.000');};
@@ -137,7 +138,7 @@ export function mountHotspots(t,changed){
    const fixed=el('div','hotspot-entry');const fixedTitle=el('strong');fixedTitle.textContent='01 · TG 4000 Disconnect';fixed.append(fixedTitle,line('Stały pierwszy kanał strefy · Group Call · domyślny CC i TS hotspota. Nie można go usunąć.','Fixed first zone channel · Group Call · uses hotspot default CC and TS. Cannot be removed.'));content.append(fixed);
    groups=el('div','hotspot-list');bmPicker=mountCatalog(content,groups);content.append(groups);
    const actions=el('div','hotspot-actions');actions.append(button('+ Dodaj TG ręcznie','+ Add TG manually',()=>{addTG(groups,{},true);changed();bmPicker.render();}));content.append(actions);
-   const bulk=el('textarea');bulk.rows=3;bulk.placeholder='260 Polska\n235 UK\n91 Worldwide';content.append(line('Lub wklej listę numerów TG i opcjonalnych nazw (po jednej grupie w wierszu lub po przecinku).','Or paste TG numbers and optional names (one per line or comma-separated).'),bulk,button('Dodaj z listy','Add from list',()=>{const entries=bulk.value.split(/[\r\n;,]+/).map(s=>s.trim()).filter(Boolean);const parsed=entries.map(s=>/^(?:TG\s*)?(\d{1,8})(?:\s+(.+))?$/i.exec(s));if(parsed.some(m=>!m||Number(m[1])<1||Number(m[1])>16777214)){bulk.setCustomValidity(t('Niepoprawny numer TG.','Invalid TG number.'));bulk.reportValidity();return;}bulk.setCustomValidity('');const known=new Set([DISCONNECT_TG,...[...groups.children].map(r=>Number(read(r).tg))]);const add=parsed.filter(m=>!known.has(Number(m[1]))&&(known.add(Number(m[1])),true));if(groups.children.length+add.length>MAX_GROUPS-1){bulk.setCustomValidity(t('Maksymalnie 75 grup + TG 4000 Disconnect.','Maximum 75 talkgroups + TG 4000 Disconnect.'));bulk.reportValidity();return;}for(const m of add)addTG(groups,{tg:m[1],name:m[2]??''});bulk.value='';changed();bmPicker.render();}));
+   const bulk=el('textarea');bulkInput=bulk;bulk.rows=3;bulk.placeholder='260 Polska\n235 UK\n91 Worldwide';content.append(line('Lub wklej listę numerów TG i opcjonalnych nazw (po jednej grupie w wierszu lub po przecinku).','Or paste TG numbers and optional names (one per line or comma-separated).'),bulk,button('Dodaj z listy','Add from list',()=>{const entries=bulk.value.split(/[\r\n;,]+/).map(s=>s.trim()).filter(Boolean);const parsed=entries.map(s=>/^(?:TG\s*)?(\d{1,8})(?:\s+(.+))?$/i.exec(s));if(parsed.some(m=>!m||Number(m[1])<1||Number(m[1])>16777214)){bulk.setCustomValidity(t('Niepoprawny numer TG.','Invalid TG number.'));bulk.reportValidity();return;}bulk.setCustomValidity('');const known=new Set([DISCONNECT_TG,...[...groups.children].map(r=>Number(read(r).tg))]);const add=parsed.filter(m=>!known.has(Number(m[1]))&&(known.add(Number(m[1])),true));if(groups.children.length+add.length>MAX_GROUPS-1){bulk.setCustomValidity(t('Maksymalnie 75 grup + TG 4000 Disconnect.','Maximum 75 talkgroups + TG 4000 Disconnect.'));bulk.reportValidity();return;}for(const m of add)addTG(groups,{tg:m[1],name:m[2]??''});bulk.value='';changed();bmPicker.render();}));
   }else if(mode==='YSF'){
    field(fields,'reflector','Reflektor YSF (nazwa lub ID)','YSF reflector (name or ID)','',null,'Poland / 12345');
    field(fields,'rxDgid','RX DG-ID','RX DG-ID','0');field(fields,'txDgid','TX DG-ID','TX DG-ID','0');
@@ -158,7 +159,7 @@ export function mountHotspots(t,changed){
  function addFM(enable=false){
   const r=el('div','hotspot-entry hotspot-grid');
   field(r,'name','Nazwa kanału','Channel name','',null,'Home FM');freqFields(r,'FM');field(r,'tone','CTCSS TX [Hz] (opcjonalnie)','TX CTCSS [Hz] (optional)','',null,'77.0');
-  r.append(button('Usuń','Remove',()=>{r.remove();if(!fmList.children.length){addFM();$('hs-fm').checked=false;}$('hs-fm-fields').hidden=!$('hs-fm').checked;changed();}));fmList.append(r);if(enable){$('hs-fm').checked=true;$('hs-fm-fields').hidden=false;changed();r.querySelector('input').focus();}
+  r.append(button('Usuń','Remove',()=>{r.remove();if(!fmList.children.length){addFM();$('hs-fm').checked=false;}$('hs-fm-fields').hidden=!$('hs-fm').checked;changed();}));fmList.append(r);if(enable){$('hs-fm').checked=true;$('hs-fm-fields').hidden=false;changed();r.querySelector('input').focus();}return r;
  }
  addFM();$('add-hotspot-fm').onclick=()=>addFM(true);
  $('hs-fm').onchange=()=>{$('hs-fm-fields').hidden=!$('hs-fm').checked;changed();};
@@ -170,5 +171,25 @@ export function mountHotspots(t,changed){
  function values(format,call,dmr){
   return normalizeHotspots({digital:[...cards].filter(([m,c])=>c.check.checked&&!c.check.disabled).map(([mode,c])=>({mode,...read(c.fields),groups:c.groups?[...c.groups.children].map(read):undefined})),analog:$('hs-fm').checked?[...fmList.children].map(read):[]},format,call,dmr);
  }
- return {refresh,values};
+ // Keep raw values, including unfinished fields and modes currently hidden by firmware selection.
+ function snapshot(){
+  return {digital:Object.fromEntries([...cards].map(([mode,c])=>[mode,{enabled:c.check.checked,fields:read(c.fields),groups:c.groups?[...c.groups.children].map(read):undefined}])),fmEnabled:$('hs-fm').checked,analog:[...fmList.children].map(read),bm:bmPicker?.snapshot(),bulk:bulkInput?.value??''};
+ }
+ function restore(saved,format){
+  if(!saved||typeof saved!=='object')return;
+  const apply=(node,values)=>{if(!values||typeof values!=='object')return;for(const i of node.querySelectorAll(':scope > label > [data-field]'))if(Object.hasOwn(values,i.dataset.field))restoreValue(i,values[i.dataset.field]);};
+  for(const [mode,c] of cards){
+   const s=saved.digital?.[mode];if(!s||typeof s!=='object')continue;
+   if(typeof s.enabled==='boolean')c.check.checked=s.enabled;
+   apply(c.fields,s.fields);
+   if(c.groups&&Array.isArray(s.groups)){c.groups.replaceChildren();for(const g of s.groups.slice(0,MAX_GROUPS-1)){if(!g||typeof g!=='object')continue;addTG(c.groups);apply(c.groups.lastElementChild,g);}}
+  }
+  if(Array.isArray(saved.analog)){fmList.replaceChildren();for(const g of saved.analog){if(!g||typeof g!=='object')continue;apply(addFM(),g);}if(!fmList.children.length)addFM();}
+  if(typeof saved.fmEnabled==='boolean')$('hs-fm').checked=saved.fmEnabled;
+  $('hs-fm-fields').hidden=!$('hs-fm').checked;
+  if(bulkInput)restoreValue(bulkInput,saved.bulk);
+  bmPicker?.restore(saved.bm);refresh(format);
+  if(cards.get('DMR')?.check.checked)bmPicker?.load();
+ }
+ return {refresh,values,snapshot,restore};
 }

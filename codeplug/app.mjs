@@ -1,12 +1,13 @@
 import {decorateCountryUI} from './country-flags.mjs?v=1';
 import { t, languageControls } from './i18n.mjs?v=legacy1024';
-import {mountHotspots} from './hotspots.mjs?v=bm-disconnect1';
+import {mountHotspots} from './hotspots.mjs?v=form-memory1';
+import {collectFields,restoreFields,loadSaved,saveSaved,forgetSaved,validSavedCities} from './form-memory.mjs?v=1';
 import {readSectorData} from './local-acc.mjs';
 import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS,channelLimit,isCapsule} from './engine.mjs?v=legacy1024';
 import {loadUkRepeaters,confirmUkDirection} from './uk-live.mjs?v=digitalrpt1';
 const $=x=>document.getElementById(x);
 const modes=['FM','DMR','YSF','D-STAR','P25','NXDN','M17'];
-let pending=null,epoch=0;
+let pending=null,epoch=0,remember=()=>{};
 const cache={};
 let status=['',''], statusBad=false;
 const phrase=s=>Array.isArray(s)?t(...s):s;
@@ -19,7 +20,7 @@ const gazettes={};
 const townsFor=key=>gazettes[key]??=fetch('./'+key+'-towns.json',{signal:AbortSignal.timeout(10000)}).then(r=>{if(!r.ok)throw Error('gazetteer');return r.json();}).catch(()=>{delete gazettes[key];return [];});
 const cityFields={uk:['place','town-list'],pl:['pl-place','pl-town-list']};
 for(const id of ['modes'])for(const m of modes){const i=el('input'),l=el('label');i.type='checkbox';i.checked=true;i.dataset.mode=m;l.append(i,m);$(id).append(l);}
-const hotUI=mountHotspots(t,invalid);
+const hotUI=mountHotspots(t,invalid,()=>remember());
 function format(){
  const selectedFormat=$('format').value,cap=isCapsule(selectedFormat);
  for(const i of document.querySelectorAll('[data-mode]'))i.disabled=!cap&&['D-STAR','M17'].includes(i.dataset.mode);
@@ -68,11 +69,38 @@ function region(){
  if(enabled.uk){townsFor('uk');loadBroadcastTowns('uk');}
  if(enabled.pl){townsFor('pl');loadBroadcastTowns('pl');}
 }
-region();
+// Restore before region rendering so country visibility and disabled modes match the saved form.
+const form=$('generator');
+let storage=null;try{storage=localStorage;}catch{}
+let memoryState='idle',clearing=false;
+const updateMemoryStatus=()=>{
+ $('form-memory-status').textContent=memoryState==='saved'?t('Ustawienia zapamiętane w tej przeglądarce.','Settings saved in this browser.'):memoryState==='failed'?t('Przeglądarka nie pozwala zapisać ustawień.','The browser could not save your settings.'):t('Ustawienia zapisują się automatycznie w tej przeglądarce.','Settings are saved automatically in this browser.');
+ $('clear-form-memory').textContent=t('Wyczyść zapisane ustawienia','Clear saved settings');
+};
+const restored=loadSaved(storage);
+if(restored){
+ restoreFields(form,restored.fields);
+ for(const country of ['uk','pl'])for(const row of validSavedCities(restored.cities?.[country],country))broadcastSelections[country].set(row[0],row);
+ hotUI.restore(restored.hotspots,$('format').value);
+ memoryState='saved';
+}
+format();region();updateMemoryStatus();
+remember=()=>{
+ if(clearing)return;
+ const state={fields:collectFields(form),hotspots:hotUI.snapshot(),cities:Object.fromEntries(['uk','pl'].map(k=>[k,[...broadcastSelections[k].values()]]))};
+ memoryState=saveSaved(storage,state)?'saved':'failed';updateMemoryStatus();
+};
+$('clear-form-memory').onclick=()=>{
+ if(!window.confirm(t('Usunąć zapamiętane ustawienia i przywrócić domyślny formularz?','Clear remembered settings and restore the default form?')))return;
+ if(!forgetSaved(storage)){memoryState='failed';updateMemoryStatus();return;}
+ clearing=true;location.reload();
+};
+window.addEventListener('pagehide',remember);
 for(const id of ['country','uk','pl-nearby','air-acc-uk','air-acc-pl','railway-regional-pl'])$(id).addEventListener('change',region);
 for(const id of ['format'])$(id).addEventListener('change',format);
-function invalid(){epoch++;if(pending){pending=null;$('result').hidden=true;msg(['Formularz zmieniony. Kliknij „Wygeneruj Codeplug”.','The form has changed. Click “Generate Codeplug”.']);}}
+function invalid(){remember();epoch++;if(pending){pending=null;$('result').hidden=true;msg(['Formularz zmieniony. Kliknij „Wygeneruj Codeplug”.','The form has changed. Click “Generate Codeplug”.']);}}
 $('generator').addEventListener('input',invalid);
+$('generator').addEventListener('change',invalid);
 for(const [key,[id,list]] of Object.entries(cityFields)){
  $(id).addEventListener('input',async()=>{
   const t=ascii($(id).value),dl=$(list);dl.replaceChildren();if(t.length<2)return;
@@ -218,7 +246,7 @@ function render(rebuild=false){
  $('table').replaceChildren(body);decorateCountryUI();
 }
 $('generator').onsubmit=async e=>{
- e.preventDefault();const n=++epoch; pending=null;$('result').hidden=true;msg(['Pobieram wybrane dane…','Fetching the selected data…']);
+ e.preventDefault();remember();const n=++epoch; pending=null;$('result').hidden=true;msg(['Pobieram wybrane dane…','Fetching the selected data…']);
  try{const o=await input(),ans=await data(o);if(n!==epoch)return;pending={o,...ans};msg('');render();if(!$('result').hidden)$('title-result').focus();}catch(x){if(n===epoch)msg(x.copy||['Nie udało się utworzyć podglądu. Spróbuj ponownie.','Could not generate the preview. Please try again.'],true);}
 };
 function save(n,data,mime){const u=URL.createObjectURL(new Blob([data],{type:mime})),a=el('a');a.href=u;a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);}
@@ -231,5 +259,5 @@ $('getbin').onclick=async()=>{
 };
 
 
-languageControls(()=>{format();for(const k of ['uk','pl'])if(broadcastTowns[k])renderBroadcast(k);if(pending)render();refreshStatus();decorateCountryUI();});
+languageControls(()=>{format();for(const k of ['uk','pl'])if(broadcastTowns[k])renderBroadcast(k);if(pending)render();refreshStatus();updateMemoryStatus();decorateCountryUI();});
 
