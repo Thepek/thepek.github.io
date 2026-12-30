@@ -26,28 +26,26 @@ Tylko Polska|Poland only
 Polska i UK|Poland and UK
 Wielka Brytania|United Kingdom
 Przemienniki UK|UK repeaters
-Główne lotniska z całego kraju|Major airports nationwide
+Wybierz lotniska z listy|Choose airports from the list
 Archiwum|Historical
-Zaznacz dowolne lotniska. Dodam wszystkie dostępne kanały z bazy, niezależnie od promienia.|Select any airports. Every available channel in the database is added regardless of radius.
-Lotniska UK w promieniu|UK airports within radius
+Zaznacz dowolne lotniska z listy. Dodam wszystkie dostępne kanały wybranych portów, niezależnie od lokalizacji i promienia.|Select any airports from the list. All available channels for those airports are added irrespective of location or radius.
 Kontrola obszaru UK · ACC|UK area control · ACC
 Lokalizacja w UK|UK location
 np. Doncaster albo 53.522, -1.129|e.g. Doncaster or 53.522, -1.129
 Promień w UK|UK radius
-Promień dotyczy przemienników, lotnisk wybranych według odległości i sektorów ACC w UK.|The radius applies to UK repeaters, airports selected by distance and ACC sectors.
+Promień dotyczy przemienników i sektorów ACC w UK.|The radius applies to UK repeaters and ACC sectors.
 Polska|Poland
 Plik sektorów ACC Polski|Polish ACC sector file
 Załaduj własny plik GeoJSON z poligonami oraz polami name i rx (Hz), maks. 2 MB. Plik pozostaje w przeglądarce. Zestaw sektorów Polski nie jest dołączony; rozpowszechnianie danych PANSA wymaga zgody.|Load your own GeoJSON file (up to 2 MB) with polygons and name and rx (Hz) fields. The file stays in your browser. No Polish sectors are bundled; redistributing PANSA data requires permission.
 (sektory UK, 26.11.2026);|(UK sectors, 26 November 2026);
 (lotniska PL, 28.12.2026; dane społecznościowe, nie oficjalny AIP).|(Polish airports, 28 December 2026; community data, not the official AIP).
 Przemienniki w Polsce|Polish repeaters
-Lotniska PL w promieniu|Polish airports within radius
 Kontrola obszaru PL · ACC|Polish area control · ACC
 Miasto w Polsce|Polish town or city
 np. Warszawa, Łomianki albo 52.23, 21.01|e.g. Warszawa, Łomianki or 52.23, 21.01
 Promień w Polsce|Polish radius
-Promień dotyczy przemienników, lotnisk wybranych według odległości i sektorów ACC w Polsce. FM Poland, SQ Link i FM-LINK można dodać niezależnie od promienia.|The radius applies to Polish repeaters, airports selected by distance and ACC sectors. You can add FM Poland, SQ Link and FM-LINK regardless of radius.
-Airband jest tylko do odbioru. Dla lotnisk liczę dystans do punktu odniesienia lotniska (ARP). Dla ACC liczę dystans do granicy sektora (0 km wewnątrz). To nie jest mapa zasięgu nadajników ani wykaz częstotliwości aktywnych w danej chwili.|Airband is receive-only. Airport distances use the aerodrome reference point (ARP). ACC distances are measured to the sector boundary (0 km inside the sector). This is not a coverage map or a live list of active frequencies.
+Promień dotyczy przemienników i sektorów ACC w Polsce. FM Poland, SQ Link i FM-LINK można dodać niezależnie od promienia.|The radius applies to Polish repeaters and ACC sectors. You can add FM Poland, SQ Link and FM-LINK regardless of radius.
+Airband jest tylko do odbioru. Lotniska wybierasz z listy, niezależnie od promienia. Dla ACC liczę dystans do granicy sektora (0 km wewnątrz). To nie jest mapa zasięgu nadajników ani wykaz częstotliwości aktywnych w danej chwili.|Airband is receive-only. Select airports from the list, independent of radius. ACC uses distance to the sector boundary (0 km when inside). This is not a transmitter coverage map or a list of currently active frequencies.
 Przykład: Doncaster + Warszawa|Example: Doncaster + Warsaw
 03 / Tryby przemienników|03 / Repeater modes
 Dodaję tylko tryby udokumentowane dla danej stacji i obsługiwane przez wybrany format. Lotnictwo i radiofonia FM są tylko do odbioru; pozostałe kanały zapisuję wyłącznie z RX/TX. Wpisy bez potwierdzonych parametrów TX pokazuję jako pominięte. TETRA i dPMR nie są uwzględniane.|Only modes documented for the station and supported by the selected format are included. Airband and FM broadcasting are receive-only; other exported channels are RX/TX. Entries with unverified TX settings are listed as omitted. TETRA and dPMR are not included.
@@ -178,8 +176,6 @@ Ogólne kanały lotnicze|Common aviation channels
 24 kanały · RX only|24 channels · RX only
 Swanwick Military – VHF|Swanwick Military – VHF
 8 kanałów · RX only|8 channels · RX only
-Strefa wymaga UHF AM (243–363 MHz), którego obecne profile nie zapisują w formacie codeplug. Nie jest eksportowana. Można wybrać ją w generatorze Ferrite.|This zone requires UHF AM (243–363 MHz), which the current profiles cannot encode in their codeplug format. It is not exported. It is available in the Ferrite generator.
-Zgłoszenie obsługi AM ↗|AM support request ↗
 09 / Dodatkowe strefy lotnicze|09 / Additional aviation zones
 Łączność morska|Marine radio
 Kanały VHF.|VHF channels.
@@ -219,7 +215,7 @@ Sygnały i transmisje danych (8)|Signals and data transmissions (8)
 Przywoływanie (Paging) (24)|Paging (24)
 Poszukiwanie i ratownictwo (19)|Search and rescue (19)
 Łączność strażacka (8)|Fireground (8)
-Źródło: wersja z 23.12.2026; aktualność emisji wymaga sprawdzenia. Military Air Common (6) nie jest eksportowana w DM‑32UV.|Source snapshot 23 Dec 2026; current activity must be checked. Military Air Common (6) is not exported for the DM‑32UV.
+Źródło: wersja z 23.12.2026; aktualność emisji wymaga sprawdzenia.|Source snapshot 23 Dec 2026; current activity must be checked.
 Oryginalny projekt na GitHubie ↗|Original project on GitHub ↗
 Dodaję tylko tryby udokumentowane dla danej stacji i obsługiwane przez wybrany format. Przemienniki amatorskie z potwierdzonymi parametrami są zapisywane z RX/TX; pozostałe pomijam. Lotnictwo, radiofonia FM i dodatkowe strefy specjalistyczne M1HAX są tylko do odbioru. TETRA i dPMR nie są uwzględniane.|Only modes documented for a station and supported by the selected format are included. Amateur repeaters with verified settings are saved with TX/RX; the rest are omitted. Aviation, FM broadcasting and additional M1HAX specialist zones are receive-only. TETRA and dPMR are not included.
 Osobna strefa FM. Domyślnie tylko odbiór, bez wymogu DMR ID.|Separate FM zone. Receive-only by default; no DMR ID required.

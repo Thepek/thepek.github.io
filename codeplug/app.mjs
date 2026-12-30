@@ -1,4 +1,4 @@
-import { t, languageControls } from './i18n.mjs?v=m1hax2';
+import { t, languageControls } from './i18n.mjs?v=airpick2';
 import {readSectorData} from './local-acc.mjs';
 import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS} from './engine.mjs?v=m1hax1';
 import {loadUkRepeaters,confirmUkDirection} from './uk-live.mjs?v=txpolicy1';
@@ -71,15 +71,15 @@ for(const k of ['uk','pl'])$(k+'-broadcast-search').addEventListener('input',()=
 function region(){
  const enabled=scope();
  for(const node of document.querySelectorAll('[data-country]'))node.hidden=!enabled[node.dataset.country];
- const useUK=$('uk').checked||$('air').checked||$('air-acc-uk').checked;
+ const useUK=$('uk').checked||$('air-acc-uk').checked;
  $('uk-place-options').hidden=$('uk-radius-options').hidden=!useUK;
  $('pl-acc-file-options').hidden=!$('air-acc-pl').checked;
- $('pl-place-options').hidden=!($('pl-nearby').checked||$('air-pl').checked||$('air-acc-pl').checked);
+ $('pl-place-options').hidden=!($('pl-nearby').checked||$('air-acc-pl').checked);
  if(enabled.uk){townsFor('uk');loadBroadcastTowns('uk');}
  if(enabled.pl){townsFor('pl');loadBroadcastTowns('pl');}
 }
 region();
-for(const id of ['country','uk','air','pl-nearby','air-acc-uk','air-pl','air-acc-pl'])$(id).addEventListener('change',region);
+for(const id of ['country','uk','pl-nearby','air-acc-uk','air-acc-pl'])$(id).addEventListener('change',region);
 for(const id of ['hs','hs-fm','format'])$(id).addEventListener('change',format);
 function invalid(){epoch++;if(pending){pending=null;$('result').hidden=true;msg(['Formularz zmieniony. Kliknij „Wygeneruj Codeplug”.','The form has changed. Click “Generate Codeplug”.']);}}
 $('generator').addEventListener('input',invalid);
@@ -90,7 +90,7 @@ for(const [key,[id,list]] of Object.entries(cityFields)){
   for(const [n] of rows.filter(x=>ascii(x[0]).startsWith(t)).slice(0,40)){const o=el('option');o.value=n;dl.append(o);}
  });
 }
-$('example').onclick=()=>{$('country').value='both';$('place').value='Doncaster';$('pl-nearby').checked=true;$('pl-place').value='Warszawa';$('pl-radius').value='100';$('uk').checked=true;$('air').checked=true;$('air-pl').checked=true;$('radius').value='100';region();invalid();$('place').focus();};
+$('example').onclick=()=>{$('country').value='both';$('place').value='Doncaster';$('pl-nearby').checked=true;$('pl-place').value='Warszawa';$('pl-radius').value='100';$('uk').checked=true;$('airport-uk-choices').querySelector('[value=EGCN]').checked=true;$('airport-pl-choices').querySelector('[value=EPWA]').checked=true;$('radius').value='100';region();invalid();$('place').focus();};
 const selected=id=>[...$(id).querySelectorAll('input:checked:not(:disabled)')].map(x=>x.dataset.mode);
 async function getPoint(key){
  const inPL=key==='pl',country=inPL?'Polsce':'UK',sample=inPL?'Warszawa':'Doncaster';
@@ -114,7 +114,7 @@ const hotspotHz=s=>{
 const ctcss=new Set('67.0 69.3 71.9 74.4 77.0 79.7 82.5 85.4 88.5 91.5 94.8 97.4 100.0 103.5 107.2 110.9 114.8 118.8 123.0 127.3 131.8 136.5 141.3 146.2 151.4 156.7 159.8 162.2 165.5 167.9 171.3 173.8 177.3 179.9 183.5 186.2 189.9 192.8 196.6 199.5 203.5 206.5 210.7 218.1 225.7 229.1 233.6 241.8 250.3 254.1'.split(' '));
 const selectedAirports=key=>[...$('airport-'+key+'-choices').querySelectorAll('input:checked')].map(e=>e.value);
 async function input(){
- const geo=scope(),uk=geo.uk&&$('uk').checked,air=geo.uk&&$('air').checked,accUk=geo.uk&&$('air-acc-uk').checked,pl=geo.pl&&$('pl-nearby').checked,airPl=geo.pl&&$('air-pl').checked,accPl=geo.pl&&$('air-acc-pl').checked;
+ const geo=scope(),uk=geo.uk&&$('uk').checked,air=false,accUk=geo.uk&&$('air-acc-uk').checked,pl=geo.pl&&$('pl-nearby').checked,airPl=false,accPl=geo.pl&&$('air-acc-pl').checked;
  const airportsUk=geo.uk?selectedAirports('uk'):[],airportsPl=geo.pl?selectedAirports('pl'):[];
  const [loc,plLoc]=await Promise.all([uk||air||accUk?getPoint('uk'):{p:null,n:''},pl||airPl||accPl?getPoint('pl'):{p:null,n:''}]);
  const format=$('format').value,call=$('call').value.trim().toUpperCase(),id=$('dmr').value.trim(),dmr=Number(id)||0;
