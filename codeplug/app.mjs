@@ -1,8 +1,8 @@
 import {decorateCountryUI} from './country-flags.mjs?v=1';
-import { t, languageControls } from './i18n.mjs?v=digitalrpt1';
-import {mountHotspots} from './hotspots.mjs?v=1';
+import { t, languageControls } from './i18n.mjs?v=capplus4096';
+import {mountHotspots} from './hotspots.mjs?v=capplus4096';
 import {readSectorData} from './local-acc.mjs';
-import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS} from './engine.mjs?v=digitalrpt2';
+import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS,channelLimit,isCapsule} from './engine.mjs?v=capplus4096';
 import {loadUkRepeaters,confirmUkDirection} from './uk-live.mjs?v=digitalrpt1';
 const $=x=>document.getElementById(x);
 const modes=['FM','DMR','YSF','D-STAR','P25','NXDN','M17'];
@@ -21,9 +21,9 @@ const cityFields={uk:['place','town-list'],pl:['pl-place','pl-town-list']};
 for(const id of ['modes'])for(const m of modes){const i=el('input'),l=el('label');i.type='checkbox';i.checked=true;i.dataset.mode=m;l.append(i,m);$(id).append(l);}
 const hotUI=mountHotspots(t,invalid);
 function format(){
- const cap=$('format').value==='cap';
+ const selectedFormat=$('format').value,cap=isCapsule(selectedFormat);
  for(const i of document.querySelectorAll('[data-mode]'))i.disabled=!cap&&['D-STAR','M17'].includes(i.dataset.mode);
- $('firmware-help').textContent=cap?t('Wspólny profil generatora dla Capsule, Capsule+ i Lyra (DM-32UV), także dla D-STAR i M17. Użyj edytora swojego firmware’u.','Shared DM-32UV profile for Capsule, Capsule+ and Lyra, including D-STAR and M17. Use the editor for your own firmware.'):t('RadioFoundry: FM, DMR, YSF, P25 i NXDN. D-STAR oraz M17 są dostępne w profilu Capsule / Capsule+ / Lyra.','RadioFoundry: FM, DMR, YSF, P25 and NXDN. D-STAR and M17 are available in the Capsule / Capsule+ / Lyra profile.');
+ $('firmware-help').textContent=selectedFormat==='capplus'?t('Capsule+ DM-32UV: 4096 kanałów, 68 stref po 80. Wymaga aktualnego firmware z obsługą CH4096 i aktualnego edytora Capsule+. Pamięć dodatkowych ustawień cyfrowych ma osobny limit.','Capsule+ DM-32UV: 4096 channels, 68 zones of 80. Requires current CH4096-capable firmware and the current Capsule+ editor. Digital settings have a separate memory limit.'):cap?t('Capsule / Lyra: 1024 kanały, D-STAR i M17. Użyj edytora własnego firmware’u.','Capsule / Lyra: 1024 channels, D-STAR and M17. Use your own firmware editor.'):t('RadioFoundry: FM, DMR, YSF, P25 i NXDN. D-STAR oraz M17 są dostępne w profilu Capsule / Capsule+ / Lyra.','RadioFoundry: FM, DMR, YSF, P25 and NXDN. D-STAR and M17 are available in the Capsule / Capsule+ / Lyra profile.');
  hotUI.refresh($('format').value);
 }
 format();
@@ -181,7 +181,8 @@ function render(rebuild=false){
  }));
  const places=[...(o.broadcastCities??[]).map(c=>c.name+' Radio'),o.loc?o.loc+' ('+o.radius+' km)':'',o.plName?o.plName+' ('+o.plRadius+' km)':''].filter(Boolean);
  $('result-places').textContent=places.join(' · '); $('result-places').hidden=!places.length;
- const excess=q.rows.length>1024||q.banks.length>68,notes=warnings.slice();
+ const excess=q.rows.length>channelLimit(q.format)||q.banks.length>68,notes=warnings.slice();
+ if(q.format==='capplus'&&q.rows.length>1024)notes.push(t('Rozszerzony BIN Capsule+ (CH4096): użyj wyłącznie aktualnego edytora Capsule+ i zgodnego firmware DM-32UV. Przed zapisem zrób kopię radia.','Extended Capsule+ BIN (CH4096): use the current Capsule+ editor and compatible DM-32UV firmware only. Back up your radio before writing.'));
  for(const city of q.missingBroadcastCities??[])notes.push(t('Brak dopasowanych stacji FM: '+city+'.','No matched FM stations: '+city+'.'));
  for(const code of q.missingAirports??[])notes.push(t('Brak kanałów w bazie dla '+code+'.','No channels in the database for '+code+'.'));
  if(q.rows.some(r=>r.icao==='EGCN'))notes.push(t('Doncaster Sheffield: kanały z archiwum AIP, aktualna emisja niepotwierdzona.','Doncaster Sheffield: archived AIP channels; current transmissions are not confirmed.'));
@@ -225,7 +226,7 @@ function save(n,data,mime){const u=URL.createObjectURL(new Blob([data],{type:mim
 $('getcsv').onclick=()=>{const q=pending?.q;if(q?.rows.length)save((q.call||'DM32UV')+t('-kanaly.csv','-channels.csv'),asCSV(q),'text/csv;charset=utf-8');};
 $('getbin').onclick=async()=>{
  const q=pending?.q;if(!q)return;$('getbin').disabled=true;
- try{const b=await asBIN(q);if(pending?.q!==q)return;save((q.call||'DM32UV')+'-'+(q.format==='cap'?'CapsulePlus':'RadioFoundry')+'-TX-'+new Date().toISOString().replace(/[:.]/g,'-')+'.bin',b,'application/octet-stream');msg(['BIN sprawdzony po ponownym odczycie i gotowy do pobrania.','The BIN was read back, validated and is ready to download.']);}
+ try{const b=await asBIN(q);if(pending?.q!==q)return;save((q.call||'DM32UV')+'-'+(q.format==='capplus'?'CapsulePlus4096':q.format==='cap'?'Capsule-Lyra':'RadioFoundry')+'-TX-'+new Date().toISOString().replace(/[:.]/g,'-')+'.bin',b,'application/octet-stream');msg(['BIN sprawdzony po ponownym odczycie i gotowy do pobrania.','The BIN was read back, validated and is ready to download.']);}
  catch(e){msg(e.message==='SETTINGS_CAPACITY'?['Za dużo ustawień cyfrowych. Zmniejsz promień lub odznacz część trybów. CSV jest dostępny.','Too many digital settings. Reduce the radius or deselect some modes. CSV remains available.']:['BIN nie przeszedł walidacji. Nie zapisano pliku; CSV jest dostępny.','BIN validation failed. No file was saved; CSV remains available.'],true);}
  finally{if(pending?.q===q)$('getbin').disabled=false;}
 };

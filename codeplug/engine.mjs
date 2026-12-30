@@ -3,6 +3,8 @@ import {zonePacks} from './m1hax-dm32.mjs?v=1';
 import {broadcastRows} from '../rt950pro/hf-broadcast.mjs?v=3';
 const modeName=s=>({C4FM:'YSF',DSTAR:'D-STAR',P25C:'P25',NFM:'FM',ANALOG:'FM'}[String(s).toUpperCase()]??String(s).toUpperCase());
 const ALL=['FM','DMR','YSF','D-STAR','P25','NXDN','M17'];
+export const isCapsule=format=>format==='cap'||format==='capplus';
+export const channelLimit=format=>format==='capplus'?4096:1024;
 const AIR=[108000000,137000000];
 const broadcastBand=f=>Number.isInteger(f)&&f>=87500000&&f<108000000;
 const m1RxIds=new Set(['BR_Suppliers','Decoders','Paging','Search_Rescue','Fireground']);
@@ -75,7 +77,7 @@ export function parseHotspotGroups(input){
 }
 export function assemble(o,db){
  const include=new Set(o.modes);
- const available=new Set(o.format==='cap'?ALL:ALL.filter(m=>m!=='D-STAR'&&m!=='M17'));
+ const available=new Set(isCapsule(o.format)?ALL:ALL.filter(m=>m!=='D-STAR'&&m!=='M17'));
  const skip={}, omitted=[], banks=new Map(),non=[],keySet=new Set();
  const miss=k=>{skip[k]=(skip[k]??0)+1;};
  const net=db.networks??{};
@@ -112,7 +114,7 @@ export function assemble(o,db){
    const route=found.find(r=>r.tg===preferred)||found[0]||{tg:defaults.dmrTg??9,slot:defaults.dmrSlot??2};
    return {...base,...route,cc,knownDmr:true,note:[found.length?'TG/TS: '+route.tg+'/'+route.slot:profileDefaults,!ownDmr?'Ustaw własny DMR ID / Set your own DMR ID':''].filter(Boolean).join(' · ')};
   }
-  if(m==='YSF')return {...base,digitalParams:{rxDgid:0,txDgid:defaults.ysfDgid??0,...(o.format==='cap'?{dt:2,dest:'ALL'}:{txVw:false})},note:profileDefaults};
+  if(m==='YSF')return {...base,digitalParams:{rxDgid:0,txDgid:defaults.ysfDgid??0,...(isCapsule(o.format)?{dt:2,dest:'ALL'}:{txVw:false})},note:profileDefaults};
   if(m==='D-STAR'){
    const call=t.n.replace(/-[ABC]$/,'');
    if(!/^[A-Z0-9]{3,7}$/.test(call))return null;
@@ -321,15 +323,15 @@ export function asCSV(q){
 export async function asBIN(q){
  checkTxPolicy(q.rows);
  if(!q.rows.length)throw Error('EMPTY');
- if(q.rows.length>1024||q.banks.length>68)throw Error('CAPACITY');
- const E=await (q.format==='cap'?import('./cap-codec.mjs'):import('./rf-codec.mjs'));const m=E.empty();
+ if(q.rows.length>channelLimit(q.format)||q.banks.length>68)throw Error('CAPACITY');
+ const E=await (q.format==='capplus'?import('./capplus4096-codec.mjs?v=1'):isCapsule(q.format)?import('./cap-codec.mjs'):import('./rf-codec.mjs'));const m=E.empty();
  m.general.radioName=q.call||'RADIO';m.general.dmrId=q.dmr||0;
- m.modeSettings[q.format==='cap'?6:103]=q.format==='cap'?{src:q.call,down:'',up:''}:{callsign:q.call};
- if(q.format==='cap')m.modeSettings[7]={src:q.call};
+ m.modeSettings[isCapsule(q.format)?6:103]=isCapsule(q.format)?{src:q.call,down:'',up:''}:{callsign:q.call};
+ if(isCapsule(q.format))m.modeSettings[7]={src:q.call};
  const contacts=new Map(),rxLists=new Map(),rows=new Map();
  const mustHaveList=new Set(q.rows.filter(r=>r.hotGroup).map(r=>r.tg));
  let unassignedMandatory=mustHaveList.size;
- const kind={YSF:q.format==='cap'?6:103,P25:2,NXDN:4,'D-STAR':9,M17:7};
+ const kind={YSF:isCapsule(q.format)?6:103,P25:2,NXDN:4,'D-STAR':9,M17:7};
  for(const r of q.rows){
   let contact=null,rxList=null;
   if(r.tg!=null&&['DMR','P25','NXDN'].includes(r.m)){
@@ -348,7 +350,7 @@ export async function asBIN(q){
   // Airband and broadcast WFM use the ordinary FM record with RX-only set: mode is derived from frequency.
   if(kind[r.m]){
    E.setKind(m,c,kind[r.m]); c.tagTx=!r.lock;
-   if(r.m==='YSF'){c.params.rxDgid=0;c.params.txDgid=0;if(q.format==='cap')c.params.dt=2;else c.params.txVw=false;}
+   if(r.m==='YSF'){c.params.rxDgid=0;c.params.txDgid=0;if(isCapsule(q.format))c.params.dt=2;else c.params.txVw=false;}
    if(r.m==='NXDN')c.params.rate9600=false;
    if(r.m==='D-STAR'&&r.rpt1&&r.rpt2){c.params.ur='CQCQCQ';c.params.rpt1=r.rpt1;c.params.rpt2=r.rpt2;}
   }

@@ -11,7 +11,7 @@ const route=(s,label)=>{const v=String(s??'').trim().toUpperCase();const m=/^([A
 export function normalizeHotspots(raw,format,call,dmr){
  const digital=[],analog=[];
  for(const h of raw.digital??[]){
-  const m=h.mode;if(!DIGITAL.includes(m)||format!=='cap'&&['D-STAR','M17'].includes(m))fail('Tryb niedostępny: '+m,'Unsupported mode: '+m);
+  const m=h.mode;if(!DIGITAL.includes(m)||format==='rf'&&['D-STAR','M17'].includes(m))fail('Tryb niedostępny: '+m,'Unsupported mode: '+m);
   const rx=freq(h.freq,m),tx=h.tx?.trim()?freq(h.tx,m):rx, n=String(h.name??'').trim();
   const base={m,rx,tx,n:n||'HOT '+m,lock:false,power:1,loc:''};
   if(m==='DMR'){
@@ -26,7 +26,7 @@ export function normalizeHotspots(raw,format,call,dmr){
   }else if(m==='YSF'){
    if(!call)fail('YSF: wpisz znak wywoławczy w sekcji 01.','YSF: enter your callsign in section 01.');
    const reflector=String(h.reflector??'').trim().slice(0,50);
-   digital.push({...base,n:n||('YSF '+(reflector||'HOT')),params:{rxDgid:num(h.rxDgid,0,99,'RX DG-ID'),txDgid:num(h.txDgid,0,99,'TX DG-ID'),...(format==='cap'?{dt:h.voice==='VW'?3:2,dest:'ALL'}:{txVw:h.voice==='VW'})},reflector,note:reflector?'YSF reflector: '+reflector+' (set on hotspot / ustaw na hotspocie)':''});
+   digital.push({...base,n:n||('YSF '+(reflector||'HOT')),params:{rxDgid:num(h.rxDgid,0,99,'RX DG-ID'),txDgid:num(h.txDgid,0,99,'TX DG-ID'),...(format!=='rf'?{dt:h.voice==='VW'?3:2,dest:'ALL'}:{txVw:h.voice==='VW'})},reflector,note:reflector?'YSF reflector: '+reflector+' (set on hotspot / ustaw na hotspocie)':''});
   }else if(m==='P25'){
    digital.push({...base,tg:num(h.tg,1,65535,'P25 TG'),unitId:num(h.unit,1,16777214,'P25 Unit ID'),params:{rxNac:nac(h.rxNac,'RX NAC',false),txNac:nac(h.txNac,'TX NAC',true),squelch:h.squelch==='1'?1:0}});
   }else if(m==='NXDN'){
@@ -110,7 +110,7 @@ export function mountHotspots(t,changed){
  addFM();$('add-hotspot-fm').onclick=()=>addFM(true);
  $('hs-fm').onchange=()=>{$('hs-fm-fields').hidden=!$('hs-fm').checked;changed();};
  function refresh(format){
-  for(const [mode,c] of cards){const off=format!=='cap'&&['D-STAR','M17'].includes(mode);c.check.disabled=off;c.card.hidden=off;c.content.hidden=off||!c.check.checked;}
+  for(const [mode,c] of cards){const off=format==='rf'&&['D-STAR','M17'].includes(mode);c.check.disabled=off;c.card.hidden=off;c.content.hidden=off||!c.check.checked;}
   for(const e of document.querySelectorAll('[data-hot-pl]'))e.textContent=t(e.dataset.hotPl,e.dataset.hotEn);
  }
  function values(format,call,dmr){
