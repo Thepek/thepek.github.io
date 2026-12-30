@@ -3,7 +3,7 @@ import { t, languageControls } from './i18n.mjs?v=legacy1024';
 import {mountHotspots} from './hotspots.mjs?v=form-memory1';
 import {collectFields,restoreFields,loadSaved,saveSaved,forgetSaved,validSavedCities} from './form-memory.mjs?v=1';
 import {readSectorData} from './local-acc.mjs';
-import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS,channelLimit,isCapsule} from './engine.mjs?v=legacy1024';
+import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS,channelLimit,isCapsule} from './engine.mjs?v=acc-names1';
 import {loadUkRepeaters,confirmUkDirection} from './uk-live.mjs?v=digitalrpt1';
 const $=x=>document.getElementById(x);
 const modes=['FM','DMR','YSF','D-STAR','P25','NXDN','M17'];
@@ -146,7 +146,7 @@ async function input(){
  }
  const {digital,analog}=hotUI.values(format,call,dmr);
  const broadcastCities=['uk','pl'].filter(k=>geo[k]).flatMap(k=>[...broadcastSelections[k].values()].map(([name,lat,lon])=>({country:k,name:broadcastName(name),point:[lat,lon]})));
- return {digitalRepeaterProfiles:true,repeaterDefaults,railwayPl:geo.pl&&$('railway-pl').checked,railwayRegionalPl:geo.pl&&$('railway-regional-pl').checked,includeM1HAXDM32:true,m1haxZones:[...document.querySelectorAll('input[data-m1hax]:checked:not(:disabled)')].map(e=>e.dataset.m1hax),includeBroadcastDM32:true,broadcastCities,airportsUk,airportsPl,digitalHotspots:digital,analogHotspots:analog,allstar:geo.uk&&$('allstar').checked,uk,air,airPl,accUk,accPl,loc:loc.n,point:loc.p,pl,plPoint:plLoc.p,plName:plLoc.n,plRadius:Number($('pl-radius').value),format,call,dmr,modes:m,radius:Number($('radius').value),pmr:$('pmr').checked,marine:geo.uk&&$('marine').checked,blr:geo.uk&&['tx','vhf','uhf','rx'].includes($('blr').value),blrTxVhf:geo.uk&&['tx','vhf'].includes($('blr').value),blrTxUhf:geo.uk&&['tx','uhf'].includes($('blr').value),fmpl:geo.pl&&$('fmpl').checked,sql:geo.pl&&$('sql').checked,fmlink:geo.pl&&$('fmlink').checked,fm261:geo.uk&&$('fm261').checked,ukwide:geo.uk&&$('ukwide').checked,hubnet:geo.uk&&$('hubnet').checked,brandmeister:geo.uk&&$('brandmeister').checked};
+ return {friendlyUKAcc:true,digitalRepeaterProfiles:true,repeaterDefaults,railwayPl:geo.pl&&$('railway-pl').checked,railwayRegionalPl:geo.pl&&$('railway-regional-pl').checked,includeM1HAXDM32:true,m1haxZones:[...document.querySelectorAll('input[data-m1hax]:checked:not(:disabled)')].map(e=>e.dataset.m1hax),includeBroadcastDM32:true,broadcastCities,airportsUk,airportsPl,digitalHotspots:digital,analogHotspots:analog,allstar:geo.uk&&$('allstar').checked,uk,air,airPl,accUk,accPl,loc:loc.n,point:loc.p,pl,plPoint:plLoc.p,plName:plLoc.n,plRadius:Number($('pl-radius').value),format,call,dmr,modes:m,radius:Number($('radius').value),pmr:$('pmr').checked,marine:geo.uk&&$('marine').checked,blr:geo.uk&&['tx','vhf','uhf','rx'].includes($('blr').value),blrTxVhf:geo.uk&&['tx','vhf'].includes($('blr').value),blrTxUhf:geo.uk&&['tx','uhf'].includes($('blr').value),fmpl:geo.pl&&$('fmpl').checked,sql:geo.pl&&$('sql').checked,fmlink:geo.pl&&$('fmlink').checked,fm261:geo.uk&&$('fm261').checked,ukwide:geo.uk&&$('ukwide').checked,hubnet:geo.uk&&$('hubnet').checked,brandmeister:geo.uk&&$('brandmeister').checked};
 }
 async function loadPolishAcc(){
  const f=$('pl-acc-file').files[0];

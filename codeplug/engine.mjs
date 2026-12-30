@@ -1,6 +1,7 @@
 import {railwayRows,railwayRegionalRows,railwayRx} from './railway.mjs?v=2';
 import {zonePacks} from './m1hax-dm32.mjs?v=1';
 import {broadcastRows} from '../rt950pro/hf-broadcast.mjs?v=3';
+import {friendlyAccRows} from '../rt950pro/acc-names.mjs?v=1';
 const modeName=s=>({C4FM:'YSF',DSTAR:'D-STAR',P25C:'P25',NFM:'FM',ANALOG:'FM'}[String(s).toUpperCase()]??String(s).toUpperCase());
 const ALL=['FM','DMR','YSF','D-STAR','P25','NXDN','M17'];
 export const isCapsule=format=>format==='cap'||format==='capplus';
@@ -298,9 +299,13 @@ export function assemble(o,db){
  // Marine and UK Light are offered only for the UK; hotspots and PMR are shared.
  const regionRank=group=>group==='Airports UK'||group==='MARINE'||/^UK | UK$/.test(group)?0:group==='Lotniska'||/^PL | PL$/.test(group)?1:2;
  const rank=([group,rows])=>rows[0]?.broadcastCity?(rows[0].country==='uk'?0:1):regionRank(group);
+ // Apply the same post-selection sector merging and aliases as Ferrite, before assigning zones.
+ if(o.friendlyUKAcc===true&&banks.has('UK ACC')){
+  banks.set('UK ACC',friendlyAccRows(banks.get('UK ACC').map(r=>({...r,name:label(r.n).slice(0,16)}))));
+ }
  const ordered=[...banks].sort((a,b)=>rank(a)-rank(b));
  const out=ordered.flatMap(([,rows])=>rows);
- const seen=new Set(); for(const r of out){let n=label(r.n).slice(0,16),j=2;const base=n||'CHANNEL'; n=base;while(seen.has(n)){const suffix=' '+j++;n=base.slice(0,16-suffix.length)+suffix;}r.name=n;seen.add(n);}
+ const seen=new Set(); for(const r of out){let n=label(r.accSector?r.name:r.n).slice(0,16),j=2;const base=n||'CHANNEL'; n=base;while(seen.has(n)){const suffix=' '+j++;n=base.slice(0,16-suffix.length)+suffix;}r.name=n;seen.add(n);}
  for(const [group,rows] of ordered){for(let i=0;i<rows.length;i+=80){
   const prefix=String(non.length+1).padStart(2,'0')+' ';
   const part=rows.length>80?' '+(1+i/80):'';
