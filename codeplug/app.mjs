@@ -1,3 +1,4 @@
+import {decorateCountryUI} from './country-flags.mjs?v=1';
 import { t, languageControls } from './i18n.mjs?v=airpick2';
 import {readSectorData} from './local-acc.mjs';
 import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS} from './engine.mjs?v=m1hax1';
@@ -231,7 +232,7 @@ function render(rebuild=false){
   appendStationControls(row.lastElementChild,r,db);
   body.append(row);
  }
- $('table').replaceChildren(body);
+ $('table').replaceChildren(body);decorateCountryUI();
 }
 $('generator').onsubmit=async e=>{
  e.preventDefault();const n=++epoch; pending=null;$('result').hidden=true;msg(['Pobieram wybrane dane…','Fetching the selected data…']);
@@ -247,4 +248,4 @@ $('getbin').onclick=async()=>{
 };
 
 
-languageControls(()=>{format();for(const k of ['uk','pl'])if(broadcastTowns[k])renderBroadcast(k);if(pending)render();refreshStatus();});
+languageControls(()=>{format();for(const k of ['uk','pl'])if(broadcastTowns[k])renderBroadcast(k);if(pending)render();refreshStatus();decorateCountryUI();});

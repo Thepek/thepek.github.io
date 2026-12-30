@@ -1,3 +1,4 @@
+import {decorateCountryUI} from '../codeplug/country-flags.mjs?v=1';
 import {packs,selectedPacks} from './m1hax-data.mjs?v=1';
 import {assemble} from '../codeplug/engine.mjs?v=airportiata1';
 import {loadUkRepeaters} from '../codeplug/uk-live.mjs?v=txpolicy1';
@@ -136,7 +137,7 @@ function localize(){
  }
  for(const e of document.querySelectorAll('[data-pl][data-en]'))e.textContent=e.dataset[lang];
  for(const k of ['uk','pl'])if(broadcastTowns[k])renderBroadcast(k);
- if(status)showStatus(...status); showBase(); if(report)render(report);
+ if(status)showStatus(...status); showBase(); if(report)render(report);decorateCountryUI();
 }
 for(const k of ['pl','en'])$('lang-'+k).onclick=()=>{lang=k;try{localStorage.setItem('rt950pro-language',k);}catch{}localize();};
 visible();
@@ -247,7 +248,7 @@ function render(r){
  const lists=[...notes.map(x=>t(...x)),...missingAirports.map(x=>t('Brak kanałów lotniska: ','No channels for airport: ')+x),...omitted.map(r=>r.n+' · '+(r.reason==='burst'?t('brak pola tonu 1750 Hz w rekordzie kanału','no 1750 Hz burst field in a channel record'):r.reason?t('nieobsługiwane ustawienie','unsupported setting'):r.note||t('brak zweryfikowanego TX lub kanał poza profilem','unverified TX or outside the profile')))];
  $('not-title').textContent=t('Uwagi i pominięcia','Warnings and omissions')+' · '+lists.length;
  $('omitted').replaceChildren(...lists.map(x=>add('li',x)));$('not-exported').hidden=!lists.length;
- $('result').hidden=false;
+ $('result').hidden=false;decorateCountryUI();
 }
 localize();
 $('generator').addEventListener('submit',async e=>{
