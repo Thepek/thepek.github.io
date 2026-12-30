@@ -36,5 +36,5 @@ test('capplus digital hotspot settings and DMR groups',async()=>{
  const raw={digital:[{mode:'DMR',freq:'434.000',groups:[{tg:'260',cc:'3',slot:'1'},{tg:'235',cc:'1',slot:'2'}],cc:'1',slot:'2'},{mode:'YSF',freq:'434.000',rxDgid:'0',txDgid:'3',voice:'VW'},{mode:'D-STAR',freq:'434.000',ur:'CQCQCQ',rpt1:'G0AUD B',rpt2:'G0AUD G'},{mode:'M17',freq:'434.000',can:'3',dest:'ALL'}]};
  const h=normalizeHotspots(raw,'capplus','G0AUD',2341234);
  const q=assemble({format:'capplus',call:'G0AUD',dmr:2341234,modes:[],digitalHotspots:h.digital,analogHotspots:h.analog},{});
- assert.equal(q.banks.length,4);assert.equal(q.rows.length,5);await asBIN(q);
+ assert.equal(q.banks.length,4);assert.equal(q.rows.length,6);assert.equal(q.banks.find(z=>z.name.endsWith('HOTSPOT DMR')).rows[0].tg,4000);await asBIN(q);
 });

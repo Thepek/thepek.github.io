@@ -1,6 +1,6 @@
 import {decorateCountryUI} from './country-flags.mjs?v=1';
 import { t, languageControls } from './i18n.mjs?v=capplus4096';
-import {mountHotspots} from './hotspots.mjs?v=bm-catalog1';
+import {mountHotspots} from './hotspots.mjs?v=bm-disconnect1';
 import {readSectorData} from './local-acc.mjs';
 import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS,channelLimit,isCapsule} from './engine.mjs?v=capplus4096';
 import {loadUkRepeaters,confirmUkDirection} from './uk-live.mjs?v=digitalrpt1';

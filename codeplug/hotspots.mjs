@@ -1,6 +1,8 @@
 import {searchCatalog,canAddCatalogGroup,loadCatalog} from './bm-catalog.mjs?v=1';
 // Hotspot form: mode-specific fields, translated without discarding user selections.
 export const MAX_GROUPS=76;
+export const DISCONNECT_TG=4000;
+const mandatoryGroup={tg:String(DISCONNECT_TG),name:'Disconnect'};
 export const DIGITAL=['DMR','YSF','D-STAR','P25','NXDN','M17'];
 const CTCSS='67.0 69.3 71.9 74.4 77.0 79.7 82.5 85.4 88.5 91.5 94.8 97.4 100.0 103.5 107.2 110.9 114.8 118.8 123.0 127.3 131.8 136.5 141.3 146.2 151.4 156.7 159.8 162.2 165.5 167.9 171.3 173.8 177.3 179.9 183.5 186.2 189.9 192.8 196.6 199.5 203.5 210.7 218.1 225.7 229.1 233.6 241.8 250.3 254.1'.split(' ');
 const fail=(pl,en)=>{throw Object.assign(Error(pl),{copy:[pl,en]})};
@@ -17,12 +19,15 @@ export function normalizeHotspots(raw,format,call,dmr){
   const base={m,rx,tx,n:n||'HOT '+m,lock:false,power:1,loc:''};
   if(m==='DMR'){
    if(!Number.isInteger(dmr)||dmr<1000000||dmr>9999999)fail('DMR: wpisz własny 7-cyfrowy DMR ID w sekcji 01.','DMR: enter your own seven-digit DMR ID in section 01.');
-   if(!h.groups?.length||h.groups.length>MAX_GROUPS)fail('DMR: dodaj 1–76 grup.','DMR: add 1–76 talkgroups.');
+   // The control channel is mandatory and must precede every user-selected TG.
+   // It inherits the hotspot CC/TS; manually pasted duplicates cannot override it.
+   const groups=(h.groups??[]).filter(g=>Number(g.tg)!==DISCONNECT_TG);
+   if(groups.length>=MAX_GROUPS)fail('DMR: maks. 75 grup + TG 4000 Disconnect.','DMR: max. 75 talkgroups + TG 4000 Disconnect.');
    const seen=new Set();
-   for(const g of h.groups){
+   for(const g of [mandatoryGroup,...groups]){
     const tg=num(g.tg,1,16777214,'TG'),cc=num(g.cc||h.cc,0,15,'CC'),slot=num(g.slot||h.slot,1,2,'TS');
     const key=[tg,cc,slot].join(':');if(seen.has(key))fail('DMR: powtórzone TG/CC/TS '+key,'DMR: duplicate TG/CC/TS '+key);seen.add(key);
-    digital.push({...base,n:'TG '+tg+(g.name?' '+g.name:''),tg,cc,slot,contactName:String(g.name??'').trim(),hotGroup:true});
+    digital.push({...base,n:tg===DISCONNECT_TG?'4000 Disconnect':'TG '+tg+(g.name?' '+g.name:''),tg,cc,slot,contactName:String(g.name??'').trim(),hotGroup:true});
    }
   }else if(m==='YSF'){
    if(!call)fail('YSF: wpisz znak wywoławczy w sekcji 01.','YSF: enter your callsign in section 01.');
@@ -79,7 +84,7 @@ export function mountHotspots(t,changed){
   const link=el('a');link.href='https://brandmeister.network/?page=talkgroups';link.target='_blank';link.rel='noopener noreferrer';local(link,'Katalog źródłowy','Source directory');
   actions.append(prev,next,update,link);panel.append(title,filters,status,results,actions);content.append(panel);
   let data={rows:[],kind:'idle'},page=0,loading=false;const size=16;
-  const groupRows=()=>[...groups.children].map(read);
+  const groupRows=()=>[mandatoryGroup,...[...groups.children].map(read)];
   function render(){
    const matches=searchCatalog(data.rows,search.value,scope.value),last=Math.max(0,Math.ceil(matches.length/size)-1);page=Math.min(Math.max(page,0),last);
    const current=groupRows(),date=data.date?String(data.date).slice(0,10):'';
@@ -111,7 +116,7 @@ export function mountHotspots(t,changed){
  const freqFields=(p,mode)=>{field(p,'freq','RX / częstotliwość [MHz]','RX / frequency [MHz]','',null,'434.000');field(p,'tx','TX [MHz] (puste = RX)','TX [MHz] (blank = RX)','',null,'434.000');};
  const slotOpts=[['','Domyślny','Default'],['1','TS1'],['2','TS2']];
  const addTG=(list,values={},focus=false)=>{
-  if(list.children.length>=MAX_GROUPS){if(focus)alert(t('Maksymalnie 76 kanałów TG.','Maximum 76 TG channels.'));return;}
+  if(list.children.length>=MAX_GROUPS-1){if(focus)alert(t('Maksymalnie 75 grup + TG 4000 Disconnect.','Maximum 75 talkgroups + TG 4000 Disconnect.'));return;}
   const r=el('div','hotspot-entry hotspot-tg');
   field(r,'tg','Numer TG','TG number',values.tg??'',null,'260');
   field(r,'name','Nazwa grupy','Group name',values.name??'',null,'Polonia');
@@ -129,9 +134,10 @@ export function mountHotspots(t,changed){
    field(fields,'cc','Domyślny Colour Code','Default Colour Code','1');
    field(fields,'slot','Domyślny Time Slot','Default Time Slot','2',slotOpts.slice(1));
    content.append(line('Każda pozycja tworzy kanał TG z kontaktem grupowym i RX Group List. Możesz nadpisać CC i TS dla poszczególnych grup.','Each entry creates a TG channel with a group contact and RX Group List. Override CC and TS for individual groups.'));
+   const fixed=el('div','hotspot-entry');const fixedTitle=el('strong');fixedTitle.textContent='01 · TG 4000 Disconnect';fixed.append(fixedTitle,line('Stały pierwszy kanał strefy · Group Call · domyślny CC i TS hotspota. Nie można go usunąć.','Fixed first zone channel · Group Call · uses hotspot default CC and TS. Cannot be removed.'));content.append(fixed);
    groups=el('div','hotspot-list');bmPicker=mountCatalog(content,groups);content.append(groups);
    const actions=el('div','hotspot-actions');actions.append(button('+ Dodaj TG ręcznie','+ Add TG manually',()=>{addTG(groups,{},true);changed();bmPicker.render();}));content.append(actions);
-   const bulk=el('textarea');bulk.rows=3;bulk.placeholder='260 Polska\n235 UK\n91 Worldwide';content.append(line('Lub wklej listę numerów TG i opcjonalnych nazw (po jednej grupie w wierszu lub po przecinku).','Or paste TG numbers and optional names (one per line or comma-separated).'),bulk,button('Dodaj z listy','Add from list',()=>{const entries=bulk.value.split(/[\r\n;,]+/).map(s=>s.trim()).filter(Boolean);const parsed=entries.map(s=>/^(?:TG\s*)?(\d{1,8})(?:\s+(.+))?$/i.exec(s));if(parsed.some(m=>!m||Number(m[1])<1||Number(m[1])>16777214)){bulk.setCustomValidity(t('Niepoprawny numer TG.','Invalid TG number.'));bulk.reportValidity();return;}bulk.setCustomValidity('');const known=new Set([...groups.children].map(r=>Number(read(r).tg)));const add=parsed.filter(m=>!known.has(Number(m[1]))&&(known.add(Number(m[1])),true));if(groups.children.length+add.length>MAX_GROUPS){bulk.setCustomValidity(t('Maksymalnie 76 grup.','Maximum 76 talkgroups.'));bulk.reportValidity();return;}for(const m of add)addTG(groups,{tg:m[1],name:m[2]??''});bulk.value='';changed();bmPicker.render();}));
+   const bulk=el('textarea');bulk.rows=3;bulk.placeholder='260 Polska\n235 UK\n91 Worldwide';content.append(line('Lub wklej listę numerów TG i opcjonalnych nazw (po jednej grupie w wierszu lub po przecinku).','Or paste TG numbers and optional names (one per line or comma-separated).'),bulk,button('Dodaj z listy','Add from list',()=>{const entries=bulk.value.split(/[\r\n;,]+/).map(s=>s.trim()).filter(Boolean);const parsed=entries.map(s=>/^(?:TG\s*)?(\d{1,8})(?:\s+(.+))?$/i.exec(s));if(parsed.some(m=>!m||Number(m[1])<1||Number(m[1])>16777214)){bulk.setCustomValidity(t('Niepoprawny numer TG.','Invalid TG number.'));bulk.reportValidity();return;}bulk.setCustomValidity('');const known=new Set([DISCONNECT_TG,...[...groups.children].map(r=>Number(read(r).tg))]);const add=parsed.filter(m=>!known.has(Number(m[1]))&&(known.add(Number(m[1])),true));if(groups.children.length+add.length>MAX_GROUPS-1){bulk.setCustomValidity(t('Maksymalnie 75 grup + TG 4000 Disconnect.','Maximum 75 talkgroups + TG 4000 Disconnect.'));bulk.reportValidity();return;}for(const m of add)addTG(groups,{tg:m[1],name:m[2]??''});bulk.value='';changed();bmPicker.render();}));
   }else if(mode==='YSF'){
    field(fields,'reflector','Reflektor YSF (nazwa lub ID)','YSF reflector (name or ID)','',null,'Poland / 12345');
    field(fields,'rxDgid','RX DG-ID','RX DG-ID','0');field(fields,'txDgid','TX DG-ID','TX DG-ID','0');
