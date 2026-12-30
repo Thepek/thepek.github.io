@@ -1,27 +1,27 @@
 {
-  "updated": "2026-12-30T20:00:01Z",
+  "updated": "2026-12-30T23:55:55Z",
   "items": [
     {
       "date": "2026-12-30",
-      "source": "DGM / Medias24",
-      "url": "https://www.marocmeteo.ma/fr/vigilance/generale",
-      "title_pl": "Taroudant: żółty alert meteorologiczny na 30 grudnia",
-      "title_en": "Taroudant: yellow weather warning for 30 December",
-      "title_ro": "Taroudant: avertizare meteorologică galbenă pentru 30 decembrie",
-      "summary_pl": "Biuletyn DGM z 10:50 czasu lokalnego obejmuje Taroudant żółtym poziomem ostrzegawczym na 30 grudnia. Zachowaj ostrożność na górskich drogach. Wieczorem nie udało się odczytać mapy ostrzeżeń morskich ani oficjalnego serwisu drogowego; nie potwierdzono nowych zamknięć.",
-      "summary_en": "The DGM bulletin issued at 10:50 local time includes Taroudant under yellow vigilance for 30 December. Exercise caution on mountain roads. The marine warning map and official road information service could not be accessed in the evening; no new closures were confirmed.",
-      "summary_ro": "Buletinul DGM emis la ora 10:50, ora locală, include Taroudant sub avertizare galbenă pentru 30 decembrie. Circulați cu prudență pe drumurile montane. Seara, harta avertizărilor maritime și serviciul oficial de informații rutiere nu au putut fi consultate; nu au fost confirmate noi închideri."
+      "source": "DGM / Médias24",
+      "url": "https://medias24.com/2026/12/30/meteo-maroc-jour-1808932/",
+      "title_pl": "Sylwester: mgły w Souss i przymrozki w Atlasie",
+      "title_en": "New Year's Eve: mist in Souss and frost in the Atlas",
+      "title_ro": "Revelion: ceață în Souss și îngheț în Atlas",
+      "summary_pl": "Prognoza DGM na 31 grudnia: Agadir 8–17°C, rano możliwe mgły lub mżawka w Souss, lokalne przymrozki w Atlasie. Nocą miejscami wzburzone do silnie wzburzonego morze między Mohammedią a Cap Ghir. To prognoza, nie nowy alert. Nie potwierdzono aktualnych zamknięć dróg.",
+      "summary_en": "DGM forecast for 31 December: Agadir 8–17°C, possible morning mist or drizzle in Souss and local frost in the Atlas. Locally rough to very rough seas overnight between Mohammedia and Cap Ghir. This is a forecast, not a new alert. Current road closures have not been confirmed.",
+      "summary_ro": "Prognoza DGM pentru 31 decembrie: Agadir 8–17°C, posibilă ceață sau burniță dimineața în Souss și îngheț local în Atlas. Noaptea, mare local agitată până la foarte agitată între Mohammedia și Cap Ghir. Aceasta este o prognoză, nu o nouă avertizare. Nu au fost confirmate închideri actuale de drumuri."
     },
     {
-      "date": "2026-12-29",
-      "source": "Hadatpress",
-      "url": "https://www.hadatpress.ma/%D9%88%D8%A7%D9%84%D9%8A-%D8%AC%D9%87%D8%A9-%D8%B3%D9%88%D8%B3-%D9%85%D8%A7%D8%B3%D8%A9-%D9%8A%D8%AA%D8%B1%D8%A3%D8%B3-%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9-%D8%A7%D9%84%D9%84%D8%AC%D9%86%D8%A9-5/",
-      "title_pl": "Souss-Massa: zwiększona gotowość przeciwpowodziowa",
-      "title_en": "Souss-Massa: increased flood preparedness",
-      "title_ro": "Souss-Massa: pregătire sporită împotriva inundațiilor",
-      "summary_pl": "29 grudnia w Agadirze odbyło się posiedzenie regionalnego komitetu ds. zagrożenia powodziowego. Władze podkreśliły potrzebę zwiększenia gotowości i działań wyprzedzających. Nie jest to komunikat o trwającej powodzi ani zamknięciu dróg.",
-      "summary_en": "On 29 December the regional flood monitoring committee met in Agadir. Authorities stressed increased preparedness and proactive intervention. This is not a report of ongoing flooding or road closures.",
-      "summary_ro": "Pe 29 decembrie, comitetul regional de monitorizare a inundațiilor s-a întrunit la Agadir. Autoritățile au subliniat necesitatea unei pregătiri sporite și a intervenției proactive. Acesta nu este un anunț privind inundații în desfășurare sau închideri de drumuri."
+      "date": "2026-12-30",
+      "source": "La Vie Éco",
+      "url": "https://www.lavieeco.com/au-royaume/inondations-le-souss-massa-muscle-son-dispositif-de-prevention/",
+      "title_pl": "Souss-Massa: 606 mln MAD na ochronę przeciwpowodziową",
+      "title_en": "Souss-Massa: MAD 606 million for flood protection",
+      "title_ro": "Souss-Massa: 606 milioane MAD pentru protecția împotriva inundațiilor",
+      "summary_pl": "Po posiedzeniu komitetu regionalnego 29 grudnia zapowiedziano inwestycje i wzmocnienie systemów ostrzegania. Media opisują wcześniejsze szkody po opadach, w tym przerwy w przejezdności dróg; nie potwierdzają ich obecnego statusu.",
+      "summary_en": "Following the regional committee meeting on 29 December, investments and stronger warning systems were announced. Media report earlier rainfall damage, including road disruptions, but do not confirm their current status.",
+      "summary_ro": "După reuniunea comitetului regional din 29 decembrie, au fost anunțate investiții și consolidarea sistemelor de avertizare. Presa relatează pagube anterioare provocate de precipitații, inclusiv întreruperi ale circulației rutiere, dar nu confirmă situația lor actuală."
     },
     {
       "date": "2026-12-28",
