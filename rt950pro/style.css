@@ -118,3 +118,9 @@ th{background:#102641;position:sticky;top:0}
 .hero h1 em{display:block}
 .brand{max-width:100%;font-size:1rem;letter-spacing:.015em}
 .brand span{min-width:0}
+
+/* Independent Ferrite page-view badge */
+.bar nav{align-items:center}
+.ferrite-views{display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap;color:var(--cyan);font-size:.82rem;padding:.25rem .45rem;background:#0b213b;border:1px solid #275480;border-radius:.4rem}
+.ferrite-views img{display:block;height:20px;width:auto}
+html[lang="pl"] .ferrite-views [lang="en"],html[lang="en"] .ferrite-views [lang="pl"]{display:none}
