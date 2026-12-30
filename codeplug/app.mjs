@@ -64,12 +64,12 @@ function region(){
  const useUK=$('uk').checked||$('air-acc-uk').checked;
  $('uk-place-options').hidden=$('uk-radius-options').hidden=!useUK;
  $('pl-acc-file-options').hidden=!$('air-acc-pl').checked;
- $('pl-place-options').hidden=!($('pl-nearby').checked||$('air-acc-pl').checked);
+ $('pl-place-options').hidden=!($('pl-nearby').checked||$('air-acc-pl').checked||$('railway-regional-pl').checked);
  if(enabled.uk){townsFor('uk');loadBroadcastTowns('uk');}
  if(enabled.pl){townsFor('pl');loadBroadcastTowns('pl');}
 }
 region();
-for(const id of ['country','uk','pl-nearby','air-acc-uk','air-acc-pl'])$(id).addEventListener('change',region);
+for(const id of ['country','uk','pl-nearby','air-acc-uk','air-acc-pl','railway-regional-pl'])$(id).addEventListener('change',region);
 for(const id of ['format'])$(id).addEventListener('change',format);
 function invalid(){epoch++;if(pending){pending=null;$('result').hidden=true;msg(['Formularz zmieniony. Kliknij „Wygeneruj Codeplug”.','The form has changed. Click “Generate Codeplug”.']);}}
 $('generator').addEventListener('input',invalid);
