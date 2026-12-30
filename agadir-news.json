@@ -1,6 +1,17 @@
 {
-  "updated": "2026-12-30T11:58:00Z",
+  "updated": "2026-12-30T14:02:40Z",
   "items": [
+    {
+      "date": "2026-12-30",
+      "source": "DGM / Medias24",
+      "url": "https://www.marocmeteo.ma/fr/vigilance/generale",
+      "title_pl": "Taroudant: żółty alert meteorologiczny na 30 grudnia",
+      "title_en": "Taroudant: yellow weather warning for 30 December",
+      "title_ro": "Taroudant: avertizare meteorologică galbenă pentru 30 decembrie",
+      "summary_pl": "Biuletyn DGM z 10:50 czasu lokalnego obejmuje Taroudant żółtym poziomem ostrzegawczym. Prognoza przewiduje lokalne przymrozki w Atlasie. Zachowaj ostrożność na górskich drogach. Nie potwierdzono nowych zamknięć dróg; aktualnej mapy ostrzeżeń morskich nie udało się odczytać.",
+      "summary_en": "The DGM bulletin issued at 10:50 local time includes Taroudant under yellow vigilance. Local frost is forecast in the Atlas. Exercise caution on mountain roads. No new road closures were confirmed; the current marine warning map could not be read.",
+      "summary_ro": "Buletinul DGM emis la ora 10:50, ora locală, include Taroudant sub avertizare galbenă. În Atlas este prognozat îngheț local. Circulați cu prudență pe drumurile montane. Nu au fost confirmate noi închideri de drumuri; harta actuală a avertizărilor maritime nu a putut fi consultată."
+    },
     {
       "date": "2026-12-29",
       "source": "Hadatpress",
@@ -11,17 +22,6 @@
       "summary_pl": "29 grudnia w Agadirze odbyło się posiedzenie regionalnego komitetu ds. zagrożenia powodziowego. Władze podkreśliły potrzebę zwiększenia gotowości i działań wyprzedzających. Nie jest to komunikat o trwającej powodzi ani zamknięciu dróg.",
       "summary_en": "On 29 December the regional flood monitoring committee met in Agadir. Authorities stressed increased preparedness and proactive intervention. This is not a report of ongoing flooding or road closures.",
       "summary_ro": "Pe 29 decembrie, comitetul regional de monitorizare a inundațiilor s-a întrunit la Agadir. Autoritățile au subliniat necesitatea unei pregătiri sporite și a intervenției proactive. Acesta nu este un anunț privind inundații în desfășurare sau închideri de drumuri."
-    },
-    {
-      "date": "2026-12-29",
-      "source": "Medias24 / DGM",
-      "url": "https://medias24.com/2026/12/29/meteo-maroc-jour-1808597/",
-      "title_pl": "30 grudnia: lokalny mróz w Atlasie i wzburzone morze",
-      "title_en": "30 December: local frost in the Atlas and rough seas",
-      "title_ro": "30 decembrie: îngheț local în Atlas și mare agitată",
-      "summary_pl": "Prognoza DGM na 30 grudnia przewiduje lokalny mróz w Atlasie, minima od −1 do 5°C w górach oraz 10–15°C w Souss i przy wybrzeżu. Morze między Mohammedią a Tan-Tan będzie wzburzone. To prognoza, nie nowy alert alarmowy. Oficjalna mapa DGM dostępna podczas sprawdzania dotyczyła 29 grudnia; alertu na 30 grudnia nie potwierdzono.",
-      "summary_en": "The DGM forecast for 30 December predicts local frost in the Atlas, lows of −1 to 5°C in the mountains and 10–15°C in Souss and near the coast. Seas between Mohammedia and Tan-Tan will be rough. This is a forecast, not a new weather warning. The official DGM map available during the check covered 29 December; a warning for 30 December was not confirmed.",
-      "summary_ro": "Prognoza DGM pentru 30 decembrie prevede îngheț local în Atlas, minime între −1 și 5°C în munți și 10–15°C în Souss și în apropierea litoralului. Marea între Mohammedia și Tan-Tan va fi agitată. Aceasta este o prognoză, nu o nouă avertizare meteorologică. Harta oficială DGM disponibilă la verificare era valabilă pentru 29 decembrie; nu a fost confirmată o avertizare pentru 30 decembrie."
     },
     {
       "date": "2026-12-28",
@@ -79,15 +79,15 @@
       "summary_ro": "Un sindicat din Taroudant a anunțat un protest pașnic pe 2 ianuarie 2027 în fața academiei regionale de educație din Agadir. Nu au fost confirmate închideri de drumuri."
     },
     {
-      "date": "2026-12-28",
-      "source": "Flashscore / Soccerway",
-      "url": "https://www.flashscore.com/match/football/amal-tiznit-Q1Nl5eWC/hassania-agadir-04t7zgjb/?mid=0v0jPuJG",
-      "title_pl": "Derby Souss: Hassania – Amal Tiznit 2 stycznia",
-      "title_en": "Souss derby: Hassania – Amal Tiznit on 2 January",
-      "title_ro": "Derby-ul Souss: Hassania – Amal Tiznit pe 2 ianuarie",
-      "summary_pl": "Mecz zaplanowano na 2 stycznia 2027 na Stade Adrar w Agadirze. Serwisy podają różne godziny; sprawdź godzinę przed wyjazdem.",
-      "summary_en": "The match is scheduled for 2 January 2027 at Stade Adrar in Agadir. Listings show different kickoff times; check before travelling.",
-      "summary_ro": "Meciul este programat pe 2 ianuarie 2027 pe Stade Adrar din Agadir. Site-urile afișează ore diferite; verificați ora înainte de deplasare."
+      "date": "2026-12-30",
+      "source": "Agadir24",
+      "url": "https://agadir24.info/%D9%85%D9%81%D8%A7%D8%B1%D9%82%D8%A9%D9%83%D8%B1%D9%88%D9%8A%D8%A9-%D8%A8%D8%B3%D9%88%D8%B3-%D8%AF%D9%8A%D8%B1%D8%A8%D9%8A-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A-%D9%8A%D8%A8%D8%AD%D8%AB-%D8%B9%D9%86.html",
+      "title_pl": "Derby Souss 2 stycznia: stadion nadal nieustalony",
+      "title_en": "Souss derby on 2 January: venue still unconfirmed",
+      "title_ro": "Derby-ul Souss din 2 ianuarie: stadionul rămâne neconfirmat",
+      "summary_pl": "Według Agadir24 mecz Hassania Agadir – Amal Tiznit zaplanowano na 2 stycznia 2027 o 16:00 czasu lokalnego. Stadion nie został oficjalnie potwierdzony; Stade Adrar jest w remoncie. Sprawdź miejsce przed podróżą.",
+      "summary_en": "According to Agadir24, Hassania Agadir versus Amal Tiznit is scheduled for 2 January 2027 at 16:00 local time. The venue has not been officially confirmed; Stade Adrar is undergoing renovation. Check the venue before travelling.",
+      "summary_ro": "Potrivit Agadir24, meciul Hassania Agadir – Amal Tiznit este programat pe 2 ianuarie 2027 la ora 16:00, ora locală. Stadionul nu a fost confirmat oficial; Stade Adrar este în renovare. Verificați locul înainte de deplasare."
     },
     {
       "date": "2026-12-18",
