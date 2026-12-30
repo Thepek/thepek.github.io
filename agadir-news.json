@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T07:58:27Z",
+  "updated": "2026-12-30T11:58:00Z",
   "items": [
     {
       "date": "2026-12-29",
@@ -38,12 +38,12 @@
       "date": "2026-12-30",
       "source": "Hadatpress / Agadir24 / SRM Souss-Massa",
       "url": "https://www.hadatpress.ma/%D8%A7%D9%86%D9%82%D8%B7%D8%A7%D8%B9-%D9%85%D8%A8%D8%B1%D9%85%D8%AC-%D9%84%D9%84%D8%AA%D9%8A%D8%A7%D8%B1-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A-%D8%A8%D8%A3%D9%83%D8%A7%D8%AF%D9%8A/",
-      "title_pl": "Agadir i Aït Melloul: planowane przerwy w dostawie prądu 30 grudnia",
-      "title_en": "Agadir and Aït Melloul: planned power outages on 30 December",
-      "title_ro": "Agadir și Aït Melloul: întreruperi programate ale curentului pe 30 decembrie",
-      "summary_pl": "SRM zapowiedziała prace 30 grudnia: Agadir, Hay Farah (stacja transformatorowa nr 8), 08:00–16:00; Aït Melloul, Ajdir i Bouzalim w Hay Kasbah, 09:00–13:00. Godziny lokalne. Zasilanie może powrócić wcześniej. W Tiznit również zaplanowano prace 09:00–12:00, jednak komunikat podaje sprzeczny czas trwania (5 godzin); potwierdzenie pod numerem 05 28 82 96 00.",
-      "summary_en": "SRM announced maintenance on 30 December: Agadir, Hay Farah (transformer station No. 8), 08:00–16:00; Aït Melloul, Ajdir and Bouzalim in Hay Kasbah, 09:00–13:00. Local times. Power may return earlier. Work is also planned in Tiznit from 09:00–12:00, but the notice gives a conflicting duration (5 hours); confirm at 05 28 82 96 00.",
-      "summary_ro": "SRM a anunțat lucrări pe 30 decembrie: Agadir, Hay Farah (postul de transformare nr. 8), 08:00–16:00; Aït Melloul, Ajdir și Bouzalim în Hay Kasbah, 09:00–13:00. Ore locale. Alimentarea poate fi reluată mai devreme. În Tiznit sunt programate lucrări între 09:00 și 12:00, dar anunțul indică o durată contradictorie (5 ore); confirmați la 05 28 82 96 00."
+      "title_pl": "Agadir: planowana przerwa w dostawie prądu do 16:00",
+      "title_en": "Agadir: planned power outage until 16:00",
+      "title_ro": "Agadir: întrerupere programată a curentului până la 16:00",
+      "summary_pl": "30 grudnia w Hay Farah (stacja transformatorowa nr 8) zaplanowano prace od 08:00 do 16:00 czasu lokalnego. Zasilanie może powrócić wcześniej.",
+      "summary_en": "On 30 December, maintenance in Hay Farah (transformer station No. 8) is scheduled from 08:00 to 16:00 local time. Power may return earlier.",
+      "summary_ro": "Pe 30 decembrie, în Hay Farah (postul de transformare nr. 8), sunt programate lucrări între 08:00 și 16:00, ora locală. Alimentarea poate fi reluată mai devreme."
     },
     {
       "date": "2026-12-29",
@@ -102,14 +102,14 @@
     },
     {
       "date": "2026-12-28",
-      "source": "Chems Ayour / iTicket",
-      "url": "https://fantasia.chemsayour.com/",
+      "source": "iTicket / Chems Ayour",
+      "url": "https://iticket.ma/fr/events/concerts/reveillon-2027-diner-marocain-fantasia-and-grande-soiree",
       "title_pl": "Sylwester w Chems Ayour – 31 grudnia",
       "title_en": "New Year's Eve at Chems Ayour – 31 December",
       "title_ro": "Revelion la Chems Ayour – 31 decembrie",
-      "summary_pl": "Organizator zapowiada kolację marokańską, pokaz Fantasia i DJ-a 31 grudnia od 20:30. Oferta organizatora od 900 MAD obejmuje transport w obie strony. Sprawdź dostępność.",
-      "summary_en": "The organiser announces a Moroccan dinner, Fantasia show and DJ on 31 December from 20:30. The organiser's offer starts at MAD 900 including return transport. Check availability.",
-      "summary_ro": "Organizatorul anunță o cină marocană, un spectacol Fantasia și DJ pe 31 decembrie, de la 20:30. Oferta organizatorului pornește de la 900 MAD și include transport dus-întors. Verificați disponibilitatea."
+      "summary_pl": "31 grudnia 2026, 20:30–23:55 czasu lokalnego: kolacja marokańska, Fantasia i DJ. Bilety: 900 MAD dla dorosłych, 450 MAD dla dzieci w wieku 2–12 lat. Napoje dodatkowo płatne; dostępny transport w obie strony, warunki do potwierdzenia.",
+      "summary_en": "31 December 2026, 20:30–23:55 local time: Moroccan dinner, Fantasia and DJ. Tickets: MAD 900 for adults, MAD 450 for children aged 2–12. Drinks cost extra; return transport is available, terms to be confirmed.",
+      "summary_ro": "31 decembrie 2026, 20:30–23:55, ora locală: cină marocană, Fantasia și DJ. Bilete: 900 MAD pentru adulți, 450 MAD pentru copiii de 2–12 ani. Băuturile se plătesc separat; transportul dus-întors este disponibil, condițiile trebuie confirmate."
     }
   ]
 }
