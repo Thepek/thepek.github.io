@@ -1,9 +1,9 @@
 import {decorateCountryUI} from './country-flags.mjs?v=1';
-import { t, languageControls } from './i18n.mjs?v=legacy1024';
+import { t, languageControls } from './i18n.mjs?v=rx-airports1';
 import {mountHotspots} from './hotspots.mjs?v=form-memory1';
 import {collectFields,restoreFields,loadSaved,saveSaved,forgetSaved,validSavedCities} from './form-memory.mjs?v=1';
 import {readSectorData} from './local-acc.mjs';
-import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS,channelLimit,isCapsule} from './engine.mjs?v=acc-names1';
+import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS,channelLimit,isCapsule,planRxGroups} from './engine.mjs?v=rx-airports1';
 import {loadUkRepeaters,confirmUkDirection} from './uk-live.mjs?v=digitalrpt1';
 const $=x=>document.getElementById(x);
 const modes=['FM','DMR','YSF','D-STAR','P25','NXDN','M17'];
@@ -84,7 +84,8 @@ if(restored){
  hotUI.restore(restored.hotspots,$('format').value);
  memoryState='saved';
 }
-format();region();updateMemoryStatus();
+function openSelectedRegionalAirports(){for(const d of document.querySelectorAll('.airport-regional'))if(d.querySelector('input:checked'))d.open=true;}
+openSelectedRegionalAirports();format();region();updateMemoryStatus();
 remember=()=>{
  if(clearing)return;
  const state={fields:collectFields(form),hotspots:hotUI.snapshot(),cities:Object.fromEntries(['uk','pl'].map(k=>[k,[...broadcastSelections[k].values()]]))};
@@ -108,7 +109,7 @@ for(const [key,[id,list]] of Object.entries(cityFields)){
   for(const [n] of rows.filter(x=>ascii(x[0]).startsWith(t)).slice(0,40)){const o=el('option');o.value=n;dl.append(o);}
  });
 }
-$('example').onclick=()=>{$('country').value='both';$('place').value='Doncaster';$('pl-nearby').checked=true;$('pl-place').value='Warszawa';$('pl-radius').value='100';$('uk').checked=true;$('airport-uk-choices').querySelector('[value=EGCN]').checked=true;$('airport-pl-choices').querySelector('[value=EPWA]').checked=true;$('radius').value='100';region();invalid();$('place').focus();};
+$('example').onclick=()=>{$('country').value='both';$('place').value='Doncaster';$('pl-nearby').checked=true;$('pl-place').value='Warszawa';$('pl-radius').value='100';$('uk').checked=true;$('airport-uk-choices').querySelector('[value=EGCN]').checked=true;$('airport-pl-choices').querySelector('[value=EPWA]').checked=true;$('radius').value='100';openSelectedRegionalAirports();region();invalid();$('place').focus();};
 const selected=id=>[...$(id).querySelectorAll('input:checked:not(:disabled)')].map(x=>x.dataset.mode);
 async function getPoint(key){
  const inPL=key==='pl',country=inPL?'Polsce':'UK',sample=inPL?'Warszawa':'Doncaster';
@@ -210,6 +211,8 @@ function render(rebuild=false){
  const places=[...(o.broadcastCities??[]).map(c=>c.name+' Radio'),o.loc?o.loc+' ('+o.radius+' km)':'',o.plName?o.plName+' ('+o.plRadius+' km)':''].filter(Boolean);
  $('result-places').textContent=places.join(' · '); $('result-places').hidden=!places.length;
  const excess=q.rows.length>channelLimit(q.format)||q.banks.length>68,notes=warnings.slice();
+ const rxPlan=planRxGroups(q.rows);
+ if(rxPlan.length)notes.push(t('DMR: '+rxPlan.length+' wspólnych list RX, '+rxPlan.reduce((n,g)=>n+g.ids.length,0)+' unikalnych grup rozmownych (maks. 32 TG na listę; TG 4000 poza listami).','DMR: '+rxPlan.length+' shared RX lists, '+rxPlan.reduce((n,g)=>n+g.ids.length,0)+' unique conversation groups (max. 32 TGs per list; TG 4000 excluded).'));
  for(const city of q.missingBroadcastCities??[])notes.push(t('Brak dopasowanych stacji FM: '+city+'.','No matched FM stations: '+city+'.'));
  for(const code of q.missingAirports??[])notes.push(t('Brak kanałów w bazie dla '+code+'.','No channels in the database for '+code+'.'));
  if(q.rows.some(r=>r.icao==='EGCN'))notes.push(t('Doncaster Sheffield: kanały z archiwum AIP, aktualna emisja niepotwierdzona.','Doncaster Sheffield: archived AIP channels; current transmissions are not confirmed.'));
@@ -260,4 +263,5 @@ $('getbin').onclick=async()=>{
 
 
 languageControls(()=>{format();for(const k of ['uk','pl'])if(broadcastTowns[k])renderBroadcast(k);if(pending)render();refreshStatus();updateMemoryStatus();decorateCountryUI();});
+
 

@@ -106,3 +106,11 @@ body.foundry{background:radial-gradient(ellipse at 50% 0,#2d1c0e 0,transparent 3
 .foundry .bm-results .bm-tg-choice:disabled{opacity:.55;cursor:default}
 .foundry .bm-catalog .hotspot-actions{align-items:center}
 @media(max-width:500px){.foundry .bm-results{grid-template-columns:1fr}}
+
+
+/* Major airports first; smaller airfields remain accessible in an expandable list. */
+.foundry .airport-directory .airport-group-title{margin:.5rem 0;font-size:1rem}
+.foundry .airport-directory .airport-major{max-height:none;overflow:visible}
+.foundry .airport-regional{margin:.7rem 0}
+.foundry .airport-regional summary{cursor:pointer;padding:.6rem .3rem;font-weight:700}
+.foundry .airport-regional summary small{font-weight:400}

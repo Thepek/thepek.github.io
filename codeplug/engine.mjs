@@ -65,6 +65,15 @@ const standbyData={
  BLR:'77.6875 86.3375 86.3500 86.3625 86.3750 164.0500 164.0625 169.0875 169.3125 173.0500 173.0625 173.0875 449.3125 449.4000 449.4750 458.7875 458.8000 458.8125 458.8250'
 };
 export const MAX_HOTSPOT_GROUPS=76;
+export const RX_GROUP_MEMBERS=32;
+// TG 4000 is a disconnect command, not a conversation group. All other programmed
+// DMR talkgroups share a single receive list whenever they fit; split only at 32.
+export function planRxGroups(rows){
+ const ids=[...new Set(rows.filter(r=>r.m==='DMR'&&Number.isInteger(r.tg)&&r.tg>0&&r.tg!==4000).map(r=>r.tg))];
+ const groups=[];
+ for(let i=0;i<ids.length;i+=RX_GROUP_MEMBERS)groups.push({name:ids.length<=RX_GROUP_MEMBERS?'RX ALL TG':'RX TG '+String(groups.length+1).padStart(2,'0'),ids:ids.slice(i,i+RX_GROUP_MEMBERS)});
+ return groups;
+}
 export function parseHotspotGroups(input){
  const groups=new Map();
  for(const v of String(input??'').split(/[\r\n;,]+/).map(v=>v.trim()).filter(Boolean)){
@@ -334,23 +343,25 @@ export async function asBIN(q){
  m.modeSettings[isCapsule(q.format)?6:103]=isCapsule(q.format)?{src:q.call,down:'',up:''}:{callsign:q.call};
  if(isCapsule(q.format))m.modeSettings[7]={src:q.call};
  const contacts=new Map(),rxLists=new Map(),rows=new Map();
- const mustHaveList=new Set(q.rows.filter(r=>r.hotGroup).map(r=>r.tg));
- let unassignedMandatory=mustHaveList.size;
  const kind={YSF:isCapsule(q.format)?6:103,P25:2,NXDN:4,'D-STAR':9,M17:7};
+ // Contacts must exist before building shared receive lists. Prefer a supplied
+ // talkgroup name, but retain a valid numeric fallback for unsupported alphabets.
+ const preferredNames=new Map();
+ for(const r of q.rows)if(r.m==='DMR'&&r.tg!=null&&label(r.contactName))preferredNames.set(r.tg,label(r.contactName));
  for(const r of q.rows){
-  let contact=null,rxList=null;
-  if(r.tg!=null&&['DMR','P25','NXDN'].includes(r.m)){
-   if(!contacts.has(r.tg)){const c=E.newContact({name:label(r.contactName||'TG '+r.tg).slice(0,16),id:r.tg,type:'group'});m.contacts.push(c);contacts.set(r.tg,c);}
-   contact=contacts.get(r.tg);
-   if(r.m==='DMR'&&(r.hotGroup||r.knownDmr)&&!rxLists.has(r.tg)){
-    const mandatory=mustHaveList.has(r.tg);
-    if(mandatory||m.rxLists.length+unassignedMandatory<MAX_HOTSPOT_GROUPS){
-     const list={number:null,name:'RX TG '+r.tg,contacts:[contact]};m.rxLists.push(list);rxLists.set(r.tg,list);
-     if(mandatory)unassignedMandatory--;
-    }
-   }
-   if(r.m==='DMR'&&(r.hotGroup||r.knownDmr))rxList=rxLists.get(r.tg)??null;
-  }
+  if(r.tg==null||!['DMR','P25','NXDN'].includes(r.m)||contacts.has(r.tg))continue;
+  const name=(preferredNames.get(r.tg)||label(r.contactName)||'TG '+r.tg).slice(0,16);
+  const contact=E.newContact({name,id:r.tg,type:'group'});m.contacts.push(contact);contacts.set(r.tg,contact);
+ }
+ const rxPlan=planRxGroups(q.rows);
+ if(rxPlan.length>76)throw Error('RX_GROUP_CAPACITY');
+ for(const group of rxPlan){
+  const list={number:null,name:group.name,contacts:group.ids.map(id=>contacts.get(id))};
+  m.rxLists.push(list);for(const id of group.ids)rxLists.set(id,list);
+ }
+ for(const r of q.rows){
+  const contact=r.tg!=null&&['DMR','P25','NXDN'].includes(r.m)?contacts.get(r.tg):null;
+  const rxList=r.m==='DMR'?rxLists.get(r.tg)??null:null;
   const c=E.newChannel({name:r.name,mode:r.m==='DMR'?'dmr':'fm',rxHz:r.rx,txHz:r.tx,rxOnly:r.lock,bw:r.m==='WFM'?25:(r.bw??12.5),power:r.power??0,txTone:r.tone??'',toneBurst:!!r.burst,colorCode:r.cc??1,timeslot:r.slot??1,contact,rxList});
   // Airband and broadcast WFM use the ordinary FM record with RX-only set: mode is derived from frequency.
   if(kind[r.m]){
@@ -378,7 +389,7 @@ export async function asBIN(q){
    new DataView(b.buffer,b.byteOffset,b.byteLength).getUint32(offset+12,true)!==0)throw Error('RFKV_CONTINUATION');
  }
  const rt=E.decode(image);
- if(rt.channels.length!==q.rows.length||rt.zones.length!==q.banks.length)throw Error('ROUND_TRIP');
+ if(rt.channels.length!==q.rows.length||rt.zones.length!==q.banks.length||rt.rxLists.length!==rxPlan.length)throw Error('ROUND_TRIP');
  for(let i=0;i<rt.zones.length;i++){
   const z=rt.zones[i],spec=q.banks[i];
   if(z.name!==spec.name||z.channels.length!==spec.rows.length||z.channels.some((c,j)=>c?.name!==spec.rows[j].name))throw Error('ROUND_TRIP_ZONE');
@@ -386,7 +397,12 @@ export async function asBIN(q){
  for(let i=0;i<rt.channels.length;i++){
   const c=rt.channels[i],spec=q.rows[i];
   if((spec.hotGroup||spec.knownDmr)&&(c.mode!=='dmr'||c.colorCode!==spec.cc||c.timeslot!==spec.slot||c.contact?.type!=='group'||c.contact.id!==spec.tg))throw Error('ROUND_TRIP_DMR');
-  if((spec.hotGroup||spec.knownDmr&&rxLists.has(spec.tg))&&(c.rxList?.contacts?.length!==1||c.rxList.contacts[0]?.id!==spec.tg||c.rxList.contacts[0]?.type!=='group'))throw Error('ROUND_TRIP_DMR');
+  if(spec.m==='DMR'){
+   const expected=rxLists.get(spec.tg);
+   if(expected){
+    if(c.rxList?.name!==expected.name||c.rxList.contacts.length!==expected.contacts.length||c.rxList.contacts.some((contact,j)=>contact?.type!=='group'||contact.id!==expected.contacts[j].id))throw Error('ROUND_TRIP_DMR_RX_LIST');
+   }else if(c.rxList)throw Error('ROUND_TRIP_DMR_RX_LIST');
+  }
   if(spec.digitalParams&&(c.kind!==kind[spec.m]||!c.tagTx||Object.entries(spec.digitalParams).some(([k,v])=>c.params?.[k]!==v)))throw Error('ROUND_TRIP_REPEATER_MODE');
   if(spec.hotMode&&spec.hotParams){
    if(c.kind!==kind[spec.m]||!c.tagTx||Object.entries(spec.hotParams).some(([k,v])=>c.params?.[k]!==v))throw Error('ROUND_TRIP_HOTSPOT');
@@ -398,5 +414,6 @@ export async function asBIN(q){
  }
  return image.bytes;
 }
+
 
 

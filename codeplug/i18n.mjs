@@ -1,4 +1,6 @@
 const copy = new Map(`
+Główne lotniska|Major airports
+Lotniska regionalne i mniejsze|Regional and smaller airports
 08 / Rozgłośnie radiowe FM|08 / FM Broadcasting
 Zaznacz dowolną liczbę miast. Każde miasto tworzy osobną strefę, np. London Radio.|Select any number of cities. Each city creates its own zone, e.g. London Radio.
 Znajdź miasto|Find a city
@@ -280,4 +282,5 @@ export function languageControls(refresh) {
  });
  apply();
 }
+
 

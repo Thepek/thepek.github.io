@@ -22,7 +22,10 @@ test('selected catalog groups survive binary export and CSV in all profiles',asy
   const q=assemble({format,call:'G0ABC',dmr:2345678,modes:[],digitalHotspots:h.digital,analogHotspots:[]},{});
   assert.match(q.banks[0].name,/HOTSPOT DMR$/);assert.equal(q.rows.length,4);assert.equal(q.banks[0].rows[0].tg,4000);assert.equal(q.banks[0].rows[0].name,'4000 Disconnect');
   const binary=await asBIN(q),decoded=E.decode({bytes:binary});
-  assert.deepEqual(decoded.channels.map(c=>[c.contact.id,c.rxList.contacts[0].id,c.colorCode,c.timeslot]),[[4000,4000,1,2],...chosen.map(([id])=>[id,id,1,2])]);
+  assert.deepEqual(decoded.channels.map(c=>[c.contact.id,c.colorCode,c.timeslot]),[[4000,1,2],...chosen.map(([id])=>[id,1,2])]);
+  assert.equal(decoded.rxLists.length,1);assert.equal(decoded.channels[0].rxList,null);
+  assert.deepEqual(decoded.rxLists[0].contacts.map(c=>c.id),chosen.map(([id])=>id));
+  assert.ok(decoded.channels.slice(1).every(c=>c.rxList===decoded.rxLists[0]));
   assert.equal(asCSV(q).split('\r\n').length,6);assert.equal(decoded.channels[0].contact.type,'group');
  }
 });
@@ -44,3 +47,4 @@ test('disconnect-only DMR, no disconnect in other modes, and capacity includes m
   assert.equal(normalizeHotspots({digital:[]},format,'G0ABC',2345678).digital.length,0);
  }
 });
+
