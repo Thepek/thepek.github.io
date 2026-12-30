@@ -179,7 +179,7 @@ Ogólne kanały lotnicze|Common aviation channels
 Swanwick Military – VHF|Swanwick Military – VHF
 8 kanałów · RX only|8 channels · RX only
 Strefa wymaga UHF AM (243–363 MHz), którego obecne profile nie zapisują w formacie codeplug. Nie jest eksportowana. Można wybrać ją w generatorze Ferrite.|This zone requires UHF AM (243–363 MHz), which the current profiles cannot encode in their codeplug format. It is not exported. It is available in the Ferrite generator.
-Zgłoszenie obsługi AM|AM support request
+Zgłoszenie obsługi AM ↗|AM support request ↗
 09 / Dodatkowe strefy lotnicze|09 / Additional aviation zones
 Łączność morska|Marine radio
 Kanały VHF.|VHF channels.
@@ -220,9 +220,12 @@ Przywoływanie (Paging) (24)|Paging (24)
 Poszukiwanie i ratownictwo (19)|Search and rescue (19)
 Łączność strażacka (8)|Fireground (8)
 Źródło: wersja z 23.12.2026; aktualność emisji wymaga sprawdzenia. Military Air Common (6) nie jest eksportowana w DM‑32UV.|Source snapshot 23 Dec 2026; current activity must be checked. Military Air Common (6) is not exported for the DM‑32UV.
-Oryginalny projekt na GitHubie|Original project on GitHub
+Oryginalny projekt na GitHubie ↗|Original project on GitHub ↗
 Dodaję tylko tryby udokumentowane dla danej stacji i obsługiwane przez wybrany format. Przemienniki amatorskie z potwierdzonymi parametrami są zapisywane z RX/TX; pozostałe pomijam. Lotnictwo, radiofonia FM i dodatkowe strefy specjalistyczne M1HAX są tylko do odbioru. TETRA i dPMR nie są uwzględniane.|Only modes documented for a station and supported by the selected format are included. Amateur repeaters with verified settings are saved with TX/RX; the rest are omitted. Aviation, FM broadcasting and additional M1HAX specialist zones are receive-only. TETRA and dPMR are not included.
 Osobna strefa FM. Domyślnie tylko odbiór, bez wymogu DMR ID.|Separate FM zone. Receive-only by default; no DMR ID required.
+
+Sam codeplug nie daje uprawnień do korzystania z|A codeplug does not authorise use of
+. Marine stosuje kierunek od strony jednostki pływającej, a nadawanie wymaga stosownej licencji.|. Marine channels use the ship-station direction and transmission requires the appropriate licence.
 `.trim().split('\n').map(line => line.split('|')));
 const key = 'codeplugfoundry-language';
 let current = 'pl';

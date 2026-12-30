@@ -1,4 +1,4 @@
-import { t, languageControls } from './i18n.mjs?v=m1hax1';
+import { t, languageControls } from './i18n.mjs?v=m1hax2';
 import {readSectorData} from './local-acc.mjs';
 import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS} from './engine.mjs?v=m1hax1';
 import {loadUkRepeaters,confirmUkDirection} from './uk-live.mjs?v=txpolicy1';
