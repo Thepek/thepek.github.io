@@ -1,6 +1,9 @@
+import {broadcastRows} from '../rt950pro/hf-broadcast.mjs?v=3';
 const modeName=s=>({C4FM:'YSF',DSTAR:'D-STAR',P25C:'P25',NFM:'FM',ANALOG:'FM'}[String(s).toUpperCase()]??String(s).toUpperCase());
 const ALL=['FM','DMR','YSF','D-STAR','P25','NXDN','M17'];
 const AIR=[108000000,137000000];
+const broadcastBand=f=>Number.isInteger(f)&&f>=87500000&&f<108000000;
+const listenOnly=r=>(r.m==='AM'&&r.rx>=AIR[0]&&r.rx<AIR[1])||(r.m==='WFM'&&!!r.broadcastCity&&broadcastBand(r.rx));
 // Prefixes from OurAirports public-domain airport data; DSA is the historical UK DfT designation.
 const airportIata=Object.freeze({"EGAA":"BFS", "EGAB":"ENK", "EGAC":"BHD", "EGAE":"LDY", "EGBB":"BHX", "EGBJ":"GLO", "EGBN":"NQT", "EGBP":"GBA", "EGCC":"MAN", "EGCN":"DSA", "EGEC":"CAL", "EGEF":"FIE", "EGEL":"COL", "EGEO":"OBN", "EGET":"LWK", "EGEY":"CSA", "EGFE":"HAW", "EGFF":"CWL", "EGFH":"SWS", "EGGD":"BRS", "EGGP":"LPL", "EGGW":"LTN", "EGHC":"LEQ", "EGHE":"ISC", "EGHH":"BOH", "EGHI":"SOU", "EGHQ":"NQY", "EGHR":"QUG", "EGKA":"ESH", "EGKB":"BQH", "EGKK":"LGW", "EGLC":"LCY", "EGLF":"FAB", "EGLK":"BBS", "EGLL":"LHR", "EGMC":"SEN", "EGMD":"LYX", "EGNH":"BLK", "EGNJ":"HUY", "EGNL":"BWF", "EGNM":"LBA", "EGNO":"WRT", "EGNR":"CEG", "EGNT":"NCL", "EGNV":"MME", "EGNX":"EMA", "EGPA":"KOI", "EGPB":"LSI", "EGPC":"WIC", "EGPD":"ABZ", "EGPE":"INV", "EGPF":"GLA", "EGPH":"EDI", "EGPI":"ILY", "EGPK":"PIK", "EGPL":"BEB", "EGPN":"DND", "EGPO":"SYY", "EGPR":"BRR", "EGPT":"PSL", "EGPU":"TRE", "EGSC":"CBG", "EGSH":"NWI", "EGSS":"STN", "EGTB":"HYC", "EGTE":"EXT", "EGTK":"OXF", "EGTO":"RCS", "EPBY":"BZG", "EPGD":"GDN", "EPKK":"KRK", "EPKT":"KTW", "EPLB":"LUZ", "EPLL":"LCJ", "EPMO":"WMI", "EPPO":"POZ", "EPRA":"RDO", "EPRZ":"RZE", "EPSC":"SZZ", "EPSY":"SZY", "EPWA":"WAW", "EPWR":"WRO", "EPZG":"IEG"});
 function airportChannelName(row){
@@ -106,7 +109,7 @@ export function assemble(o,db){
    cc:t.cc,slot:t.slot,tg:t.tg,lock:rxOnly,knownDmr:true,loc,km,source:t.site,note:rxOnly?'Brak własnego 7-cyfrowego DMR ID / Missing own seven-digit DMR ID':'BrandMeister'});
  };
  const add=(z,r)=>{
-  if(r.lock&&r.m!=='AM'){omitted.push({...r,group:z});return;}
+  if(r.lock&&!listenOnly(r)){omitted.push({...r,group:z});return;}
   const k=[z,r.n,r.m,r.rx,r.tx,r.slot??'',r.tg??''].join('~');if(keySet.has(k))return;
   keySet.add(k); if(!banks.has(z))banks.set(z,[]);
   const c={...r,group:z};banks.get(z).push(c);
@@ -220,22 +223,31 @@ export function assemble(o,db){
   const lock=!(o.blrTxVhf===true&&vhf||o.blrTxUhf===true&&uhf);
   s('UK LIGHT','LIGHT '+String(i+1).padStart(2,'0')+' '+f,rx,12.5,{lock,note:vhf||uhf?(lock?'TX wymaga licencji i zgodnego urządzenia.':'Simple UK Light: simplex FM, do 5 W ERP według licencji.'):'Poza pasmem VHF/UHF radia DM-32UV.'});
  });
+ // Broadcast FM is a receive-only FM record in RadioFoundry and its forks:
+ // the radio selects the separate wideband receiver from the RX frequency.
+ const broadcastOptions=o.includeBroadcastDM32===true?o:{...o,broadcastCities:[]};
+ const br=broadcastRows(broadcastOptions,db.broadcast??[]).filter(r=>broadcastBand(r.rx));
+ const missingBroadcastCities=(broadcastOptions.broadcastCities??[]).filter(city=>!br.some(r=>r.country===city.country&&r.broadcastCity===city.name)).map(city=>city.name);
+ for(const r of br)add(r.group,{...r,tx:r.rx,lock:true,tone:'',burst:false,n:r.name,note:r.station+' · '+r.broadcastCity});
  // Marine and UK Light are offered only for the UK; hotspots and PMR are shared.
  const regionRank=group=>group==='Airports UK'||group==='MARINE'||/^UK | UK$/.test(group)?0:group==='Lotniska'||/^PL | PL$/.test(group)?1:2;
- const ordered=[...banks].sort(([a],[b])=>regionRank(a)-regionRank(b));
+ const rank=([group,rows])=>rows[0]?.broadcastCity?(rows[0].country==='uk'?0:1):regionRank(group);
+ const ordered=[...banks].sort((a,b)=>rank(a)-rank(b));
  const out=ordered.flatMap(([,rows])=>rows);
- const seen=new Set(); for(const r of out){let n=label(r.n).slice(0,16),j=2;const base=n||'CHANNEL'; n=base;while(seen.has(n))n=base.slice(0,13)+' '+j++;r.name=n;seen.add(n);}
+ const seen=new Set(); for(const r of out){let n=label(r.n).slice(0,16),j=2;const base=n||'CHANNEL'; n=base;while(seen.has(n)){const suffix=' '+j++;n=base.slice(0,16-suffix.length)+suffix;}r.name=n;seen.add(n);}
  for(const [group,rows] of ordered){for(let i=0;i<rows.length;i+=80){
   const prefix=String(non.length+1).padStart(2,'0')+' ';
   const part=rows.length>80?' '+(1+i/80):'';
-  const name=prefix+group.slice(0,16-prefix.length-part.length).trimEnd()+part;
+  const city=rows[0]?.broadcastCity;
+  const cityTail=' Radio'+part;
+  const name=city?prefix+label(city).split(' (')[0].slice(0,16-prefix.length-cityTail.length).trimEnd()+cityTail:prefix+group.slice(0,16-prefix.length-part.length).trimEnd()+part;
   const sub=rows.slice(i,i+80);for(const r of sub)r.bank=name;non.push({name,rows:sub});
  }}
- return {rows:out,banks:non,skip,omitted,missingAirports,format:o.format,call:o.call,dmr:o.dmr};
+ return {rows:out,banks:non,skip,omitted,missingAirports,missingBroadcastCities,format:o.format,call:o.call,dmr:o.dmr};
 }
 const safe=s=>typeof s==='string'&&/^[=+@\-\t\r]/.test(s)?"'"+s:s;
 function quote(v){return '"'+String(safe(v)??'').replace(/"/g,'""')+'"';}
-function checkTxPolicy(rows){if(rows.some(r=>r.lock!==(r.m==='AM')))throw Error('TX_POLICY');}
+function checkTxPolicy(rows){if(rows.some(r=>r.lock!==listenOnly(r)||(listenOnly(r)&&r.tx!==r.rx)||(r.m==='WFM'&&!listenOnly(r))))throw Error('TX_POLICY');}
 export function asCSV(q){
  checkTxPolicy(q.rows);
  const h=['Zone','Name','Mode','RX Frequency (MHz)','TX Frequency (MHz)','RX Only','Duplex','Bandwidth (kHz)','TX Tone','Color Code','Timeslot','Talkgroup','Reference TX MHz','AIP Channel','RPT1','RPT2','Location','Distance km','Notes'];
@@ -268,8 +280,8 @@ export async function asBIN(q){
    }
    if(r.hotGroup||r.knownDmr)rxList=rxLists.get(r.tg)??null;
   }
-  const c=E.newChannel({name:r.name,mode:r.m==='DMR'?'dmr':'fm',rxHz:r.rx,txHz:r.tx,rxOnly:r.lock,bw:r.bw??12.5,power:r.power??0,txTone:r.tone??'',toneBurst:!!r.burst,colorCode:r.cc??1,timeslot:r.slot??1,contact,rxList});
-  // Airband is detected by frequency on the DM-32UV. Encode the safe FM/RX-only base to avoid per-channel tags.
+  const c=E.newChannel({name:r.name,mode:r.m==='DMR'?'dmr':'fm',rxHz:r.rx,txHz:r.tx,rxOnly:r.lock,bw:r.m==='WFM'?25:(r.bw??12.5),power:r.power??0,txTone:r.tone??'',toneBurst:!!r.burst,colorCode:r.cc??1,timeslot:r.slot??1,contact,rxList});
+  // Airband and broadcast WFM use the ordinary FM record with RX-only set: mode is derived from frequency.
   if(kind[r.m]){
    E.setKind(m,c,kind[r.m]); c.tagTx=!r.lock;
    if(r.m==='YSF'){c.params.rxDgid=0;c.params.txDgid=0;if(q.format==='cap')c.params.dt=2;else c.params.txVw=false;}
@@ -291,6 +303,7 @@ export async function asBIN(q){
   const c=rt.channels[i],spec=q.rows[i];
   if((spec.hotGroup||spec.knownDmr)&&(c.mode!=='dmr'||c.colorCode!==spec.cc||c.timeslot!==spec.slot||c.contact?.type!=='group'||c.contact.id!==spec.tg))throw Error('ROUND_TRIP_DMR');
   if((spec.hotGroup||spec.knownDmr&&rxLists.has(spec.tg))&&(c.rxList?.contacts?.length!==1||c.rxList.contacts[0]?.id!==spec.tg||c.rxList.contacts[0]?.type!=='group'))throw Error('ROUND_TRIP_DMR');
+  if(spec.m==='WFM'&&(c.mode!=='fm'||c.kind||c.bw!==25||!c.rxOnly||c.txTone||c.rxTone||c.toneBurst))throw Error('ROUND_TRIP_WFM');
   if(spec.m==='FM'&&(c.bw!==(spec.bw??12.5)||(c.txTone??'')!==(spec.tone??'')||(c.rxTone??'')!==''||!!c.toneBurst!==!!spec.burst))throw Error('ROUND_TRIP_FM');
   if(c.name!==spec.name||Math.abs(c.rxHz-spec.rx)>5||Math.abs(c.txHz-spec.tx)>5||(c.kind?!c.tagTx:c.rxOnly)!==spec.lock)throw Error('ROUND_TRIP');
  }

@@ -1,4 +1,10 @@
 const copy = new Map(`
+08 / Rozgłośnie radiowe FM|08 / FM Broadcasting
+Zaznacz dowolną liczbę miast. Każde miasto tworzy osobną strefę, np. London Radio.|Select any number of cities. Each city creates its own zone, e.g. London Radio.
+Znajdź miasto|Find a city
+Ładowanie miast…|Loading cities…
+Wybór miast jest niezależny od promienia. Zasięg szacowany jest z pozycji, mocy ERP i wysokości anteny, a w UK także kierunku emisji. Odbiór nie jest gwarantowany. Wszystkie kanały 87,5–108 MHz: WFM, RX-only. Długie nazwy są skracane, a strefy powyżej 80 kanałów dzielone na banki.|City selection is independent of the radius. Coverage is estimated from transmitter location, ERP and antenna height, and in the UK also radiation direction. Reception is not guaranteed. All 87.5–108 MHz channels: WFM, RX-only. Long names are shortened and zones with over 80 channels are split into banks.
+Radiofonia FM: dane Ofcom z 16.11.2026 i rezerwacje UKE z 13.12.2026, współdzielone z generatorem Ferrite. Polskie rezerwacje mogą obejmować pozycje nieczynne.|FM broadcasting: Ofcom data dated 16 November 2026 and UKE reservations dated 13 December 2026, shared with the Ferrite generator. Polish reservations may include stations not yet on air.
 W radiu RX to wyjście przemiennika, TX to jego wejście. Shift = TX − RX. CTCSS dostępu ustawiam tylko na TX; filtr tonu RX pozostaje wyłączony.|Radio RX is the repeater output; radio TX is the repeater input. Shift = TX − RX. Access CTCSS is set on TX only; the RX tone filter stays off.
 Przejdź do generatora|Skip to the generator
 Gotowe pliki|Ready-made files
@@ -44,7 +50,7 @@ Promień dotyczy przemienników, lotnisk wybranych według odległości i sektor
 Airband jest tylko do odbioru. Dla lotnisk liczę dystans do punktu odniesienia lotniska (ARP). Dla ACC liczę dystans do granicy sektora (0 km wewnątrz). To nie jest mapa zasięgu nadajników ani wykaz częstotliwości aktywnych w danej chwili.|Airband is receive-only. Airport distances use the aerodrome reference point (ARP). ACC distances are measured to the sector boundary (0 km inside the sector). This is not a coverage map or a live list of active frequencies.
 Przykład: Doncaster + Warszawa|Example: Doncaster + Warsaw
 03 / Tryby przemienników|03 / Repeater modes
-Dodaję tylko tryby udokumentowane dla danej stacji i obsługiwane przez wybrany format. Poza Airband zapisuję wyłącznie kanały RX/TX. Wpisy bez potwierdzonych parametrów TX pokazuję jako pominięte. TETRA i dPMR nie są uwzględniane.|Only modes documented for the station and supported by the selected format are included. Outside Airband only RX/TX channels are exported. Entries with unverified TX settings are listed as omitted. TETRA and dPMR are not included.
+Dodaję tylko tryby udokumentowane dla danej stacji i obsługiwane przez wybrany format. Lotnictwo i radiofonia FM są tylko do odbioru; pozostałe kanały zapisuję wyłącznie z RX/TX. Wpisy bez potwierdzonych parametrów TX pokazuję jako pominięte. TETRA i dPMR nie są uwzględniane.|Only modes documented for the station and supported by the selected format are included. Airband and FM broadcasting are receive-only; other exported channels are RX/TX. Entries with unverified TX settings are listed as omitted. TETRA and dPMR are not included.
 04 / Hotspot WPSD|04 / WPSD hotspot
 Dodaj hotspot simplex|Add a simplex hotspot
 Częstotliwość w MHz|Frequency in MHz
@@ -116,7 +122,7 @@ Gotowe BIN / CSV ↗|Ready-made BIN / CSV ↗
 05 / Hotspot cyfrowy|05 / Digital hotspot
 07 / Stałe strefy|07 / Fixed zones
 Wygeneruj Codeplug|Generate Codeplug
-08 / TWÓJ WYNIK|08 / YOUR RESULT
+09 / TWÓJ WYNIK|09 / YOUR RESULT
 Dodaj cyfrowy hotspot simplex|Add a digital simplex hotspot
 Dla DMR użyj swojego DMR ID z sekcji 01.|For DMR, use your DMR ID from section 01.
 (wymagany dla hotspota DMR)|(required for a DMR hotspot)

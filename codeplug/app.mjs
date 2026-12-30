@@ -1,6 +1,6 @@
-import { t, languageControls } from './i18n.mjs?v=airportpick1';
+import { t, languageControls } from './i18n.mjs?v=broadcast1';
 import {readSectorData} from './local-acc.mjs';
-import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS} from './engine.mjs?v=airportiata1';
+import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS} from './engine.mjs?v=broadcast1';
 import {loadUkRepeaters,confirmUkDirection} from './uk-live.mjs?v=txpolicy1';
 const $=x=>document.getElementById(x);
 const modes=['FM','DMR','YSF','D-STAR','P25','NXDN','M17'];
@@ -38,6 +38,36 @@ $('tg-preset').onclick=()=>{
  box.focus();
 };
 const scope=()=>({uk:$('country').value!=='pl',pl:$('country').value!=='uk'});
+const broadcastTowns={uk:null,pl:null},broadcastSelections={uk:new Map(),pl:new Map()},broadcastLoading=new Set();
+const major={uk:['London','Cambridge (England, 52.200°)','Doncaster','Manchester','Birmingham','Leeds','Sheffield','Liverpool','Bristol','Nottingham','Leicester','Coventry','Oxford','Reading','Southampton','Brighton','Newcastle upon Tyne','York','Cardiff','Swansea','Edinburgh','Glasgow','Belfast','Aberdeen','Dundee','Norwich','Hull','Peterborough','Luton','Milton Keynes'],pl:['Warszawa','Łomianki','Kraków','Łódź','Wrocław','Poznań','Gdańsk','Gdynia','Szczecin','Lublin','Katowice','Bydgoszcz','Białystok','Rzeszów','Olsztyn','Toruń','Opole','Kielce','Radom','Częstochowa','Zielona Góra','Sopot','Gliwice','Bielsko-Biała','Płock']};
+const broadcastName=n=>n==='Cambridge (England, 52.200°)'?'Cambridge (Cambridgeshire)':n==='Cambridge (England, 51.733°)'?'Cambridge (Gloucestershire)':n;
+function renderBroadcast(k){
+ const list=$(k+'-broadcast-list'),selected=$(k+'-broadcast-selected'),towns=broadcastTowns[k],chosen=broadcastSelections[k];
+ if(!towns)return;
+ selected.replaceChildren();
+ const count=el('div',t('Wybrane miasta: ','Selected cities: ')+chosen.size);count.className='city-count';selected.append(count);
+ for(const row of chosen.values()){
+  const btn=el('button',broadcastName(row[0])+' ×');btn.type='button';btn.className='city-chip';btn.setAttribute('aria-label',t('Usuń ','Remove ')+broadcastName(row[0]));
+  btn.onclick=()=>{chosen.delete(row[0]);renderBroadcast(k);invalid();};selected.append(btn);
+ }
+ const q=ascii($(k+'-broadcast-search').value),choices=q?towns.filter(([n])=>ascii(broadcastName(n)).includes(q)).sort((a,b)=>Number(ascii(broadcastName(b[0])).startsWith(q))-Number(ascii(broadcastName(a[0])).startsWith(q))||a[0].localeCompare(b[0])).slice(0,80):major[k].map(n=>towns.find(x=>x[0]===n)).filter(Boolean).sort((a,b)=>a[0].localeCompare(b[0]));
+ list.replaceChildren();
+ for(const row of choices){
+  const l=el('label'),c=el('input');l.className='check';c.type='checkbox';c.checked=chosen.has(row[0]);c.dataset.city=row[0];
+  c.onchange=()=>{if(c.checked)chosen.set(row[0],row);else chosen.delete(row[0]);renderBroadcast(k);invalid();};
+  l.append(c,el('span',broadcastName(row[0])));list.append(l);
+ }
+ if(!choices.length)list.append(el('span',t('Nie znaleziono miejscowości.','No matching towns.')));
+}
+async function loadBroadcastTowns(k){
+ if(!scope()[k]||broadcastTowns[k]||broadcastLoading.has(k))return;
+ const list=$(k+'-broadcast-list');broadcastLoading.add(k);
+ try{broadcastTowns[k]=await townsFor(k);if(!broadcastTowns[k].length){broadcastTowns[k]=null;throw Error('towns');}renderBroadcast(k);}
+ catch{list.replaceChildren(el('span',t('Nie udało się wczytać listy.','Could not load cities.')));const btn=el('button',t('Ponów','Retry'));btn.type='button';btn.onclick=()=>loadBroadcastTowns(k);list.append(btn);}
+ finally{broadcastLoading.delete(k);}
+}
+for(const k of ['uk','pl'])$(k+'-broadcast-search').addEventListener('input',()=>renderBroadcast(k));
+
 function region(){
  const enabled=scope();
  for(const node of document.querySelectorAll('[data-country]'))node.hidden=!enabled[node.dataset.country];
@@ -45,8 +75,8 @@ function region(){
  $('uk-place-options').hidden=$('uk-radius-options').hidden=!useUK;
  $('pl-acc-file-options').hidden=!$('air-acc-pl').checked;
  $('pl-place-options').hidden=!($('pl-nearby').checked||$('air-pl').checked||$('air-acc-pl').checked);
- if(enabled.uk)townsFor('uk');
- if(enabled.pl)townsFor('pl');
+ if(enabled.uk){townsFor('uk');loadBroadcastTowns('uk');}
+ if(enabled.pl){townsFor('pl');loadBroadcastTowns('pl');}
 }
 region();
 for(const id of ['country','uk','air','pl-nearby','air-acc-uk','air-pl','air-acc-pl'])$(id).addEventListener('change',region);
@@ -110,7 +140,8 @@ async function input(){
  const hsFm=$('hs-fm').checked,fmFreq=hotspotHz($('fm-freq').value),rawTone=$('fm-tone').value.trim().replace(',','.'),fmTone=rawTone?Number(rawTone).toFixed(1):'',fmTx=$('fm-tx').checked;
  if(hsFm&&!fmFreq)throw error('Hotspot analogowy: podaj częstotliwość 144–146 lub 430–440 MHz.','Analogue hotspot: enter a frequency in 144–146 or 430–440 MHz.');
  if(hsFm&&rawTone&&(!/^\d{2,3}(\.\d)?$/.test(rawTone)||!ctcss.has(fmTone)))throw error('Hotspot analogowy: podaj poprawny ton CTCSS, np. 77,0 Hz.','Analogue hotspot: enter a valid CTCSS tone, e.g. 77.0 Hz.');
- return {airportsUk,airportsPl,hsFm,fmFreq,fmTone,fmTx,allstar:geo.uk&&$('allstar').checked,uk,air,airPl,accUk,accPl,loc:loc.n,point:loc.p,pl,plPoint:plLoc.p,plName:plLoc.n,plRadius:Number($('pl-radius').value),format,call,dmr,hs,hsTx,freq,cc,slot,hotGroups,modes:m,hModes:h,radius:Number($('radius').value),pmr:$('pmr').checked,marine:geo.uk&&$('marine').checked,blr:geo.uk&&['tx','vhf','uhf','rx'].includes($('blr').value),blrTxVhf:geo.uk&&['tx','vhf'].includes($('blr').value),blrTxUhf:geo.uk&&['tx','uhf'].includes($('blr').value),fmpl:geo.pl&&$('fmpl').checked,sql:geo.pl&&$('sql').checked,fmlink:geo.pl&&$('fmlink').checked,fm261:geo.uk&&$('fm261').checked,ukwide:geo.uk&&$('ukwide').checked,hubnet:geo.uk&&$('hubnet').checked,brandmeister:geo.uk&&$('brandmeister').checked};
+ const broadcastCities=['uk','pl'].filter(k=>geo[k]).flatMap(k=>[...broadcastSelections[k].values()].map(([name,lat,lon])=>({country:k,name:broadcastName(name),point:[lat,lon]})));
+ return {includeBroadcastDM32:true,broadcastCities,airportsUk,airportsPl,hsFm,fmFreq,fmTone,fmTx,allstar:geo.uk&&$('allstar').checked,uk,air,airPl,accUk,accPl,loc:loc.n,point:loc.p,pl,plPoint:plLoc.p,plName:plLoc.n,plRadius:Number($('pl-radius').value),format,call,dmr,hs,hsTx,freq,cc,slot,hotGroups,modes:m,hModes:h,radius:Number($('radius').value),pmr:$('pmr').checked,marine:geo.uk&&$('marine').checked,blr:geo.uk&&['tx','vhf','uhf','rx'].includes($('blr').value),blrTxVhf:geo.uk&&['tx','vhf'].includes($('blr').value),blrTxUhf:geo.uk&&['tx','uhf'].includes($('blr').value),fmpl:geo.pl&&$('fmpl').checked,sql:geo.pl&&$('sql').checked,fmlink:geo.pl&&$('fmlink').checked,fm261:geo.uk&&$('fm261').checked,ukwide:geo.uk&&$('ukwide').checked,hubnet:geo.uk&&$('hubnet').checked,brandmeister:geo.uk&&$('brandmeister').checked};
 }
 async function loadPolishAcc(){
  const f=$('pl-acc-file').files[0];
@@ -132,6 +163,13 @@ async function data(o){
   if(k==='uk'&&v.partial)warnings.push(['Brak części pasm RSGB: '+v.failedBands.join(', ')+'.','Some RSGB bands could not be loaded: '+v.failedBands.join(', ')+'.']);
   if(v.coverageNote)warnings.push(v.coverageNoteEn?[v.coverageNote,v.coverageNoteEn]:v.coverageNote);
   if(k!=='uk'&&v.date)warnings.push(['Stan '+names[k]+': '+v.date+'.',namesEn[k]+' dataset date: '+v.date+'.']);
+ }
+ if(o.broadcastCities?.length){
+  try{
+   const b=await (cache.broadcast??=fetch('../rt950pro/broadcast-data.json?v=2',{signal:AbortSignal.timeout(15000)}).then(async r=>{if(!r.ok)throw Error('broadcast');return r.json()}).catch(e=>{delete cache.broadcast;throw e;}));
+   if(!Array.isArray(b.rows))throw Error('broadcast');db.broadcast=b.rows;
+   if(o.broadcastCities.some(c=>c.country==='pl'))warnings.push(['Radiofonia PL: rezerwacje UKE nie gwarantują czynnej emisji.','PL broadcast: UKE reservations do not guarantee on-air status.']);
+  }catch{warnings.push(['Nie pobrano bazy rozgłośni FM.','Could not load the FM broadcast database.']);}
  }
  return {db,warnings};
 }
@@ -164,15 +202,16 @@ function render(rebuild=false){
  $('summary').replaceChildren(...[[t('Strefy','Zones'),q.banks.length],[t('Kanały łącznie','Total channels'),q.rows.length],[t('Kanały tylko do odbioru','Receive-only channels'),rxOnly]].map(([label,num])=>{
   const cell=el('div'); cell.append(el('dt',label),el('dd',String(num))); return cell;
  }));
- const places=[o.loc?o.loc+' ('+o.radius+' km)':'',o.plName?o.plName+' ('+o.plRadius+' km)':''].filter(Boolean);
+ const places=[...(o.broadcastCities??[]).map(c=>c.name+' Radio'),o.loc?o.loc+' ('+o.radius+' km)':'',o.plName?o.plName+' ('+o.plRadius+' km)':''].filter(Boolean);
  $('result-places').textContent=places.join(' · '); $('result-places').hidden=!places.length;
  const excess=q.rows.length>1024||q.banks.length>68,notes=warnings.slice();
+ for(const city of q.missingBroadcastCities??[])notes.push(t('Brak dopasowanych stacji FM: '+city+'.','No matched FM stations: '+city+'.'));
  for(const code of q.missingAirports??[])notes.push(t('Brak kanałów w bazie dla '+code+'.','No channels in the database for '+code+'.'));
  if(q.rows.some(r=>r.icao==='EGCN'))notes.push(t('Doncaster Sheffield: kanały z archiwum AIP, aktualna emisja niepotwierdzona.','Doncaster Sheffield: archived AIP channels; current transmissions are not confirmed.'));
  for(const [on,zone,label,en] of [[o.air,'Airports UK','lotniska UK','UK airports'],[o.airPl,'Lotniska','lotniska PL','Polish airports'],[o.accUk,'UK ACC','sektory ACC UK','UK ACC sectors'],[o.accPl,'PL ACC','sektory ACC PL','Polish ACC sectors']]){
   if(on&&(zone!=='PL ACC'||db['air-sector-pl']?.length)&&!q.rows.some(r=>r.group===zone))notes.push(t('Brak dopasowań w promieniu: '+label+'.','No matches within the radius: '+en+'.'));
  }
- if(excess)notes.push(t('Za dużo kanałów lub stref na BIN; zmniejsz promień lub wybierz mniej trybów. CSV pozostaje dostępny.','Too many channels or zones for BIN export. Reduce the radius or select fewer modes. CSV remains available.'));
+ if(excess)notes.push(t('Za dużo kanałów lub stref na BIN; zmniejsz promień, liczbę miast lub wybierz mniej trybów. CSV pozostaje dostępny.','Too many channels or zones for BIN export. Reduce the radius, number of cities or select fewer modes. CSV remains available.'));
  if(Object.keys(q.skip).length)notes.push(t('Tryby pominięte w tym formacie: ','Modes skipped in this format: ')+Object.entries(q.skip).map(([m,n])=>m+' ('+n+')').join(', ')+'.');
  if(q.rows.some(r=>r.ukRow&&r.m==='FM'&&r.lock))notes.push(t('W tabeli są powody pozostałych blokad FM. Porównaj te wpisy z kartami ETCC.','The table explains the remaining FM transmit locks. Compare those entries with their ETCC station records.'));
  $('notices').textContent=notes.map(phrase).join(' ');$('notices').hidden=!notes.length;$('getbin').disabled=excess||!q.rows.length;$('getcsv').disabled=!q.rows.length;
@@ -208,4 +247,4 @@ $('getbin').onclick=async()=>{
 };
 
 
-languageControls(()=>{format();if(pending)render();refreshStatus();});
+languageControls(()=>{format();for(const k of ['uk','pl'])if(broadcastTowns[k])renderBroadcast(k);if(pending)render();refreshStatus();});
