@@ -98,3 +98,11 @@ body.foundry{background:radial-gradient(ellipse at 50% 0,#2d1c0e 0,transparent 3
  .foundry .result-stats dt{font-size:.78rem}
 }
 @media(max-width:360px){.foundry .fields,.foundry .hotspot-grid{grid-template-columns:1fr}}
+
+/* Searchable BrandMeister directory */
+.foundry .bm-catalog h4{margin:0 0 .6rem;font-size:1rem;color:#92f4d5}
+.foundry .bm-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;max-height:18rem;overflow:auto;margin:.6rem 0;padding:.1rem}
+.foundry .bm-results .bm-tg-choice{margin:0;justify-self:stretch;min-width:0;text-align:left;white-space:normal;overflow-wrap:anywhere;line-height:1.25;padding:.5rem}
+.foundry .bm-results .bm-tg-choice:disabled{opacity:.55;cursor:default}
+.foundry .bm-catalog .hotspot-actions{align-items:center}
+@media(max-width:500px){.foundry .bm-results{grid-template-columns:1fr}}
