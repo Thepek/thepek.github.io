@@ -240,6 +240,11 @@ PMR446|PMR446
 UK Simple Light|UK Simple Light
 Dodatkowe strefy specjalistyczne|Additional specialist zones
 Rozgłośnie radiowe FM|FM Broadcasting
+Kolej / PKP (PL)|Railway / PKP (PL)
+Kolej / PKP|Railway / PKP
+193 kanały · RX only|193 channels · RX only
+Zestaw ogólnopolski, niezależny od promienia: 193 częstotliwości sieci dyspozytorskich kolei z wykazu UKE (29.12.2026), w tym kanały szlakowe R1–R7. FM wyłącznie RX. Pozwolenie nie potwierdza rodzaju emisji ani bieżącej aktywności; GSM-R i sieci danych nie są uwzględnione.|Nationwide, independent of radius: 193 railway dispatch frequencies from the UKE register (29 Dec 2026), including line channels R1–R7. FM receive only. A licence does not confirm emission type or current activity; GSM-R and data networks are excluded.
+UKE · klasyczne sieci RRL ↗|UKE · land mobile radio register ↗
 `.trim().split('\n').map(line => line.split('|')));
 const key = 'codeplugfoundry-language';
 let current = 'pl';

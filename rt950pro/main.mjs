@@ -1,6 +1,6 @@
 import {decorateCountryUI} from '../codeplug/country-flags.mjs?v=1';
 import {packs,selectedPacks} from './m1hax-data.mjs?v=1';
-import {assemble} from '../codeplug/engine.mjs?v=airportiata1';
+import {assemble} from '../codeplug/engine.mjs?v=railway1';
 import {loadUkRepeaters} from '../codeplug/uk-live.mjs?v=txpolicy1';
 import {readSectorData} from '../codeplug/local-acc.mjs';
 import {plan,csv,TX_TONES} from './ferrite.mjs?v=6';
@@ -126,7 +126,7 @@ const visible=()=>{
   for(const suffix of ['block','rpt-block','net','acc-block','airport-block','broadcast-block'])$(k+'-'+suffix).hidden=!scope(k);
   loadAirports(k);loadBroadcastTowns(k);
  }
- $('pl-file-label').hidden=!checked('pl-acc');
+ $('pl-file-label').hidden=!checked('pl-acc');$('railway-pl-block').hidden=!scope('pl');
 };
 function localize(){
  document.documentElement.lang=lang; $('user-callsign').placeholder=t('np. G0MMM','e.g. G0MMM');
@@ -159,7 +159,7 @@ const picks=k=>[...$(k+'-air-list').querySelectorAll('input:checked')].map(e=>e.
 async function collect(){
  const u=scope('uk'),p=scope('pl'),o={uk:u&&checked('uk-rpt'),pl:p&&checked('pl-rpt'),air:false,airPl:false,accUk:u&&checked('uk-acc'),accPl:p&&checked('pl-acc'),airportsUk:u?picks('uk'):[],airportsPl:p?picks('pl'):[],radius:Number($('uk-radius').value),plRadius:Number($('pl-radius').value),hsFm:false,fmTx:true,pmr:checked('pmr'),marine:false,blr:checked('light'),blrTxVhf:true,blrTxUhf:true,modes:['FM'],format:'rf'};
  for(const k of ['uk','pl'])for(const id of Object.keys(networkIds[k]))o[id]=scope(k)&&checked(id);
- o.m1hax=packs.filter(p=>checked('m1hax-'+p.id)).map(p=>p.id);o.marineSelected=checked('marine');o.marineUk=u;o.hotspots=[];
+ o.railwayPl=p&&checked('railway-pl');o.m1hax=packs.filter(p=>checked('m1hax-'+p.id)).map(p=>p.id);o.marineSelected=checked('marine');o.marineUk=u;o.hotspots=[];
  if(checked('hs')){
   for(const [idx,row] of [...$('hotspot-list').children].entries()){
    const get=k=>row.querySelector('[data-field="'+k+'"]').value.trim();
