@@ -1,0 +1,26 @@
+{
+  "id": "/rt950pro/",
+  "name": "Ferrite Codeplug Generator",
+  "short_name": "Ferrite Codeplug",
+  "description": "Codeplug generator for Radtel RT-950 PRO with Ferrite firmware",
+  "lang": "pl",
+  "start_url": "/rt950pro/",
+  "scope": "/rt950pro/",
+  "display": "standalone",
+  "theme_color": "#04070d",
+  "background_color": "#04070d",
+  "icons": [
+    {
+      "src": "ferrite-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "ferrite-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -130,3 +130,9 @@ html[lang="pl"] .ferrite-views [lang="en"],html[lang="en"] .ferrite-views [lang=
 .ferrite-footer .amateur-note{margin:0;max-width:85ch;line-height:1.5}
 .ferrite-footer .amateur-note strong{color:var(--cyan)}
 html[lang="pl"] .ferrite-footer [lang="en"],html[lang="en"] .ferrite-footer [lang="pl"]{display:none}
+
+/* Installation controls match the Ferrite neon palette. */
+.install-app{font-size:.84rem;color:var(--cyan);border-color:#376e9d;background:#102942;white-space:nowrap;padding:.4rem .65rem}
+.install-help{padding:.65rem .85rem;margin-bottom:.8rem;background:#0b213b;border:1px solid #275480;border-radius:.55rem;color:var(--muted);font-size:.9rem}
+.install-help p{margin:0;line-height:1.55}
+html[lang="pl"] .install-app [lang="en"],html[lang="en"] .install-app [lang="pl"],html[lang="pl"] .install-help [lang="en"],html[lang="en"] .install-help [lang="pl"]{display:none}
