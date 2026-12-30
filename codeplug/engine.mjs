@@ -4,7 +4,7 @@ import {broadcastRows} from '../rt950pro/hf-broadcast.mjs?v=3';
 const modeName=s=>({C4FM:'YSF',DSTAR:'D-STAR',P25C:'P25',NFM:'FM',ANALOG:'FM'}[String(s).toUpperCase()]??String(s).toUpperCase());
 const ALL=['FM','DMR','YSF','D-STAR','P25','NXDN','M17'];
 export const isCapsule=format=>format==='cap'||format==='capplus';
-export const channelLimit=format=>format==='capplus'?4096:1024;
+export const channelLimit=()=>1024;
 const AIR=[108000000,137000000];
 const broadcastBand=f=>Number.isInteger(f)&&f>=87500000&&f<108000000;
 const m1RxIds=new Set(['BR_Suppliers','Decoders','Paging','Search_Rescue','Fireground']);
@@ -324,7 +324,7 @@ export async function asBIN(q){
  checkTxPolicy(q.rows);
  if(!q.rows.length)throw Error('EMPTY');
  if(q.rows.length>channelLimit(q.format)||q.banks.length>68)throw Error('CAPACITY');
- const E=await (q.format==='capplus'?import('./capplus4096-codec.mjs?v=1'):isCapsule(q.format)?import('./cap-codec.mjs'):import('./rf-codec.mjs'));const m=E.empty();
+ const E=await (isCapsule(q.format)?import('./cap-codec.mjs'):import('./rf-codec.mjs'));const m=E.empty();
  m.general.radioName=q.call||'RADIO';m.general.dmrId=q.dmr||0;
  m.modeSettings[isCapsule(q.format)?6:103]=isCapsule(q.format)?{src:q.call,down:'',up:''}:{callsign:q.call};
  if(isCapsule(q.format))m.modeSettings[7]={src:q.call};
@@ -364,7 +364,15 @@ export async function asBIN(q){
  m.zones=q.banks.map(z=>({name:z.name,channels:z.rows.map(r=>rows.get(r))}));
  const v=E.validate(m);const errors=v.filter(x=>x.level==='error');
  if(errors.length){const e=Error(errors.some(x=>x.code==='settings_area_full')?'SETTINGS_CAPACITY':'ENCODE');e.errors=errors.map(x=>[x.code,x.item?.name]);throw e;}
- const image=E.encode(m);const rt=E.decode(image);
+ const image=E.encode(m);
+ // The legacy Capsule/Lyra profile must not require an RFKV continuation sector.
+ // 1024 channel slots and the 4 KiB primary settings sector are separate limits.
+ if(isCapsule(q.format)){
+  const b=image.bytes,offset=0xe000;
+  if(b[offset]===82&&b[offset+1]===70&&b[offset+2]===75&&b[offset+3]===86&&
+   new DataView(b.buffer,b.byteOffset,b.byteLength).getUint32(offset+12,true)!==0)throw Error('RFKV_CONTINUATION');
+ }
+ const rt=E.decode(image);
  if(rt.channels.length!==q.rows.length||rt.zones.length!==q.banks.length)throw Error('ROUND_TRIP');
  for(let i=0;i<rt.zones.length;i++){
   const z=rt.zones[i],spec=q.banks[i];

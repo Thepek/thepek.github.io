@@ -16,7 +16,7 @@ test('live API replaces snapshot',async()=>{const states=[];const live=Object.fr
 test('selected catalog groups survive binary export and CSV in all profiles',async()=>{
  const {assemble,asBIN,asCSV}=await import('./engine.mjs');
  const chosen=[rows.find(r=>r[0]===260),rows.find(r=>r[0]===235),rows.find(r=>r[0]===91)];
- for(const [format,codec] of [['rf','rf-codec'],['cap','cap-codec'],['capplus','capplus4096-codec']]){
+ for(const [format,codec] of [['rf','rf-codec'],['cap','cap-codec'],['capplus','cap-codec']]){
   const E=await import('./'+codec+'.mjs');
   const h=normalizeHotspots({digital:[{mode:'DMR',freq:'434.000',cc:'1',slot:'2',groups:chosen.map(([tg,name])=>({tg:String(tg),name}))}]},format,'G0ABC',2345678);
   const q=assemble({format,call:'G0ABC',dmr:2345678,modes:[],digitalHotspots:h.digital,analogHotspots:[]},{});
