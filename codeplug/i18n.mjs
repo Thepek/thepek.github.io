@@ -242,8 +242,9 @@ Dodatkowe strefy specjalistyczne|Additional specialist zones
 Rozgłośnie radiowe FM|FM Broadcasting
 Kolej / PKP (PL)|Railway / PKP (PL)
 Kolej / PKP|Railway / PKP
-193 kanały · RX only|193 channels · RX only
-Zestaw ogólnopolski, niezależny od promienia: 193 częstotliwości sieci dyspozytorskich kolei z wykazu UKE (29.12.2026), w tym kanały szlakowe R1–R7. FM wyłącznie RX. Pozwolenie nie potwierdza rodzaju emisji ani bieżącej aktywności; GSM-R i sieci danych nie są uwzględnione.|Nationwide, independent of radius: 193 railway dispatch frequencies from the UKE register (29 Dec 2026), including line channels R1–R7. FM receive only. A licence does not confirm emission type or current activity; GSM-R and data networks are excluded.
+PKP – ogólnopolskie · 8 kanałów · RX only|PKP – nationwide · 8 channels · RX only
+PKP – regionalne · według promienia · RX only|PKP – regional · by radius · RX only
+Ogólnopolskie: 8 kanałów, w tym R1–R7, niezależnie od promienia. Regionalne: wybór z 185 częstotliwości według lokalizacji i promienia w sekcji 02 (przybliżenie siatką 0,1°). Źródło: UKE, 29.12.2026. Wszystko FM RX-only. Pozwolenie nie potwierdza emisji analogowej ani aktywności; GSM-R i sieci danych pominięto.|Nationwide: 8 channels, including R1–R7, independent of radius. Regional: 185 candidate frequencies filtered by location and radius in section 02 (approximate 0.1° grid). Source: UKE, 29 Dec 2026. FM receive only. A licence does not confirm analogue emission or activity; GSM-R and data networks are excluded.
 UKE · klasyczne sieci RRL ↗|UKE · land mobile radio register ↗
 `.trim().split('\n').map(line => line.split('|')));
 const key = 'codeplugfoundry-language';
@@ -274,3 +275,4 @@ export function languageControls(refresh) {
  });
  apply();
 }
+

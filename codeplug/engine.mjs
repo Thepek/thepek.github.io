@@ -1,4 +1,4 @@
-import {railwayRows,railwayRx} from './railway.mjs?v=1';
+import {railwayRows,railwayRegionalRows,railwayRx} from './railway.mjs?v=2';
 import {zonePacks} from './m1hax-dm32.mjs?v=1';
 import {broadcastRows} from '../rt950pro/hf-broadcast.mjs?v=3';
 const modeName=s=>({C4FM:'YSF',DSTAR:'D-STAR',P25C:'P25',NFM:'FM',ANALOG:'FM'}[String(s).toUpperCase()]??String(s).toUpperCase());
@@ -247,7 +247,8 @@ export function assemble(o,db){
  const br=broadcastRows(broadcastOptions,db.broadcast??[]).filter(r=>broadcastBand(r.rx));
  const missingBroadcastCities=(broadcastOptions.broadcastCities??[]).filter(city=>!br.some(r=>r.country===city.country&&r.broadcastCity===city.name)).map(city=>city.name);
  for(const r of br)add(r.group,{...r,tx:r.rx,lock:true,tone:'',burst:false,n:r.name,note:r.station+' · '+r.broadcastCity});
- if(o.railwayPl===true)for(const r of railwayRows())add('PL PKP',r);
+ if(o.railwayPl===true)for(const r of railwayRows())add('PL PKP Kraj',r);
+ if(o.railwayRegionalPl===true)for(const r of railwayRegionalRows(o.plPoint,o.plRadius))add('PL PKP Region',r);
  // M1HAX nationwide, explicitly independent of country/radius; no unverified service TX.
  if(o.includeM1HAXDM32===true)for(const p of zonePacks)if((o.m1haxZones??[]).includes(p.id))for(const r of p.rows)add(p.group,{...r});
  // Marine and UK Light are offered only for the UK; hotspots and PMR are shared.
@@ -338,4 +339,5 @@ export async function asBIN(q){
  }
  return image.bytes;
 }
+
 

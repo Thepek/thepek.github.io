@@ -1,6 +1,6 @@
 import {decorateCountryUI} from '../codeplug/country-flags.mjs?v=1';
 import {packs,selectedPacks} from './m1hax-data.mjs?v=1';
-import {assemble} from '../codeplug/engine.mjs?v=railway1';
+import {assemble} from '../codeplug/engine.mjs?v=railway2';
 import {loadUkRepeaters} from '../codeplug/uk-live.mjs?v=txpolicy1';
 import {readSectorData} from '../codeplug/local-acc.mjs';
 import {plan,csv,TX_TONES} from './ferrite.mjs?v=6';
@@ -159,7 +159,7 @@ const picks=k=>[...$(k+'-air-list').querySelectorAll('input:checked')].map(e=>e.
 async function collect(){
  const u=scope('uk'),p=scope('pl'),o={uk:u&&checked('uk-rpt'),pl:p&&checked('pl-rpt'),air:false,airPl:false,accUk:u&&checked('uk-acc'),accPl:p&&checked('pl-acc'),airportsUk:u?picks('uk'):[],airportsPl:p?picks('pl'):[],radius:Number($('uk-radius').value),plRadius:Number($('pl-radius').value),hsFm:false,fmTx:true,pmr:checked('pmr'),marine:false,blr:checked('light'),blrTxVhf:true,blrTxUhf:true,modes:['FM'],format:'rf'};
  for(const k of ['uk','pl'])for(const id of Object.keys(networkIds[k]))o[id]=scope(k)&&checked(id);
- o.railwayPl=p&&checked('railway-pl');o.m1hax=packs.filter(p=>checked('m1hax-'+p.id)).map(p=>p.id);o.marineSelected=checked('marine');o.marineUk=u;o.hotspots=[];
+ o.railwayPl=p&&checked('railway-pl');o.railwayRegionalPl=p&&checked('railway-regional-pl');o.m1hax=packs.filter(p=>checked('m1hax-'+p.id)).map(p=>p.id);o.marineSelected=checked('marine');o.marineUk=u;o.hotspots=[];
  if(checked('hs')){
   for(const [idx,row] of [...$('hotspot-list').children].entries()){
    const get=k=>row.querySelector('[data-field="'+k+'"]').value.trim();
@@ -172,7 +172,7 @@ async function collect(){
  }
  o.cbUK=checked('cb-uk');o.cbEU=checked('cb-eu');o.cbPL=checked('cb-pl');o.broadcastCities=['uk','pl'].filter(scope).flatMap(k=>[...broadcastSelections[k].values()].map(([name,lat,lon])=>({country:k,name:broadcastName(name),point:[lat,lon]})));o.broadcastUk=o.broadcastCities.some(c=>c.country==='uk');o.broadcastPl=o.broadcastCities.some(c=>c.country==='pl');
  const ukTown=$('uk-town').value,plTown=$('pl-town').value,file=$('pl-file').files[0];
- [o.point,o.plPoint]=await Promise.all([o.uk||o.air||o.accUk?point('uk',ukTown):null,o.pl||o.airPl||o.accPl?point('pl',plTown):null]);
+ [o.point,o.plPoint]=await Promise.all([o.uk||o.air||o.accUk?point('uk',ukTown):null,o.pl||o.airPl||o.accPl||o.railwayRegionalPl?point('pl',plTown):null]);
  return {o,file};
 }
 const dateTag=k=>k==='uk-live'?'RSGB/ETCC':k;
@@ -274,3 +274,4 @@ $('generator').addEventListener('submit',async e=>{
   if(ticket===epoch)showStatus(e.labels||(e.message==='CAPACITY'?pair('Przekroczono limit Ferrite. Zmniejsz zakres.','Ferrite capacity exceeded. Reduce the selection.'):pair('Nie udało się wygenerować pliku.','Could not generate the export.')),true);
  }finally{ $('generate').disabled=false;if(ticket!==epoch)showStatus(''); }
 });
+
