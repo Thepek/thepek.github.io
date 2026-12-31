@@ -6,6 +6,11 @@ nav button{padding:10px 3px;font-size:13px}nav{gap:3px}.badge{border-radius:18px
 #secret{font:14px monospace}#help{line-height:1.5}#consent{width:19px;height:19px;vertical-align:middle}#copykey,#reveal{color:#84dcff}#editor{max-height:90svh;overflow:auto}#editor h2{margin-top:0}#editor button{min-height:42px}#caption{display:block}#editor label{line-height:1.45}#add{flex-shrink:0}#cards:empty{display:none}.badge{max-width:466px;margin:14px auto;background:none;box-shadow:none;padding:0;border-radius:0;container-type:inline-size}.plate{overflow:hidden;border:1px solid #b5dff5;border-radius:4.2cqw;box-shadow:inset 0 1px 0 #fff9,0 6px 18px #0005;background:linear-gradient(118deg,#fff0 29%,#fffa 41%,#fff0 54%),repeating-radial-gradient(ellipse at 113% 90%,transparent 0 5px,#06809819 6px 7px),linear-gradient(115deg,#e4f7fe,#bfdeef 68%,#abf2e1)}
 .plate .line{padding:3cqw 4.5cqw;background:linear-gradient(110deg,#063256,#055b83);color:#fff;border-bottom:3px solid #39ceb9}.plate .line b{font:800 4.4cqw system-ui;letter-spacing:-.12cqw}.plate .line span{font:700 2.8cqw monospace;letter-spacing:.18cqw;text-align:right;color:#b0f6ff}
 .plate .body{grid-template-columns:30% minmax(0,1fr);gap:5cqw;padding:3.7cqw 4.5cqw;margin:0;min-height:39cqw}.plate .face{aspect-ratio:3/4;max-height:none;object-fit:cover;border:2px solid white;box-shadow:0 1px 6px #19345144;border-radius:2cqw;font-size:8cqw}.plate .body small{font:700 2.7cqw monospace;color:#305972;margin:1.7cqw 0 .3cqw;letter-spacing:.15cqw}.plate .body small:first-child{margin-top:0}.plate .callsign{font:900 7.4cqw/1.05 monospace;letter-spacing:-.26cqw}.holder,.town{font:700 4.5cqw/1.14 system-ui}.town{font-size:4cqw;font-weight:550}.strip{display:flex;align-items:center;justify-content:space-between;background:#ffffff80;padding:1.4cqw 4.5cqw;font:700 2.9cqw monospace;letter-spacing:.26cqw}.foil{width:14cqw;height:4.2cqw;border-radius:1cqw;background:repeating-linear-gradient(115deg,#fff4 0 1px,transparent 2px 4px),linear-gradient(120deg,#508aba,#58dfce,#fff2bc,#c69cf6,#01c9ea);border:1px solid #27598d40}.badge .buttons{border:none;padding:2px 0}.badge .buttons button,.badge .buttons button:first-child{color:#9bdbf3;background:none;font-size:13px;padding:9px 5px}#last .line{padding:2px 0}#last .line:first-child time{color:#6ef0c2}#last .line button{min-height:44px}#last time{font-size:13px}
+#now.tx #call{font-size:clamp(43.5px,12vw,81px);font-weight:850;line-height:1.08;letter-spacing:-.04em;text-wrap:balance}#call[hidden]{display:none}#state{display:block;margin-bottom:10px}
+:is(#last,#history) .line>button{font-size:20px;font-weight:800;letter-spacing:-.025em;color:#88e7ff}
+:is(#last,#history) .line>time{font-size:17px;font-weight:800;letter-spacing:0;color:#d8e9fa;white-space:nowrap;font-variant-numeric:tabular-nums}
+#last .line:first-child time{color:#6ef0c2}
+@media(max-width:480px){:is(#last,#history) .line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 6px;align-items:center;padding:4px 0}:is(#last,#history) .line>button{max-width:100%;padding:5px 0;min-height:40px}:is(#last,#history) .line>time{grid-area:1/2}:is(#last,#history) .line>span{grid-column:1/-1;padding-bottom:4px}:is(#last,#history) .line>span:empty{display:none}}
 </style>
 <main><header><div id=signal></div><b>HUBLink <em>FM261</em></b><div id=status>● Łączenie</div></header>
 <h1 class=line style="border:0;padding:0">Fajwokloki <span>TG 26102</span></h1>
@@ -18,7 +23,7 @@ nav button{padding:10px 3px;font-size:13px}nav{gap:3px}.badge{border-radius:18px
 <section id=history hidden></section>
 <section id=directory hidden><div class=line style="border:0"><b>Książka FM261 <small id=count></small></b><button id=add>+ Moja karta</button></div><p id=storage>Wczytywanie wspólnej książki…</p><input type=search id=filter placeholder="Znak, nazwisko lub miasto" aria-label="Szukaj kontaktu"><div id=entries></div></section>
 <dialog id=editor><form id=form autocomplete=off><h2>Karta stacji</h2><label>Znak lub węzeł<input id=code maxlength=40 required></label><label><span id=caption></span><input id=person required maxlength=80></label><label>Miasto<input id=city maxlength=65></label><label>Zdjęcie · JPG, PNG, WebP do 5 MB<input id=pic type=file accept="image/jpeg,image/png,image/webp"></label><label id=clearbox><input type=checkbox id=clear> Usuń zdjęcie</label><p id=help></p><label>Klucz autora<input type=password id=secret maxlength=64 autocomplete=off autocapitalize=none spellcheck=false></label><button id=reveal type=button>Pokaż</button><button id=copykey type=button>Kopiuj klucz</button><p><label><input type=checkbox id=consent> To moja stacja lub mój węzeł. Zgadzam się na publiczne wyświetlanie wpisanych danych i zdjęcia.</label></p><p role=alert id=error></p><div class=buttons><button type=button id=cancel>Anuluj</button><button type=button id=remove>Usuń kartę</button><button id=save>Zapisz</button></div></form></dialog>
-<footer><span id=stamp>—</span><a href="https://s1.d4a.uk/" target="_blank" rel="noopener">Reflektor ↗</a></footer><p id=note>v8 · Godziny według serwera, bez daty. Widoczny znak może należeć do bramki lub mostu, nie do operatora.</p></main>
+<footer><span id=stamp>—</span><a href="https://s1.d4a.uk/" target="_blank" rel="noopener">Reflektor ↗</a></footer><p id=note>v9 · Godziny według serwera, bez daty. Widoczny znak może należeć do bramki lub mostu, nie do operatora.</p></main>
 <script>
 const $=id=>document.getElementById(id)
 for(const h of [6,13,22,10,17,7]){let i=document.createElement('i');i.style.height=h+'px';$('signal').append(i)}
@@ -138,16 +143,18 @@ $('filter').oninput=update
 $('book').onclick=()=>{view(false);$('now').hidden=true;$('directory').hidden=false;$('live').setAttribute('aria-pressed',false);$('book').setAttribute('aria-pressed',true);update();syncBook()}
 syncBook();setInterval(()=>{if(!document.hidden)syncBook()},20000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncBook()})
-let current=null,seen=null,historyKey='',busy=false,reading=false,updated=0
+let current=null,busy=false,reading=false,updated=0
 function draw(){
  let tx=current?.length>0, online=current!==null&&Date.now()-updated<5500
  $('status').className=online?'ok':''
  $('status').textContent=online?'● Połączono':'● Brak danych'
  $('now').className=online&&tx?'tx':''
- $('state').textContent=online?(tx?'NADAJE':seen?'OSTATNIO NADAWAŁ':'NASŁUCH'):'BRAK DANYCH NA ŻYWO'
- $('call').textContent=!online?'Brak połączenia':tx?current.map(x=>x.name).join(' + '):seen?.name||'Brak aktywnej stacji'
- cards(online&&tx?current.map(x=>x.name):[seen?.name]);
- $('via').textContent=!online?'Ponawiam automatycznie':tx?current.map(x=>x.via).join(' · '):seen?seen.time+' · '+seen.source:'UK North · SvxLink'
+ const live=online&&tx
+ $('state').textContent=online?(tx?'NADAJE':'NASŁUCH'):'BRAK DANYCH NA ŻYWO'
+ $('call').hidden=!live
+ $('call').textContent=live?current.map(x=>x.name).join(' + '):''
+ cards(live?current.map(x=>x.name):[])
+ $('via').textContent=!online?'Ponawiam automatycznie':live?current.map(x=>x.via).join(' · '):'UK North · SvxLink'
 }
 async function get(path){
  let r=await fetch('https://hublink-fm261.flowerygnat16.chatgpt.site'+path+'?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(5000)})
@@ -163,7 +170,6 @@ async function poll(){
  const d=await get('/api/tg')
  if(!Array.isArray(d.active))throw Error()
  current=d.active;updated=Date.now()
- if(current.length)seen={name:current.map(x=>x.name).join(' + '),time:d.time,source:'Odczyt UTC',at:updated}
  $('stamp').textContent='Odczyt '+d.time+' UTC'
  }catch{current=null}finally{busy=false;draw()}
 }
@@ -173,12 +179,8 @@ async function log(){
  try{
  const d=await get('/api/history')
  if(!Array.isArray(d.recent))throw Error()
- const h=d.recent[0],key=JSON.stringify(h)||'-'
- if(h&&(!seen||historyKey&&key!==historyKey||seen.name===h.name&&seen.source==='Odczyt UTC'&&Date.now()-seen.at>10000)){
- seen={name:h.name,time:h.time,source:'Historia FM261'}
- }
- historyKey=key;rows('last',d.recent.slice(0,10));rows('history',d.recent)
- if(updated||current)draw()
+ rows('last',d.recent.slice(0,10));rows('history',d.recent)
+
  }catch{rows('last',null);rows('history',null)}finally{reading=false}
 }
 function start(){poll();log()}
