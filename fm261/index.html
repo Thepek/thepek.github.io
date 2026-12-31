@@ -1,0 +1,66 @@
+<!doctype html><html lang="pl"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=theme-color content="#060e19"><title>Fajwokloki · TG 26102 | HUBLink FM261</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 12%,#10263b,transparent 65%),#060e19;color:#effaff;font:16px system-ui,sans-serif;min-height:100svh}main{width:min(94%,620px);margin:auto;padding:clamp(14px,4vh,50px) 5px}header,footer,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:9px}header{font-size:21px;letter-spacing:-.7px}em{color:#56e0ff;font-style:normal}small,time,footer,a{font:12px monospace;letter-spacing:.5px;color:#a6bdd1}time{font-size:14px}h1{margin:24px 0 16px;font-size:clamp(26px,6vw,38px);letter-spacing:-1px}h1 span{font: bold 15px monospace;color:#72e2ff;white-space:nowrap}article,section,nav{background:#0c1a2a;border:1px solid #213b50;border-radius:19px;overflow:hidden}article{text-align:center;background:radial-gradient(ellipse at 50% 110%,#125c77,#0d2339 60%,#0b1829);padding-top:28px}svg{display:block;width:100%;margin-top:4px}strong{display:block;font-size:clamp(29px,8vw,54px);line-height:1.15;letter-spacing:-1px;overflow-wrap:anywhere;margin:12px 10px}#state{color:#73e4ff;letter-spacing:2px;font-weight:bold}.tx #state,.tx strong{color:#64ffbc}.tx svg{filter:hue-rotate(-32deg)}.tx circle{animation:p 1.5s infinite alternate}@keyframes p{to{opacity:.4}}section{margin-top:12px;padding:18px}section small{display:block;margin-bottom:10px;text-transform:uppercase;letter-spacing:1.4px}.line{padding:12px 0;border-top:1px solid #233b50}.line:last-child{padding-bottom:0}.line b{font:700 20px monospace;overflow-wrap:anywhere}.line span{flex:1;font-size:12px;color:#9bb4c9}button{cursor:pointer;background:transparent;border:0;color:#acc4d7;font:bold 14px system-ui;padding:12px 9px;border-radius:12px}nav{padding:5px;margin:18px 0 13px}nav button{flex:1}button[aria-pressed=true]{background:#19415b;color:#89edff}#status{font-size:12px;color:#f5b875}#status.ok{color:#69efc1}footer{margin-top:14px}a{color:#75dffc}#note{font:12px/1.55 system-ui;color:#9cb3c6}#signal{display:flex;height:21px;align-items:center;gap:3px}#signal i{width:3px;border-radius:5px;background:#63defc}header b{margin-right:auto}#via{display:block;padding:0 12px;overflow-wrap:anywhere}#history{max-height:58svh;overflow:auto}
+</style>
+<main><header><div id=signal></div><b>HUBLink <em>FM261</em></b><div id=status>● Łączenie</div></header>
+<h1 class=line style="border:0;padding:0">Fajwokloki <span>TG 26102</span></h1>
+<nav><button id=live aria-pressed=true>Na żywo</button><button id=list aria-pressed=false>Ostatnio słyszani</button></nav>
+<div id=now><article aria-live=polite><small id=state>SVXLINK</small><strong id=call>Łączenie…</strong><small id=via>UK North</small>
+<svg viewBox="0 0 600 157" aria-hidden=true><defs><pattern id=g width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#61cafa" opacity=".10"/></pattern></defs><path fill="url(#g)" d="M0 0H600V160H0Z"/>
+<g stroke="#61dcff" fill="none" stroke-width="2"><circle cx="300" cy="55" r="47" opacity=".14"/><circle cx="300" cy="55" r="80" opacity=".09"/><circle cx="300" cy="55" r="120" opacity=".06"/><path d="M287 43Q277 55 287 67 M313 43Q323 55 313 67 M277 34Q259 55 277 76 M323 34Q341 55 323 76 M267 25Q241 55 267 85 M333 25Q359 55 333 85"/><path stroke="#c8f7ff" d="M300 55L283 134M300 55L317 134M295 80L309 99H291L314 120H286L309 99L295 80Z"/><circle cx="300" cy="55" r="6" fill="#e8fcff"/></g>
+<path fill="#126083" d="M0 78L59 98L110 85L174 113L210 107L310 145L412 103L455 111L520 81L600 104V160H0Z"/><path fill="#0c3c59" d="M0 98L80 118L130 108L240 143L380 119L411 133L555 103L600 85V160H0Z"/><path fill="#081929" d="M0 131L58 129L167 147L245 129L301 120L405 141L480 134L600 118V160H0Z"/></svg></article>
+<section><small>Ostatni wpis reflektora</small><div id=last></div></section></div>
+<section id=history hidden></section>
+<footer><span id=stamp>—</span><a href="https://s1.d4a.uk/" target="_blank" rel="noopener">Reflektor ↗</a></footer><p id=note>v3 · Godziny według serwera, bez daty. Widoczny znak może należeć do bramki lub mostu, nie do operatora.</p></main>
+<script>
+const $=id=>document.getElementById(id)
+for(const h of [6,13,22,10,17,7]){let i=document.createElement('i');i.style.height=h+'px';$('signal').append(i)}
+function view(hist){$('now').hidden=hist;$('history').hidden=!hist;$('live').setAttribute('aria-pressed',!hist);$('list').setAttribute('aria-pressed',hist)}
+$('live').onclick=()=>view(false);$('list').onclick=()=>view(true)
+function rows(id,a){let box=$(id);box.replaceChildren();if(!a?.length)box.textContent=a?'Brak wpisów dla TG 26102':'Historia niedostępna';else for(const x of a){let row=document.createElement('div');row.className='line';for(const [tag,v] of [['b',x.name],['span',x.type==='Trunk'?'Trunk':''],['time',x.time]]){let el=document.createElement(tag);el.textContent=v;row.append(el)}box.append(row)}}
+let current=null,seen=null,historyKey='',busy=false,reading=false,updated=0
+function draw(){
+ let tx=current?.length>0, online=current!==null&&Date.now()-updated<5500
+ $('status').className=online?'ok':''
+ $('status').textContent=online?'● Połączono':'● Brak danych'
+ $('now').className=online&&tx?'tx':''
+ $('state').textContent=online?(tx?'NADAJE':seen?'OSTATNIO NADAWAŁ':'NASŁUCH'):'BRAK DANYCH NA ŻYWO'
+ $('call').textContent=!online?'Brak połączenia':tx?current.map(x=>x.name).join(' + '):seen?.name||'Brak aktywnej stacji'
+ $('via').textContent=!online?'Ponawiam automatycznie':tx?current.map(x=>x.via).join(' · '):seen?seen.time+' · '+seen.source:'UK North · SvxLink'
+}
+async function get(path){
+ let r=await fetch('https://hublink-fm261.flowerygnat16.chatgpt.site'+path+'?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(5000)})
+ if(!r.ok)throw Error()
+ let d=await r.json()
+ if(d.group!==26102)throw Error()
+ return d
+}
+async function poll(){
+ if(busy||document.hidden)return
+ busy=true
+ try{
+ const d=await get('/api/tg')
+ if(!Array.isArray(d.active))throw Error()
+ current=d.active;updated=Date.now()
+ if(current.length)seen={name:current.map(x=>x.name).join(' + '),time:d.time,source:'Odczyt UTC',at:updated}
+ $('stamp').textContent='Odczyt '+d.time+' UTC'
+ }catch{current=null}finally{busy=false;draw()}
+}
+async function log(){
+ if(reading||document.hidden)return
+ reading=true
+ try{
+ const d=await get('/api/history')
+ if(!Array.isArray(d.recent))throw Error()
+ const h=d.recent[0],key=JSON.stringify(h)||'-'
+ if(h&&(!seen||historyKey&&key!==historyKey||seen.name===h.name&&seen.source==='Odczyt UTC'&&Date.now()-seen.at>10000)){
+ seen={name:h.name,time:h.time,source:'Historia FM261'}
+ }
+ historyKey=key;rows('last',d.recent.slice(0,1));rows('history',d.recent)
+ if(updated||current)draw()
+ }catch{rows('last',null);rows('history',null)}finally{reading=false}
+}
+function start(){poll();log()}
+start();setInterval(()=>{if(updated&&Date.now()-updated>5500)draw();poll()},1000);setInterval(log,2500)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){current=null;draw();start()}})
+</script></html>
