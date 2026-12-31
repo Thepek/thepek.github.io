@@ -22,24 +22,37 @@ nav button{padding:10px 3px;font-size:13px}nav{gap:3px}.badge{border-radius:18px
 #antenna{grid-row:4;height:100%;width:100%;max-height:none;margin:0;align-self:end}
 #now:not(.tx) article{grid-template-rows:38px 0 28px minmax(0,1fr)}
 #now:not(.tx) #state{font-size:15px}
+header{font-size:clamp(16px,5.25vw,21px);gap:6px;white-space:nowrap}header #status.ok{font:inherit;font-weight:700;color:#69efc1}header #status.ok::first-letter{font-size:.72em}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:20px 0 16px}
+.heading h1{font:800 clamp(23px,7.4vw,38px)/1.08 system-ui;letter-spacing:-.036em;margin:0}
+.heading h1 span{display:block;font:inherit;letter-spacing:inherit;color:#63dcff;margin-top:3px}
+.clock{text-align:right}.clock small{display:block;color:#a5c7db;letter-spacing:2px;font-size:11px;margin-bottom:4px}
+#ukclock{font:700 clamp(18px,5.8vw,32px)/1.15 monospace;letter-spacing:0;color:#f1f9ff;font-variant-numeric:tabular-nums}
 </style>
 <main><header><div id=signal></div><b>HUBLink <em>FM261</em></b><div id=status>● Łączenie</div></header>
-<h1 class=line style="border:0;padding:0">Fajwokloki <span>TG 26102</span></h1>
-<nav><button id=live aria-pressed=true>Na żywo</button><button id=list aria-pressed=false>Ostatnio słyszani</button><button id=book aria-pressed=false>Książka</button></nav>
+<div class="heading"><h1>Fajwokloki <span>TG26102</span></h1><div class="clock"><small>CZAS UK</small><time id="ukclock" aria-label="Czas w Wielkiej Brytanii">--:--:--</time></div></div>
+<nav><button id=live aria-pressed=true>Na żywo</button><button id=book aria-pressed=false>Książka</button></nav>
 <div id=now><article aria-live=polite><small id=state>SVXLINK</small><strong id=call>Łączenie…</strong><small id=via>UK North</small>
 <div id=cards></div><svg id=antenna preserveAspectRatio="xMidYMax slice" viewBox="0 0 600 157" aria-hidden=true><defs><pattern id=g width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#61cafa" opacity=".10"/></pattern></defs><path fill="url(#g)" d="M0 0H600V160H0Z"/>
 <g stroke="#61dcff" fill="none" stroke-width="2"><circle cx="300" cy="55" r="47" opacity=".14"/><circle cx="300" cy="55" r="80" opacity=".09"/><circle cx="300" cy="55" r="120" opacity=".06"/><path d="M287 43Q277 55 287 67 M313 43Q323 55 313 67 M277 34Q259 55 277 76 M323 34Q341 55 323 76 M267 25Q241 55 267 85 M333 25Q359 55 333 85"/><path stroke="#c8f7ff" d="M300 55L283 134M300 55L317 134M295 80L309 99H291L314 120H286L309 99L295 80Z"/><circle cx="300" cy="55" r="6" fill="#e8fcff"/></g>
 <path fill="#126083" d="M0 78L59 98L110 85L174 113L210 107L310 145L412 103L455 111L520 81L600 104V160H0Z"/><path fill="#0c3c59" d="M0 98L80 118L130 108L240 143L380 119L411 133L555 103L600 85V160H0Z"/><path fill="#081929" d="M0 131L58 129L167 147L245 129L301 120L405 141L480 134L600 118V160H0Z"/></svg></article>
 <section><small>Ostatnie wpisy reflektora</small><div id=last></div></section></div>
-<section id=history hidden></section>
+
 <section id=directory hidden><div class=line style="border:0"><b>Książka FM261 <small id=count></small></b><button id=add>+ Moja karta</button></div><p id=storage>Wczytywanie wspólnej książki…</p><input type=search id=filter placeholder="Znak, nazwisko lub miasto" aria-label="Szukaj kontaktu"><div id=entries></div></section>
 <dialog id=editor><form id=form autocomplete=off><h2>Karta stacji</h2><label>Znak lub węzeł<input id=code maxlength=40 required></label><label><span id=caption></span><input id=person required maxlength=80></label><label>Miasto<input id=city maxlength=65></label><label>Zdjęcie · JPG, PNG, WebP do 5 MB<input id=pic type=file accept="image/jpeg,image/png,image/webp"></label><label id=clearbox><input type=checkbox id=clear> Usuń zdjęcie</label><p id=help></p><label>Klucz autora<input type=password id=secret maxlength=64 autocomplete=off autocapitalize=none spellcheck=false></label><button id=reveal type=button>Pokaż</button><button id=copykey type=button>Kopiuj klucz</button><p><label><input type=checkbox id=consent> To moja stacja lub mój węzeł. Zgadzam się na publiczne wyświetlanie wpisanych danych i zdjęcia.</label></p><p role=alert id=error></p><div class=buttons><button type=button id=cancel>Anuluj</button><button type=button id=remove>Usuń kartę</button><button id=save>Zapisz</button></div></form></dialog>
-<footer><span id=stamp>—</span><a href="https://s1.d4a.uk/" target="_blank" rel="noopener">Reflektor ↗</a></footer><p id=note>v11 · Godziny według serwera, bez daty. Widoczny znak może należeć do bramki lub mostu, nie do operatora.</p></main>
+<footer><span id=stamp>—</span><a href="https://s1.d4a.uk/" target="_blank" rel="noopener">Reflektor ↗</a></footer><p id=note>v12 · Godziny według serwera, bez daty. Widoczny znak może należeć do bramki lub mostu, nie do operatora.</p></main>
 <script>
 const $=id=>document.getElementById(id)
 for(const h of [6,13,22,10,17,7]){let i=document.createElement('i');i.style.height=h+'px';$('signal').append(i)}
-function view(hist){$('directory').hidden=true;$('book').setAttribute('aria-pressed',false);$('now').hidden=hist;$('history').hidden=!hist;$('live').setAttribute('aria-pressed',!hist);$('list').setAttribute('aria-pressed',hist)}
-$('live').onclick=()=>view(false);$('list').onclick=()=>view(true)
+function view(book=false){
+ $('directory').hidden=!book;$('book').setAttribute('aria-pressed',book)
+ $('now').hidden=book;$('live').setAttribute('aria-pressed',!book)
+ if(!book)fitCall()
+}
+$('live').onclick=()=>view(false)
+const ukClock=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hourCycle:'h23',hour:'2-digit',minute:'2-digit',second:'2-digit'})
+function tick(){$('ukclock').textContent=ukClock.format(new Date())}
+tick();setInterval(tick,1000);document.addEventListener('visibilitychange',tick)
 const logs={};function rows(id,a){logs[id]=a;let box=$(id);box.replaceChildren();if(!a?.length)box.textContent=a?'Brak wpisów dla TG 26102':'Historia niedostępna';else for(const x of a){let row=document.createElement('div');row.className='line';for(const [tag,v] of [['b',x.name],['span',db.get(key(x.name))?.person||(x.type==='Trunk'?'Trunk':'')],['time',x.time]]){if(tag==='b'){let btn=action(v,()=>edit(key(v)));btn.title='Karta stacji';row.append(btn)}else{let elem=document.createElement(tag);elem.textContent=v;row.append(elem)}}box.append(row)}}
 const db=new Map(),prefix='fm261-contacts-v1'
 const key=n=>String(n).trim().toUpperCase().replace(/-(P50|P[0-9]+|N[0-9]+|[0-9]+)$/,'')
@@ -151,7 +164,7 @@ $('cancel').onclick=()=>$('editor').close()
 $('remove').onclick=()=>{if(confirm('Usunąć publiczną kartę '+picked+' ze wspólnej książki?'))save(true)}
 $('add').onclick=()=>edit('')
 $('filter').oninput=update
-$('book').onclick=()=>{view(false);$('now').hidden=true;$('directory').hidden=false;$('live').setAttribute('aria-pressed',false);$('book').setAttribute('aria-pressed',true);update();syncBook()}
+$('book').onclick=()=>{view(true);update();syncBook()}
 syncBook();setInterval(()=>{if(!document.hidden)syncBook()},20000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncBook()})
 let current=null,busy=false,reading=false,updated=0
@@ -165,7 +178,7 @@ window.addEventListener('resize',fitCall)
 function draw(){
  let tx=current?.length>0, online=current!==null&&Date.now()-updated<5500
  $('status').className=online?'ok':''
- $('status').textContent=online?'● Połączono':'● Brak danych'
+ $('status').textContent=online?'● ON LINE':'● Brak danych'
  $('now').className=online&&tx?'tx':''
  const live=online&&tx
  $('state').textContent=online?(tx?'NADAJE':'NASŁUCH'):'BRAK DANYCH NA ŻYWO'
@@ -198,9 +211,9 @@ async function log(){
  try{
  const d=await get('/api/history')
  if(!Array.isArray(d.recent))throw Error()
- rows('last',d.recent.slice(0,10));rows('history',d.recent)
+ rows('last',d.recent.slice(0,10))
 
- }catch{rows('last',null);rows('history',null)}finally{reading=false}
+ }catch{rows('last',null)}finally{reading=false}
 }
 function start(){poll();log()}
 start();setInterval(()=>{if(updated&&Date.now()-updated>5500)draw();poll()},1000);setInterval(log,2500)
