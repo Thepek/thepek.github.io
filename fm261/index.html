@@ -11,19 +11,30 @@ nav button{padding:10px 3px;font-size:13px}nav{gap:3px}.badge{border-radius:18px
 :is(#last,#history) .line>time{font-size:17px;font-weight:800;letter-spacing:0;color:#d8e9fa;white-space:nowrap;font-variant-numeric:tabular-nums}
 #last .line:first-child time{color:#6ef0c2}
 @media(max-width:480px){:is(#last,#history) .line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 6px;align-items:center;padding:4px 0}:is(#last,#history) .line>button{max-width:100%;padding:5px 0;min-height:40px}:is(#last,#history) .line>time{grid-area:1/2}:is(#last,#history) .line>span{grid-column:1/-1;padding-bottom:4px}:is(#last,#history) .line>span:empty{display:none}}
-#cards:not(:empty)+#antenna{display:none}#now article #cards:not(:empty){padding:1px clamp(10px,3vw,19px) 16px;text-align:left}#cards .buttons{display:none}#cards .badge{margin:14px auto 0}#cards .plate{box-shadow:0 5px 17px #010d20a3,0 0 20px #41dcca20}#cards .face{object-position:50% 35%}</style>
+#cards:not(:empty)+#antenna{display:none}#now article #cards:not(:empty){padding:1px clamp(10px,3vw,19px) 16px;text-align:left}#cards .buttons{display:none}#cards .badge{margin:14px auto 0}#cards .plate{box-shadow:0 5px 17px #010d20a3,0 0 20px #41dcca20}#cards .face{object-position:50% 35%}#now article{height:clamp(336px,calc(64vw + 128px),478px);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:26px clamp(56px,14vw,94px) 28px minmax(0,1fr);padding:14px 0 0;align-items:center}
+#now article>*{grid-column:1;min-width:0}
+#state{grid-row:1;margin:0}
+#now #call{grid-row:2;margin:0 8px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+#via{grid-row:3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#now article #cards:not(:empty){grid-row:4;align-self:stretch;overflow-y:auto;padding:6px 12px 12px;scrollbar-width:thin}
+#now #cards .badge{margin:0 auto 8px;max-width:450px}
+#now #cards .badge:last-child{margin-bottom:0}
+#antenna{grid-row:4;height:100%;width:100%;max-height:none;margin:0;align-self:end}
+#now:not(.tx) article{grid-template-rows:38px 0 28px minmax(0,1fr)}
+#now:not(.tx) #state{font-size:15px}
+</style>
 <main><header><div id=signal></div><b>HUBLink <em>FM261</em></b><div id=status>● Łączenie</div></header>
 <h1 class=line style="border:0;padding:0">Fajwokloki <span>TG 26102</span></h1>
 <nav><button id=live aria-pressed=true>Na żywo</button><button id=list aria-pressed=false>Ostatnio słyszani</button><button id=book aria-pressed=false>Książka</button></nav>
 <div id=now><article aria-live=polite><small id=state>SVXLINK</small><strong id=call>Łączenie…</strong><small id=via>UK North</small>
-<div id=cards></div><svg id=antenna viewBox="0 0 600 157" aria-hidden=true><defs><pattern id=g width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#61cafa" opacity=".10"/></pattern></defs><path fill="url(#g)" d="M0 0H600V160H0Z"/>
+<div id=cards></div><svg id=antenna preserveAspectRatio="xMidYMax slice" viewBox="0 0 600 157" aria-hidden=true><defs><pattern id=g width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#61cafa" opacity=".10"/></pattern></defs><path fill="url(#g)" d="M0 0H600V160H0Z"/>
 <g stroke="#61dcff" fill="none" stroke-width="2"><circle cx="300" cy="55" r="47" opacity=".14"/><circle cx="300" cy="55" r="80" opacity=".09"/><circle cx="300" cy="55" r="120" opacity=".06"/><path d="M287 43Q277 55 287 67 M313 43Q323 55 313 67 M277 34Q259 55 277 76 M323 34Q341 55 323 76 M267 25Q241 55 267 85 M333 25Q359 55 333 85"/><path stroke="#c8f7ff" d="M300 55L283 134M300 55L317 134M295 80L309 99H291L314 120H286L309 99L295 80Z"/><circle cx="300" cy="55" r="6" fill="#e8fcff"/></g>
 <path fill="#126083" d="M0 78L59 98L110 85L174 113L210 107L310 145L412 103L455 111L520 81L600 104V160H0Z"/><path fill="#0c3c59" d="M0 98L80 118L130 108L240 143L380 119L411 133L555 103L600 85V160H0Z"/><path fill="#081929" d="M0 131L58 129L167 147L245 129L301 120L405 141L480 134L600 118V160H0Z"/></svg></article>
 <section><small>Ostatnie wpisy reflektora</small><div id=last></div></section></div>
 <section id=history hidden></section>
 <section id=directory hidden><div class=line style="border:0"><b>Książka FM261 <small id=count></small></b><button id=add>+ Moja karta</button></div><p id=storage>Wczytywanie wspólnej książki…</p><input type=search id=filter placeholder="Znak, nazwisko lub miasto" aria-label="Szukaj kontaktu"><div id=entries></div></section>
 <dialog id=editor><form id=form autocomplete=off><h2>Karta stacji</h2><label>Znak lub węzeł<input id=code maxlength=40 required></label><label><span id=caption></span><input id=person required maxlength=80></label><label>Miasto<input id=city maxlength=65></label><label>Zdjęcie · JPG, PNG, WebP do 5 MB<input id=pic type=file accept="image/jpeg,image/png,image/webp"></label><label id=clearbox><input type=checkbox id=clear> Usuń zdjęcie</label><p id=help></p><label>Klucz autora<input type=password id=secret maxlength=64 autocomplete=off autocapitalize=none spellcheck=false></label><button id=reveal type=button>Pokaż</button><button id=copykey type=button>Kopiuj klucz</button><p><label><input type=checkbox id=consent> To moja stacja lub mój węzeł. Zgadzam się na publiczne wyświetlanie wpisanych danych i zdjęcia.</label></p><p role=alert id=error></p><div class=buttons><button type=button id=cancel>Anuluj</button><button type=button id=remove>Usuń kartę</button><button id=save>Zapisz</button></div></form></dialog>
-<footer><span id=stamp>—</span><a href="https://s1.d4a.uk/" target="_blank" rel="noopener">Reflektor ↗</a></footer><p id=note>v10 · Godziny według serwera, bez daty. Widoczny znak może należeć do bramki lub mostu, nie do operatora.</p></main>
+<footer><span id=stamp>—</span><a href="https://s1.d4a.uk/" target="_blank" rel="noopener">Reflektor ↗</a></footer><p id=note>v11 · Godziny według serwera, bez daty. Widoczny znak może należeć do bramki lub mostu, nie do operatora.</p></main>
 <script>
 const $=id=>document.getElementById(id)
 for(const h of [6,13,22,10,17,7]){let i=document.createElement('i');i.style.height=h+'px';$('signal').append(i)}
@@ -144,6 +155,13 @@ $('book').onclick=()=>{view(false);$('now').hidden=true;$('directory').hidden=fa
 syncBook();setInterval(()=>{if(!document.hidden)syncBook()},20000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncBook()})
 let current=null,busy=false,reading=false,updated=0
+function fitCall(){
+ const n=$('call')
+ if(n.hidden||!n.clientWidth)return
+ n.style.fontSize=''
+ if(n.scrollWidth>n.clientWidth)n.style.fontSize=Math.max(19,Math.floor(parseFloat(getComputedStyle(n).fontSize)*n.clientWidth/n.scrollWidth)-1)+'px'
+}
+window.addEventListener('resize',fitCall)
 function draw(){
  let tx=current?.length>0, online=current!==null&&Date.now()-updated<5500
  $('status').className=online?'ok':''
@@ -153,6 +171,7 @@ function draw(){
  $('state').textContent=online?(tx?'NADAJE':'NASŁUCH'):'BRAK DANYCH NA ŻYWO'
  $('call').hidden=!live
  $('call').textContent=live?current.map(x=>x.name).join(' + '):''
+ if(live)fitCall()
  cards(live?current.map(x=>x.name):[])
  $('via').textContent=!online?'Ponawiam automatycznie':live?current.map(x=>x.via).join(' · '):'UK North · SvxLink'
 }
