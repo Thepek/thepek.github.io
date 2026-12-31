@@ -1,6 +1,17 @@
 {
-  "updated": "2026-12-31T07:59:20Z",
+  "updated": "2026-12-31T14:00:14Z",
   "items": [
+    {
+      "date": "2026-12-31",
+      "source": "DGM – Vigilance générale",
+      "url": "https://www.marocmeteo.ma/fr/vigilance/generale",
+      "title_pl": "Żółty alert pogodowy dla Agadiru, Taroudant i Tata",
+      "title_en": "Yellow weather alert for Agadir, Taroudant and Tata",
+      "title_ro": "Avertizare meteo galbenă pentru Agadir, Taroudant și Tata",
+      "summary_pl": "Biuletyn DGM z 31 grudnia, godz. 10:01, obejmuje Agadir-Ida-Ou-Tanane, Taroudant i Tata. W skali kraju wymienia intensywne opady, silny wiatr i falę chłodu; nie ustalono przypisania zjawisk do poszczególnych prowincji. Zachowaj ostrożność i sprawdzaj komunikaty.",
+      "summary_en": "The DGM bulletin issued on 31 December at 10:01 covers Agadir-Ida-Ou-Tanane, Taroudant and Tata. Nationwide it lists heavy rain, strong winds and a cold spell; the allocation of hazards to individual provinces has not been established. Exercise caution and check updates.",
+      "summary_ro": "Buletinul DGM emis pe 31 decembrie la ora 10:01 include Agadir-Ida-Ou-Tanane, Taroudant și Tata. La nivel național menționează ploi abundente, vânt puternic și un val de frig; repartizarea fenomenelor pe provincii nu a fost stabilită. Fiți prudenți și verificați actualizările."
+    },
     {
       "date": "2026-12-31",
       "source": "DGM – Vigilance marine",
@@ -33,17 +44,6 @@
       "summary_pl": "Delegatura ministerstwa ogłosiła zamknięcie od 29 grudnia 2026 z powodu zagrożenia konstrukcyjnego. Meczet pozostanie zamknięty do zakończenia odbudowy.",
       "summary_en": "The ministry's regional office announced closure from 29 December 2026 due to structural safety concerns. The mosque will remain closed until rebuilding is complete.",
       "summary_ro": "Delegația ministerului a anunțat închiderea din 29 decembrie 2026 din cauza riscurilor structurale. Moscheea va rămâne închisă până la finalizarea reconstrucției."
-    },
-    {
-      "date": "2026-12-29",
-      "source": "Waey",
-      "url": "https://ma.waey.org/2026/12/29/home/676b44ca1017a8db8203676bea86c3dd",
-      "title_pl": "Agadir: czasowe zamknięcie 24 lokali z sziszą",
-      "title_en": "Agadir: temporary closure of 24 shisha cafés",
-      "title_ro": "Agadir: închiderea temporară a 24 de cafenele cu narghilea",
-      "summary_pl": "Według lokalnych mediów władze zarządziły zamknięcie 24 lokali na 30 dni od 29 grudnia 2026 po kontrolach. Okres może zostać przedłużony w razie nieprzestrzegania decyzji.",
-      "summary_en": "According to local media, authorities ordered 24 venues to close for 30 days from 29 December 2026 following inspections. The period may be extended if the decision is not complied with.",
-      "summary_ro": "Potrivit presei locale, autoritățile au dispus închiderea a 24 de localuri pentru 30 de zile începând cu 29 decembrie 2026, în urma controalelor. Perioada poate fi prelungită în caz de nerespectare a deciziei."
     },
     {
       "date": "2026-12-30",
