@@ -3,7 +3,10 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 12%,#10263b,transparent 65%),#060e19;color:#effaff;font:16px system-ui,sans-serif;min-height:100svh}main{width:min(94%,620px);margin:auto;padding:clamp(14px,4vh,50px) 5px}header,footer,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:9px}header{font-size:21px;letter-spacing:-.7px}em{color:#56e0ff;font-style:normal}small,time,footer,a{font:12px monospace;letter-spacing:.5px;color:#a6bdd1}time{font-size:14px}h1{margin:24px 0 16px;font-size:clamp(26px,6vw,38px);letter-spacing:-1px}h1 span{font: bold 15px monospace;color:#72e2ff;white-space:nowrap}article,section,nav{background:#0c1a2a;border:1px solid #213b50;border-radius:19px;overflow:hidden}article{text-align:center;background:radial-gradient(ellipse at 50% 110%,#125c77,#0d2339 60%,#0b1829);padding-top:28px}svg{display:block;width:100%;margin-top:4px}strong{display:block;font-size:clamp(29px,8vw,54px);line-height:1.15;letter-spacing:-1px;overflow-wrap:anywhere;margin:12px 10px}#state{color:#73e4ff;letter-spacing:2px;font-weight:bold}.tx #state,.tx strong{color:#64ffbc}.tx svg{filter:hue-rotate(-32deg)}.tx circle{animation:p 1.5s infinite alternate}@keyframes p{to{opacity:.4}}section{margin-top:12px;padding:18px}section small{display:block;margin-bottom:10px;text-transform:uppercase;letter-spacing:1.4px}.line{padding:12px 0;border-top:1px solid #233b50}.line:last-child{padding-bottom:0}.line b{font:700 20px monospace;overflow-wrap:anywhere}.line span{flex:1;font-size:12px;color:#9bb4c9}button{cursor:pointer;background:transparent;border:0;color:#acc4d7;font:bold 14px system-ui;padding:12px 9px;border-radius:12px}nav{padding:5px;margin:18px 0 13px}nav button{flex:1}button[aria-pressed=true]{background:#19415b;color:#89edff}#status{font-size:12px;color:#f5b875}#status.ok{color:#69efc1}footer{margin-top:14px}a{color:#75dffc}#note{font:12px/1.55 system-ui;color:#9cb3c6}#signal{display:flex;height:21px;align-items:center;gap:3px}#signal i{width:3px;border-radius:5px;background:#63defc}header b{margin-right:auto}#via{display:block;padding:0 12px;overflow-wrap:anywhere}#history{max-height:58svh;overflow:auto}
 nav button{padding:10px 3px;font-size:13px}nav{gap:3px}.badge{border-radius:18px;padding:15px;margin:12px 0;background:linear-gradient(115deg,#cceef8,#eefcff 42%,#bde0f8 78%,#d5fff4);color:#092539;box-shadow:inset 0 0 0 1px #efffff,0 6px 20px #0004;overflow-wrap:anywhere}.badge small,.badge a,.badge button{color:#164566}.badge .line{padding:0;border:0}.body{display:grid;grid-template-columns:26% 1fr;gap:16px;align-items:center;margin:14px 0}.face{width:100%;aspect-ratio:4/5;object-fit:cover;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#133d59,#133d59 3px,#164460 3px,#164460 5px);border-radius:10px;color:white;font:bold 25px monospace;max-height:140px}.body b{font:bold clamp(23px,7vw,36px) monospace}.body small{display:block;margin:6px 0 0}.buttons{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;border-top:1px solid #09253930;padding-top:8px}.buttons button{padding:9px 4px;font-size:12px}.buttons button:first-child,#save,#add{background:#113952;color:#edffff;border-radius:9px;padding:10px}dialog{background:#0c1a2a;color:white;border:1px solid #4689ad;border-radius:20px;width:min(92%,420px)}dialog::backdrop{background:#020810cc}input:not([type=checkbox]){margin:6px 0 14px;width:100%;background:#162e42;color:#fff;font-size:16px;border:1px solid #386583;border-radius:9px;padding:10px}#error,#remove{color:#ffaf94}#storage,form p{color:#adc7d8;font-size:13px}.line button{color:#70deff;padding:10px 3px;overflow-wrap:anywhere;text-align:left;font:700 17px monospace}.badge .line small{margin:0}article svg{max-height:110px}
 .badge .callsign{display:block;color:#092539;text-align:left;font:700 clamp(22px,7vw,36px) monospace;padding:0;max-width:100%;overflow-wrap:anywhere}.line span{min-width:0;overflow-wrap:anywhere}.line>button{max-width:48%}#count{display:inline;color:#79deff}#call[data-edit]{cursor:pointer}
-#secret{font:14px monospace}#help{line-height:1.5}#consent{width:19px;height:19px;vertical-align:middle}#copykey,#reveal{color:#84dcff}#editor{max-height:90svh;overflow:auto}#editor h2{margin-top:0}#editor button{min-height:42px}#caption{display:block}#editor label{line-height:1.45}#add{flex-shrink:0}</style>
+#secret{font:14px monospace}#help{line-height:1.5}#consent{width:19px;height:19px;vertical-align:middle}#copykey,#reveal{color:#84dcff}#editor{max-height:90svh;overflow:auto}#editor h2{margin-top:0}#editor button{min-height:42px}#caption{display:block}#editor label{line-height:1.45}#add{flex-shrink:0}#cards:empty{display:none}.badge{max-width:466px;margin:14px auto;background:none;box-shadow:none;padding:0;border-radius:0;container-type:inline-size}.plate{overflow:hidden;border:1px solid #b5dff5;border-radius:4.2cqw;box-shadow:inset 0 1px 0 #fff9,0 6px 18px #0005;background:linear-gradient(118deg,#fff0 29%,#fffa 41%,#fff0 54%),repeating-radial-gradient(ellipse at 113% 90%,transparent 0 5px,#06809819 6px 7px),linear-gradient(115deg,#e4f7fe,#bfdeef 68%,#abf2e1)}
+.plate .line{padding:3cqw 4.5cqw;background:linear-gradient(110deg,#063256,#055b83);color:#fff;border-bottom:3px solid #39ceb9}.plate .line b{font:800 4.4cqw system-ui;letter-spacing:-.12cqw}.plate .line span{font:700 2.8cqw monospace;letter-spacing:.18cqw;text-align:right;color:#b0f6ff}
+.plate .body{grid-template-columns:30% minmax(0,1fr);gap:5cqw;padding:3.7cqw 4.5cqw;margin:0;min-height:39cqw}.plate .face{aspect-ratio:3/4;max-height:none;object-fit:cover;border:2px solid white;box-shadow:0 1px 6px #19345144;border-radius:2cqw;font-size:8cqw}.plate .body small{font:700 2.7cqw monospace;color:#305972;margin:1.7cqw 0 .3cqw;letter-spacing:.15cqw}.plate .body small:first-child{margin-top:0}.plate .callsign{font:900 7.4cqw/1.05 monospace;letter-spacing:-.26cqw}.holder,.town{font:700 4.5cqw/1.14 system-ui}.town{font-size:4cqw;font-weight:550}.strip{display:flex;align-items:center;justify-content:space-between;background:#ffffff80;padding:1.4cqw 4.5cqw;font:700 2.9cqw monospace;letter-spacing:.26cqw}.foil{width:14cqw;height:4.2cqw;border-radius:1cqw;background:repeating-linear-gradient(115deg,#fff4 0 1px,transparent 2px 4px),linear-gradient(120deg,#508aba,#58dfce,#fff2bc,#c69cf6,#01c9ea);border:1px solid #27598d40}.badge .buttons{border:none;padding:2px 0}.badge .buttons button,.badge .buttons button:first-child{color:#9bdbf3;background:none;font-size:13px;padding:9px 5px}#last .line{padding:2px 0}#last .line:first-child time{color:#6ef0c2}#last .line button{min-height:44px}#last time{font-size:13px}
+</style>
 <main><header><div id=signal></div><b>HUBLink <em>FM261</em></b><div id=status>● Łączenie</div></header>
 <h1 class=line style="border:0;padding:0">Fajwokloki <span>TG 26102</span></h1>
 <nav><button id=live aria-pressed=true>Na żywo</button><button id=list aria-pressed=false>Ostatnio słyszani</button><button id=book aria-pressed=false>Książka</button></nav>
@@ -11,11 +14,11 @@ nav button{padding:10px 3px;font-size:13px}nav{gap:3px}.badge{border-radius:18px
 <svg viewBox="0 0 600 157" aria-hidden=true><defs><pattern id=g width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#61cafa" opacity=".10"/></pattern></defs><path fill="url(#g)" d="M0 0H600V160H0Z"/>
 <g stroke="#61dcff" fill="none" stroke-width="2"><circle cx="300" cy="55" r="47" opacity=".14"/><circle cx="300" cy="55" r="80" opacity=".09"/><circle cx="300" cy="55" r="120" opacity=".06"/><path d="M287 43Q277 55 287 67 M313 43Q323 55 313 67 M277 34Q259 55 277 76 M323 34Q341 55 323 76 M267 25Q241 55 267 85 M333 25Q359 55 333 85"/><path stroke="#c8f7ff" d="M300 55L283 134M300 55L317 134M295 80L309 99H291L314 120H286L309 99L295 80Z"/><circle cx="300" cy="55" r="6" fill="#e8fcff"/></g>
 <path fill="#126083" d="M0 78L59 98L110 85L174 113L210 107L310 145L412 103L455 111L520 81L600 104V160H0Z"/><path fill="#0c3c59" d="M0 98L80 118L130 108L240 143L380 119L411 133L555 103L600 85V160H0Z"/><path fill="#081929" d="M0 131L58 129L167 147L245 129L301 120L405 141L480 134L600 118V160H0Z"/></svg></article><div id=cards></div>
-<section><small>Ostatni wpis reflektora</small><div id=last></div></section></div>
+<section><small>Ostatnie wpisy reflektora</small><div id=last></div></section></div>
 <section id=history hidden></section>
 <section id=directory hidden><div class=line style="border:0"><b>Książka FM261 <small id=count></small></b><button id=add>+ Moja karta</button></div><p id=storage>Wczytywanie wspólnej książki…</p><input type=search id=filter placeholder="Znak, nazwisko lub miasto" aria-label="Szukaj kontaktu"><div id=entries></div></section>
 <dialog id=editor><form id=form autocomplete=off><h2>Karta stacji</h2><label>Znak lub węzeł<input id=code maxlength=40 required></label><label><span id=caption></span><input id=person required maxlength=80></label><label>Miasto<input id=city maxlength=65></label><label>Zdjęcie · JPG, PNG, WebP do 5 MB<input id=pic type=file accept="image/jpeg,image/png,image/webp"></label><label id=clearbox><input type=checkbox id=clear> Usuń zdjęcie</label><p id=help></p><label>Klucz autora<input type=password id=secret maxlength=64 autocomplete=off autocapitalize=none spellcheck=false></label><button id=reveal type=button>Pokaż</button><button id=copykey type=button>Kopiuj klucz</button><p><label><input type=checkbox id=consent> To moja stacja lub mój węzeł. Zgadzam się na publiczne wyświetlanie wpisanych danych i zdjęcia.</label></p><p role=alert id=error></p><div class=buttons><button type=button id=cancel>Anuluj</button><button type=button id=remove>Usuń kartę</button><button id=save>Zapisz</button></div></form></dialog>
-<footer><span id=stamp>—</span><a href="https://s1.d4a.uk/" target="_blank" rel="noopener">Reflektor ↗</a></footer><p id=note>v7 · Godziny według serwera, bez daty. Widoczny znak może należeć do bramki lub mostu, nie do operatora.</p></main>
+<footer><span id=stamp>—</span><a href="https://s1.d4a.uk/" target="_blank" rel="noopener">Reflektor ↗</a></footer><p id=note>v8 · Godziny według serwera, bez daty. Widoczny znak może należeć do bramki lub mostu, nie do operatora.</p></main>
 <script>
 const $=id=>document.getElementById(id)
 for(const h of [6,13,22,10,17,7]){let i=document.createElement('i');i.style.height=h+'px';$('signal').append(i)}
@@ -30,18 +33,23 @@ let conn,displayed='',activeKeys=[],picked='',rev=0
 function el(tag,text,css){let x=document.createElement(tag);if(text)x.textContent=text;if(css)x.className=css;return x}
 function action(label,fn){let b=el('button',label);b.type='button';b.onclick=fn;return b}
 function badge(k){
+ if(!db.has(k))return document.createDocumentFragment()
  const entry=db.get(k),[type,town]=info(k),card=el('div','','badge'),body=el('div','','body'),top=el('div','','line')
- top.append(el('small','FM261  /  '+type.toUpperCase()),el('small','TG 26102'))
- let face=el('div',k.slice(0,2),'face')
+ top.append(el('b','HUBLink FM261'),el('span','LEGITYMACJA STACJI'))
+ let face=el('div',entry.person.split(/ +/).slice(0,2).map(n=>n[0]).join('').toUpperCase(),'face')
  if(entry?.photo){face=el('img','','face');face.alt='Zdjęcie '+k;face.loading='lazy';face.src=entry.photo}
- const txt=el('div');let sign=action(k,()=>edit(k));sign.className='callsign';txt.append(sign,el('div',entry?.person|| (type==='Stacja'?'Brak karty w książce FM261':type)),el('small',entry?.city||town||''))
+ const txt=el('div');let sign=action(k,()=>edit(k));sign.className='callsign';txt.append(el('small','ZNAK  /  '+type.toUpperCase()),sign,el('small',type==='Stacja'?'OPERATOR':'NAZWA WĘZŁA'),el('div',entry.person,'holder'))
+ if(entry.city||town)txt.append(el('small','QTH'),el('div',entry.city||town,'town'))
  body.append(face,txt)
+ const strip=el('div','','strip')
+ strip.append(el('span','TG 26102   /   FAJWOKLOKI'),el('div','','foil'))
+ const plate=el('div','','plate');plate.append(top,body,strip)
  const buttons=el('div','','buttons')
- buttons.append(action(entry?(token(k)?'Edytuj':'Mam klucz autora'):'+ To mój znak',()=>edit(k)))
+ buttons.append(action(token(k)?'Edytuj':'Mam klucz autora',()=>edit(k)))
  if(/^[A-Z0-9]+[0-9][A-Z]+$/.test(k)){
  buttons.append(action('Kopiuj znak',async e=>{let b=e.currentTarget;try{await navigator.clipboard.writeText(k);b.textContent='Skopiowano'}catch{b.textContent=k}}))
  }
- card.append(top,body,buttons);return card
+ card.append(plate,buttons);return card
 }
 function cards(names){
  activeKeys=[...new Set(names.filter(Boolean).map(key))]
@@ -49,7 +57,7 @@ function cards(names){
  const call=$('call')
  if(activeKeys.length===1 && call.textContent===String(names[0])){const k=activeKeys[0];call.onclick=()=>edit(k);call.dataset.edit=k;call.tabIndex=0;call.setAttribute('role','button');call.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();edit(k)}}}
  else{call.onclick=null;call.onkeydown=null;call.removeAttribute('tabindex');call.removeAttribute('role');delete call.dataset.edit}
- displayed=hash;$('cards').replaceChildren(...activeKeys.map(badge))
+ displayed=hash;$('cards').replaceChildren(...activeKeys.filter(k=>db.has(k)).map(badge))
 }
 function update(){
  rev++;cards(activeKeys.length===1&&key($('call').textContent)===activeKeys[0]?[$('call').textContent]:activeKeys);for(const id of Object.keys(logs))rows(id,logs[id]);$('count').textContent='('+db.size+')'
@@ -169,7 +177,7 @@ async function log(){
  if(h&&(!seen||historyKey&&key!==historyKey||seen.name===h.name&&seen.source==='Odczyt UTC'&&Date.now()-seen.at>10000)){
  seen={name:h.name,time:h.time,source:'Historia FM261'}
  }
- historyKey=key;rows('last',d.recent.slice(0,1));rows('history',d.recent)
+ historyKey=key;rows('last',d.recent.slice(0,10));rows('history',d.recent)
  if(updated||current)draw()
  }catch{rows('last',null);rows('history',null)}finally{reading=false}
 }
