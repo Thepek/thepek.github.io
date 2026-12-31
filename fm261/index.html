@@ -122,10 +122,17 @@ html.sun,.sun body{background:white;color:#061321;color-scheme:light}
 .crt.red .plate img{filter:grayscale(1) sepia(1) saturate(6) hue-rotate(315deg) brightness(.62)}
 .crt.red input{accent-color:#f34b42}.crt.red input::placeholder{color:#c46762}
 .sun main .plate .body,.sun main .plate .callsign{background:#fff!important}.sun main .plate .body{color:#07111b!important}.sun main .plate .face{border:2px solid #07111b!important}.sun main .plate .strip{box-shadow:inset 0 1px #172d40!important}
+#navwrap{position:relative;margin-bottom:12px}#palette{display:flex;align-items:center;justify-content:center;gap:7px}#palette span{display:grid;grid-template-columns:repeat(2,8px);gap:3px}#palette i,#themes button:before{background:var(--dot)!important;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 1px #8293a6!important}
+#palette i:nth-child(1),#themes [data-mode=sun]{--dot:#fff}
+#palette i:nth-child(2),#themes [data-mode=classic]{--dot:#10265b}
+#palette i:nth-child(3),#themes [data-mode=night]{--dot:#30de70}
+#palette i:nth-child(4),#themes [data-mode=red]{--dot:#ff3535}
+#palette i{height:9px;width:9px}#palette span{grid-template-columns:repeat(2,9px);gap:5px}
+#palette i.selected{outline:2px solid currentColor;outline-offset:1px}
 </style>
 <main><header><div id=signal></div><b>HUBLink <em>FM261</em></b><div id=status>● Łączenie</div></header>
 <div class="heading"><h1><span>TG26102</span> Fajwokloki</h1><div class="clock"><time id="ukclock" aria-label="Czas w Wielkiej Brytanii">--:--:--</time></div></div>
-<nav><button id=live aria-pressed=true>Na żywo</button><button id=book aria-pressed=false>Książka</button></nav><div id="themes" role="group" aria-label="Motyw ekranu"><button data-mode="classic">Klasyczny</button><button data-mode="sun">Dzień</button><button data-mode="night">Noc</button><button data-mode="red">Noc 2</button></div>
+<div id=navwrap><nav><button id=live aria-pressed=true>Na żywo</button><button id=book aria-pressed=false>Książka</button><button id=palette type=button aria-label="Zmień motyw"><span aria-hidden="true"><i></i><i></i><i></i><i></i></span>Motyw</button></nav></div>
 <div id=now><article aria-live=polite><small id=state>SVXLINK</small><strong id=call>Łączenie…</strong><small id=via>UK North</small>
 <div id=cards></div><svg id=antenna preserveAspectRatio="xMidYMax slice" viewBox="0 0 600 157" aria-hidden=true><defs><pattern id=g width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#61cafa" opacity=".10"/></pattern></defs><path fill="url(#g)" d="M0 0H600V160H0Z"/>
 <g stroke="#61dcff" fill="none" stroke-width="2"><circle cx="300" cy="55" r="47" opacity=".14"/><circle cx="300" cy="55" r="80" opacity=".09"/><circle cx="300" cy="55" r="120" opacity=".06"/><path d="M287 43Q277 55 287 67 M313 43Q323 55 313 67 M277 34Q259 55 277 76 M323 34Q341 55 323 76 M267 25Q241 55 267 85 M333 25Q359 55 333 85"/><path stroke="#c8f7ff" d="M300 55L283 134M300 55L317 134M295 80L309 99H291L314 120H286L309 99L295 80Z"/><circle cx="300" cy="55" r="6" fill="#e8fcff"/></g>
@@ -134,7 +141,7 @@ html.sun,.sun body{background:white;color:#061321;color-scheme:light}
 
 <section id=directory hidden><div class=line style="border:0"><b>Książka FM261 <small id=count></small></b><button id=add>+ Moja karta</button></div><p id=storage>Wczytywanie wspólnej książki…</p><input type=search id=filter placeholder="Znak, nazwisko lub miasto" aria-label="Szukaj kontaktu"><div id=entries></div></section>
 <dialog id=editor><form id=form autocomplete=off><h2>Karta stacji</h2><label>Znak lub węzeł<input id=code maxlength=40 required></label><label><span id=caption></span><input id=person required maxlength=80></label><label>Miasto<input id=city maxlength=65></label><label>Zdjęcie · JPG, PNG, WebP do 5 MB<input id=pic type=file accept="image/jpeg,image/png,image/webp"></label><label id=clearbox><input type=checkbox id=clear> Usuń zdjęcie</label><p id=help></p><label>Klucz autora<input type=password id=secret maxlength=64 autocomplete=off autocapitalize=none spellcheck=false></label><button id=reveal type=button>Pokaż</button><button id=copykey type=button>Kopiuj klucz</button><p><label><input type=checkbox id=consent> To moja stacja lub mój węzeł. Zgadzam się na publiczne wyświetlanie wpisanych danych i zdjęcia.</label></p><p role=alert id=error></p><div class=buttons><button type=button id=cancel>Anuluj</button><button type=button id=remove>Usuń kartę</button><button id=save>Zapisz</button></div></form></dialog>
-<footer><span id=stamp>—</span><a href="https://s1.d4a.uk/" target="_blank" rel="noopener">Reflektor ↗</a></footer><p id=note>v17 · Godziny według serwera, bez daty. Widoczny znak może należeć do bramki lub mostu, nie do operatora.</p></main>
+<footer><span id=stamp>—</span><a href="https://s1.d4a.uk/" target="_blank" rel="noopener">Reflektor ↗</a></footer><p id=note>v18 · Godziny według serwera, bez daty. Widoczny znak może należeć do bramki lub mostu, nie do operatora.</p></main>
 <script>
 const $=id=>document.getElementById(id)
 for(const h of [6,13,22,10,17,7]){let i=document.createElement('i');i.style.height=h+'px';$('signal').append(i)}
@@ -146,14 +153,18 @@ function view(book=false){
 $('live').onclick=()=>view(false)
 function theme(m){
  applyMode(m)
- document.querySelectorAll('#themes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m))
+ const n=order.indexOf(m)
+ $('palette').querySelectorAll('i').forEach((dot,i)=>dot.classList.toggle('selected',n===i))
+ $('palette').setAttribute('aria-label','Motyw: '+labels[n]+'. Zmień na '+labels[(n+1)%4])
  if(document.documentElement.classList.contains('crt'))document.fonts.load('24px Matrix261').then(fitCall).catch(()=>{})
  requestAnimationFrame(fitCall)
 }
+const order=['sun','classic','night','red'],labels=['Dzień','Klasyczny','Noc','Noc 2']
 theme(chosen)
-for(const b of document.querySelectorAll('#themes button'))b.onclick=()=>{
- theme(b.dataset.mode)
- try{localStorage.setItem('fm261:theme',b.dataset.mode)}catch{}
+$('palette').onclick=()=>{
+ const next=order[(order.indexOf(document.documentElement.dataset.modeChoice)+1)%4]
+ theme(next)
+ try{localStorage.setItem('fm261:theme',next)}catch{}
 }
 const ukClock=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hourCycle:'h23',hour:'2-digit',minute:'2-digit',second:'2-digit'})
 function tick(){$('ukclock').textContent=ukClock.format(new Date())}
