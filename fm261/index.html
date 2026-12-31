@@ -1,5 +1,10 @@
-<!doctype html><html lang="pl"><meta charset=utf-8><meta name="color-scheme" content="only light"><meta name=viewport content="width=device-width,initial-scale=1"><meta name=theme-color content="#01030a"><title>Fajwokloki · 26102 | FM261</title>
+<!doctype html><html lang="pl"><meta charset=utf-8><meta name="color-scheme" content="only light"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=theme-color content="#01030a"><link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FM261"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Fajwokloki · 26102 | FM261</title>
 <script>
+let installEvent=null
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;document.getElementById('installHelp')?.setAttribute('hidden','')})
 function applyMode(m){
  const root=document.documentElement
  root.classList.toggle('crt',m==='night'||m==='red')
@@ -155,6 +160,13 @@ html.sun main :is(nav,#now article,section){background:#fff!important;background
 .crt #europe,.crt #europe .britain{color:var(--mint)}
 .sun #europe,.sun #europe .britain{color:#003571;filter:none}
 #cards:not(:empty)~#europe{display:none}
+
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#installArea{margin:22px auto 0;text-align:center}
+#installApp{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:12px;background:#092038;color:#91efff;border:1px solid currentColor;border-radius:14px;font:700 17px system-ui}
+#installApp img{width:40px;height:40px;border-radius:9px}
+#installHelp{line-height:1.5}
+@media(display-mode:fullscreen),(display-mode:standalone){#installArea{display:none}}
 </style>
 <main><header><div id=signal></div><b><em>FM261</em></b><div id=status>● Łączenie</div></header>
 <div class="heading"><h1><span>26102</span> Fajwokloki</h1><div class="clock"><time id="ukclock" aria-label="Czas w Wielkiej Brytanii">--:--:--</time></div></div>
@@ -166,7 +178,27 @@ html.sun main :is(nav,#now article,section){background:#fff!important;background
 
 <section id=directory hidden><div class=line style="border:0"><b>Książka FM261 <small id=count></small></b><button id=add>+ Moja karta</button></div><p id=storage>Wczytywanie wspólnej książki…</p><input type=search id=filter placeholder="Znak, nazwisko lub miasto" aria-label="Szukaj kontaktu"><div id=entries></div></section>
 <dialog id=editor><form id=form autocomplete=off><h2>Karta stacji</h2><label>Znak lub węzeł<input id=code maxlength=40 required></label><label><span id=caption></span><input id=person required maxlength=80></label><label>Miasto<input id=city maxlength=65></label><label>Zdjęcie · JPG, PNG, WebP do 5 MB<input id=pic type=file accept="image/jpeg,image/png,image/webp"></label><label id=clearbox><input type=checkbox id=clear> Usuń zdjęcie</label><p id=help></p><label>Klucz autora<input type=password id=secret maxlength=64 autocomplete=off autocapitalize=none spellcheck=false></label><button id=reveal type=button>Pokaż</button><button id=copykey type=button>Kopiuj klucz</button><p><label><input type=checkbox id=consent> To moja stacja lub mój węzeł. Zgadzam się na publiczne wyświetlanie wpisanych danych i zdjęcia.</label></p><p role=alert id=error></p><div class=buttons><button type=button id=cancel>Anuluj</button><button type=button id=remove>Usuń kartę</button><button id=save>Zapisz</button></div></form></dialog>
-<footer><span id=stamp>—</span><a href="https://s1.d4a.uk/" target="_blank" rel="noopener">Reflektor ↗</a></footer><p id=note>v24 · Godziny według serwera, bez daty. Widoczny znak może należeć do bramki lub mostu, nie do operatora.</p></main>
+<footer><span id=stamp>—</span><a href="https://s1.d4a.uk/" target="_blank" rel="noopener">Reflektor ↗</a></footer><p id=note>v25 · Godziny według serwera, bez daty. Widoczny znak może należeć do bramki lub mostu, nie do operatora.</p><div id="installArea"><button type="button" id="installApp" aria-controls="installHelp"><img alt="" src="./icon-192.png">Zainstaluj FM261</button>
+<p id="installHelp" role="status" hidden></p></div></main>
+<script>
+(()=>{
+const box=document.getElementById('installArea'),btn=document.getElementById('installApp'),help=document.getElementById('installHelp')
+function installed(){box.hidden=true;installEvent=null}
+if(navigator.standalone)installed()
+window.addEventListener('appinstalled',installed)
+btn.onclick=async()=>{
+ if(installEvent){
+  const e=installEvent;installEvent=null
+  try{await e.prompt();if((await e.userChoice).outcome==='accepted')installed();return}catch{}
+ }
+ help.textContent=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+ ?'W Safari wybierz Udostępnij → Dodaj do ekranu początkowego. Włącz „Otwórz jako aplikację”, jeśli widzisz tę opcję.'
+ :'Otwórz menu przeglądarki (⋮) i wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego” → „Zainstaluj”. Jeśli aplikacja jest już zainstalowana, uruchom ją z ikony FM261.'
+ help.hidden=false;help.scrollIntoView({block:'nearest'})
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{})
+})()
+</script>
 <script>
 const $=id=>document.getElementById(id)
 for(const h of [6,13,22,10,17,7]){let i=document.createElement('i');i.style.height=h+'px';$('signal').append(i)}
