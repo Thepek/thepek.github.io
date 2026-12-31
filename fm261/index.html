@@ -1,5 +1,17 @@
 <!doctype html><html lang="pl"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=theme-color content="#060e19"><title>Fajwokloki · TG 26102 | HUBLink FM261</title>
-<script>try{if(localStorage.getItem('fm261:theme')==='night'){document.documentElement.classList.add('crt');document.querySelector('meta[name=theme-color]').content='#000000'}}catch{}</script><style>
+<script>
+function applyMode(m){
+ const root=document.documentElement
+ root.classList.toggle('crt',m==='night'||m==='red')
+ root.classList.toggle('red',m==='red')
+ root.classList.toggle('sun',m==='sun')
+ root.dataset.modeChoice=m
+ document.querySelector('meta[name=theme-color]').content=m==='sun'?'#ffffff':m==='classic'?'#060e19':'#000000'
+}
+let chosen='classic'
+try{let t=localStorage.getItem('fm261:theme');if(['sun','red','night'].includes(t))chosen=t}catch{}
+applyMode(chosen)
+</script><style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 12%,#10263b,transparent 65%),#060e19;color:#effaff;font:16px system-ui,sans-serif;min-height:100svh}main{width:min(94%,620px);margin:auto;padding:clamp(14px,4vh,50px) 5px}header,footer,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:9px}header{font-size:21px;letter-spacing:-.7px}em{color:#56e0ff;font-style:normal}small,time,footer,a{font:12px monospace;letter-spacing:.5px;color:#a6bdd1}time{font-size:14px}h1{margin:24px 0 16px;font-size:clamp(26px,6vw,38px);letter-spacing:-1px}h1 span{font: bold 15px monospace;color:#72e2ff;white-space:nowrap}article,section,nav{background:#0c1a2a;border:1px solid #213b50;border-radius:19px;overflow:hidden}article{text-align:center;background:radial-gradient(ellipse at 50% 110%,#125c77,#0d2339 60%,#0b1829);padding-top:28px}svg{display:block;width:100%;margin-top:4px}strong{display:block;font-size:clamp(29px,8vw,54px);line-height:1.15;letter-spacing:-1px;overflow-wrap:anywhere;margin:12px 10px}#state{color:#73e4ff;letter-spacing:2px;font-weight:bold}.tx #state,.tx strong{color:#64ffbc}.tx svg{filter:hue-rotate(-32deg)}.tx circle{animation:p 1.5s infinite alternate}@keyframes p{to{opacity:.4}}section{margin-top:12px;padding:18px}section small{display:block;margin-bottom:10px;text-transform:uppercase;letter-spacing:1.4px}.line{padding:12px 0;border-top:1px solid #233b50}.line:last-child{padding-bottom:0}.line b{font:700 20px monospace;overflow-wrap:anywhere}.line span{flex:1;font-size:12px;color:#9bb4c9}button{cursor:pointer;background:transparent;border:0;color:#acc4d7;font:bold 14px system-ui;padding:12px 9px;border-radius:12px}nav{padding:5px;margin:18px 0 13px}nav button{flex:1}button[aria-pressed=true]{background:#19415b;color:#89edff}#status{font-size:12px;color:#f5b875}#status.ok{color:#69efc1}footer{margin-top:14px}a{color:#75dffc}#note{font:12px/1.55 system-ui;color:#9cb3c6}#signal{display:flex;height:21px;align-items:center;gap:3px}#signal i{width:3px;border-radius:5px;background:#63defc}header b{margin-right:auto}#via{display:block;padding:0 12px;overflow-wrap:anywhere}#history{max-height:58svh;overflow:auto}
 nav button{padding:10px 3px;font-size:13px}nav{gap:3px}.badge{border-radius:18px;padding:15px;margin:12px 0;background:linear-gradient(115deg,#cceef8,#eefcff 42%,#bde0f8 78%,#d5fff4);color:#092539;box-shadow:inset 0 0 0 1px #efffff,0 6px 20px #0004;overflow-wrap:anywhere}.badge small,.badge a,.badge button{color:#164566}.badge .line{padding:0;border:0}.body{display:grid;grid-template-columns:26% 1fr;gap:16px;align-items:center;margin:14px 0}.face{width:100%;aspect-ratio:4/5;object-fit:cover;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#133d59,#133d59 3px,#164460 3px,#164460 5px);border-radius:10px;color:white;font:bold 25px monospace;max-height:140px}.body b{font:bold clamp(23px,7vw,36px) monospace}.body small{display:block;margin:6px 0 0}.buttons{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;border-top:1px solid #09253930;padding-top:8px}.buttons button{padding:9px 4px;font-size:12px}.buttons button:first-child,#save,#add{background:#113952;color:#edffff;border-radius:9px;padding:10px}dialog{background:#0c1a2a;color:white;border:1px solid #4689ad;border-radius:20px;width:min(92%,420px)}dialog::backdrop{background:#020810cc}input:not([type=checkbox]){margin:6px 0 14px;width:100%;background:#162e42;color:#fff;font-size:16px;border:1px solid #386583;border-radius:9px;padding:10px}#error,#remove{color:#ffaf94}#storage,form p{color:#adc7d8;font-size:13px}.line button{color:#70deff;padding:10px 3px;overflow-wrap:anywhere;text-align:left;font:700 17px monospace}.badge .line small{margin:0}article svg{max-height:110px}
 .badge .callsign{display:block;color:#092539;text-align:left;font:700 clamp(22px,7vw,36px) monospace;padding:0;max-width:100%;overflow-wrap:anywhere}.line span{min-width:0;overflow-wrap:anywhere}.line>button{max-width:48%}#count{display:inline;color:#79deff}#call[data-edit]{cursor:pointer}
@@ -70,10 +82,50 @@ html.crt{background:#000;color-scheme:dark;--mint:#78e397;--dim:#76ac82;--rim:#2
 .crt main dialog::backdrop{background:#000e}
 .crt input{accent-color:#66cf7b}
 .crt input::placeholder{color:#679173}
-.crt main #mode span,.crt main #mode svg *{color:#93ef9e!important}</style>
+.crt main #mode span,.crt main #mode svg *{color:#93ef9e!important}nav{margin-bottom:6px}
+#themes{display:grid;grid-template-columns:1.32fr 1fr 1fr 1fr;gap:4px;margin-bottom:12px}
+#themes button{min-height:46px;font-size:clamp(12px,3.5vw,15px);padding:4px 1px;touch-action:manipulation;white-space:nowrap;border:1px solid #274357}
+#themes button[aria-pressed=true]{box-shadow:inset 0 -3px currentColor!important}
+#themes button:before{content:'';display:inline-block;border-radius:50%;width:7px;height:7px;margin-right:5px;background:var(--dot)}
+[data-mode=classic]{--dot:#6ddaff}[data-mode=sun]{--dot:white}[data-mode=night]{--dot:#61da81}[data-mode=red]{--dot:#ff5252}
+.crt #themes button:before{background:currentColor}
+html.sun,.sun body{background:white;color:#061321;color-scheme:light}
+.sun main *{color:#07111b!important;text-shadow:none!important;border-color:#263c51!important;animation:none!important}
+.sun main :is(article,section,nav,button,dialog,input,.plate,.plate .line,.plate .face,.plate .strip){background:#fff!important;box-shadow:none!important}
+.sun main :is(#status.ok,#state){color:#00552c!important}
+.sun main :is(em,h1 span,#last button,a,.plate .callsign,#reveal,#copykey){color:#003d87!important}
+.sun main :is(button[aria-pressed=true],#save,#add){color:white!important;background:#041729!important}
+.sun main :is(#error,#remove,#status:not(.ok),#now.tx #call){color:#910013!important}
+.sun main :is(#via,small,#note,#storage,#last .line span,footer,time,form p){font-weight:700!important}
+.sun main input::placeholder{color:#364454}.sun #signal i{background:#002c69}
+.sun #antenna g,.sun #antenna g path{stroke:#05274b}.sun #antenna g circle:last-child{fill:#a30c1f}
+.sun #antenna pattern path{stroke:#042d53}.sun #antenna>path:nth-last-child(3){fill:#83adce}.sun #antenna>path:nth-last-child(2){fill:#2d6698}.sun #antenna>path:last-child{fill:#062344}
+.sun #themes [data-mode=sun]:before{box-shadow:0 0 0 1px #444}
+.sun main #now article,.sun section{border-width:2px}
+.crt.red{--mint:#ff625b;--dim:#d3706a;--rim:#65201e;--tube:#090202}
+.crt.red main :is(button,input,section,nav,article,dialog,.plate,.plate .line,.plate .strip,.plate .face){background:#080101!important}
+.crt.red main :is(button[aria-pressed=true],#save,#add){background:#440b0b!important;color:#ff8980!important}
+.crt.red main :focus-visible{outline-color:#ff7970}
+.crt.red main #signal i{background:#e94237}
+.crt.red main h1{color:#ff5c50!important}
+.crt.red main h1 span,.crt.red main #last .line:first-child time,.crt.red main #status:not(.ok),.crt.red main #error,.crt.red main #remove{color:#ff9284!important}
+.crt.red main #ukclock{ text-shadow:0 0 7px #ee433735}
+.crt.red main #now article{background:radial-gradient(ellipse,#260606 0%,#0b0202 74%,#000)!important}
+.crt.red #now article:after{background:repeating-linear-gradient(0deg,#0003 0 1px,transparent 1px 4px),radial-gradient(#ff595910 .7px,transparent 1px) 0 0/5px 5px}
+.crt.red main #now.tx #call{color:#ff8376!important;text-shadow:0 0 10px #ff221144}
+.crt.red #antenna g,.crt.red #antenna g path,.crt.red #antenna pattern path{stroke:#ed423b}
+.crt.red #antenna g circle:last-child{fill:#ff7869}
+.crt.red #antenna>path:nth-last-child(3){fill:#4d0e0a}
+.crt.red #antenna>path:nth-last-child(2){fill:#300502}
+.crt.red #antenna>path:last-child{fill:#190302}
+.crt.red #antenna>path:not(:first-of-type){stroke:#ad2a26}
+.crt.red .plate img{filter:grayscale(1) sepia(1) saturate(6) hue-rotate(315deg) brightness(.62)}
+.crt.red input{accent-color:#f34b42}.crt.red input::placeholder{color:#c46762}
+.sun main .plate .body,.sun main .plate .callsign{background:#fff!important}.sun main .plate .body{color:#07111b!important}.sun main .plate .face{border:2px solid #07111b!important}.sun main .plate .strip{box-shadow:inset 0 1px #172d40!important}
+</style>
 <main><header><div id=signal></div><b>HUBLink <em>FM261</em></b><div id=status>● Łączenie</div></header>
 <div class="heading"><h1><span>TG26102</span> Fajwokloki</h1><div class="clock"><time id="ukclock" aria-label="Czas w Wielkiej Brytanii">--:--:--</time></div></div>
-<nav><button id=live aria-pressed=true>Na żywo</button><button id=book aria-pressed=false>Książka</button><button id=mode type=button aria-label="Tryb nocny" aria-pressed=false><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden=true><path id=moon d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/><g id=sun><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g></svg><span id=modeText>Noc</span></button></nav>
+<nav><button id=live aria-pressed=true>Na żywo</button><button id=book aria-pressed=false>Książka</button></nav><div id="themes" role="group" aria-label="Motyw ekranu"><button data-mode="classic">Klasyczny</button><button data-mode="sun">Dzień</button><button data-mode="night">Noc</button><button data-mode="red">Noc 2</button></div>
 <div id=now><article aria-live=polite><small id=state>SVXLINK</small><strong id=call>Łączenie…</strong><small id=via>UK North</small>
 <div id=cards></div><svg id=antenna preserveAspectRatio="xMidYMax slice" viewBox="0 0 600 157" aria-hidden=true><defs><pattern id=g width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#61cafa" opacity=".10"/></pattern></defs><path fill="url(#g)" d="M0 0H600V160H0Z"/>
 <g stroke="#61dcff" fill="none" stroke-width="2"><circle cx="300" cy="55" r="47" opacity=".14"/><circle cx="300" cy="55" r="80" opacity=".09"/><circle cx="300" cy="55" r="120" opacity=".06"/><path d="M287 43Q277 55 287 67 M313 43Q323 55 313 67 M277 34Q259 55 277 76 M323 34Q341 55 323 76 M267 25Q241 55 267 85 M333 25Q359 55 333 85"/><path stroke="#c8f7ff" d="M300 55L283 134M300 55L317 134M295 80L309 99H291L314 120H286L309 99L295 80Z"/><circle cx="300" cy="55" r="6" fill="#e8fcff"/></g>
@@ -82,7 +134,7 @@ html.crt{background:#000;color-scheme:dark;--mint:#78e397;--dim:#76ac82;--rim:#2
 
 <section id=directory hidden><div class=line style="border:0"><b>Książka FM261 <small id=count></small></b><button id=add>+ Moja karta</button></div><p id=storage>Wczytywanie wspólnej książki…</p><input type=search id=filter placeholder="Znak, nazwisko lub miasto" aria-label="Szukaj kontaktu"><div id=entries></div></section>
 <dialog id=editor><form id=form autocomplete=off><h2>Karta stacji</h2><label>Znak lub węzeł<input id=code maxlength=40 required></label><label><span id=caption></span><input id=person required maxlength=80></label><label>Miasto<input id=city maxlength=65></label><label>Zdjęcie · JPG, PNG, WebP do 5 MB<input id=pic type=file accept="image/jpeg,image/png,image/webp"></label><label id=clearbox><input type=checkbox id=clear> Usuń zdjęcie</label><p id=help></p><label>Klucz autora<input type=password id=secret maxlength=64 autocomplete=off autocapitalize=none spellcheck=false></label><button id=reveal type=button>Pokaż</button><button id=copykey type=button>Kopiuj klucz</button><p><label><input type=checkbox id=consent> To moja stacja lub mój węzeł. Zgadzam się na publiczne wyświetlanie wpisanych danych i zdjęcia.</label></p><p role=alert id=error></p><div class=buttons><button type=button id=cancel>Anuluj</button><button type=button id=remove>Usuń kartę</button><button id=save>Zapisz</button></div></form></dialog>
-<footer><span id=stamp>—</span><a href="https://s1.d4a.uk/" target="_blank" rel="noopener">Reflektor ↗</a></footer><p id=note>v16 · Godziny według serwera, bez daty. Widoczny znak może należeć do bramki lub mostu, nie do operatora.</p></main>
+<footer><span id=stamp>—</span><a href="https://s1.d4a.uk/" target="_blank" rel="noopener">Reflektor ↗</a></footer><p id=note>v17 · Godziny według serwera, bez daty. Widoczny znak może należeć do bramki lub mostu, nie do operatora.</p></main>
 <script>
 const $=id=>document.getElementById(id)
 for(const h of [6,13,22,10,17,7]){let i=document.createElement('i');i.style.height=h+'px';$('signal').append(i)}
@@ -92,18 +144,16 @@ function view(book=false){
  if(!book)fitCall()
 }
 $('live').onclick=()=>view(false)
-function theme(night){
- document.documentElement.classList.toggle('crt',night)
- $('mode').setAttribute('aria-pressed',night)
- $('modeText').textContent=night?'Dzień':'Noc'
- document.querySelector('meta[name=theme-color]').content=night?'#000000':'#060e19'
- if(night)document.fonts.load('24px Matrix261').then(fitCall).catch(()=>{})
+function theme(m){
+ applyMode(m)
+ document.querySelectorAll('#themes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m))
+ if(document.documentElement.classList.contains('crt'))document.fonts.load('24px Matrix261').then(fitCall).catch(()=>{})
  requestAnimationFrame(fitCall)
 }
-theme(document.documentElement.classList.contains('crt'))
-$('mode').onclick=()=>{
- const next=!document.documentElement.classList.contains('crt');theme(next)
- try{localStorage.setItem('fm261:theme',next?'night':'day')}catch{}
+theme(chosen)
+for(const b of document.querySelectorAll('#themes button'))b.onclick=()=>{
+ theme(b.dataset.mode)
+ try{localStorage.setItem('fm261:theme',b.dataset.mode)}catch{}
 }
 const ukClock=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hourCycle:'h23',hour:'2-digit',minute:'2-digit',second:'2-digit'})
 function tick(){$('ukclock').textContent=ukClock.format(new Date())}
