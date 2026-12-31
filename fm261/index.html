@@ -129,7 +129,7 @@ html.sun,.sun body{background:white;color:#061321;color-scheme:light}
 #palette i:nth-child(4),#themes [data-mode=red]{--dot:#ff3535}
 #palette i{height:9px;width:9px}#palette span{grid-template-columns:repeat(2,9px);gap:5px}
 #palette i.selected{outline:2px solid currentColor;outline-offset:1px}
-#fmLogo{display:none;grid-row:4;align-self:center;justify-self:center;height:74%;width:auto;aspect-ratio:1;border-radius:50%;opacity:.5;pointer-events:none;transform:translateY(-9%)}.idle #fmLogo{display:block}.idle #antenna g :is(path,circle:last-child){display:none}.crt #fmLogo{filter:grayscale(1) sepia(1) saturate(4) hue-rotate(78deg)}.crt.red #fmLogo{filter:grayscale(1) sepia(1) saturate(6) hue-rotate(315deg)}
+#fmLogo{display:none;grid-row:4;align-self:center;justify-self:center;height:74%;width:auto;aspect-ratio:1;border-radius:50%;opacity:.5;pointer-events:none;transform:translateY(-14%)}.idle #fmLogo{display:block}.idle #antenna g{display:none}.crt #fmLogo{filter:grayscale(1) sepia(1) saturate(4) hue-rotate(78deg)}.crt.red #fmLogo{filter:grayscale(1) sepia(1) saturate(6) hue-rotate(315deg)}
 </style>
 <main><header><div id=signal></div><b><em>FM261</em></b><div id=status>● Łączenie</div></header>
 <div class="heading"><h1><span>TG26102</span> Fajwokloki</h1><div class="clock"><time id="ukclock" aria-label="Czas w Wielkiej Brytanii">--:--:--</time></div></div>
@@ -142,7 +142,7 @@ html.sun,.sun body{background:white;color:#061321;color-scheme:light}
 
 <section id=directory hidden><div class=line style="border:0"><b>Książka FM261 <small id=count></small></b><button id=add>+ Moja karta</button></div><p id=storage>Wczytywanie wspólnej książki…</p><input type=search id=filter placeholder="Znak, nazwisko lub miasto" aria-label="Szukaj kontaktu"><div id=entries></div></section>
 <dialog id=editor><form id=form autocomplete=off><h2>Karta stacji</h2><label>Znak lub węzeł<input id=code maxlength=40 required></label><label><span id=caption></span><input id=person required maxlength=80></label><label>Miasto<input id=city maxlength=65></label><label>Zdjęcie · JPG, PNG, WebP do 5 MB<input id=pic type=file accept="image/jpeg,image/png,image/webp"></label><label id=clearbox><input type=checkbox id=clear> Usuń zdjęcie</label><p id=help></p><label>Klucz autora<input type=password id=secret maxlength=64 autocomplete=off autocapitalize=none spellcheck=false></label><button id=reveal type=button>Pokaż</button><button id=copykey type=button>Kopiuj klucz</button><p><label><input type=checkbox id=consent> To moja stacja lub mój węzeł. Zgadzam się na publiczne wyświetlanie wpisanych danych i zdjęcia.</label></p><p role=alert id=error></p><div class=buttons><button type=button id=cancel>Anuluj</button><button type=button id=remove>Usuń kartę</button><button id=save>Zapisz</button></div></form></dialog>
-<footer><span id=stamp>—</span><a href="https://s1.d4a.uk/" target="_blank" rel="noopener">Reflektor ↗</a></footer><p id=note>v20 · Godziny według serwera, bez daty. Widoczny znak może należeć do bramki lub mostu, nie do operatora.</p></main>
+<footer><span id=stamp>—</span><a href="https://s1.d4a.uk/" target="_blank" rel="noopener">Reflektor ↗</a></footer><p id=note>v21 · Godziny według serwera, bez daty. Widoczny znak może należeć do bramki lub mostu, nie do operatora.</p></main>
 <script>
 const $=id=>document.getElementById(id)
 for(const h of [6,13,22,10,17,7]){let i=document.createElement('i');i.style.height=h+'px';$('signal').append(i)}
