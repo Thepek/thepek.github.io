@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 12%,#10263b,transparent 65%),#060e19;color:#effaff;font:16px system-ui,sans-serif;min-height:100svh}main{width:min(94%,620px);margin:auto;padding:clamp(14px,4vh,50px) 5px}header,footer,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:9px}header{font-size:21px;letter-spacing:-.7px}em{color:#56e0ff;font-style:normal}small,time,footer,a{font:12px monospace;letter-spacing:.5px;color:#a6bdd1}time{font-size:14px}h1{margin:24px 0 16px;font-size:clamp(26px,6vw,38px);letter-spacing:-1px}h1 span{font: bold 15px monospace;color:#72e2ff;white-space:nowrap}article,section,nav{background:#0c1a2a;border:1px solid #213b50;border-radius:19px;overflow:hidden}article{text-align:center;background:radial-gradient(ellipse at 50% 110%,#125c77,#0d2339 60%,#0b1829);padding-top:28px}svg{display:block;width:100%;margin-top:4px}strong{display:block;font-size:clamp(29px,8vw,54px);line-height:1.15;letter-spacing:-1px;overflow-wrap:anywhere;margin:12px 10px}#state{color:#73e4ff;letter-spacing:2px;font-weight:bold}.tx #state,.tx strong{color:#64ffbc}.tx svg{filter:hue-rotate(-32deg)}.tx circle{animation:p 1.5s infinite alternate}@keyframes p{to{opacity:.4}}section{margin-top:12px;padding:18px}section small{display:block;margin-bottom:10px;text-transform:uppercase;letter-spacing:1.4px}.line{padding:12px 0;border-top:1px solid #233b50}.line:last-child{padding-bottom:0}.line b{font:700 20px monospace;overflow-wrap:anywhere}.line span{flex:1;font-size:12px;color:#9bb4c9}button{cursor:pointer;background:transparent;border:0;color:#acc4d7;font:bold 14px system-ui;padding:12px 9px;border-radius:12px}nav{padding:5px;margin:18px 0 13px}nav button{flex:1}button[aria-pressed=true]{background:#19415b;color:#89edff}#status{font-size:12px;color:#f5b875}#status.ok{color:#69efc1}footer{margin-top:14px}a{color:#75dffc}#note{font:12px/1.55 system-ui;color:#9cb3c6}#signal{display:flex;height:21px;align-items:center;gap:3px}#signal i{width:3px;border-radius:5px;background:#63defc}header b{margin-right:auto}#via{display:block;padding:0 12px;overflow-wrap:anywhere}#history{max-height:58svh;overflow:auto}
 nav button{padding:10px 3px;font-size:13px}nav{gap:3px}.badge{border-radius:18px;padding:15px;margin:12px 0;background:linear-gradient(115deg,#cceef8,#eefcff 42%,#bde0f8 78%,#d5fff4);color:#092539;box-shadow:inset 0 0 0 1px #efffff,0 6px 20px #0004;overflow-wrap:anywhere}.badge small,.badge a,.badge button{color:#164566}.badge .line{padding:0;border:0}.body{display:grid;grid-template-columns:26% 1fr;gap:16px;align-items:center;margin:14px 0}.face{width:100%;aspect-ratio:4/5;object-fit:cover;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#133d59,#133d59 3px,#164460 3px,#164460 5px);border-radius:10px;color:white;font:bold 25px monospace;max-height:140px}.body b{font:bold clamp(23px,7vw,36px) monospace}.body small{display:block;margin:6px 0 0}.buttons{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;border-top:1px solid #09253930;padding-top:8px}.buttons button{padding:9px 4px;font-size:12px}.buttons button:first-child,#save,#add{background:#113952;color:#edffff;border-radius:9px;padding:10px}dialog{background:#0c1a2a;color:white;border:1px solid #4689ad;border-radius:20px;width:min(92%,420px)}dialog::backdrop{background:#020810cc}input:not([type=checkbox]){margin:6px 0 14px;width:100%;background:#162e42;color:#fff;font-size:16px;border:1px solid #386583;border-radius:9px;padding:10px}#error,#remove{color:#ffaf94}#storage,form p{color:#adc7d8;font-size:13px}.line button{color:#70deff;padding:10px 3px;overflow-wrap:anywhere;text-align:left;font:700 17px monospace}.badge .line small{margin:0}article svg{max-height:110px}
 .badge .callsign{display:block;color:#092539;text-align:left;font:700 clamp(22px,7vw,36px) monospace;padding:0;max-width:100%;overflow-wrap:anywhere}.line span{min-width:0;overflow-wrap:anywhere}.line>button{max-width:48%}#count{display:inline;color:#79deff}#call[data-edit]{cursor:pointer}
-</style>
+#secret{font:14px monospace}#help{line-height:1.5}#consent{width:19px;height:19px;vertical-align:middle}#copykey,#reveal{color:#84dcff}#editor{max-height:90svh;overflow:auto}#editor h2{margin-top:0}#editor button{min-height:42px}#caption{display:block}#editor label{line-height:1.45}#add{flex-shrink:0}</style>
 <main><header><div id=signal></div><b>HUBLink <em>FM261</em></b><div id=status>● Łączenie</div></header>
 <h1 class=line style="border:0;padding:0">Fajwokloki <span>TG 26102</span></h1>
 <nav><button id=live aria-pressed=true>Na żywo</button><button id=list aria-pressed=false>Ostatnio słyszani</button><button id=book aria-pressed=false>Książka</button></nav>
@@ -13,9 +13,9 @@ nav button{padding:10px 3px;font-size:13px}nav{gap:3px}.badge{border-radius:18px
 <path fill="#126083" d="M0 78L59 98L110 85L174 113L210 107L310 145L412 103L455 111L520 81L600 104V160H0Z"/><path fill="#0c3c59" d="M0 98L80 118L130 108L240 143L380 119L411 133L555 103L600 85V160H0Z"/><path fill="#081929" d="M0 131L58 129L167 147L245 129L301 120L405 141L480 134L600 118V160H0Z"/></svg></article><div id=cards></div>
 <section><small>Ostatni wpis reflektora</small><div id=last></div></section></div>
 <section id=history hidden></section>
-<section id=directory hidden><div class=line style="border:0"><b>Moje kontakty <small id=count></small></b><button id=add>+ Dodaj</button></div><p id=storage>Kontakty i zdjęcia są tylko w tej przeglądarce. Wyczyszczenie danych strony usunie wpisy.</p><input type=search id=filter placeholder="Znak, nazwisko lub miasto" aria-label="Szukaj kontaktu"><div id=entries></div></section>
-<dialog id=editor><form id=form><h2>Karta stacji</h2><label>Znak lub węzeł<input id=code maxlength=40 required></label><label><span id=caption></span><input id=person maxlength=80></label><label>Miasto<input id=city maxlength=65></label><label>Zdjęcie · JPG, PNG, WebP do 5 MB<input id=pic type=file accept="image/jpeg,image/png,image/webp"></label><label id=clearbox><input type=checkbox id=clear> Usuń zdjęcie</label><p>Zapis tylko w tej przeglądarce. Dodawaj zdjęcia za zgodą właściciela.</p><p role=alert id=error></p><div class=buttons><button type=button id=cancel>Anuluj</button><button type=button id=remove>Usuń</button><button id=save>Zapisz</button></div></form></dialog>
-<footer><span id=stamp>—</span><a href="https://s1.d4a.uk/" target="_blank" rel="noopener">Reflektor ↗</a></footer><p id=note>v6 · Godziny według serwera, bez daty. Widoczny znak może należeć do bramki lub mostu, nie do operatora.</p></main>
+<section id=directory hidden><div class=line style="border:0"><b>Książka FM261 <small id=count></small></b><button id=add>+ Moja karta</button></div><p id=storage>Wczytywanie wspólnej książki…</p><input type=search id=filter placeholder="Znak, nazwisko lub miasto" aria-label="Szukaj kontaktu"><div id=entries></div></section>
+<dialog id=editor><form id=form autocomplete=off><h2>Karta stacji</h2><label>Znak lub węzeł<input id=code maxlength=40 required></label><label><span id=caption></span><input id=person required maxlength=80></label><label>Miasto<input id=city maxlength=65></label><label>Zdjęcie · JPG, PNG, WebP do 5 MB<input id=pic type=file accept="image/jpeg,image/png,image/webp"></label><label id=clearbox><input type=checkbox id=clear> Usuń zdjęcie</label><p id=help></p><label>Klucz autora<input type=password id=secret maxlength=64 autocomplete=off autocapitalize=none spellcheck=false></label><button id=reveal type=button>Pokaż</button><button id=copykey type=button>Kopiuj klucz</button><p><label><input type=checkbox id=consent> To moja stacja lub mój węzeł. Zgadzam się na publiczne wyświetlanie wpisanych danych i zdjęcia.</label></p><p role=alert id=error></p><div class=buttons><button type=button id=cancel>Anuluj</button><button type=button id=remove>Usuń kartę</button><button id=save>Zapisz</button></div></form></dialog>
+<footer><span id=stamp>—</span><a href="https://s1.d4a.uk/" target="_blank" rel="noopener">Reflektor ↗</a></footer><p id=note>v7 · Godziny według serwera, bez daty. Widoczny znak może należeć do bramki lub mostu, nie do operatora.</p></main>
 <script>
 const $=id=>document.getElementById(id)
 for(const h of [6,13,22,10,17,7]){let i=document.createElement('i');i.style.height=h+'px';$('signal').append(i)}
@@ -33,11 +33,11 @@ function badge(k){
  const entry=db.get(k),[type,town]=info(k),card=el('div','','badge'),body=el('div','','body'),top=el('div','','line')
  top.append(el('small','FM261  /  '+type.toUpperCase()),el('small','TG 26102'))
  let face=el('div',k.slice(0,2),'face')
- if(entry?.photo){face=el('img','','face');face.alt='Zdjęcie '+k;face.src=entry.photo}
- const txt=el('div');let sign=action(k,()=>edit(k));sign.className='callsign';txt.append(sign,el('div',entry?.person|| (type==='Stacja'?'Brak w Twojej książce':type)),el('small',entry?.city||town||''))
+ if(entry?.photo){face=el('img','','face');face.alt='Zdjęcie '+k;face.loading='lazy';face.src=entry.photo}
+ const txt=el('div');let sign=action(k,()=>edit(k));sign.className='callsign';txt.append(sign,el('div',entry?.person|| (type==='Stacja'?'Brak karty w książce FM261':type)),el('small',entry?.city||town||''))
  body.append(face,txt)
  const buttons=el('div','','buttons')
- buttons.append(action(entry?'Edytuj':'+ Dodaj do książki',()=>edit(k)))
+ buttons.append(action(entry?(token(k)?'Edytuj':'Mam klucz autora'):'+ To mój znak',()=>edit(k)))
  if(/^[A-Z0-9]+[0-9][A-Z]+$/.test(k)){
  buttons.append(action('Kopiuj znak',async e=>{let b=e.currentTarget;try{await navigator.clipboard.writeText(k);b.textContent='Skopiowano'}catch{b.textContent=k}}))
  }
@@ -56,43 +56,80 @@ function update(){
  let q=$('filter').value.toUpperCase().trim()
  let results=[...db.keys()].sort().filter(k=>[k,db.get(k).person,db.get(k).city].join(' ').toUpperCase().includes(q))
  $('entries').replaceChildren(...results.map(badge))
- if(!results.length)$('entries').textContent=q?'Brak wyników':'Dodaj pierwszy kontakt ze znaku w historii lub wpisz go ręcznie.'
+ if(!results.length)$('entries').textContent=q?'Brak wyników':'Nie ma jeszcze kart. Dodaj własną.'
+}
+const endpoint='https://hublink-fm261.flowerygnat16.chatgpt.site/api/cards'
+const localKey=k=>'fm261:author:'+k
+function token(k){try{return localStorage.getItem(localKey(k))||localStorage.getItem(localKey(k)+':pending')||''}catch{return ''}}
+function fresh(){return Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join('')}
+let sequence=0,loaded=false,initial=null,lock=false
+async function syncBook(){
+ const seq=++sequence
+ try{
+ const res=await fetch(endpoint,{cache:'no-store',signal:AbortSignal.timeout(9500)})
+ if(!res.ok)throw Error()
+ const all=await res.json()
+ if(seq!==sequence)return
+ if(!Array.isArray(all))throw Error()
+ let changed=!loaded||all.length!==db.size||all.some(x=>db.get(x.k)?.revision!==x.revision)
+ loaded=true
+ $('storage').textContent='Karty są publiczne. Dodaj tylko swój znak lub węzeł, którym zarządzasz. Znaki deklarują sami autorzy.'
+ if(changed){
+ db.clear()
+ for(const r of all)db.set(r.k,{...r,photo:r.hasPhoto?endpoint+'/photo?k='+encodeURIComponent(r.k)+'&r='+r.revision:''})
+ update()
+ }
+ }catch{if(seq===sequence)$('storage').textContent='Nie udało się odświeżyć książki. Spróbuję ponownie.'}
 }
 function edit(k){
- const old=db.get(k),[type,town]=info(k);picked=k
- $('form').reset();$('code').value=k;$('code').readOnly=!!k;$('person').value=old?.person||'';$('city').value=old?.city||town
+ if(lock)return
+ if(!loaded){$('book').click();return}
+ const old=db.get(k),[type,town]=info(k);picked=k;initial=old
+ $('form').reset();$('code').value=k;$('code').readOnly=!!k;$('person').value=old?.person||'';$('city').value=old?.city||town||''
  $('caption').textContent=k&&type!=='Stacja'?'Nazwa węzła (nie operatora)':'Imię i nazwisko lub nazwa stacji'
  $('remove').hidden=!old;$('clearbox').hidden=!old?.photo;$('error').textContent=''
+ $('secret').type='password';$('secret').readOnly=!old;$('secret').value=old?token(k):fresh()
+ $('reveal').textContent='Pokaż';$('save').textContent=old?'Zapisz zmiany':'Opublikuj kartę'
+ $('help').textContent=old?'Wprowadź prywatny klucz autora, jeśli nie jest zapisany na tym urządzeniu.':'Wygenerowano prywatny klucz. Zapisz go przed publikacją. Bez niego nie da się edytować ani usunąć karty na innym urządzeniu.'
  $('editor').showModal()
 }
-async function save(del){
- const k=picked||key($('code').value),person=$('person').value.trim(),city=$('city').value.trim()
- if(!/^[A-Z0-9][A-Z0-9/-]{1,39}$/.test(k))return $('error').textContent='Sprawdź znak stacji.'
- if(!del&&!person&&!city&&!$('pic').files[0]&&(!db.get(k)?.photo||$('clear').checked))return $('error').textContent='Uzupełnij nazwę lub miasto.'
- if(!picked&&db.has(k))return $('error').textContent='Ten znak już istnieje. Otwórz go w książce.'
- if(!conn)return $('error').textContent='Pamięć przeglądarki niedostępna.'
- $('save').disabled=true
- try{
- let photo=$('clear').checked?'':db.get(k)?.photo||'',file=$('pic').files[0]
- if(!del&&file){
- if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5000000)throw Error('Wybierz JPG, PNG lub WebP do 5 MB.')
- photo=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)})
- }
- const tx=conn.transaction('contacts','readwrite'),store=tx.objectStore('contacts')
- if(del)store.delete(k);else store.put({k,person,city,photo})
- tx.oncomplete=()=>{if(del)db.delete(k);else db.set(k,{k,person,city,photo});update();$('editor').close();$('save').disabled=false}
- tx.onabort=()=>{$('error').textContent='Błąd zapisu. Sprawdź dostępne miejsce.';$('save').disabled=false}
- }catch(e){$('error').textContent=e.message||'Błąd zapisu';$('save').disabled=false}
+$('reveal').onclick=()=>{let show=$('secret').type==='password';$('secret').type=show?'text':'password';$('reveal').textContent=show?'Ukryj':'Pokaż'}
+$('copykey').onclick=async()=>{try{await navigator.clipboard.writeText($('secret').value);$('help').textContent='Skopiowano klucz. Zapisz go w bezpiecznym miejscu. Nie udostępniaj go innym.'}catch{$('secret').type='text';$('secret').select()}}
+async function jpg(f){
+ if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5000000)throw Error('Wybierz JPG, PNG lub WebP do 5 MB.')
+ const im=await createImageBitmap(f),c=document.createElement('canvas'),scale=Math.min(1,480/Math.max(im.width,im.height))
+ c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale))
+ c.getContext('2d').drawImage(im,0,0,c.width,c.height);im.close()
+ return c.toDataURL('image/jpeg',0.78).split(',')[1]
 }
+async function save(del){
+ if(lock)return
+ const k=picked||key($('code').value),person=$('person').value.trim(),city=$('city').value.trim(),secret=$('secret').value.trim()
+ if(!/^[A-Z0-9][A-Z0-9/-]{1,39}$/.test(k))return $('error').textContent='Sprawdź znak stacji.'
+ if(!del&&(!person||!$('consent').checked))return $('error').textContent='Wpisz nazwę i potwierdź publiczną widoczność karty.'
+ if(!initial&&db.has(k))return $('error').textContent='Ten znak już istnieje. Otwórz go w książce.'
+ if(!/^[0-9a-f]{64}$/.test(secret))return $('error').textContent='Wpisz pełny klucz autora.'
+ if(!initial){try{localStorage.setItem(localKey(k)+':pending',secret)}catch{return $('error').textContent='Włącz pamięć witryny, aby zachować klucz.'}}
+ lock=true;$('save').disabled=$('remove').disabled=$('cancel').disabled=true
+ try{
+ const photo=del?null:$('pic').files[0]?await jpg($('pic').files[0]):$('clear').checked?'':null
+ const body=del?{op:'delete',k,secret,revision:initial.revision}:{op:initial?'update':'create',revision:initial?.revision,k,person,city,secret,photo,consent:true}
+ const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(15000)})
+ if(!res.ok){if(res.status===409)syncBook();throw Error(({409:'Karta istnieje lub zmieniła się. Otwórz ją ponownie.',403:'Klucz nie pasuje do tej karty.',413:'Za duże zdjęcie.',422:'Sprawdź dane i zdjęcie.',429:'Zbyt wiele prób. Odczekaj minutę.'})[res.status]||'Serwer nie potwierdził zapisu.')}
+ try{if(del)localStorage.removeItem(localKey(k));else localStorage.setItem(localKey(k),secret);localStorage.removeItem(localKey(k)+':pending')}catch{}
+ $('editor').close();$('filter').value='';await syncBook()
+ }catch(e){$('error').textContent=e.message||'Sprawdź połączenie.'}finally{lock=false;$('save').disabled=$('remove').disabled=$('cancel').disabled=false}
+}
+$('editor').oncancel=e=>{if(lock)e.preventDefault()}
+$('editor').onclose=()=>{$('secret').value=''}
 $('form').onsubmit=e=>{e.preventDefault();save(false)}
 $('cancel').onclick=()=>$('editor').close()
-$('remove').onclick=()=>{if(confirm('Usunąć wpis '+picked+' z tego urządzenia?'))save(true)}
+$('remove').onclick=()=>{if(confirm('Usunąć publiczną kartę '+picked+' ze wspólnej książki?'))save(true)}
 $('add').onclick=()=>edit('')
 $('filter').oninput=update
-$('book').onclick=()=>{view(false);$('now').hidden=true;$('directory').hidden=false;$('live').setAttribute('aria-pressed',false);$('book').setAttribute('aria-pressed',true);update()}
-function unavailable(){$('storage').textContent='Pamięć kontaktów niedostępna w tej przeglądarce.'}
-try{let req=indexedDB.open(prefix,1);req.onupgradeneeded=()=>req.result.createObjectStore('contacts',{keyPath:'k'});req.onerror=unavailable;req.onsuccess=()=>{conn=req.result;let all=conn.transaction('contacts').objectStore('contacts').getAll();all.onsuccess=()=>{for(let r of all.result)db.set(r.k,r);update()};all.onerror=unavailable}}catch{unavailable()}
-
+$('book').onclick=()=>{view(false);$('now').hidden=true;$('directory').hidden=false;$('live').setAttribute('aria-pressed',false);$('book').setAttribute('aria-pressed',true);update();syncBook()}
+syncBook();setInterval(()=>{if(!document.hidden)syncBook()},20000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncBook()})
 let current=null,seen=null,historyKey='',busy=false,reading=false,updated=0
 function draw(){
  let tx=current?.length>0, online=current!==null&&Date.now()-updated<5500
