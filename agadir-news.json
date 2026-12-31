@@ -1,6 +1,17 @@
 {
-  "updated": "2026-12-31T14:00:14Z",
+  "updated": "2026-12-31T20:03:18Z",
   "items": [
+    {
+      "date": "2026-12-31",
+      "source": "DGM – Vigilance marine",
+      "url": "https://marocmeteo.ma/fr/vigilance/marine",
+      "title_pl": "Pomarańczowy alert morski: silny wiatr na wybrzeżu Agadiru",
+      "title_en": "Orange marine alert: strong winds on the Agadir coast",
+      "title_ro": "Avertizare maritimă portocalie: vânt puternic pe coasta Agadirului",
+      "summary_pl": "Nowszy biuletyn DGM z 31 grudnia, godz. 09:30, wskazuje pomarańczowy alert dla odcinków Cap Tafelney–Cap Ghir, Cap Ghir–Agadir i Agadir–Aglou z powodu silnego wiatru. Unikaj narażonych miejsc nad wodą i sprawdzaj aktualizacje.",
+      "summary_en": "The newer DGM bulletin of 31 December at 09:30 indicates an orange alert for Cap Tafelney–Cap Ghir, Cap Ghir–Agadir and Agadir–Aglou due to strong winds. Avoid exposed coastal areas and check updates.",
+      "summary_ro": "Buletinul DGM mai recent din 31 decembrie, ora 09:30, indică o avertizare portocalie pentru Cap Tafelney–Cap Ghir, Cap Ghir–Agadir și Agadir–Aglou din cauza vântului puternic. Evitați zonele de coastă expuse și verificați actualizările."
+    },
     {
       "date": "2026-12-31",
       "source": "DGM – Vigilance générale",
@@ -14,25 +25,25 @@
     },
     {
       "date": "2026-12-31",
-      "source": "DGM – Vigilance marine",
-      "url": "https://www.marocmeteo.ma/fr/vigilance/marine",
-      "title_pl": "Żółte ostrzeżenie morskie: wybrzeże Agadiru",
-      "title_en": "Yellow marine warning: Agadir coast",
-      "title_ro": "Avertizare maritimă galbenă: coasta Agadirului",
-      "summary_pl": "Oficjalny biuletyn DGM wydany 30 grudnia o 08:46 obowiązuje 31 grudnia. Odcinki Cap Ghir–Agadir i Agadir–Aglou są objęte żółtym poziomem ostrzegawczym. Wśród zagrożeń w biuletynie wymieniono silny wiatr i niebezpieczne falowanie; nie ustalono przypisania każdego zjawiska do poszczególnych odcinków. Zachowaj ostrożność nad wodą.",
-      "summary_en": "The official DGM bulletin issued on 30 December at 08:46 applies on 31 December. The Cap Ghir–Agadir and Agadir–Aglou coastal sections are under yellow vigilance. The bulletin lists strong winds and dangerous swell among hazards; the allocation of each hazard to individual sections has not been established. Exercise caution near the water.",
-      "summary_ro": "Buletinul oficial DGM emis pe 30 decembrie la ora 08:46 este valabil pe 31 decembrie. Sectoarele de coastă Cap Ghir–Agadir și Agadir–Aglou sunt sub avertizare galbenă. Buletinul menționează vânt puternic și hulă periculoasă printre riscuri; nu a fost stabilită repartizarea fiecărui fenomen pe sectoare. Fiți prudenți în apropierea apei."
+      "source": "NARSA / MAP / SNRTnews",
+      "url": "https://snrtnews.com/fr/article/vacances-du-nouvel-an-la-narsa-appelle-les-usagers-de-la-route-a-faire-preuve-de-la-plus",
+      "title_pl": "NARSA apeluje o ostrożność podczas podróży noworocznych",
+      "title_en": "NARSA urges caution during New Year travel",
+      "title_ro": "NARSA recomandă prudență în călătoriile de Anul Nou",
+      "summary_pl": "31 grudnia agencja ostrzegła przed zwiększonym ruchem w kraju. Zaleca planowanie podróży, kontrolę pojazdu i dostosowanie prędkości do warunków. Komunikat nie potwierdza konkretnych korków ani zamknięć w Agadirze.",
+      "summary_en": "On 31 December the agency warned of increased nationwide traffic. It recommends planning journeys, checking vehicles and adjusting speed to conditions. The statement does not confirm specific congestion or closures in Agadir.",
+      "summary_ro": "Pe 31 decembrie, agenția a avertizat asupra intensificării traficului la nivel național. Recomandă planificarea călătoriilor, verificarea vehiculelor și adaptarea vitezei la condiții. Comunicatul nu confirmă ambuteiaje sau închideri concrete în Agadir."
     },
     {
       "date": "2026-12-31",
-      "source": "ADM / DGM / Médias24",
-      "url": "https://www.adm.co.ma/ar/%D8%A7%D9%84%D8%B7%D9%82%D8%B3",
-      "title_pl": "Silny wiatr na autostradzie Marrakesz–Agadir",
-      "title_en": "Strong winds on the Marrakech–Agadir motorway",
-      "title_ro": "Vânt puternic pe autostrada Marrakech–Agadir",
-      "summary_pl": "Oficjalny operator ADM wskazuje silny wiatr na trasie Marrakesz–Agadir 31 grudnia. Zachowaj ostrożność. Prognoza DGM przewiduje także poranne mgły lub mżawkę w Souss i lokalne przymrozki w Atlasie. Nie potwierdzono zamknięcia autostrady; nie oznacza to braku utrudnień.",
-      "summary_en": "Official motorway operator ADM indicates strong winds on the Marrakech–Agadir route on 31 December. Exercise caution. The DGM forecast also indicates morning mist or drizzle in Souss and local frost in the Atlas. A motorway closure has not been confirmed; this does not mean there are no disruptions.",
-      "summary_ro": "Operatorul oficial ADM indică vânt puternic pe ruta Marrakech–Agadir pe 31 decembrie. Circulați cu prudență. Prognoza DGM indică și ceață sau burniță dimineața în Souss și îngheț local în Atlas. Închiderea autostrăzii nu a fost confirmată; aceasta nu înseamnă că nu există perturbări."
+      "source": "Agadirino",
+      "url": "https://agadirino.ma/2026/12/31/%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D8%B1-%D8%AA%D8%B3%D8%AA%D9%82%D8%A8%D9%84-%D8%A7%D9%84%D8%B3%D9%86%D8%A9-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-2027-%D8%A8%D8%B9%D8%B1%D9%88%D8%B6-%D8%A7%D9%84/",
+      "title_pl": "Zapowiadane fajerwerki na Corniche",
+      "title_en": "Fireworks announced on the Corniche",
+      "title_ro": "Focuri de artificii anunțate pe Corniche",
+      "summary_pl": "Lokalne media zapowiadają pokaz wieczorem 31 grudnia. Dokładna godzina i realizacja przy silnym wietrze nie są potwierdzone. Przestrzegaj ostrzeżeń morskich.",
+      "summary_en": "Local media announce a display on the evening of 31 December. The exact time and whether it will proceed in strong winds are unconfirmed. Follow marine warnings.",
+      "summary_ro": "Presa locală anunță un spectacol în seara de 31 decembrie. Ora exactă și desfășurarea în condiții de vânt puternic nu sunt confirmate. Respectați avertizările maritime."
     },
     {
       "date": "2026-12-28",
@@ -79,15 +90,15 @@
       "summary_ro": "Un sindicat din Taroudant a anunțat un protest pașnic pe 2 ianuarie 2027 în fața academiei regionale de educație din Agadir. Nu au fost confirmate închideri de drumuri."
     },
     {
-      "date": "2026-12-30",
-      "source": "Agadir24",
-      "url": "https://agadir24.info/%D9%85%D9%81%D8%A7%D8%B1%D9%82%D8%A9%D9%83%D8%B1%D9%88%D9%8A%D8%A9-%D8%A8%D8%B3%D9%88%D8%B3-%D8%AF%D9%8A%D8%B1%D8%A8%D9%8A-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A-%D9%8A%D8%A8%D8%AD%D8%AB-%D8%B9%D9%86.html",
-      "title_pl": "Derby Souss 2 stycznia: stadion nadal nieustalony",
-      "title_en": "Souss derby on 2 January: venue still unconfirmed",
-      "title_ro": "Derby-ul Souss din 2 ianuarie: stadionul rămâne neconfirmat",
-      "summary_pl": "Mecz Hassania Agadir – Amal Tiznit zaplanowano na 2 stycznia 2027. Sport News Africa podaje 16:00 GMT (17:00 czasu marokańskiego), co różni się od wcześniejszej informacji lokalnej. Stadion i godzina lokalna wymagają oficjalnego potwierdzenia.",
-      "summary_en": "Hassania Agadir versus Amal Tiznit is scheduled for 2 January 2027. Sport News Africa lists 16:00 GMT (17:00 Moroccan time), differing from earlier local reporting. The venue and local kick-off time require official confirmation.",
-      "summary_ro": "Meciul Hassania Agadir – Amal Tiznit este programat pe 2 ianuarie 2027. Sport News Africa indică ora 16:00 GMT (17:00, ora Marocului), diferită de informația locală anterioară. Stadionul și ora locală de începere necesită confirmare oficială."
+      "date": "2026-12-31",
+      "source": "Hesport / komunikat klubu",
+      "url": "https://www.hesport.com/%D8%A7%D9%84%D8%AD%D8%B3%D9%86%D9%8A%D8%A9-%D9%8A%D8%B3%D8%AA%D9%82%D8%A8%D9%84-%D8%AA%D8%B2%D9%86%D9%8A%D8%AA-%D8%A8%D9%85%D9%88%D9%84%D8%A7%D9%8A-%D8%B1%D8%B4%D9%8A%D8%AF-465394.html",
+      "title_pl": "Derby Souss przeniesione do Casablanki",
+      "title_en": "Souss derby moved to Casablanca",
+      "title_ro": "Derby-ul Souss mutat la Casablanca",
+      "summary_pl": "Według komunikatu klubu cytowanego przez Hesport mecz Hassania Agadir – Amal Tiznit odbędzie się 2 stycznia 2027 o 16:00 czasu lokalnego na stadionie Moulay Rachid. Bilety wyłącznie online; bez kibiców gości.",
+      "summary_en": "According to the club statement quoted by Hesport, Hassania Agadir versus Amal Tiznit will take place on 2 January 2027 at 16:00 local time at Moulay Rachid stadium. Online tickets only; no away supporters.",
+      "summary_ro": "Conform comunicatului clubului citat de Hesport, meciul Hassania Agadir – Amal Tiznit va avea loc pe 2 ianuarie 2027 la ora 16:00, ora locală, pe stadionul Moulay Rachid. Bilete exclusiv online; fără suporteri ai echipei oaspete."
     },
     {
       "date": "2026-12-18",
@@ -99,17 +110,6 @@
       "summary_pl": "Od 15 grudnia 2026 do 15 stycznia 2027 klub fotografii Agadiru organizuje wystawy, spotkania i warsztaty w ośmiu miastach regionu: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout i Tata. W centrum informacji turystycznej na Corniche trwa wystawa Houcine’a Boumayla od 21 grudnia do 15 stycznia.",
       "summary_en": "From 15 December 2026 to 15 January 2027, the Agadir photography club organises exhibitions, meetings and workshops in eight regional towns: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout and Tata. Houcine Boumayla’s exhibition runs at the Corniche Tourist Information Centre from 21 December to 15 January.",
       "summary_ro": "Între 15 decembrie 2026 și 15 ianuarie 2027, clubul de fotografie din Agadir organizează expoziții, întâlniri și ateliere în opt orașe din regiune: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout și Tata. Expoziția lui Houcine Boumayla are loc la Centrul de Informare Turistică de pe Corniche, între 21 decembrie și 15 ianuarie."
-    },
-    {
-      "date": "2026-12-28",
-      "source": "iTicket / Chems Ayour",
-      "url": "https://iticket.ma/fr/events/concerts/reveillon-2027-diner-marocain-fantasia-and-grande-soiree",
-      "title_pl": "Sylwester w Chems Ayour – 31 grudnia",
-      "title_en": "New Year's Eve at Chems Ayour – 31 December",
-      "title_ro": "Revelion la Chems Ayour – 31 decembrie",
-      "summary_pl": "31 grudnia 2026, 20:30–23:55 czasu lokalnego: kolacja marokańska, Fantasia i DJ. Bilety: 900 MAD dla dorosłych, 450 MAD dla dzieci w wieku 2–12 lat. Napoje dodatkowo płatne; dostępny transport w obie strony, warunki do potwierdzenia.",
-      "summary_en": "31 December 2026, 20:30–23:55 local time: Moroccan dinner, Fantasia and DJ. Tickets: MAD 900 for adults, MAD 450 for children aged 2–12. Drinks cost extra; return transport is available, terms to be confirmed.",
-      "summary_ro": "31 decembrie 2026, 20:30–23:55, ora locală: cină marocană, Fantasia și DJ. Bilete: 900 MAD pentru adulți, 450 MAD pentru copiii de 2–12 ani. Băuturile se plătesc separat; transportul dus-întors este disponibil, condițiile trebuie confirmate."
     }
   ]
 }
