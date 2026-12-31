@@ -55,7 +55,7 @@ function ensure(i){
  const loaded=new Promise((resolve,reject)=>{
   image.onload=()=>{overlay.appendChild(image);resolve(image)};
   image.onerror=()=>reject(new Error('Banner image unavailable'));
-  image.src='./images/daylight-v1/'+stems[i]+'.webp';
+  image.src='./images/daylight-4-travellers/'+stems[i]+'.webp';
  }).catch(error=>{layers.delete(i);throw error});
  layers.set(i,loaded);
  return loaded;

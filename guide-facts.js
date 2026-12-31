@@ -7,25 +7,25 @@ const busGroups=[
   [[...airportHours,...hourly(7,17),17.5,18,19,19.5,20],[0,4,6,...hourly(8,18),18.5,19,20,20.5]],
   [[...airportHours,...hourly(7,18),18.5,...hourly(19,23)],[0,4,6,...hourly(8,23)]]
 ];
-const rows={Hire:[465,465],Fuel:[249,249],Lunch:[410,610],Dinner:[340,550],AirportTaxi:[133,133],CityTaxi:[74,74],Extras:[160,310],Fees:[156,156]};
+const rows={Hire:[432,432],Fuel:[219,219],Lunch:[410,610],Dinner:[340,550],AirportTaxi:[100,100],CityTaxi:[111,111],Extras:[160,310],Fees:[143,143]};
 const totals=[0,1].map(i=>Object.values(rows).reduce((sum,values)=>sum+values[i],0));
 const facts={
- group:3, tripStart:'2027-03-12',tripEnd:'2027-03-17',timeZone:'Africa/Casablanca',
+ group:4, tripStart:'2027-03-12',tripEnd:'2027-03-17',timeZone:'Africa/Casablanca',
  hotel:{name:'Sables d’Or Appart Hôtel',address:'G7 Sonaba, Agadir, Maroc',area:'G7 Sonaba',phone:'+212528221200',checked:'2026-12-24',source:'https://www.sablesdorhotel.com/en/contact',point:'30.40057,-9.59562',wazeId:'ChIJr-dYmlu3sw0RrvPru7feTag'},
  flights:{out:{flight:'EZY2285',dep:'07:15',arr:'11:15'},back:{flight:'EZY2286',dep:'18:35',arr:'22:40'},status:'booking', source:'https://www.easyjet.com/en/flight-tracker'},
  airline:{bag:[45,36,20],weight:15,opens:30,closes:2,checked:'2026-12-24',bags:'https://www.easyjet.com/en/help/baggage/cabin-bags',checkin:'https://www.easyjet.com/en/help/booking-and-check-in/check-in',pass:'https://www.easyjet.com/en/help-centre/search?q=boarding+pass'},
  bus:{single:50,return:80,validDays:15,minutes:50,checked:'2026-12-24',source:'https://www.alsa.ma/fr/navette-aeroport',groups:busGroups},
- finance:{rows,mad:totals,gbp:totals.map(n=>Math.round(n/13.225)),attractions:325,cushionGbp:400,asOf:'2026-12-21',status:'estimate'},
+ finance:{rows,mad:totals,gbp:totals.map(n=>Math.round(n/13.225)),attractions:325,cushionGbp:400,asOf:'2026-12-31',status:'estimate'},
  taxi:{mad:200,status:'estimate'},
  days:[
-  {id:'arrival',start:'11:15',end:'20:30',point:'30.40057,-9.59562',route:'logistyka',groupMad:[880,1230],kind:'city'},
-  {id:'north',start:'08:00',end:'18:20',point:'Taghazout, Morocco',route:'roadtrips',groupMad:[569,819],kind:'car'},
-  {id:'south',start:'06:50',end:'17:40',point:'Cremavera Tiznit Morocco',route:'roadtrips',groupMad:[664,919],kind:'car'},
-  {id:'east',start:'08:00',end:'18:00',point:'Amskroud, Morocco',route:'roadtrips',groupMad:[612,782],kind:'car'},
-  {id:'city',start:'07:45',end:'20:30',point:'La Médina d’Agadir Coco Polizzi',route:'plandnia',groupMad:[1425,1870],kind:'city'},
+  {id:'arrival',start:'11:15',end:'20:30',point:'30.40057,-9.59562',route:'logistyka',groupMad:[1130,1580],kind:'city'},
+  {id:'north',start:'08:00',end:'18:20',point:'Taghazout, Morocco',route:'roadtrips',groupMad:[718,1038],kind:'car'},
+  {id:'south',start:'06:50',end:'17:40',point:'Cremavera Tiznit Morocco',route:'roadtrips',groupMad:[826,1141],kind:'car'},
+  {id:'east',start:'08:00',end:'18:00',point:'Amskroud, Morocco',route:'roadtrips',groupMad:[765,980],kind:'car'},
+  {id:'city',start:'07:45',end:'20:30',point:'La Médina d’Agadir Coco Polizzi',route:'plandnia',groupMad:[1980,2640],kind:'city'},
   {id:'return',start:'14:30',end:'18:35',point:'Agadir Al Massira Airport',route:'logistyka',kind:'departure'}
  ],
- mountain:{departure:'07:45',driveHours:[5.5,6.5],km:[320,350],groupMad:[570,820],status:'option',point:'Tizi n’Test Pass Morocco',road:'https://www.marocmeteo.ma/fr/carte-de-vigilance-g%C3%A9n%C3%A9rale'}
+ mountain:{departure:'07:45',driveHours:[5.5,6.5],km:[320,350],groupMad:[710,1060],status:'option',point:'Tizi n’Test Pass Morocco',road:'https://www.marocmeteo.ma/fr/carte-de-vigilance-g%C3%A9n%C3%A9rale'}
 };
 const range=a=>a.join('–'), mad=a=>range(a)+' MAD';
 const bag=facts.airline.bag.join(' × ');
