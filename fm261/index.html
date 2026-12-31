@@ -28,9 +28,10 @@ header{font-size:clamp(16px,5.25vw,21px);gap:6px;white-space:nowrap}header #stat
 .heading h1 span{display:block;font:inherit;letter-spacing:inherit;color:#63dcff;margin-top:3px}
 .clock{text-align:right}.clock small{display:block;color:#a5c7db;letter-spacing:2px;font-size:11px;margin-bottom:4px}
 #ukclock{font:700 clamp(18px,5.8vw,32px)/1.15 monospace;letter-spacing:0;color:#f1f9ff;font-variant-numeric:tabular-nums}
+.heading{white-space:nowrap;align-items:baseline;gap:6px;flex-wrap:nowrap}.heading h1{font-size:min(5.8vw,36px);line-height:1.2}.heading h1 span{display:inline;margin:0}.clock{flex:none}#ukclock{font-size:min(4.9vw,31px)}
 </style>
 <main><header><div id=signal></div><b>HUBLink <em>FM261</em></b><div id=status>● Łączenie</div></header>
-<div class="heading"><h1>Fajwokloki <span>TG26102</span></h1><div class="clock"><small>CZAS UK</small><time id="ukclock" aria-label="Czas w Wielkiej Brytanii">--:--:--</time></div></div>
+<div class="heading"><h1><span>TG26102</span>Fajwokloki</h1><div class="clock"><time id="ukclock" aria-label="Czas w Wielkiej Brytanii">--:--:--</time></div></div>
 <nav><button id=live aria-pressed=true>Na żywo</button><button id=book aria-pressed=false>Książka</button></nav>
 <div id=now><article aria-live=polite><small id=state>SVXLINK</small><strong id=call>Łączenie…</strong><small id=via>UK North</small>
 <div id=cards></div><svg id=antenna preserveAspectRatio="xMidYMax slice" viewBox="0 0 600 157" aria-hidden=true><defs><pattern id=g width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#61cafa" opacity=".10"/></pattern></defs><path fill="url(#g)" d="M0 0H600V160H0Z"/>
@@ -40,7 +41,7 @@ header{font-size:clamp(16px,5.25vw,21px);gap:6px;white-space:nowrap}header #stat
 
 <section id=directory hidden><div class=line style="border:0"><b>Książka FM261 <small id=count></small></b><button id=add>+ Moja karta</button></div><p id=storage>Wczytywanie wspólnej książki…</p><input type=search id=filter placeholder="Znak, nazwisko lub miasto" aria-label="Szukaj kontaktu"><div id=entries></div></section>
 <dialog id=editor><form id=form autocomplete=off><h2>Karta stacji</h2><label>Znak lub węzeł<input id=code maxlength=40 required></label><label><span id=caption></span><input id=person required maxlength=80></label><label>Miasto<input id=city maxlength=65></label><label>Zdjęcie · JPG, PNG, WebP do 5 MB<input id=pic type=file accept="image/jpeg,image/png,image/webp"></label><label id=clearbox><input type=checkbox id=clear> Usuń zdjęcie</label><p id=help></p><label>Klucz autora<input type=password id=secret maxlength=64 autocomplete=off autocapitalize=none spellcheck=false></label><button id=reveal type=button>Pokaż</button><button id=copykey type=button>Kopiuj klucz</button><p><label><input type=checkbox id=consent> To moja stacja lub mój węzeł. Zgadzam się na publiczne wyświetlanie wpisanych danych i zdjęcia.</label></p><p role=alert id=error></p><div class=buttons><button type=button id=cancel>Anuluj</button><button type=button id=remove>Usuń kartę</button><button id=save>Zapisz</button></div></form></dialog>
-<footer><span id=stamp>—</span><a href="https://s1.d4a.uk/" target="_blank" rel="noopener">Reflektor ↗</a></footer><p id=note>v12 · Godziny według serwera, bez daty. Widoczny znak może należeć do bramki lub mostu, nie do operatora.</p></main>
+<footer><span id=stamp>—</span><a href="https://s1.d4a.uk/" target="_blank" rel="noopener">Reflektor ↗</a></footer><p id=note>v13 · Godziny według serwera, bez daty. Widoczny znak może należeć do bramki lub mostu, nie do operatora.</p></main>
 <script>
 const $=id=>document.getElementById(id)
 for(const h of [6,13,22,10,17,7]){let i=document.createElement('i');i.style.height=h+'px';$('signal').append(i)}
