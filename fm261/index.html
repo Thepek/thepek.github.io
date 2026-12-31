@@ -12,15 +12,15 @@ nav button{padding:10px 3px;font-size:13px}nav{gap:3px}.badge{border-radius:18px
 <path fill="#126083" d="M0 78L59 98L110 85L174 113L210 107L310 145L412 103L455 111L520 81L600 104V160H0Z"/><path fill="#0c3c59" d="M0 98L80 118L130 108L240 143L380 119L411 133L555 103L600 85V160H0Z"/><path fill="#081929" d="M0 131L58 129L167 147L245 129L301 120L405 141L480 134L600 118V160H0Z"/></svg></article><div id=cards></div>
 <section><small>Ostatni wpis reflektora</small><div id=last></div></section></div>
 <section id=history hidden></section>
-<section id=directory hidden><div class=line style="border:0"><b>Moje kontakty</b><button id=add>+ Dodaj</button></div><p id=storage>Kontakty i zdjęcia są tylko w tej przeglądarce. Wyczyszczenie danych strony usunie wpisy.</p><input type=search id=filter placeholder="Znak, nazwisko lub miasto" aria-label="Szukaj kontaktu"><div id=entries></div></section>
+<section id=directory hidden><div class=line style="border:0"><b>Moje kontakty</b><button hidden id=add>+ Dodaj</button></div><p id=storage>Kontakty i zdjęcia są tylko w tej przeglądarce. Wyczyszczenie danych strony usunie wpisy.</p><input type=search id=filter placeholder="Znak, nazwisko lub miasto" aria-label="Szukaj kontaktu"><div id=entries></div></section>
 <dialog id=editor><form id=form><h2>Karta stacji</h2><label>Znak lub węzeł<input id=code maxlength=40 required></label><label><span id=caption></span><input id=person maxlength=80></label><label>Miasto<input id=city maxlength=65></label><label>Zdjęcie · JPG, PNG, WebP do 5 MB<input id=pic type=file accept="image/jpeg,image/png,image/webp"></label><label id=clearbox><input type=checkbox id=clear> Usuń zdjęcie</label><p>Zapis tylko w tej przeglądarce. Dodawaj zdjęcia za zgodą właściciela.</p><p role=alert id=error></p><div class=buttons><button type=button id=cancel>Anuluj</button><button type=button id=remove>Usuń</button><button id=save>Zapisz</button></div></form></dialog>
-<footer><span id=stamp>—</span><a href="https://s1.d4a.uk/" target="_blank" rel="noopener">Reflektor ↗</a></footer><p id=note>v4 · Godziny według serwera, bez daty. Widoczny znak może należeć do bramki lub mostu, nie do operatora.</p></main>
+<dialog id=inspect><div id=inspectBody></div><button onclick="this.closest('dialog').close()">Zamknij</button></dialog><footer><span id=stamp>—</span><a href="https://s1.d4a.uk/" target="_blank" rel="noopener">Reflektor ↗</a></footer><p id=note>v5 · Godziny według serwera, bez daty. Widoczny znak może należeć do bramki lub mostu, nie do operatora.</p></main>
 <script>
 const $=id=>document.getElementById(id)
 for(const h of [6,13,22,10,17,7]){let i=document.createElement('i');i.style.height=h+'px';$('signal').append(i)}
 function view(hist){$('directory').hidden=true;$('book').setAttribute('aria-pressed',false);$('now').hidden=hist;$('history').hidden=!hist;$('live').setAttribute('aria-pressed',!hist);$('list').setAttribute('aria-pressed',hist)}
 $('live').onclick=()=>view(false);$('list').onclick=()=>view(true)
-function rows(id,a){let box=$(id);box.replaceChildren();if(!a?.length)box.textContent=a?'Brak wpisów dla TG 26102':'Historia niedostępna';else for(const x of a){let row=document.createElement('div');row.className='line';for(const [tag,v] of [['b',x.name],['span',x.type==='Trunk'?'Trunk':''],['time',x.time]]){if(tag==='b'){let btn=action(v,()=>edit(key(v)));btn.title='Karta stacji';row.append(btn)}else{let elem=document.createElement(tag);elem.textContent=v;row.append(elem)}}box.append(row)}}
+function rows(id,a){let box=$(id);box.replaceChildren();if(!a?.length)box.textContent=a?'Brak wpisów dla TG 26102':'Historia niedostępna';else for(const x of a){let row=document.createElement('div');row.className='line';for(const [tag,v] of [['b',x.name],['span',x.type==='Trunk'?'Trunk':''],['time',x.time]]){if(tag==='b'){let btn=action(v,()=>inspect(key(v)));btn.title='Karta stacji';row.append(btn)}else{let elem=document.createElement(tag);elem.textContent=v;row.append(elem)}}box.append(row)}}
 const db=new Map(),prefix='fm261-contacts-v1'
 const key=n=>String(n).trim().toUpperCase().replace(/-(P50|P[0-9]+|N[0-9]+|[0-9]+)$/,'')
 const known={MB7IMM:['Bramka simplex','Doncaster'],GB3HF:['Przemiennik','Doncaster'],MB7ITN:['Bramka','Luton'],MB7IQW:['Bramka','London'],MB7IVX:['Bramka','Bury'],MB7IYW:['Bramka','Grimethorpe']}
@@ -28,15 +28,37 @@ function info(k){return Object.hasOwn(known,k)?known[k]:/^MB[67]/.test(k)?['Bram
 let conn,displayed='',activeKeys=[],picked='',rev=0
 function el(tag,text,css){let x=document.createElement(tag);if(text)x.textContent=text;if(css)x.className=css;return x}
 function action(label,fn){let b=el('button',label);b.type='button';b.onclick=fn;return b}
-function badge(k){
- const entry=db.get(k),[type,town]=info(k),card=el('div','','badge'),body=el('div','','body'),top=el('div','','line')
+function inspect(k){
+ $('inspectBody').replaceChildren(liveBadge(k));$('inspect').showModal()
+}
+$('inspect').onclose=()=>$('inspectBody').replaceChildren()
+function liveBadge(k){
+ const [type]=info(k)
+ if(type!=='Stacja')return badge(k,{state:'node'})
+ const box=el('div');box.append(badge(k,{state:'pending'}))
+ async function lookup(){
+ let data={state:'unavailable'}
+ try{
+ const response=await fetch('https://hublink-fm261.flowerygnat16.chatgpt.site/api/profile?call='+encodeURIComponent(k),{cache:'no-store',signal:AbortSignal.timeout(12000)})
+ if(response.ok)data=await response.json()
+ }catch{}
+ if(!box.isConnected)return
+ if(data.state==='busy'){setTimeout(()=>{if(box.isConnected)lookup()},1700);return}
+ box.replaceChildren(badge(k,data))
+ }
+ lookup();return box
+}
+function badge(k,result=null){
+ const found=result?.state==='found',missing=result?.state==='missing'
+ const entry=found?result:(!result||missing?db.get(k):null),[type,town]=info(k),card=el('div','','badge'),body=el('div','','body'),top=el('div','','line')
  top.append(el('small','FM261  /  '+type.toUpperCase()),el('small','TG 26102'))
  let face=el('div',k.slice(0,2),'face')
- if(entry?.photo){face=el('img','','face');face.alt='Zdjęcie '+k;face.src=entry.photo}
- const txt=el('div');txt.append(el('b',k),el('div',entry?.person|| (type==='Stacja'?'Brak w Twojej książce':type)),el('small',entry?.city||town||''))
+ if(entry?.photo){face=el('img','','face');face.alt='Zdjęcie '+k;face.referrerPolicy='no-referrer';face.onerror=()=>face.replaceWith(el('div',k.slice(0,2),'face'));face.src=entry.photo}
+ const txt=el('div');txt.append(el('b',k),el('div',entry?.person|| (type!=='Stacja'?type:found?'Stacja QRZ':missing?'Nie znaleziono w QRZ':result?.state==='disabled'?'QRZ niepodłączone':result?.state==='pending'?'Sprawdzam QRZ…':result?'QRZ niedostępne':'Kontakt lokalny')),el('small',entry?.city||town||''))
  body.append(face,txt)
  const buttons=el('div','','buttons')
- buttons.append(action(entry?'Edytuj':'+ Dodaj do książki',()=>edit(k)))
+ if(found)buttons.append(el('small','Profil na żywo · QRZ'))
+ if(!result||missing)buttons.append(action(entry?'Edytuj':'+ Dodaj do książki',()=>{$('inspect').close();edit(k)}))
  if(/^[A-Z0-9]+[0-9][A-Z]+$/.test(k)){
  const a=el('a','QRZ.com ↗');a.href='https://www.qrz.com/';a.target='_blank';a.rel='noopener noreferrer'
  buttons.append(action('Kopiuj znak',async e=>{let b=e.currentTarget;try{await navigator.clipboard.writeText(k);b.textContent='Skopiowano'}catch{b.textContent=k}}),a)
@@ -46,14 +68,14 @@ function badge(k){
 function cards(names){
  activeKeys=[...new Set(names.filter(Boolean).map(key))]
  let hash=JSON.stringify([activeKeys,rev]);if(hash===displayed)return
- displayed=hash;$('cards').replaceChildren(...activeKeys.map(badge))
+ displayed=hash;$('cards').replaceChildren(...activeKeys.map(liveBadge))
 }
 function update(){
  rev++;cards(activeKeys)
  let q=$('filter').value.toUpperCase().trim()
  let results=[...db.keys()].sort().filter(k=>[k,db.get(k).person,db.get(k).city].join(' ').toUpperCase().includes(q))
- $('entries').replaceChildren(...results.map(badge))
- if(!results.length)$('entries').textContent=q?'Brak wyników':'Dodaj pierwszy kontakt ze znaku w historii lub wpisz go ręcznie.'
+ $('entries').replaceChildren(...results.map(k=>badge(k)))
+ if(!results.length)$('entries').textContent=q?'Brak wyników':'Jeśli QRZ nie znajdzie znaku, na karcie pojawi się opcja dodania kontaktu.'
 }
 function edit(k){
  const old=db.get(k),[type,town]=info(k);picked=k
