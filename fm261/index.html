@@ -141,7 +141,7 @@ html.sun,.sun body{background:white;color:#061321;color-scheme:light}
 
 <section id=directory hidden><div class=line style="border:0"><b>Książka FM261 <small id=count></small></b><button id=add>+ Moja karta</button></div><p id=storage>Wczytywanie wspólnej książki…</p><input type=search id=filter placeholder="Znak, nazwisko lub miasto" aria-label="Szukaj kontaktu"><div id=entries></div></section>
 <dialog id=editor><form id=form autocomplete=off><h2>Karta stacji</h2><label>Znak lub węzeł<input id=code maxlength=40 required></label><label><span id=caption></span><input id=person required maxlength=80></label><label>Miasto<input id=city maxlength=65></label><label>Zdjęcie · JPG, PNG, WebP do 5 MB<input id=pic type=file accept="image/jpeg,image/png,image/webp"></label><label id=clearbox><input type=checkbox id=clear> Usuń zdjęcie</label><p id=help></p><label>Klucz autora<input type=password id=secret maxlength=64 autocomplete=off autocapitalize=none spellcheck=false></label><button id=reveal type=button>Pokaż</button><button id=copykey type=button>Kopiuj klucz</button><p><label><input type=checkbox id=consent> To moja stacja lub mój węzeł. Zgadzam się na publiczne wyświetlanie wpisanych danych i zdjęcia.</label></p><p role=alert id=error></p><div class=buttons><button type=button id=cancel>Anuluj</button><button type=button id=remove>Usuń kartę</button><button id=save>Zapisz</button></div></form></dialog>
-<footer><span id=stamp>—</span><a href="https://s1.d4a.uk/" target="_blank" rel="noopener">Reflektor ↗</a></footer><p id=note>v18 · Godziny według serwera, bez daty. Widoczny znak może należeć do bramki lub mostu, nie do operatora.</p></main>
+<footer><span id=stamp>—</span><a href="https://s1.d4a.uk/" target="_blank" rel="noopener">Reflektor ↗</a></footer><p id=note>v19 · Godziny według serwera, bez daty. Widoczny znak może należeć do bramki lub mostu, nie do operatora.</p></main>
 <script>
 const $=id=>document.getElementById(id)
 for(const h of [6,13,22,10,17,7]){let i=document.createElement('i');i.style.height=h+'px';$('signal').append(i)}
@@ -179,16 +179,13 @@ function el(tag,text,css){let x=document.createElement(tag);if(text)x.textConten
 function action(label,fn){let b=el('button',label);b.type='button';b.onclick=fn;return b}
 function badge(k){
  if(!db.has(k))return document.createDocumentFragment()
- const entry=db.get(k),[type,town]=info(k),card=el('div','','badge'),body=el('div','','body'),top=el('div','','line')
- top.append(el('b','HUBLink FM261'),el('span','LEGITYMACJA STACJI'))
+ const entry=db.get(k),[type,town]=info(k),card=el('div','','badge'),body=el('div','','body')
  let face=el('div',entry.person.split(/ +/).slice(0,2).map(n=>n[0]).join('').toUpperCase(),'face')
  if(entry?.photo){face=el('img','','face');face.alt='Zdjęcie '+k;face.loading='lazy';face.src=entry.photo}
  const txt=el('div');let sign=action(k,()=>edit(k));sign.className='callsign';txt.append(el('small','ZNAK  /  '+type.toUpperCase()),sign,el('small',type==='Stacja'?'OPERATOR':'NAZWA WĘZŁA'),el('div',entry.person,'holder'))
  if(entry.city||town)txt.append(el('small','QTH'),el('div',entry.city||town,'town'))
  body.append(face,txt)
- const strip=el('div','','strip')
- strip.append(el('span','TG 26102   /   FAJWOKLOKI'),el('div','','foil'))
- const plate=el('div','','plate');plate.append(top,body,strip)
+ const plate=el('div','','plate');plate.append(body)
  const buttons=el('div','','buttons')
  buttons.append(action(token(k)?'Edytuj':'Mam klucz autora',()=>edit(k)))
  if(/^[A-Z0-9]+[0-9][A-Z]+$/.test(k)){
