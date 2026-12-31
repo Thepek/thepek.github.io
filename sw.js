@@ -1,5 +1,5 @@
 // Refresh the guide with the December audit corrections.
-const CACHE='maroko-pwa-v21';const ROOT=new URL('./',self.location).href;
+const CACHE='maroko-pwa-v22';const ROOT=new URL('./',self.location).href;
 const NEWS_URL=new URL('agadir-news.json',ROOT);
 const isNews=u=>u.origin===NEWS_URL.origin&&u.pathname===NEWS_URL.pathname;
 async function editionTime(r){
