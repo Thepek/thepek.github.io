@@ -281,7 +281,7 @@ const cpsInfo={
     "Requires a compatible BLE adapter; universal hardware compatibility is not established.",
     "https://github.com/osagem/dm32-web-cps-flasher"
   ],
-  "sm00Z Scanner": ["desktop","Dedykowany CPS dla Windows 10/11 oraz aplikacja Android; oddzielny format skanera, nie uniwersalny CPS.","Dedicated Windows 10/11 CPS and Android app; scanner-specific format, not a universal CPS.","https://github.com/sm00Z/firmware/releases/tag/v3.7.0"],
+  "sm00Z Scanner": ["desktop","Dedykowany CPS dla Windows 10/11 oraz aplikacja Android; oddzielny format skanera, nie uniwersalny CPS.","Dedicated Windows 10/11 CPS and Android app; scanner-specific format, not a universal CPS.","https://github.com/sm00Z/firmware/releases/tag/v3.8.0"],
   "CODEPLUGGER": ["desktop","Generator CSV dla fabrycznego CPS, nie zastępuje edytora.","Stock-CPS CSV generator, not a replacement editor.","https://github.com/jimdawdy-hub/codeplugger/releases/tag/v0.4.0"],
   "CodePlugger Modified": ["source","Generator plików CSV, WaveX i qdmr; format zależy od firmware.","CSV, WaveX and qdmr file generator; format depends on firmware.","https://github.com/Adarack/codeplugger-modified"],
   "rf-tui": ["desktop","Terminalowy edytor i flasher dla RadioFoundry/Lyra, nie aplikacja graficzna.","Terminal editor and flasher for RadioFoundry/Lyra, not a graphical application.","https://github.com/nrf-asdf/rf-tui/releases/tag/v0.3.0"],

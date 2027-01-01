@@ -1,8 +1,8 @@
 "use strict";
 const ROOT=new URL("./",self.registration.scope);
-const CACHE="dm32-radar-offline-v17";
+const CACHE="dm32-radar-offline-v18";
 const assets=[
-  "./","index.html","radar.css?v=11","catalog.js?v=10","english.js?v=10","cps-info.js?v=8","screens.js?v=1","radar.js?v=16","pwa.js?v=1",
+  "./","index.html","radar.css?v=12","catalog.js?v=11","english.js?v=11","cps-info.js?v=9","screens.js?v=1","radar.js?v=17","pwa.js?v=1",
   "mark.svg","baofeng-dm32-portrait.webp","manifest.webmanifest","dm32-icon-192.png","dm32-icon-512.png","dm32-icon-180.png",
   ...["capsule.svg","capsule-plus.svg","crucible.png","ddm32.png","eternal.svg","hk6b.svg","kraken.svg","lyra.png","m6oer.png","open25.svg","radio.svg","radiofoundry.svg","radioworks.png","wavex.png"].map(x=>"brands/"+x)
 ].map(p=>new URL(p,ROOT).href);

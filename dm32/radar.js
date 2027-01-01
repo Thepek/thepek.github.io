@@ -1,7 +1,7 @@
 "use strict";
 const locale={
- pl:{watchTitle:"Codeplug: projekty do obserwowania",readyBadge:"ZAPOWIEDŹ · EDYTOR CODEPLUGA",readyDesc:"Nick Meacher zapowiada edytor dla Baofenga DM‑32UV działający lokalnie w przeglądarce. Na liście funkcji są import RepeaterBook JSON, tworzenie kanałów DMR z grupami rozmównymi i D‑STAR z reflektorami, budowa stref, sprawdzanie ustawień oraz eksport CSV i budowanie pliku .bin z kopii radia.",readyStatus:"To narzędzie, nie firmware. Zgodność z RadioFoundry i poszczególnymi forkami nie jest jeszcze potwierdzona. Zapowiedź wskazuje na dostęp dla patronów; nie potwierdziliśmy wydania ani linku do pobrania.",readyAuthor:"Patreon autora (profil, nie pobranie)",skip:"Przejdź do katalogu",catalogKicker:"KATALOG FIRMWARE · DM‑32UV",lead:"Alternatywne oprogramowanie do cyfrowego Baofenga DM‑32UV. Znajdź projekt, sprawdź wydanie i przejdź prosto do źródła.",index:"INDEKS PROJEKTÓW",catalog:"Katalog",refresh:"Aktualizuj",project:"PROJEKT / OPIS",last:"OSTATNIE WYDANIE",before:"Przed wgraniem",backup:"Kopia kalibracji i eksport codepluga to dwie różne rzeczy. Przed wgraniem sprawdź rewizję radia, szczególnie 01.050 / NRFB. Katalog nie hostuje ani nie instaluje firmware.",explain:"Data wydania to data publikacji na GitHubie, kiedy źródło ją udostępnia. Zmiana kodu to nie wydanie. Brak daty nie wyklucza wydań poza GitHubem.",credit:"Niezależny katalog społecznościowy · Znaki należą do autorów projektów",search:"Szukaj projektu lub trybu",filters:"Kategorie projektów",all:"Wszystko",base:"Główne projekty",fork:"Odmiany",lab:"Eksperymenty",stock:"Łatki i fabryczne",repoLink:"Repozytorium GitHub",site:"Strona projektu",releases:"Wydania",history:"Historia zmian",release:"GitHub Release",preview:"GitHub · wydanie testowe",commit:"Zmiana kodu, nie wydanie",repoBuild:"BIN opublikowany w repozytorium",seed:"Data z ostatniego przeglądu",siteRelease:"Manifest projektu · data kompilacji",commitEmpty:"Sprawdź oficjalny instalator.",external:"Data w wątku autora.",repo:"Sprawdź pliki w repozytorium.",multi:"Wydania dotyczą kilku modeli.",source:"Projekt źródłowy.",none:"Brak datowanego wydania na GitHubie.",noDate:"Brak potwierdzonej daty.",empty:"Brak wyników w tej kategorii. Zmień hasło lub wybierz Wszystko.",fresh:"NOWE OD OSTATNIEJ WIZYTY",first:"Pierwsza wizyta w tej przeglądarce. Nowe wydania oznaczę przy kolejnych wizytach.",visit:"Poprzednia wizyta",newCount:"Projekty z nowym wydaniem",incomplete:"Część źródeł nie odpowiedziała, więc wynik może być niepełny.",checking:"Sprawdzam GitHuba i manifesty projektów…",retry:"Spróbuj ponownie za chwilę.",items:"pozycji",lastCheck:"Ostatnie sprawdzenie GitHuba",noCheck:"GitHub jeszcze niesprawdzony w tej przeglądarce",snapshot:"Daty z przeglądu",fail:"Niedostępne źródła",keep:"Zachowano poprzednie dane.",verified:"Sprawdzono źródła"},
- en:{watchTitle:"Codeplug tools to watch",readyBadge:"ANNOUNCED · CODEPLUG EDITOR",readyDesc:"Nick Meacher has announced a browser-based editor that runs locally for the Baofeng DM‑32UV. Planned features include RepeaterBook JSON import, DMR channels from talkgroups, D‑STAR channels with reflectors, zone building, settings validation, CSV export and a .bin builder that uses a radio backup.",readyStatus:"This is a tool, not firmware. Compatibility with RadioFoundry and individual forks is not yet confirmed. The announcement points to Patreon member access; a release and download link have not been verified.",readyAuthor:"Author’s Patreon (profile, not a download)",skip:"Skip to catalog",catalogKicker:"FIRMWARE CATALOG · DM‑32UV",lead:"Alternative firmware for the digital Baofeng DM‑32UV. Find a project, check its latest release and go straight to the source.",index:"PROJECT INDEX",catalog:"Catalog",refresh:"Update",project:"PROJECT / DESCRIPTION",last:"LATEST RELEASE",before:"Before flashing",backup:"A calibration backup and a codeplug export are different things. Check your hardware revision before flashing, especially 01.050 / NRFB. This catalog does not host or install firmware.",explain:"Release dates come from GitHub when available. A code change is not a release. A missing date does not rule out releases published elsewhere.",credit:"Independent community catalog · Project marks belong to their respective authors",search:"Search projects or modes",filters:"Project categories",all:"All",base:"Main projects",fork:"Forks",lab:"Experiments",stock:"Patches and stock",repoLink:"GitHub repository",site:"Project website",releases:"Releases",history:"Commit history",release:"GitHub Release",preview:"GitHub · pre-release",commit:"Code change, not a release",repoBuild:"BIN published in repository",seed:"Date from the last review",siteRelease:"Project manifest · build date",commitEmpty:"See the official installer.",external:"See the author’s forum thread.",repo:"See the repository files.",multi:"Releases cover several models.",source:"Source-only project.",none:"No dated GitHub release.",noDate:"No confirmed date.",empty:"No results in this category. Change your search or select All.",fresh:"NEW SINCE LAST VISIT",first:"This is your first visit in this browser. New releases will be marked on future visits.",visit:"Previous visit",newCount:"Projects with a new release",incomplete:"Some sources did not respond, so this result may be incomplete.",checking:"Checking GitHub and project manifests…",retry:"Try again shortly.",items:"entries",lastCheck:"Last GitHub check",noCheck:"GitHub has not been checked in this browser",snapshot:"Release snapshot",fail:"Unavailable sources",keep:"Kept the last known data.",verified:"Sources checked"}
+ pl:{watchTitle:"Codeplug: projekty do obserwowania",readyBadge:"ZAPOWIEDŹ · EDYTOR CODEPLUGA",readyDesc:"Nick Meacher zapowiada edytor dla Baofenga DM‑32UV działający lokalnie w przeglądarce. Na liście funkcji są import RepeaterBook JSON, tworzenie kanałów DMR z grupami rozmównymi i D‑STAR z reflektorami, budowa stref, sprawdzanie ustawień oraz eksport CSV i budowanie pliku .bin z kopii radia.",readyStatus:"To narzędzie, nie firmware. Zgodność z RadioFoundry i poszczególnymi forkami nie jest jeszcze potwierdzona. Zapowiedź wskazuje na dostęp dla patronów; nie potwierdziliśmy wydania ani linku do pobrania.",readyAuthor:"Patreon autora (profil, nie pobranie)",skip:"Przejdź do katalogu",catalogKicker:"KATALOG FIRMWARE · DM‑32UV",lead:"Alternatywne oprogramowanie do cyfrowego Baofenga DM‑32UV. Znajdź projekt, sprawdź wydanie i przejdź prosto do źródła.",index:"INDEKS PROJEKTÓW",catalog:"Katalog",refresh:"Aktualizuj",project:"PROJEKT / OPIS",last:"OSTATNIE WYDANIE",before:"Przed wgraniem",backup:"Kopia kalibracji i eksport codepluga to dwie różne rzeczy. Przed wgraniem sprawdź rewizję radia, szczególnie 01.050 / NRFB. Katalog nie hostuje ani nie instaluje firmware.",explain:"Data wydania to data publikacji na GitHubie, kiedy źródło ją udostępnia. Zmiana kodu to nie wydanie. Brak daty nie wyklucza wydań poza GitHubem.",credit:"Niezależny katalog społecznościowy · Znaki należą do autorów projektów",search:"Szukaj projektu lub trybu",filters:"Kategorie projektów",all:"Wszystko",base:"Główne wydania",fork:"Forki",lab:"Eksperymenty",stock:"Łatki i fabryczne",repoLink:"Repozytorium GitHub",site:"Strona projektu",releases:"Wydania",history:"Historia zmian",release:"GitHub Release",preview:"GitHub · wydanie testowe",commit:"Zmiana kodu, nie wydanie",repoBuild:"BIN opublikowany w repozytorium",seed:"Data z ostatniego przeglądu",siteRelease:"Manifest projektu · data kompilacji",commitEmpty:"Sprawdź oficjalny instalator.",external:"Data w wątku autora.",repo:"Sprawdź pliki w repozytorium.",multi:"Wydania dotyczą kilku modeli.",source:"Projekt źródłowy.",none:"Brak datowanego wydania na GitHubie.",noDate:"Brak potwierdzonej daty.",empty:"Brak wyników w tej kategorii. Zmień hasło lub wybierz Wszystko.",fresh:"NOWE OD OSTATNIEJ WIZYTY",first:"Pierwsza wizyta w tej przeglądarce. Nowe wydania oznaczę przy kolejnych wizytach.",visit:"Poprzednia wizyta",newCount:"Projekty z nowym wydaniem",incomplete:"Część źródeł nie odpowiedziała, więc wynik może być niepełny.",checking:"Sprawdzam GitHuba i manifesty projektów…",retry:"Spróbuj ponownie za chwilę.",items:"pozycji",lastCheck:"Ostatnie sprawdzenie GitHuba",noCheck:"GitHub jeszcze niesprawdzony w tej przeglądarce",snapshot:"Daty z przeglądu",fail:"Niedostępne źródła",keep:"Zachowano poprzednie dane.",verified:"Sprawdzono źródła"},
+ en:{watchTitle:"Codeplug tools to watch",readyBadge:"ANNOUNCED · CODEPLUG EDITOR",readyDesc:"Nick Meacher has announced a browser-based editor that runs locally for the Baofeng DM‑32UV. Planned features include RepeaterBook JSON import, DMR channels from talkgroups, D‑STAR channels with reflectors, zone building, settings validation, CSV export and a .bin builder that uses a radio backup.",readyStatus:"This is a tool, not firmware. Compatibility with RadioFoundry and individual forks is not yet confirmed. The announcement points to Patreon member access; a release and download link have not been verified.",readyAuthor:"Author’s Patreon (profile, not a download)",skip:"Skip to catalog",catalogKicker:"FIRMWARE CATALOG · DM‑32UV",lead:"Alternative firmware for the digital Baofeng DM‑32UV. Find a project, check its latest release and go straight to the source.",index:"PROJECT INDEX",catalog:"Catalog",refresh:"Update",project:"PROJECT / DESCRIPTION",last:"LATEST RELEASE",before:"Before flashing",backup:"A calibration backup and a codeplug export are different things. Check your hardware revision before flashing, especially 01.050 / NRFB. This catalog does not host or install firmware.",explain:"Release dates come from GitHub when available. A code change is not a release. A missing date does not rule out releases published elsewhere.",credit:"Independent community catalog · Project marks belong to their respective authors",search:"Search projects or modes",filters:"Project categories",all:"All",base:"Main releases",fork:"Forks",lab:"Experiments",stock:"Patches and stock",repoLink:"GitHub repository",site:"Project website",releases:"Releases",history:"Commit history",release:"GitHub Release",preview:"GitHub · pre-release",commit:"Code change, not a release",repoBuild:"BIN published in repository",seed:"Date from the last review",siteRelease:"Project manifest · build date",commitEmpty:"See the official installer.",external:"See the author’s forum thread.",repo:"See the repository files.",multi:"Releases cover several models.",source:"Source-only project.",none:"No dated GitHub release.",noDate:"No confirmed date.",empty:"No results in this category. Change your search or select All.",fresh:"NEW SINCE LAST VISIT",first:"This is your first visit in this browser. New releases will be marked on future visits.",visit:"Previous visit",newCount:"Projects with a new release",incomplete:"Some sources did not respond, so this result may be incomplete.",checking:"Checking GitHub and project manifests…",retry:"Try again shortly.",items:"entries",lastCheck:"Last GitHub check",noCheck:"GitHub has not been checked in this browser",snapshot:"Release snapshot",fail:"Unavailable sources",keep:"Kept the last known data.",verified:"Sources checked"}
 };
 const enLinks={"Dokumentacja":"Documentation","Historia zmian":"Changelog","Pliki R15":"R15 files","Pliki w repozytorium":"Repository files","Strona projektu":"Project website","Strona i CPS":"Website and CPS","Flasher Capsule":"Capsule flasher","Oficjalny instalator":"Official installer","Strona wydań":"Release page","Instalator i CPS":"Installer and CPS","Wątek autora":"Author’s forum thread","Pliki dla modeli":"Files by model","Patcher":"Patcher"};
 Object.assign(locale.pl,{tools:"Tools & Utilities",extras:"Ciekawostki",batch:"Sprawdzona partia",nextBatch:"Kolejna partia przy następnym odświeżeniu.",picksTitle:"TOP 5 Heńka",picksNote:"ApexPro – profesjonalny interfejs i sygnalizacja · WAVE-X+ – intensywny rozwój · BARF – hotspot YSF i motywy · M17Forge – emisje cyfrowe · Jeffgus – reflektory i WPSD."});
@@ -89,16 +89,60 @@ function addScreens(parent,repo,name){
  }
  parent.append(section);
 }
+const byTitle=new Map(catalog.map(x=>[x[0],x]));
+const parents=new Map();
+for(const [parent,children] of families)for(const child of children)parents.set(child,parent);
+const keyOf=x=>"fw-"+(x[1]||x[0]).toLowerCase().replace(/[^a-z0-9]+/g,"-");
+const labelOf=n=>n.split(" / ")[0];
+const jump=(name,title)=>{
+ const a=el("a","jump",title||labelOf(name));
+ a.href="#"+keyOf(byTitle.get(name));
+ return a;
+};
+function showAnchor(){
+ const id=location.hash.slice(1);
+ if(!id.startsWith("fw-"))return;
+ if(!document.getElementById(id)&&catalog.some(x=>keyOf(x)===id)){
+ active="all";$("#search").value="";draw();
+ }
+ const target=document.getElementById(id);
+ if(target){document.querySelectorAll(".current-fw").forEach(e=>e.classList.remove("current-fw"));target.classList.add("current-fw");target.focus({preventScroll:true});target.scrollIntoView({block:"start"});}
+}
+window.addEventListener("hashchange",showAnchor);
+document.addEventListener("click",event=>{
+ const a=event.target.closest("a.jump");if(!a||event.ctrlKey||event.metaKey||event.shiftKey)return;
+ if(location.hash===a.hash){event.preventDefault();showAnchor();}
+});
 function draw(){
  const term=norm($("#search").value.trim());
- const selected=catalog.filter(x=>(active==="all"||x[2]===active)&&norm(x.slice(0,4).join(" ")+" "+englishDescriptions[catalogueIndex.get(x)]).includes(term));
+ const selected=catalog.filter(x=>(active==="all"||x[2]===active||(active==="fork"&&parents.has(x[0])))&&norm(x.slice(0,4).join(" ")+" "+englishDescriptions[catalogueIndex.get(x)]).includes(term));
  const frag=document.createDocumentFragment();
- for(const x of selected){
+ const pl=lang==="pl";
+ const roots=catalog.filter(x=>x[2]==="base").sort((a,b)=>Number(b[0]==="RadioFoundry")-Number(a[0]==="RadioFoundry"));
+ const sections=[[tr("base"),roots]];
+ function branch(n){
+ const names=families.get(n);if(!names)return;
+ sections.push([labelOf(n)+" · "+(pl?"Forki i odmiany":"Forks and variants"),names.map(t=>byTitle.get(t))]);
+ names.forEach(branch);
+ }
+ roots.forEach(x=>branch(x[0]));
+ const assigned=new Set(sections.flatMap(s=>s[1]));
+ sections.push([pl?"Inne projekty firmware":"Other firmware",catalog.filter(x=>!assigned.has(x)&&["lab","fork"].includes(x[2]))]);
+ for(const type of ["stock","tools","extras"])sections.push([tr(type),catalog.filter(x=>x[2]===type)]);
+ const show=new Set(selected);
+ if(!term&&active==="all"){
+ const nav=el("nav","family-nav");
+ roots.forEach(x=>nav.append(jump(x[0])));frag.append(nav);
+ }
+ for(const [title,list] of sections){
+ const shown=list.filter(x=>show.has(x));if(!shown.length)continue;
+ frag.append(el("h3","catalog-section",title+" · "+shown.length));
+ for(const x of shown){
   const idx=catalogueIndex.get(x);
-  if(active==="all"&&!term){const section=catalogSections.find(s=>s.start===idx);if(section)frag.append(el("h3","catalog-section",section[lang]));}
+
   const [name,repo,cat,desc,web,webLabel,tag,date,kind,flasher]=x;
   const row=el("article","row"), details=el("div"), links=el("div","links"), rel=el("div","release");
-  row.dataset.cat=cat;
+  row.dataset.cat=cat;row.id=keyOf(x);if(location.hash==="#"+row.id)row.classList.add("current-fw");row.tabIndex=-1;
   const gh=repo?"https://github.com/"+repo:"";
   const heading=el("h3");
   const project=link(web||gh,"");project.className="project-button";
@@ -107,6 +151,18 @@ function draw(){
   emblem.src="brands/"+(logoFiles[repo]||"radio.svg");
   project.append(emblem,el("span","project-title",name));heading.append(project);
   details.append(el("span","badge",tr(cat)),heading);
+  const parent=parents.get(name);
+  if(parent)details.append(jump(parent,"↑ "+(pl?"Projekt bazowy: ":"Parent project: ")+labelOf(parent)));
+  if(families.has(name)){
+   const box=el("div","branches");
+   const addGroup=(n,prefix)=>{
+    const children=families.get(n);
+    box.append(el("strong","",prefix+" · "+children.length));
+    const links=el("div","family-nav");children.forEach(c=>links.append(jump(c)));box.append(links);
+    children.filter(c=>families.has(c)).forEach(c=>addGroup(c,"↳ "+labelOf(c)));
+   };
+   addGroup(name,pl?"Forki i odmiany":"Forks and variants");details.append(box);
+  }
   addDescription(details,lang==="en"?englishDescriptions[idx]:desc);
   addScreens(details,repo,name);
   if(gh)links.append(link(gh,tr("repoLink")));
@@ -136,6 +192,7 @@ function draw(){
    rel.append(el("span","date","—"),el("small","",tr(fallback[kind]||(item?.kind==="none"?"none":"noDate"))));
   }
   row.append(details,rel);frag.append(row);
+ }
  }
  if(!selected.length)frag.append(el("p","empty",tr("empty")));
  $("#rows").replaceChildren(frag);
@@ -221,4 +278,4 @@ async function refresh(force=false){
  busy=false;$("#refresh").disabled=false;draw();renderStatus();
 }
 $("#refresh").addEventListener("click",()=>refresh(true));
-applyLanguage();refresh();
+applyLanguage();showAnchor();refresh();
