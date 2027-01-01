@@ -182,8 +182,10 @@ main .heading{align-items:center}
 @media(prefers-reduced-motion:reduce){#watch span[data-status="on"]{animation:none!important}}
 @media(max-width:359px){main .heading h1,.crt main .heading h1{font-size:4.35vw}#watch span{padding:4px;min-width:44px;font-size:11px}}
 @media(max-width:305px){main .heading{flex-wrap:wrap}}
-#kind{display:block;width:100%;padding:10px;margin:6px 0 14px;border:1px solid currentColor;border-radius:9px;background:#162e42;color:white;font-size:16px}.sun #kind{background:white;color:#07111b}.crt #kind{background:black;color:var(--mint)}#operatorField[hidden]{display:none!important}</style>
-<main><header><div id=signal></div><b><a id="reflectorLink" href="https://s1.d4a.uk/" target="_blank" rel="noopener noreferrer" aria-label="FM261 – reflektor (nowa karta)"><em>FM261</em></a></b><div id=status>● Łączenie</div></header>
+#kind{display:block;width:100%;padding:10px;margin:6px 0 14px;border:1px solid currentColor;border-radius:9px;background:#162e42;color:white;font-size:16px}.sun #kind{background:white;color:#07111b}.crt #kind{background:black;color:var(--mint)}#operatorField[hidden]{display:none!important}#langs{display:flex;border:1px solid #447590;border-radius:11px;padding:2px;gap:2px;margin-right:auto}header b{margin-right:0}#langs button{padding:0;min-width:39px;height:36px;font:700 14px system-ui;border-radius:8px}#langs button[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor!important}.sun #langs button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #0573bc!important}
+@media(max-width:390px){header{font-size:4.5vw;gap:4px}#langs button{min-width:32px;font-size:13px}#directory>.line{flex-wrap:wrap}}
+</style>
+<main><header><div id=signal></div><b><a id="reflectorLink" href="https://s1.d4a.uk/" target="_blank" rel="noopener noreferrer" aria-label="FM261 – reflektor (nowa karta)"><em>FM261</em></a></b><div id="langs" role="group" aria-label="Język"><button type="button" lang="pl" aria-label="Polski">PL</button><button type="button" lang="en" aria-label="English">EN</button></div><div id=status>● Łączenie</div></header>
 <div class="heading"><h1><span>26102</span> Fajwokloki</h1><div id="watch"><span role="img" data-tg="26101">Luton</span><span role="img" data-tg="3109312">Chicago312</span></div></div>
 <div id=navwrap><nav><button id=live aria-pressed=true>Na żywo</button><button id=book aria-pressed=false>Książka</button><button id=palette type=button aria-label="Zmień motyw"><span aria-hidden="true"><i></i><i></i><i></i><i></i></span>Motyw</button></nav></div>
 <div id=now><article aria-live=polite><small id=state>SVXLINK</small><strong id=call>Łączenie…</strong><small id=via></small>
@@ -192,9 +194,27 @@ main .heading{align-items:center}
 <section><small id=historyTitle>Ostatnia Aktywność</small><div id=last></div></section></div>
 
 <section id=directory hidden><div class=line style="border:0"><b>Książka FM261 <small id=count></small></b><button id=add>+ Moja karta</button></div><p id=storage>Wczytywanie wspólnej książki…</p><input type=search id=filter placeholder="Znak, nazwisko lub miasto" aria-label="Szukaj kontaktu"><div id=entries></div></section>
-<dialog id=editor><form id=form autocomplete=off><h2>Karta stacji</h2><label>Znak lub węzeł<input id=code maxlength=40 required></label><label>Typ wpisu<select id="kind" required><option>Stacja</option><option>Bramka Simplex</option><option>Przemiennik VHF</option><option>Przemiennik UHF</option><option>Bridge</option></select></label><label id="operatorField"><span id=caption>Imię i nazwisko lub nazwa stacji</span><input id=person required maxlength=80></label><label>Miasto<input id=city maxlength=65></label><label>Zdjęcie · JPG, PNG, WebP do 5 MB<input id=pic type=file accept="image/jpeg,image/png,image/webp"></label><label id=clearbox><input type=checkbox id=clear> Usuń zdjęcie</label><p id=help></p><label>Klucz autora<input type=password id=secret maxlength=64 autocomplete=off autocapitalize=none spellcheck=false></label><button id=reveal type=button>Pokaż</button><button id=copykey type=button>Kopiuj klucz</button><p><label><input type=checkbox id=consent> To moja stacja lub mój węzeł. Zgadzam się na publiczne wyświetlanie wpisanych danych i zdjęcia.</label></p><p role=alert id=error></p><div class=buttons><button type=button id=cancel>Anuluj</button><button type=button id=remove>Usuń kartę</button><button id=save>Zapisz</button></div></form></dialog>
+<dialog id=editor><form id=form autocomplete=off><h2>Karta stacji</h2><label>Znak lub węzeł<input id=code maxlength=40 required></label><label>Typ wpisu<select id="kind" required><option value="Stacja">Stacja</option><option value="Bramka Simplex">Bramka Simplex</option><option value="Przemiennik VHF">Przemiennik VHF</option><option value="Przemiennik UHF">Przemiennik UHF</option><option value="Bridge">Bridge</option></select></label><label id="operatorField"><span id=caption>Imię i nazwisko lub nazwa stacji</span><input id=person required maxlength=80></label><label>Miasto<input id=city maxlength=65></label><label>Zdjęcie · JPG, PNG, WebP do 5 MB<input id=pic type=file accept="image/jpeg,image/png,image/webp"></label><label id=clearbox><input type=checkbox id=clear> Usuń zdjęcie</label><p id=help></p><label>Klucz autora<input type=password id=secret maxlength=64 autocomplete=off autocapitalize=none spellcheck=false></label><button id=reveal type=button>Pokaż</button><button id=copykey type=button>Kopiuj klucz</button><p><label><input type=checkbox id=consent> To moja stacja lub mój węzeł. Zgadzam się na publiczne wyświetlanie wpisanych danych i zdjęcia.</label></p><p role=alert id=error></p><div class=buttons><button type=button id=cancel>Anuluj</button><button type=button id=remove>Usuń kartę</button><button id=save>Zapisz</button></div></form></dialog>
 <footer><span id=stamp>—</span><a href="https://s1.d4a.uk/" target="_blank" rel="noopener">Reflektor ↗</a></footer><p id=note>v25 · Godziny według serwera, bez daty. Widoczny znak może należeć do bramki lub mostu, nie do operatora.</p><div id="installArea"><button type="button" id="installApp" aria-controls="installHelp"><img alt="" src="./icon-192.png">Zainstaluj FM261</button>
-<p id="installHelp" role="status" hidden></p></div></main>
+<p id="installHelp" role="status" hidden></p></div></main><script>
+const english={"Na żywo":"Live","Książka":"Directory","Motyw":"Theme","Książka FM261":"FM261 Directory","Ostatnia Aktywność":"Recent Activity","● Łączenie":"● Connecting","Łączenie…":"Connecting…","Karta stacji":"Station card","Znak lub węzeł":"Callsign or node","Typ wpisu":"Entry type","Stacja":"Station","Bramka Simplex":"Simplex Gateway","Przemiennik VHF":"VHF Repeater","Przemiennik UHF":"UHF Repeater","Imię i nazwisko lub nazwa stacji":"Full name or station name","Miasto":"Town or city","Zdjęcie · JPG, PNG, WebP do 5 MB":"Photo · JPG, PNG or WebP up to 5 MB","Usuń zdjęcie":"Remove photo","Klucz autora":"Owner key","Kopiuj klucz":"Copy key","To moja stacja lub mój węzeł. Zgadzam się na publiczne wyświetlanie wpisanych danych i zdjęcia.":"This is my station or a node I manage. I agree to my details and photo being displayed publicly.","Anuluj":"Cancel","Usuń kartę":"Delete card","Zapisz":"Save","Reflektor ↗":"Reflector ↗","v25 · Godziny według serwera, bez daty. Widoczny znak może należeć do bramki lub mostu, nie do operatora.":"v25 · Server times only, without dates. The callsign may identify a gateway or bridge rather than the operator.","Zainstaluj FM261":"Install FM261","+ Moja karta":"+ My card","Wczytywanie wspólnej książki…":"Loading shared directory…","Znak, nazwisko lub miasto":"Callsign, name or town","Szukaj kontaktu":"Search directory","FM261 – reflektor (nowa karta)":"FM261 reflector (new tab)","Czas w Wielkiej Brytanii":"UK time","Zmień motyw":"Change theme","Zdjęcie ":"Photo of ","● Brak danych":"● No data","Język":"Language","W Safari wybierz Udostępnij → Dodaj do ekranu początkowego. Włącz „Otwórz jako aplikację”, jeśli widzisz tę opcję.":"In Safari, tap Share → Add to Home Screen. Turn on Open as Web App if available.","Otwórz menu przeglądarki (⋮) i wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego” → „Zainstaluj”. Jeśli aplikacja jest już zainstalowana, uruchom ją z ikony FM261.":"Open the browser menu (⋮) and choose Install app or Add to Home screen → Install. If already installed, use the FM261 icon.","Motyw: ":"Theme: ",". Zmień na ":". Switch to ","Dzień":"Day","Klasyczny":"Classic","Noc":"Night","Noc 2":"Night 2","Brak wpisów dla grupy 26102":"No activity for talkgroup 26102","Historia niedostępna":"History unavailable","ZNAK / STACJA":"CALLSIGN / STATION","ZNAK":"CALLSIGN","TYP WĘZŁA":"NODE TYPE","Edytuj":"Edit","Mam klucz autora":"I have the owner key","Kopiuj znak":"Copy callsign","Skopiowano":"Copied","Brak wyników":"No results","Nie ma jeszcze kart. Dodaj własną.":"No cards yet. Add your own.","Karty są publiczne. Dodaj tylko swój znak lub węzeł, którym zarządzasz. Znaki deklarują sami autorzy.":"Cards are public. Only add your own callsign or a node you manage. Callsigns are self-reported.","Nie udało się odświeżyć książki. Spróbuję ponownie.":"Could not refresh the directory. Retrying automatically.","Pokaż":"Show","Zapisz zmiany":"Save changes","Opublikuj kartę":"Publish card","Wprowadź prywatny klucz autora, jeśli nie jest zapisany na tym urządzeniu.":"Enter your private owner key if it is not saved on this device.","Wygenerowano prywatny klucz. Zapisz go przed publikacją. Bez niego nie da się edytować ani usunąć karty na innym urządzeniu.":"Save your new private key before publishing. You will need it to edit or delete this card on another device.","Ukryj":"Hide","Skopiowano klucz. Zapisz go w bezpiecznym miejscu. Nie udostępniaj go innym.":"Key copied. Keep it safe and do not share it.","Wybierz JPG, PNG lub WebP do 5 MB.":"Choose a JPG, PNG or WebP file up to 5 MB.","Sprawdź znak stacji.":"Check the callsign.","Wpisz nazwę i potwierdź publiczną widoczność karty.":"Enter the required details and confirm public display.","Ten znak już istnieje. Otwórz go w książce.":"This callsign already exists. Open it in the directory.","Wpisz pełny klucz autora.":"Enter the full owner key.","Włącz pamięć witryny, aby zachować klucz.":"Enable site storage to save your key.","Karta istnieje lub zmieniła się. Otwórz ją ponownie.":"This card already exists or has changed. Open it again.","Klucz nie pasuje do tej karty.":"The key does not match this card.","Za duże zdjęcie.":"Photo too large.","Sprawdź dane i zdjęcie.":"Check the details and photo.","Zbyt wiele prób. Odczekaj minutę.":"Too many attempts. Wait a minute.","Serwer nie potwierdził zapisu.":"The server did not confirm the change.","Sprawdź połączenie.":"Check your connection.","Usunąć publiczną kartę ":"Remove the public card for "," ze wspólnej książki?":" from the shared directory?","NADAJE":"ON AIR","Nasłuch":"Listening","Brak danych":"No data","NASŁUCH":"LISTENING","BRAK DANYCH NA ŻYWO":"NO LIVE DATA","Ponawiam automatycznie":"Retrying automatically","Odczyt ":"Updated "}
+let uiLang='pl'
+try{if(localStorage.getItem('fm261:language')==='en')uiLang='en'}catch{}
+const tr=s=>uiLang==='en'&&Object.hasOwn(english,s)?english[s]:s
+const uiBindings=[]
+for(const e of document.querySelectorAll('main *')){
+ for(const n of e.childNodes)if(n.nodeType===3&&Object.hasOwn(english,n.data.trim())){
+ const orig=n.data,keyText=orig.trim();uiBindings.push(()=>n.data=orig.replace(keyText,tr(keyText)))}
+ for(const attr of ['aria-label','placeholder']){
+ const val=e.getAttribute(attr);if(val&&Object.hasOwn(english,val))uiBindings.push(()=>e.setAttribute(attr,tr(val)))}
+}
+function paintLanguage(){
+ document.documentElement.lang=uiLang
+ uiBindings.forEach(f=>f())
+ for(const button of document.querySelectorAll('#langs button'))button.setAttribute('aria-pressed',button.lang===uiLang)
+}
+paintLanguage()
+</script>
 <script>
 (()=>{
 const box=document.getElementById('installArea'),btn=document.getElementById('installApp'),help=document.getElementById('installHelp')
@@ -207,8 +227,8 @@ btn.onclick=async()=>{
   try{await e.prompt();if((await e.userChoice).outcome==='accepted')installed();return}catch{}
  }
  help.textContent=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
- ?'W Safari wybierz Udostępnij → Dodaj do ekranu początkowego. Włącz „Otwórz jako aplikację”, jeśli widzisz tę opcję.'
- :'Otwórz menu przeglądarki (⋮) i wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego” → „Zainstaluj”. Jeśli aplikacja jest już zainstalowana, uruchom ją z ikony FM261.'
+ ?tr('W Safari wybierz Udostępnij → Dodaj do ekranu początkowego. Włącz „Otwórz jako aplikację”, jeśli widzisz tę opcję.')
+ :tr('Otwórz menu przeglądarki (⋮) i wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego” → „Zainstaluj”. Jeśli aplikacja jest już zainstalowana, uruchom ją z ikony FM261.')
  help.hidden=false;help.scrollIntoView({block:'nearest'})
 }
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{})
@@ -227,7 +247,7 @@ function theme(m){
  applyMode(m)
  const n=order.indexOf(m)
  $('palette').querySelectorAll('i').forEach((dot,i)=>dot.classList.toggle('selected',n===i))
- $('palette').setAttribute('aria-label','Motyw: '+labels[n]+'. Zmień na '+labels[(n+1)%4])
+ $('palette').setAttribute('aria-label',tr('Motyw: ')+tr(labels[n])+tr('. Zmień na ')+tr(labels[(n+1)%4]))
  if(document.documentElement.classList.contains('crt'))document.fonts.load('24px Matrix261').then(fitCall).catch(()=>{})
  requestAnimationFrame(fitCall)
 }
@@ -241,7 +261,7 @@ $('palette').onclick=()=>{
 const ukClock=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hourCycle:'h23',hour:'2-digit',minute:'2-digit',second:'2-digit'})
 function tick(){$('ukclock').textContent=ukClock.format(new Date())}
 tick();setInterval(tick,1000);document.addEventListener('visibilitychange',tick)
-const logs={};function rows(id,a){logs[id]=a;let box=$(id);box.replaceChildren();if(!a?.length)box.textContent=a?'Brak wpisów dla grupy 26102':'Historia niedostępna';else for(const x of a){let row=document.createElement('div');row.className='line';for(const [tag,v] of [['b',x.name],['span',db.get(key(x.name))?.person||(x.type==='Trunk'?'Trunk':'')],['time',x.time]]){if(tag==='b'){let btn=action(v,()=>edit(key(v)));btn.title='Karta stacji';row.append(btn)}else{let elem=document.createElement(tag);elem.textContent=v;row.append(elem)}}box.append(row)}}
+const logs={};function rows(id,a){logs[id]=a;let box=$(id);box.replaceChildren();if(!a?.length)box.textContent=a?tr('Brak wpisów dla grupy 26102'):tr('Historia niedostępna');else for(const x of a){let row=document.createElement('div');row.className='line';for(const [tag,v] of [['b',x.name],['span',displayName(db.get(key(x.name)))||(x.type==='Trunk'?'Trunk':'')],['time',x.time]]){if(tag==='b'){let btn=action(v,()=>edit(key(v)));btn.title=tr('Karta stacji');row.append(btn)}else{let elem=document.createElement(tag);elem.textContent=v;row.append(elem)}}box.append(row)}}
 const db=new Map(),prefix='fm261-contacts-v1'
 const key=n=>String(n).trim().toUpperCase().replace(/-(P50|P[0-9]+|N[0-9]+|[0-9]+)$/,'')
 const known={MB7IMM:['Bramka simplex','Doncaster'],GB3HF:['Przemiennik','Doncaster'],MB7ITN:['Bramka','Luton'],MB7IQW:['Bramka','London'],MB7IVX:['Bramka','Bury'],MB7IYW:['Bramka','Grimethorpe']}
@@ -251,19 +271,20 @@ $('kind').onchange=showOperator
 let conn,displayed='',activeKeys=[],picked='',rev=0
 function el(tag,text,css){let x=document.createElement(tag);if(text)x.textContent=text;if(css)x.className=css;return x}
 function action(label,fn){let b=el('button',label);b.type='button';b.onclick=fn;return b}
+function displayName(r){return r?.kind&&r.kind!=='Stacja'?tr(r.kind):r?.person}
 function badge(k){
  if(!db.has(k))return document.createDocumentFragment()
  const entry=db.get(k),[type,town]=info(k),card=el('div','','badge'),body=el('div','','body')
  let face=el('div',entry.person.split(/ +/).slice(0,2).map(n=>n[0]).join('').toUpperCase(),'face')
- if(entry?.photo){face=el('img','','face');face.alt='Zdjęcie '+k;face.loading='lazy';face.src=entry.photo}
- const txt=el('div');let sign=action(k,()=>edit(k));sign.className='callsign';txt.append(el('small',type==='Stacja'?'ZNAK / STACJA':'ZNAK'),sign,el('small',type==='Stacja'?'OPERATOR':'TYP WĘZŁA'),el('div',entry.person,'holder'))
+ if(entry?.photo){face=el('img','','face');face.alt=tr('Zdjęcie ')+k;face.loading='lazy';face.src=entry.photo}
+ const txt=el('div');let sign=action(k,()=>edit(k));sign.className='callsign';txt.append(el('small',type==='Stacja'?tr('ZNAK / STACJA'):tr('ZNAK')),sign,el('small',type==='Stacja'?'OPERATOR':tr('TYP WĘZŁA')),el('div',displayName(entry),'holder'))
  if(entry.city||town)txt.append(el('small','QTH'),el('div',entry.city||town,'town'))
  body.append(face,txt)
  const plate=el('div','','plate');plate.append(body)
  const buttons=el('div','','buttons')
- buttons.append(action(token(k)?'Edytuj':'Mam klucz autora',()=>edit(k)))
+ buttons.append(action(token(k)?tr('Edytuj'):tr('Mam klucz autora'),()=>edit(k)))
  if(/^[A-Z0-9]+[0-9][A-Z]+$/.test(k)){
- buttons.append(action('Kopiuj znak',async e=>{let b=e.currentTarget;try{await navigator.clipboard.writeText(k);b.textContent='Skopiowano'}catch{b.textContent=k}}))
+ buttons.append(action(tr('Kopiuj znak'),async e=>{let b=e.currentTarget;try{await navigator.clipboard.writeText(k);b.textContent=tr('Skopiowano')}catch{b.textContent=k}}))
  }
  card.append(plate,buttons);return card
 }
@@ -278,9 +299,9 @@ function cards(names){
 function update(){
  rev++;cards(activeKeys.length===1&&key($('call').textContent)===activeKeys[0]?[$('call').textContent]:activeKeys);for(const id of Object.keys(logs))rows(id,logs[id]);$('count').textContent='('+db.size+')'
  let q=$('filter').value.toUpperCase().trim()
- let results=[...db.keys()].sort().filter(k=>[k,db.get(k).kind,db.get(k).person,db.get(k).city].join(' ').toUpperCase().includes(q))
+ let results=[...db.keys()].sort().filter(k=>[k,tr(db.get(k).kind),db.get(k).person,db.get(k).city].join(' ').toUpperCase().includes(q))
  $('entries').replaceChildren(...results.map(badge))
- if(!results.length)$('entries').textContent=q?'Brak wyników':'Nie ma jeszcze kart. Dodaj własną.'
+ if(!results.length)$('entries').textContent=q?tr('Brak wyników'):tr('Nie ma jeszcze kart. Dodaj własną.')
 }
 const endpoint='https://hublink-fm261.flowerygnat16.chatgpt.site/api/cards'
 const localKey=k=>'fm261:author:'+k
@@ -297,13 +318,13 @@ async function syncBook(){
  if(!Array.isArray(all))throw Error()
  let changed=!loaded||all.length!==db.size||all.some(x=>db.get(x.k)?.revision!==x.revision)
  loaded=true
- $('storage').textContent='Karty są publiczne. Dodaj tylko swój znak lub węzeł, którym zarządzasz. Znaki deklarują sami autorzy.'
+ $('storage').textContent=tr('Karty są publiczne. Dodaj tylko swój znak lub węzeł, którym zarządzasz. Znaki deklarują sami autorzy.')
  if(changed){
  db.clear()
  for(const r of all)db.set(r.k,{...r,person:r.kind&&r.kind!=='Stacja'?r.kind:r.person,photo:r.hasPhoto?endpoint+'/photo?k='+encodeURIComponent(r.k)+'&r='+r.revision:''})
  update()
  }
- }catch{if(seq===sequence)$('storage').textContent='Nie udało się odświeżyć książki. Spróbuję ponownie.'}
+ }catch{if(seq===sequence)$('storage').textContent=tr('Nie udało się odświeżyć książki. Spróbuję ponownie.')}
 }
 function edit(k){
  if(lock)return
@@ -313,14 +334,14 @@ function edit(k){
  $('kind').value=type;if(type!=='Stacja')$('person').value='';showOperator()
  $('remove').hidden=!old;$('clearbox').hidden=!old?.photo;$('error').textContent=''
  $('secret').type='password';$('secret').readOnly=!old;$('secret').value=old?token(k):fresh()
- $('reveal').textContent='Pokaż';$('save').textContent=old?'Zapisz zmiany':'Opublikuj kartę'
- $('help').textContent=old?'Wprowadź prywatny klucz autora, jeśli nie jest zapisany na tym urządzeniu.':'Wygenerowano prywatny klucz. Zapisz go przed publikacją. Bez niego nie da się edytować ani usunąć karty na innym urządzeniu.'
+ $('reveal').textContent=tr('Pokaż');$('save').textContent=old?tr('Zapisz zmiany'):tr('Opublikuj kartę')
+ $('help').textContent=old?tr('Wprowadź prywatny klucz autora, jeśli nie jest zapisany na tym urządzeniu.'):tr('Wygenerowano prywatny klucz. Zapisz go przed publikacją. Bez niego nie da się edytować ani usunąć karty na innym urządzeniu.')
  $('editor').showModal()
 }
-$('reveal').onclick=()=>{let show=$('secret').type==='password';$('secret').type=show?'text':'password';$('reveal').textContent=show?'Ukryj':'Pokaż'}
-$('copykey').onclick=async()=>{try{await navigator.clipboard.writeText($('secret').value);$('help').textContent='Skopiowano klucz. Zapisz go w bezpiecznym miejscu. Nie udostępniaj go innym.'}catch{$('secret').type='text';$('secret').select()}}
+$('reveal').onclick=()=>{let show=$('secret').type==='password';$('secret').type=show?'text':'password';$('reveal').textContent=show?tr('Ukryj'):tr('Pokaż')}
+$('copykey').onclick=async()=>{try{await navigator.clipboard.writeText($('secret').value);$('help').textContent=tr('Skopiowano klucz. Zapisz go w bezpiecznym miejscu. Nie udostępniaj go innym.')}catch{$('secret').type='text';$('secret').select()}}
 async function jpg(f){
- if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5000000)throw Error('Wybierz JPG, PNG lub WebP do 5 MB.')
+ if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5000000)throw Error(tr('Wybierz JPG, PNG lub WebP do 5 MB.'))
  const im=await createImageBitmap(f),c=document.createElement('canvas'),scale=Math.min(1,480/Math.max(im.width,im.height))
  c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale))
  c.getContext('2d').drawImage(im,0,0,c.width,c.height);im.close()
@@ -329,26 +350,26 @@ async function jpg(f){
 async function save(del){
  if(lock)return
  const k=picked||key($('code').value),kind=$('kind').value,person=kind==='Stacja'?$('person').value.trim():kind,city=$('city').value.trim(),secret=$('secret').value.trim()
- if(!/^[A-Z0-9][A-Z0-9/-]{1,39}$/.test(k))return $('error').textContent='Sprawdź znak stacji.'
- if(!del&&(!person||!$('consent').checked))return $('error').textContent='Wpisz nazwę i potwierdź publiczną widoczność karty.'
- if(!initial&&db.has(k))return $('error').textContent='Ten znak już istnieje. Otwórz go w książce.'
- if(!/^[0-9a-f]{64}$/.test(secret))return $('error').textContent='Wpisz pełny klucz autora.'
- if(!initial){try{localStorage.setItem(localKey(k)+':pending',secret)}catch{return $('error').textContent='Włącz pamięć witryny, aby zachować klucz.'}}
+ if(!/^[A-Z0-9][A-Z0-9/-]{1,39}$/.test(k))return $('error').textContent=tr('Sprawdź znak stacji.')
+ if(!del&&(!person||!$('consent').checked))return $('error').textContent=tr('Wpisz nazwę i potwierdź publiczną widoczność karty.')
+ if(!initial&&db.has(k))return $('error').textContent=tr('Ten znak już istnieje. Otwórz go w książce.')
+ if(!/^[0-9a-f]{64}$/.test(secret))return $('error').textContent=tr('Wpisz pełny klucz autora.')
+ if(!initial){try{localStorage.setItem(localKey(k)+':pending',secret)}catch{return $('error').textContent=tr('Włącz pamięć witryny, aby zachować klucz.')}}
  lock=true;$('save').disabled=$('remove').disabled=$('cancel').disabled=true
  try{
  const photo=del?null:$('pic').files[0]?await jpg($('pic').files[0]):$('clear').checked?'':null
  const body=del?{op:'delete',k,secret,revision:initial.revision}:{op:initial?'update':'create',revision:initial?.revision,k,kind,person,city,secret,photo,consent:true}
  const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(15000)})
- if(!res.ok){if(res.status===409)syncBook();throw Error(({409:'Karta istnieje lub zmieniła się. Otwórz ją ponownie.',403:'Klucz nie pasuje do tej karty.',413:'Za duże zdjęcie.',422:'Sprawdź dane i zdjęcie.',429:'Zbyt wiele prób. Odczekaj minutę.'})[res.status]||'Serwer nie potwierdził zapisu.')}
+ if(!res.ok){if(res.status===409)syncBook();throw Error(({409:tr('Karta istnieje lub zmieniła się. Otwórz ją ponownie.'),403:tr('Klucz nie pasuje do tej karty.'),413:tr('Za duże zdjęcie.'),422:tr('Sprawdź dane i zdjęcie.'),429:tr('Zbyt wiele prób. Odczekaj minutę.')})[res.status]||tr('Serwer nie potwierdził zapisu.'))}
  try{if(del)localStorage.removeItem(localKey(k));else localStorage.setItem(localKey(k),secret);localStorage.removeItem(localKey(k)+':pending')}catch{}
  $('editor').close();$('filter').value='';await syncBook()
- }catch(e){$('error').textContent=e.message||'Sprawdź połączenie.'}finally{lock=false;$('save').disabled=$('remove').disabled=$('cancel').disabled=false}
+ }catch(e){$('error').textContent=e.message||tr('Sprawdź połączenie.')}finally{lock=false;$('save').disabled=$('remove').disabled=$('cancel').disabled=false}
 }
 $('editor').oncancel=e=>{if(lock)e.preventDefault()}
 $('editor').onclose=()=>{$('secret').value=''}
 $('form').onsubmit=e=>{e.preventDefault();save(false)}
 $('cancel').onclick=()=>$('editor').close()
-$('remove').onclick=()=>{if(confirm('Usunąć publiczną kartę '+picked+' ze wspólnej książki?'))save(true)}
+$('remove').onclick=()=>{if(confirm(tr('Usunąć publiczną kartę ')+picked+tr(' ze wspólnej książki?')))save(true)}
 $('add').onclick=()=>edit('')
 $('filter').oninput=update
 $('book').onclick=()=>{view(true);update();syncBook()}
@@ -367,7 +388,7 @@ const lamps=[...document.querySelectorAll('#watch span')]
 function lampsDraw(online){
  for(const b of lamps){
   const id=b.dataset.tg, val=online?monitored[id]:undefined
-  const info=b.textContent+' · TG '+id+' · '+(val===true?'NADAJE':val===false?'Nasłuch':'Brak danych')
+  const info=b.textContent+' · TG '+id+' · '+(val===true?tr('NADAJE'):val===false?tr('Nasłuch'):tr('Brak danych'))
   b.dataset.status=val===true?'on':val===false?'off':'unknown'
   b.setAttribute('aria-label',info)
  }
@@ -376,15 +397,15 @@ function draw(){
  let tx=current?.length>0, online=current!==null&&Date.now()-updated<5500
  lampsDraw(online)
  $('status').className=online?'ok':''
- $('status').textContent=online?'● ON LINE':'● Brak danych'
+ $('status').textContent=online?'● ON LINE':tr('● Brak danych')
  $('now').className=online&&tx?'tx':online?'idle':''
  const live=online&&tx
- $('state').textContent=online?(tx?'NADAJE':'NASŁUCH'):'BRAK DANYCH NA ŻYWO'
+ $('state').textContent=online?(tx?tr('NADAJE'):tr('NASŁUCH')):tr('BRAK DANYCH NA ŻYWO')
  $('call').hidden=!live
  $('call').textContent=live?current.map(x=>x.name).join(' + '):''
  if(live)fitCall()
  cards(live?current.map(x=>x.name):[])
- $('via').textContent=!online?'Ponawiam automatycznie':live?current.map(x=>x.via).join(' · '):''
+ $('via').textContent=!online?tr('Ponawiam automatycznie'):live?current.map(x=>x.via).join(' · '):''
 }
 async function get(path){
  let r=await fetch('https://hublink-fm261.flowerygnat16.chatgpt.site'+path+'?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(5000)})
@@ -400,7 +421,7 @@ async function poll(){
  const d=await get('/api/tg')
  if(!Array.isArray(d.active))throw Error()
  monitored=d.monitored||{};current=d.active;updated=Date.now()
- $('stamp').textContent='Odczyt '+d.time+' UTC'
+ $('stamp').textContent=d.time?tr('Odczyt ')+d.time+' UTC':'—'
  }catch{current=null}finally{busy=false;draw()}
 }
 async function log(){
@@ -414,6 +435,16 @@ async function log(){
  }catch{rows('last',null)}finally{reading=false}
 }
 function start(){poll();log()}
+for(const button of document.querySelectorAll('#langs button'))button.onclick=()=>{
+ if(uiLang===button.lang)return
+ uiLang=button.lang;try{localStorage.setItem('fm261:language',uiLang)}catch{}
+ const storage=$('storage').textContent
+ paintLanguage();theme(document.documentElement.dataset.modeChoice||chosen)
+ $('storage').textContent=tr(Object.keys(english).find(k=>english[k]===storage)||storage)
+ $('installHelp').hidden=true
+ $('stamp').textContent=$('stamp').textContent.replace(/^(Odczyt |Updated )/,tr('Odczyt '))
+ update();draw()
+}
 start();setInterval(()=>{if(updated&&Date.now()-updated>5500)draw();poll()},1000);setInterval(log,2500)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){current=null;draw();start()}})
 </script></html>
