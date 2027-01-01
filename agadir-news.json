@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T02:01:40Z",
+  "updated": "2027-01-01T07:55:30Z",
   "items": [
     {
       "date": "2027-01-01",
@@ -11,17 +11,6 @@
       "summary_pl": "Biuletyn z 31 grudnia, godz. 09:40, obowiązuje 1 stycznia. Pomarańczowy poziom obejmuje m.in. Cap Tafelney–Cap Ghir, Cap Ghir–Agadir, Agadir–Aglou i Aglou–Cap Draa. DGM wymienia silny wiatr i niebezpieczne falowanie; dokładne przypisanie zagrożeń do odcinków nie zostało ustalone. Unikaj odsłoniętych miejsc nad wodą.",
       "summary_en": "The bulletin issued on 31 December at 09:40 applies on 1 January. Orange zones include Cap Tafelney–Cap Ghir, Cap Ghir–Agadir, Agadir–Aglou and Aglou–Cap Draa. DGM lists strong winds and dangerous swell; the precise hazards for each stretch have not been established. Avoid exposed coastal areas.",
       "summary_ro": "Buletinul emis pe 31 decembrie la ora 09:40 este valabil pe 1 ianuarie. Zonele portocalii includ Cap Tafelney–Cap Ghir, Cap Ghir–Agadir, Agadir–Aglou și Aglou–Cap Draa. DGM menționează vânt puternic și hulă periculoasă; fenomenele exacte pentru fiecare sector nu au fost stabilite. Evitați zonele de coastă expuse."
-    },
-    {
-      "date": "2027-01-01",
-      "source": "DGM / MAP / Maroc24",
-      "url": "https://www.maroc24.com/fr/205185-previsions-meteorologiques-pour-vendredi-1er-janvier-2027/",
-      "title_pl": "Noworoczna prognoza: wzburzony Atlantyk i przymrozki w Atlasie",
-      "title_en": "New Year forecast: rough Atlantic seas and frost in the Atlas",
-      "title_ro": "Prognoza de Anul Nou: Atlantic agitat și îngheț în Atlas",
-      "summary_pl": "Na 1 stycznia DGM prognozuje wzburzone do silnie wzburzonego morze między Mehdia i Tarfaya oraz lokalne przymrozki w Atlasie. Nie potwierdzono przedłużenia wczorajszego lądowego alertu żółtego.",
-      "summary_en": "For 1 January DGM forecasts rough to very rough seas between Mehdia and Tarfaya and local frost in the Atlas. Extension of yesterday's yellow land alert has not been confirmed.",
-      "summary_ro": "Pentru 1 ianuarie, DGM prognozează mare agitată până la foarte agitată între Mehdia și Tarfaya și îngheț local în Atlas. Prelungirea avertizării galbene terestre de ieri nu a fost confirmată."
     },
     {
       "date": "2026-12-31",
@@ -88,6 +77,17 @@
       "summary_pl": "Według komunikatu klubu cytowanego przez Hesport mecz Hassania Agadir – Amal Tiznit odbędzie się 2 stycznia 2027 o 16:00 czasu lokalnego na stadionie Moulay Rachid. Bilety wyłącznie online; bez kibiców gości.",
       "summary_en": "According to the club statement quoted by Hesport, Hassania Agadir versus Amal Tiznit will take place on 2 January 2027 at 16:00 local time at Moulay Rachid stadium. Online tickets only; no away supporters.",
       "summary_ro": "Conform comunicatului clubului citat de Hesport, meciul Hassania Agadir – Amal Tiznit va avea loc pe 2 ianuarie 2027 la ora 16:00, ora locală, pe stadionul Moulay Rachid. Bilete exclusiv online; fără suporteri ai echipei oaspete."
+    },
+    {
+      "date": "2027-01-01",
+      "source": "AGADIRNA",
+      "url": "https://agadirna.ma/evenement/atelier-decouverte-de-la-calligraphie-arabe-avec-khalid-sbissi-a-cultura-founty",
+      "title_pl": "Bezpłatne warsztaty kaligrafii arabskiej w Founty",
+      "title_en": "Free Arabic calligraphy workshops in Founty",
+      "title_ro": "Ateliere gratuite de caligrafie arabă în Founty",
+      "summary_pl": "1 i 2 stycznia 2027 od 16:00 Khalid Sbissi prowadzi warsztaty w Tadlsa Café culturel – Cultura Founty. Wstęp bezpłatny, wymagana wcześniejsza rezerwacja: +212 668 556 729.",
+      "summary_en": "On 1 and 2 January 2027 from 16:00, Khalid Sbissi leads workshops at Tadlsa Café culturel – Cultura Founty. Admission is free; advance booking required: +212 668 556 729.",
+      "summary_ro": "Pe 1 și 2 ianuarie 2027, de la ora 16:00, Khalid Sbissi conduce ateliere la Tadlsa Café culturel – Cultura Founty. Intrarea este gratuită; rezervare prealabilă obligatorie: +212 668 556 729."
     },
     {
       "date": "2026-12-18",
