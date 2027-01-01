@@ -168,9 +168,8 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 #installHelp{line-height:1.5}
 @media(display-mode:fullscreen),(display-mode:standalone){#installArea{display:none}}
 #historyTitle{text-align:center;text-transform:none;font-size:clamp(14px,3.7vw,16px);font-weight:700;line-height:1.35;letter-spacing:.6px;text-wrap:balance}
-header{display:grid;grid-template-columns:auto 1fr auto;row-gap:0}#reflectorLink{grid-column:2 / -1;justify-self:start;display:inline-flex;align-items:center;min-height:32px;font:700 14px system-ui;letter-spacing:0;text-underline-offset:3px;color:inherit}
-</style>
-<main><header><div id=signal></div><b><em>FM261</em></b><div id=status>● Łączenie</div><a id="reflectorLink" href="https://s1.d4a.uk/" target="_blank" rel="noopener noreferrer" aria-label="Reflektor FM261 (otwiera się w nowej karcie)">Reflektor ↗</a></header>
+#reflectorLink{font:inherit;color:inherit;letter-spacing:inherit;text-decoration:none;padding-block:6px}#reflectorLink:hover,#reflectorLink:focus-visible{text-decoration:underline}</style>
+<main><header><div id=signal></div><b><a id="reflectorLink" href="https://s1.d4a.uk/" target="_blank" rel="noopener noreferrer" aria-label="FM261 – reflektor (nowa karta)"><em>FM261</em></a></b><div id=status>● Łączenie</div></header>
 <div class="heading"><h1><span>26102</span> Fajwokloki</h1><div class="clock"><time id="ukclock" aria-label="Czas w Wielkiej Brytanii">--:--:--</time></div></div>
 <div id=navwrap><nav><button id=live aria-pressed=true>Na żywo</button><button id=book aria-pressed=false>Książka</button><button id=palette type=button aria-label="Zmień motyw"><span aria-hidden="true"><i></i><i></i><i></i><i></i></span>Motyw</button></nav></div>
 <div id=now><article aria-live=polite><small id=state>SVXLINK</small><strong id=call>Łączenie…</strong><small id=via></small>
