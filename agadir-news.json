@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T13:56:15Z",
+  "updated": "2027-01-01T16:04:22Z",
   "items": [
     {
       "date": "2027-01-01",
@@ -13,6 +13,17 @@
       "summary_ro": "Buletinul emis pe 31 decembrie la ora 09:40 este valabil pe 1 ianuarie. Zonele portocalii includ Cap Tafelney–Cap Ghir, Cap Ghir–Agadir, Agadir–Aglou și Aglou–Cap Draa. DGM menționează vânt puternic și hulă periculoasă; fenomenele exacte pentru fiecare sector nu au fost stabilite. Evitați zonele de coastă expuse."
     },
     {
+      "date": "2027-01-01",
+      "source": "DGM – Vigilance générale",
+      "url": "https://www.marocmeteo.ma/fr/vigilance/generale",
+      "title_pl": "Żółty alert lądowy: Taroudant i Tata",
+      "title_en": "Yellow land weather alert: Taroudant and Tata",
+      "title_ro": "Avertizare meteorologică terestră galbenă: Taroudant și Tata",
+      "summary_pl": "Biuletyn DGM z 1 stycznia, godz. 08:09, obejmuje 45 prowincji, w tym Taroudant i Tata. W skali kraju ostrzeżenia dotyczą silnego wiatru i fali chłodu; nie ustalono przypisania zjawisk do poszczególnych prowincji. Agadir-Ida-Ou-Tanane nie figuruje na tej liście. Odrębny alert morski pozostaje aktualny.",
+      "summary_en": "The DGM bulletin of 1 January at 08:09 covers 45 provinces, including Taroudant and Tata. Nationwide warnings concern strong winds and a cold spell; the hazards for individual provinces have not been established. Agadir-Ida-Ou-Tanane is not on this list. The separate marine alert remains current.",
+      "summary_ro": "Buletinul DGM din 1 ianuarie, ora 08:09, acoperă 45 de provincii, inclusiv Taroudant și Tata. La nivel național, avertizările vizează vântul puternic și un val de frig; fenomenele pentru fiecare provincie nu au fost stabilite. Agadir-Ida-Ou-Tanane nu figurează pe această listă. Avertizarea maritimă separată rămâne valabilă."
+    },
+    {
       "date": "2026-12-31",
       "source": "NARSA / MAP / SNRTnews",
       "url": "https://snrtnews.com/fr/article/vacances-du-nouvel-an-la-narsa-appelle-les-usagers-de-la-route-a-faire-preuve-de-la-plus",
@@ -22,17 +33,6 @@
       "summary_pl": "31 grudnia agencja ostrzegła przed zwiększonym ruchem w kraju. Zaleca planowanie podróży, kontrolę pojazdu i dostosowanie prędkości do warunków. Komunikat nie potwierdza konkretnych korków ani zamknięć w Agadirze.",
       "summary_en": "On 31 December the agency warned of increased nationwide traffic. It recommends planning journeys, checking vehicles and adjusting speed to conditions. The statement does not confirm specific congestion or closures in Agadir.",
       "summary_ro": "Pe 31 decembrie, agenția a avertizat asupra intensificării traficului la nivel național. Recomandă planificarea călătoriilor, verificarea vehiculelor și adaptarea vitezei la condiții. Comunicatul nu confirmă ambuteiaje sau închideri concrete în Agadir."
-    },
-    {
-      "date": "2026-12-28",
-      "source": "Al Yaoum24 / Ministerstwo ds. islamskich",
-      "url": "https://alyaoum24.com/2067781.html",
-      "title_pl": "Taghazout: zamknięcie centralnego meczetu od 29 grudnia",
-      "title_en": "Taghazout: central mosque closes from 29 December",
-      "title_ro": "Taghazout: moscheea centrală se închide din 29 decembrie",
-      "summary_pl": "Delegatura ministerstwa ogłosiła zamknięcie od 29 grudnia 2026 z powodu zagrożenia konstrukcyjnego. Meczet pozostanie zamknięty do zakończenia odbudowy.",
-      "summary_en": "The ministry's regional office announced closure from 29 December 2026 due to structural safety concerns. The mosque will remain closed until rebuilding is complete.",
-      "summary_ro": "Delegația ministerului a anunțat închiderea din 29 decembrie 2026 din cauza riscurilor structurale. Moscheea va rămâne închisă până la finalizarea reconstrucției."
     },
     {
       "date": "2026-12-30",
