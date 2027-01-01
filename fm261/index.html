@@ -185,7 +185,7 @@ main .heading{align-items:center}
 #kind{display:block;width:100%;padding:10px;margin:6px 0 14px;border:1px solid currentColor;border-radius:9px;background:#162e42;color:white;font-size:16px}.sun #kind{background:white;color:#07111b}.crt #kind{background:black;color:var(--mint)}#operatorField[hidden]{display:none!important}#langs{display:flex;border:1px solid #447590;border-radius:11px;padding:2px;gap:2px;margin-right:0}header b{margin-right:auto}#langs button{padding:0;min-width:39px;height:36px;font:700 14px system-ui;border-radius:8px}#langs button[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor!important}.sun #langs button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #0573bc!important}
 @media(max-width:390px){header{font-size:4.5vw;gap:4px}#langs button{min-width:32px;font-size:13px}#directory>.line{flex-wrap:wrap}}
 </style>
-<main><header><div id=signal></div><b><a id="reflectorLink" href="https://s1.d4a.uk/" target="_blank" rel="noopener noreferrer" aria-label="FM261 – reflektor (nowa karta)"><em>FM261</em></a></b><div id=status>● OFF LINE</div><div id="langs" role="group" aria-label="Język"><button type="button" lang="pl" aria-label="Polski">PL</button><button type="button" lang="en" aria-label="English">EN</button></div></header>
+<main><header><div id=signal></div><b><a id="reflectorLink" href="https://s1.d4a.uk/" target="_blank" rel="noopener noreferrer" aria-label="FM261 – reflektor (nowa karta)"><em>FM261</em></a></b><div id=status>● Łączenie</div><div id="langs" role="group" aria-label="Język"><button type="button" lang="pl" aria-label="Polski">PL</button><button type="button" lang="en" aria-label="English">EN</button></div></header>
 <div class="heading"><h1><span>26102</span> Fajwokloki</h1><div id="watch"><span role="img" data-tg="26101">Luton</span><span role="img" data-tg="3109312">Chicago312</span></div></div>
 <div id=navwrap><nav><button id=live aria-pressed=true>Na żywo</button><button id=book aria-pressed=false>Książka</button><button id=palette type=button aria-label="Zmień motyw"><span aria-hidden="true"><i></i><i></i><i></i><i></i></span>Motyw</button></nav></div>
 <div id=now><article aria-live=polite><small id=state>SVXLINK</small><strong id=call>Łączenie…</strong><small id=via></small>
@@ -393,15 +393,7 @@ function lampsDraw(online){
   b.setAttribute('aria-label',info)
  }
 }
-const REFLECTOR_PAUSED=true
 function draw(){
- if(REFLECTOR_PAUSED){
- $('status').className='';$('status').textContent='● OFF LINE'
- $('now').className='idle';$('state').textContent=uiLang==='en'?'PAUSED':'PRZERWA'
- $('call').hidden=true;$('call').textContent='';$('via').textContent=''
- $('last').textContent=uiLang==='en'?'Reflector monitoring is paused.':'Monitoring reflektora wstrzymany.'
- lampsDraw(false);return
- }
  let tx=current?.length>0, online=current!==null&&Date.now()-updated<5500
  lampsDraw(online)
  $('status').className=online?'ok':''
@@ -453,8 +445,6 @@ for(const button of document.querySelectorAll('#langs button'))button.onclick=()
  $('stamp').textContent=$('stamp').textContent.replace(/^(Odczyt |Updated )/,tr('Odczyt '))
  update();draw()
 }
-if(REFLECTOR_PAUSED){draw()}else{
 start();setInterval(()=>{if(updated&&Date.now()-updated>5500)draw();poll()},1000);setInterval(log,2500)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){current=null;draw();start()}})
-}
 </script></html>
