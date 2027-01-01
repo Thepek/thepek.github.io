@@ -182,7 +182,7 @@ main .heading{align-items:center}
 @media(prefers-reduced-motion:reduce){#watch span[data-status="on"]{animation:none!important}}
 @media(max-width:359px){main .heading h1,.crt main .heading h1{font-size:4.35vw}#watch span{padding:4px;min-width:44px;font-size:11px}}
 @media(max-width:305px){main .heading{flex-wrap:wrap}}
-</style>
+#kind{display:block;width:100%;padding:10px;margin:6px 0 14px;border:1px solid currentColor;border-radius:9px;background:#162e42;color:white;font-size:16px}.sun #kind{background:white;color:#07111b}.crt #kind{background:black;color:var(--mint)}#operatorField[hidden]{display:none!important}</style>
 <main><header><div id=signal></div><b><a id="reflectorLink" href="https://s1.d4a.uk/" target="_blank" rel="noopener noreferrer" aria-label="FM261 – reflektor (nowa karta)"><em>FM261</em></a></b><div id=status>● Łączenie</div></header>
 <div class="heading"><h1><span>26102</span> Fajwokloki</h1><div id="watch"><span role="img" data-tg="26101">Luton</span><span role="img" data-tg="3109312">Chicago312</span></div></div>
 <div id=navwrap><nav><button id=live aria-pressed=true>Na żywo</button><button id=book aria-pressed=false>Książka</button><button id=palette type=button aria-label="Zmień motyw"><span aria-hidden="true"><i></i><i></i><i></i><i></i></span>Motyw</button></nav></div>
@@ -192,7 +192,7 @@ main .heading{align-items:center}
 <section><small id=historyTitle>Ostatnia Aktywność</small><div id=last></div></section></div>
 
 <section id=directory hidden><div class=line style="border:0"><b>Książka FM261 <small id=count></small></b><button id=add>+ Moja karta</button></div><p id=storage>Wczytywanie wspólnej książki…</p><input type=search id=filter placeholder="Znak, nazwisko lub miasto" aria-label="Szukaj kontaktu"><div id=entries></div></section>
-<dialog id=editor><form id=form autocomplete=off><h2>Karta stacji</h2><label>Znak lub węzeł<input id=code maxlength=40 required></label><label><span id=caption></span><input id=person required maxlength=80></label><label>Miasto<input id=city maxlength=65></label><label>Zdjęcie · JPG, PNG, WebP do 5 MB<input id=pic type=file accept="image/jpeg,image/png,image/webp"></label><label id=clearbox><input type=checkbox id=clear> Usuń zdjęcie</label><p id=help></p><label>Klucz autora<input type=password id=secret maxlength=64 autocomplete=off autocapitalize=none spellcheck=false></label><button id=reveal type=button>Pokaż</button><button id=copykey type=button>Kopiuj klucz</button><p><label><input type=checkbox id=consent> To moja stacja lub mój węzeł. Zgadzam się na publiczne wyświetlanie wpisanych danych i zdjęcia.</label></p><p role=alert id=error></p><div class=buttons><button type=button id=cancel>Anuluj</button><button type=button id=remove>Usuń kartę</button><button id=save>Zapisz</button></div></form></dialog>
+<dialog id=editor><form id=form autocomplete=off><h2>Karta stacji</h2><label>Znak lub węzeł<input id=code maxlength=40 required></label><label>Typ wpisu<select id="kind" required><option>Stacja</option><option>Bramka Simplex</option><option>Przemiennik VHF</option><option>Przemiennik UHF</option><option>Bridge</option></select></label><label id="operatorField"><span id=caption>Imię i nazwisko lub nazwa stacji</span><input id=person required maxlength=80></label><label>Miasto<input id=city maxlength=65></label><label>Zdjęcie · JPG, PNG, WebP do 5 MB<input id=pic type=file accept="image/jpeg,image/png,image/webp"></label><label id=clearbox><input type=checkbox id=clear> Usuń zdjęcie</label><p id=help></p><label>Klucz autora<input type=password id=secret maxlength=64 autocomplete=off autocapitalize=none spellcheck=false></label><button id=reveal type=button>Pokaż</button><button id=copykey type=button>Kopiuj klucz</button><p><label><input type=checkbox id=consent> To moja stacja lub mój węzeł. Zgadzam się na publiczne wyświetlanie wpisanych danych i zdjęcia.</label></p><p role=alert id=error></p><div class=buttons><button type=button id=cancel>Anuluj</button><button type=button id=remove>Usuń kartę</button><button id=save>Zapisz</button></div></form></dialog>
 <footer><span id=stamp>—</span><a href="https://s1.d4a.uk/" target="_blank" rel="noopener">Reflektor ↗</a></footer><p id=note>v25 · Godziny według serwera, bez daty. Widoczny znak może należeć do bramki lub mostu, nie do operatora.</p><div id="installArea"><button type="button" id="installApp" aria-controls="installHelp"><img alt="" src="./icon-192.png">Zainstaluj FM261</button>
 <p id="installHelp" role="status" hidden></p></div></main>
 <script>
@@ -245,7 +245,9 @@ const logs={};function rows(id,a){logs[id]=a;let box=$(id);box.replaceChildren()
 const db=new Map(),prefix='fm261-contacts-v1'
 const key=n=>String(n).trim().toUpperCase().replace(/-(P50|P[0-9]+|N[0-9]+|[0-9]+)$/,'')
 const known={MB7IMM:['Bramka simplex','Doncaster'],GB3HF:['Przemiennik','Doncaster'],MB7ITN:['Bramka','Luton'],MB7IQW:['Bramka','London'],MB7IVX:['Bramka','Bury'],MB7IYW:['Bramka','Grimethorpe']}
-function info(k){return Object.hasOwn(known,k)?known[k]:/^MB[67]/.test(k)?['Bramka','']:/^GB[37]|^SR[0-9]/.test(k)?['Przemiennik','']:/^26102-/.test(k)?['Most sieciowy','']:['Stacja','']}
+function info(k){return [db.get(k)?.kind||(/^MB[67]/.test(k)?'Bramka Simplex':k==='GB3HF'?'Przemiennik UHF':/^26102-/.test(k)?'Bridge':'Stacja'),Object.hasOwn(known,k)?known[k][1]:'']}
+function showOperator(){const station=$('kind').value==='Stacja';$('operatorField').hidden=!station;$('person').required=station}
+$('kind').onchange=showOperator
 let conn,displayed='',activeKeys=[],picked='',rev=0
 function el(tag,text,css){let x=document.createElement(tag);if(text)x.textContent=text;if(css)x.className=css;return x}
 function action(label,fn){let b=el('button',label);b.type='button';b.onclick=fn;return b}
@@ -254,7 +256,7 @@ function badge(k){
  const entry=db.get(k),[type,town]=info(k),card=el('div','','badge'),body=el('div','','body')
  let face=el('div',entry.person.split(/ +/).slice(0,2).map(n=>n[0]).join('').toUpperCase(),'face')
  if(entry?.photo){face=el('img','','face');face.alt='Zdjęcie '+k;face.loading='lazy';face.src=entry.photo}
- const txt=el('div');let sign=action(k,()=>edit(k));sign.className='callsign';txt.append(el('small','ZNAK  /  '+type.toUpperCase()),sign,el('small',type==='Stacja'?'OPERATOR':'NAZWA WĘZŁA'),el('div',entry.person,'holder'))
+ const txt=el('div');let sign=action(k,()=>edit(k));sign.className='callsign';txt.append(el('small',type==='Stacja'?'ZNAK / STACJA':'ZNAK'),sign,el('small',type==='Stacja'?'OPERATOR':'TYP WĘZŁA'),el('div',entry.person,'holder'))
  if(entry.city||town)txt.append(el('small','QTH'),el('div',entry.city||town,'town'))
  body.append(face,txt)
  const plate=el('div','','plate');plate.append(body)
@@ -276,7 +278,7 @@ function cards(names){
 function update(){
  rev++;cards(activeKeys.length===1&&key($('call').textContent)===activeKeys[0]?[$('call').textContent]:activeKeys);for(const id of Object.keys(logs))rows(id,logs[id]);$('count').textContent='('+db.size+')'
  let q=$('filter').value.toUpperCase().trim()
- let results=[...db.keys()].sort().filter(k=>[k,db.get(k).person,db.get(k).city].join(' ').toUpperCase().includes(q))
+ let results=[...db.keys()].sort().filter(k=>[k,db.get(k).kind,db.get(k).person,db.get(k).city].join(' ').toUpperCase().includes(q))
  $('entries').replaceChildren(...results.map(badge))
  if(!results.length)$('entries').textContent=q?'Brak wyników':'Nie ma jeszcze kart. Dodaj własną.'
 }
@@ -298,7 +300,7 @@ async function syncBook(){
  $('storage').textContent='Karty są publiczne. Dodaj tylko swój znak lub węzeł, którym zarządzasz. Znaki deklarują sami autorzy.'
  if(changed){
  db.clear()
- for(const r of all)db.set(r.k,{...r,photo:r.hasPhoto?endpoint+'/photo?k='+encodeURIComponent(r.k)+'&r='+r.revision:''})
+ for(const r of all)db.set(r.k,{...r,person:r.kind&&r.kind!=='Stacja'?r.kind:r.person,photo:r.hasPhoto?endpoint+'/photo?k='+encodeURIComponent(r.k)+'&r='+r.revision:''})
  update()
  }
  }catch{if(seq===sequence)$('storage').textContent='Nie udało się odświeżyć książki. Spróbuję ponownie.'}
@@ -308,7 +310,7 @@ function edit(k){
  if(!loaded){$('book').click();return}
  const old=db.get(k),[type,town]=info(k);picked=k;initial=old
  $('form').reset();$('code').value=k;$('code').readOnly=!!k;$('person').value=old?.person||'';$('city').value=old?.city||town||''
- $('caption').textContent=k&&type!=='Stacja'?'Nazwa węzła (nie operatora)':'Imię i nazwisko lub nazwa stacji'
+ $('kind').value=type;if(type!=='Stacja')$('person').value='';showOperator()
  $('remove').hidden=!old;$('clearbox').hidden=!old?.photo;$('error').textContent=''
  $('secret').type='password';$('secret').readOnly=!old;$('secret').value=old?token(k):fresh()
  $('reveal').textContent='Pokaż';$('save').textContent=old?'Zapisz zmiany':'Opublikuj kartę'
@@ -326,7 +328,7 @@ async function jpg(f){
 }
 async function save(del){
  if(lock)return
- const k=picked||key($('code').value),person=$('person').value.trim(),city=$('city').value.trim(),secret=$('secret').value.trim()
+ const k=picked||key($('code').value),kind=$('kind').value,person=kind==='Stacja'?$('person').value.trim():kind,city=$('city').value.trim(),secret=$('secret').value.trim()
  if(!/^[A-Z0-9][A-Z0-9/-]{1,39}$/.test(k))return $('error').textContent='Sprawdź znak stacji.'
  if(!del&&(!person||!$('consent').checked))return $('error').textContent='Wpisz nazwę i potwierdź publiczną widoczność karty.'
  if(!initial&&db.has(k))return $('error').textContent='Ten znak już istnieje. Otwórz go w książce.'
@@ -335,7 +337,7 @@ async function save(del){
  lock=true;$('save').disabled=$('remove').disabled=$('cancel').disabled=true
  try{
  const photo=del?null:$('pic').files[0]?await jpg($('pic').files[0]):$('clear').checked?'':null
- const body=del?{op:'delete',k,secret,revision:initial.revision}:{op:initial?'update':'create',revision:initial?.revision,k,person,city,secret,photo,consent:true}
+ const body=del?{op:'delete',k,secret,revision:initial.revision}:{op:initial?'update':'create',revision:initial?.revision,k,kind,person,city,secret,photo,consent:true}
  const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(15000)})
  if(!res.ok){if(res.status===409)syncBook();throw Error(({409:'Karta istnieje lub zmieniła się. Otwórz ją ponownie.',403:'Klucz nie pasuje do tej karty.',413:'Za duże zdjęcie.',422:'Sprawdź dane i zdjęcie.',429:'Zbyt wiele prób. Odczekaj minutę.'})[res.status]||'Serwer nie potwierdził zapisu.')}
  try{if(del)localStorage.removeItem(localKey(k));else localStorage.setItem(localKey(k),secret);localStorage.removeItem(localKey(k)+':pending')}catch{}
