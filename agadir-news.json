@@ -1,27 +1,27 @@
 {
-  "updated": "2026-12-31T21:57:54Z",
+  "updated": "2027-01-01T02:01:40Z",
   "items": [
     {
-      "date": "2026-12-31",
+      "date": "2027-01-01",
       "source": "DGM – Vigilance marine",
-      "url": "https://marocmeteo.ma/fr/vigilance/marine",
-      "title_pl": "Pomarańczowy alert morski: silny wiatr na wybrzeżu Agadiru",
-      "title_en": "Orange marine alert: strong winds on the Agadir coast",
-      "title_ro": "Avertizare maritimă portocalie: vânt puternic pe coasta Agadirului",
-      "summary_pl": "Nowszy biuletyn DGM z 31 grudnia, godz. 09:30, wskazuje pomarańczowy alert dla odcinków Cap Tafelney–Cap Ghir, Cap Ghir–Agadir i Agadir–Aglou z powodu silnego wiatru. Unikaj narażonych miejsc nad wodą i sprawdzaj aktualizacje. Ponowny odczyt pokazał starszy żółty biuletyn z 30 grudnia, godz. 08:46; nie potwierdzono odwołania pomarańczowego alertu.",
-      "summary_en": "The newer DGM bulletin of 31 December at 09:30 indicates an orange alert for Cap Tafelney–Cap Ghir, Cap Ghir–Agadir and Agadir–Aglou due to strong winds. Avoid exposed coastal areas and check updates. A subsequent check returned an older yellow bulletin dated 30 December at 08:46; cancellation of the orange alert has not been confirmed.",
-      "summary_ro": "Buletinul DGM mai recent din 31 decembrie, ora 09:30, indică o avertizare portocalie pentru Cap Tafelney–Cap Ghir, Cap Ghir–Agadir și Agadir–Aglou din cauza vântului puternic. Evitați zonele de coastă expuse și verificați actualizările. O verificare ulterioară a afișat un buletin galben mai vechi, din 30 decembrie, ora 08:46; anularea avertizării portocalii nu a fost confirmată."
+      "url": "https://www.marocmeteo.ma/fr/vigilance/marine",
+      "title_pl": "Pomarańczowy alert morski na 1 stycznia",
+      "title_en": "Orange marine alert for 1 January",
+      "title_ro": "Avertizare maritimă portocalie pentru 1 ianuarie",
+      "summary_pl": "Biuletyn z 31 grudnia, godz. 09:40, obowiązuje 1 stycznia. Pomarańczowy poziom obejmuje m.in. Cap Tafelney–Cap Ghir, Cap Ghir–Agadir, Agadir–Aglou i Aglou–Cap Draa. DGM wymienia silny wiatr i niebezpieczne falowanie; dokładne przypisanie zagrożeń do odcinków nie zostało ustalone. Unikaj odsłoniętych miejsc nad wodą.",
+      "summary_en": "The bulletin issued on 31 December at 09:40 applies on 1 January. Orange zones include Cap Tafelney–Cap Ghir, Cap Ghir–Agadir, Agadir–Aglou and Aglou–Cap Draa. DGM lists strong winds and dangerous swell; the precise hazards for each stretch have not been established. Avoid exposed coastal areas.",
+      "summary_ro": "Buletinul emis pe 31 decembrie la ora 09:40 este valabil pe 1 ianuarie. Zonele portocalii includ Cap Tafelney–Cap Ghir, Cap Ghir–Agadir, Agadir–Aglou și Aglou–Cap Draa. DGM menționează vânt puternic și hulă periculoasă; fenomenele exacte pentru fiecare sector nu au fost stabilite. Evitați zonele de coastă expuse."
     },
     {
-      "date": "2026-12-31",
-      "source": "DGM – Vigilance générale",
-      "url": "https://www.marocmeteo.ma/fr/vigilance/generale",
-      "title_pl": "Żółty alert pogodowy dla Agadiru, Taroudant i Tata",
-      "title_en": "Yellow weather alert for Agadir, Taroudant and Tata",
-      "title_ro": "Avertizare meteo galbenă pentru Agadir, Taroudant și Tata",
-      "summary_pl": "Biuletyn DGM z 31 grudnia, godz. 10:01, obejmuje Agadir-Ida-Ou-Tanane, Taroudant i Tata. W skali kraju wymienia intensywne opady, silny wiatr i falę chłodu; nie ustalono przypisania zjawisk do poszczególnych prowincji. Zachowaj ostrożność i sprawdzaj komunikaty.",
-      "summary_en": "The DGM bulletin issued on 31 December at 10:01 covers Agadir-Ida-Ou-Tanane, Taroudant and Tata. Nationwide it lists heavy rain, strong winds and a cold spell; the allocation of hazards to individual provinces has not been established. Exercise caution and check updates.",
-      "summary_ro": "Buletinul DGM emis pe 31 decembrie la ora 10:01 include Agadir-Ida-Ou-Tanane, Taroudant și Tata. La nivel național menționează ploi abundente, vânt puternic și un val de frig; repartizarea fenomenelor pe provincii nu a fost stabilită. Fiți prudenți și verificați actualizările."
+      "date": "2027-01-01",
+      "source": "DGM / MAP / Maroc24",
+      "url": "https://www.maroc24.com/fr/205185-previsions-meteorologiques-pour-vendredi-1er-janvier-2027/",
+      "title_pl": "Noworoczna prognoza: wzburzony Atlantyk i przymrozki w Atlasie",
+      "title_en": "New Year forecast: rough Atlantic seas and frost in the Atlas",
+      "title_ro": "Prognoza de Anul Nou: Atlantic agitat și îngheț în Atlas",
+      "summary_pl": "Na 1 stycznia DGM prognozuje wzburzone do silnie wzburzonego morze między Mehdia i Tarfaya oraz lokalne przymrozki w Atlasie. Nie potwierdzono przedłużenia wczorajszego lądowego alertu żółtego.",
+      "summary_en": "For 1 January DGM forecasts rough to very rough seas between Mehdia and Tarfaya and local frost in the Atlas. Extension of yesterday's yellow land alert has not been confirmed.",
+      "summary_ro": "Pentru 1 ianuarie, DGM prognozează mare agitată până la foarte agitată între Mehdia și Tarfaya și îngheț local în Atlas. Prelungirea avertizării galbene terestre de ieri nu a fost confirmată."
     },
     {
       "date": "2026-12-31",
@@ -33,17 +33,6 @@
       "summary_pl": "31 grudnia agencja ostrzegła przed zwiększonym ruchem w kraju. Zaleca planowanie podróży, kontrolę pojazdu i dostosowanie prędkości do warunków. Komunikat nie potwierdza konkretnych korków ani zamknięć w Agadirze.",
       "summary_en": "On 31 December the agency warned of increased nationwide traffic. It recommends planning journeys, checking vehicles and adjusting speed to conditions. The statement does not confirm specific congestion or closures in Agadir.",
       "summary_ro": "Pe 31 decembrie, agenția a avertizat asupra intensificării traficului la nivel național. Recomandă planificarea călătoriilor, verificarea vehiculelor și adaptarea vitezei la condiții. Comunicatul nu confirmă ambuteiaje sau închideri concrete în Agadir."
-    },
-    {
-      "date": "2026-12-31",
-      "source": "Agadir TV",
-      "url": "https://agadirtv.ma/131871.html",
-      "title_pl": "Agadir wzmacnia bezpieczeństwo podczas sylwestra",
-      "title_en": "Agadir strengthens security for New Year's Eve",
-      "title_ro": "Agadir intensifică măsurile de securitate de Revelion",
-      "summary_pl": "Policja przedstawiła 31 grudnia przygotowania do zabezpieczenia obchodów noworocznych. Wzmocniono nadzór nad przestrzenią publiczną i ruchem drogowym. Nie potwierdzono konkretnych zamknięć ulic.",
-      "summary_en": "On 31 December police presented their preparations for New Year celebrations. Monitoring of public spaces and road traffic has been strengthened. No specific street closures have been confirmed.",
-      "summary_ro": "Pe 31 decembrie, poliția a prezentat pregătirile pentru sărbătorile de Anul Nou. Supravegherea spațiilor publice și a traficului rutier a fost intensificată. Nu au fost confirmate închideri concrete de străzi."
     },
     {
       "date": "2026-12-28",
@@ -110,6 +99,17 @@
       "summary_pl": "Od 15 grudnia 2026 do 15 stycznia 2027 klub fotografii Agadiru organizuje wystawy, spotkania i warsztaty w ośmiu miastach regionu: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout i Tata. W centrum informacji turystycznej na Corniche trwa wystawa Houcine’a Boumayla od 21 grudnia do 15 stycznia.",
       "summary_en": "From 15 December 2026 to 15 January 2027, the Agadir photography club organises exhibitions, meetings and workshops in eight regional towns: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout and Tata. Houcine Boumayla’s exhibition runs at the Corniche Tourist Information Centre from 21 December to 15 January.",
       "summary_ro": "Între 15 decembrie 2026 și 15 ianuarie 2027, clubul de fotografie din Agadir organizează expoziții, întâlniri și ateliere în opt orașe din regiune: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout și Tata. Expoziția lui Houcine Boumayla are loc la Centrul de Informare Turistică de pe Corniche, între 21 decembrie și 15 ianuarie."
+    },
+    {
+      "date": "2027-01-01",
+      "source": "Azul Agadir",
+      "url": "https://azul-agadir.com/evenements",
+      "title_pl": "Koncert Tasuta N-Imal 26 stycznia",
+      "title_en": "Tasuta N-Imal concert on 26 January",
+      "title_ro": "Concert Tasuta N-Imal pe 26 ianuarie",
+      "summary_pl": "Koncert z okazji amazighskiego Nowego Roku zapowiedziano na 26 stycznia 2027 o 19:00 w Instytucie Francuskim w Agadirze. Cena biletów niepotwierdzona.",
+      "summary_en": "An Amazigh New Year concert is scheduled for 26 January 2027 at 19:00 at the French Institute in Agadir. Ticket prices are unconfirmed.",
+      "summary_ro": "Un concert cu ocazia Anului Nou amazigh este programat pe 26 ianuarie 2027 la ora 19:00 la Institutul Francez din Agadir. Prețurile biletelor nu sunt confirmate."
     }
   ]
 }
