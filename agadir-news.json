@@ -1,6 +1,17 @@
 {
-  "updated": "2027-01-02T01:57:03Z",
+  "updated": "2027-01-02T03:57:34Z",
   "items": [
+    {
+      "date": "2027-01-02",
+      "source": "DGM",
+      "url": "https://www.marocmeteo.ma/fr/vigilance/marine",
+      "title_pl": "Pomarańczowy alert morski na 2 stycznia",
+      "title_en": "Orange marine alert for 2 January",
+      "title_ro": "Alertă maritimă portocalie pentru 2 ianuarie",
+      "summary_pl": "DGM wydała 1 stycznia o 19:21 biuletyn na 2 stycznia 2027. Pomarańczowy poziom obejmuje m.in. Cap Tafelney–Cap Ghir, Cap Ghir–Agadir, Agadir–Aglou i Aglou–Cap Draa. Biuletyn dotyczy silnego wiatru i niebezpiecznego falowania; unikaj odsłoniętych miejsc nad wodą. Aktualnego poziomu alertu lądowego nie potwierdzono.",
+      "summary_en": "DGM issued a bulletin on 1 January at 19:21 for 2 January 2027. Orange vigilance covers, among others, Cap Tafelney–Cap Ghir, Cap Ghir–Agadir, Agadir–Aglou and Aglou–Cap Draa. The bulletin concerns strong winds and dangerous swell; avoid exposed waterfront areas. The current land alert level remains unconfirmed.",
+      "summary_ro": "DGM a emis pe 1 ianuarie la ora 19:21 un buletin pentru 2 ianuarie 2027. Nivelul portocaliu include, printre altele, Cap Tafelney–Cap Ghir, Cap Ghir–Agadir, Agadir–Aglou și Aglou–Cap Draa. Buletinul vizează vântul puternic și valurile periculoase; evitați zonele expuse de lângă apă. Nivelul actual al alertei terestre rămâne neconfirmat."
+    },
     {
       "date": "2026-12-31",
       "source": "NARSA / MAP / SNRTnews",
@@ -11,17 +22,6 @@
       "summary_pl": "31 grudnia agencja ostrzegła przed zwiększonym ruchem w kraju. Zaleca planowanie podróży, kontrolę pojazdu i dostosowanie prędkości do warunków. Komunikat nie potwierdza konkretnych korków ani zamknięć w Agadirze. W przeglądzie z 2 stycznia nie potwierdzono nowych zamknięć; nie wyklucza to utrudnień.",
       "summary_en": "On 31 December the agency warned of increased nationwide traffic. It recommends planning journeys, checking vehicles and adjusting speed to conditions. The statement does not confirm specific congestion or closures in Agadir. The 2 January review did not confirm new closures; this does not rule out disruptions.",
       "summary_ro": "Pe 31 decembrie, agenția a avertizat asupra intensificării traficului la nivel național. Recomandă planificarea călătoriilor, verificarea vehiculelor și adaptarea vitezei la condiții. Comunicatul nu confirmă ambuteiaje sau închideri concrete în Agadir. Verificarea din 2 ianuarie nu a confirmat noi închideri; aceasta nu exclude perturbările."
-    },
-    {
-      "date": "2027-01-02",
-      "source": "DGM",
-      "url": "https://www.marocmeteo.ma/fr/vigilance/marine",
-      "title_pl": "Ostrzeżenia pogodowe: aktualny poziom niepotwierdzony",
-      "title_en": "Weather alerts: current level unconfirmed",
-      "title_ro": "Avertizări meteo: nivelul actual neconfirmat",
-      "summary_pl": "Nie potwierdzono przedłużenia alertów z 1 stycznia. Mapy lądowa i morska DGM wymagają JavaScript; aktualnych poziomów nie udało się odczytać. Sprawdź oficjalne mapy przed podróżą.",
-      "summary_en": "Extension of the 1 January alerts has not been confirmed. DGM land and marine maps require JavaScript; current levels could not be read. Check the official maps before travelling.",
-      "summary_ro": "Prelungirea avertizărilor din 1 ianuarie nu a fost confirmată. Hărțile DGM terestră și maritimă necesită JavaScript; nivelurile actuale nu au putut fi citite. Consultați hărțile oficiale înainte de călătorie."
     },
     {
       "date": "2026-12-30",
