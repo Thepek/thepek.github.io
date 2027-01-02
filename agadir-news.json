@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T00:05:01Z",
+  "updated": "2027-01-02T01:57:03Z",
   "items": [
     {
       "date": "2026-12-31",
@@ -19,9 +19,9 @@
       "title_pl": "Ostrzeżenia pogodowe: aktualny poziom niepotwierdzony",
       "title_en": "Weather alerts: current level unconfirmed",
       "title_ro": "Avertizări meteo: nivelul actual neconfirmat",
-      "summary_pl": "Nie potwierdzono przedłużenia alertów z 1 stycznia. Mapy DGM wymagają JavaScript; nie udało się odczytać aktualnych poziomów. Sprawdź oficjalną mapę przed wyjazdem nad ocean.",
-      "summary_en": "Extension of the 1 January alerts has not been confirmed. DGM maps require JavaScript; current levels could not be read. Check the official map before visiting the coast.",
-      "summary_ro": "Prelungirea avertizărilor din 1 ianuarie nu a fost confirmată. Hărțile DGM necesită JavaScript; nivelurile actuale nu au putut fi citite. Consultați harta oficială înainte de a merge pe coastă."
+      "summary_pl": "Nie potwierdzono przedłużenia alertów z 1 stycznia. Mapy lądowa i morska DGM wymagają JavaScript; aktualnych poziomów nie udało się odczytać. Sprawdź oficjalne mapy przed podróżą.",
+      "summary_en": "Extension of the 1 January alerts has not been confirmed. DGM land and marine maps require JavaScript; current levels could not be read. Check the official maps before travelling.",
+      "summary_ro": "Prelungirea avertizărilor din 1 ianuarie nu a fost confirmată. Hărțile DGM terestră și maritimă necesită JavaScript; nivelurile actuale nu au putut fi citite. Consultați hărțile oficiale înainte de călătorie."
     },
     {
       "date": "2026-12-30",
@@ -85,9 +85,9 @@
       "title_pl": "Bezpłatne warsztaty kaligrafii arabskiej w Founty",
       "title_en": "Free Arabic calligraphy workshops in Founty",
       "title_ro": "Ateliere gratuite de caligrafie arabă în Founty",
-      "summary_pl": "1 i 2 stycznia 2027 od 16:00 Khalid Sbissi prowadzi warsztaty w Tadlsa Café culturel – Cultura Founty. Wstęp bezpłatny, wymagana wcześniejsza rezerwacja: +212 668 556 729.",
-      "summary_en": "On 1 and 2 January 2027 from 16:00, Khalid Sbissi leads workshops at Tadlsa Café culturel – Cultura Founty. Admission is free; advance booking required: +212 668 556 729.",
-      "summary_ro": "Pe 1 și 2 ianuarie 2027, de la ora 16:00, Khalid Sbissi conduce ateliere la Tadlsa Café culturel – Cultura Founty. Intrarea este gratuită; rezervare prealabilă obligatorie: +212 668 556 729."
+      "summary_pl": "2 stycznia 2027 od 16:00 Khalid Sbissi prowadzi warsztaty w Tadlsa Café culturel – Cultura Founty. Wstęp bezpłatny, wymagana wcześniejsza rezerwacja: +212 668 556 729.",
+      "summary_en": "On 2 January 2027 from 16:00, Khalid Sbissi leads workshops at Tadlsa Café culturel – Cultura Founty. Admission is free; advance booking required: +212 668 556 729.",
+      "summary_ro": "Pe 2 ianuarie 2027, de la ora 16:00, Khalid Sbissi conduce ateliere la Tadlsa Café culturel – Cultura Founty. Intrarea este gratuită; rezervare prealabilă obligatorie: +212 668 556 729."
     },
     {
       "date": "2026-12-18",
