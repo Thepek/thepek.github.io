@@ -1,28 +1,6 @@
 {
-  "updated": "2027-01-01T19:59:00Z",
+  "updated": "2027-01-02T00:05:01Z",
   "items": [
-    {
-      "date": "2027-01-01",
-      "source": "DGM – Vigilance marine",
-      "url": "https://www.marocmeteo.ma/fr/vigilance/marine",
-      "title_pl": "Pomarańczowy alert morski na 1 stycznia",
-      "title_en": "Orange marine alert for 1 January",
-      "title_ro": "Avertizare maritimă portocalie pentru 1 ianuarie",
-      "summary_pl": "Biuletyn z 31 grudnia, godz. 09:40, obowiązuje 1 stycznia. Pomarańczowy poziom obejmuje m.in. Cap Tafelney–Cap Ghir, Cap Ghir–Agadir, Agadir–Aglou i Aglou–Cap Draa. DGM wymienia silny wiatr i niebezpieczne falowanie; dokładne przypisanie zagrożeń do odcinków nie zostało ustalone. Unikaj odsłoniętych miejsc nad wodą.",
-      "summary_en": "The bulletin issued on 31 December at 09:40 applies on 1 January. Orange zones include Cap Tafelney–Cap Ghir, Cap Ghir–Agadir, Agadir–Aglou and Aglou–Cap Draa. DGM lists strong winds and dangerous swell; the precise hazards for each stretch have not been established. Avoid exposed coastal areas.",
-      "summary_ro": "Buletinul emis pe 31 decembrie la ora 09:40 este valabil pe 1 ianuarie. Zonele portocalii includ Cap Tafelney–Cap Ghir, Cap Ghir–Agadir, Agadir–Aglou și Aglou–Cap Draa. DGM menționează vânt puternic și hulă periculoasă; fenomenele exacte pentru fiecare sector nu au fost stabilite. Evitați zonele de coastă expuse."
-    },
-    {
-      "date": "2027-01-01",
-      "source": "DGM – Vigilance générale",
-      "url": "https://www.marocmeteo.ma/fr/vigilance/generale",
-      "title_pl": "Żółty alert lądowy: Taroudant i Tata",
-      "title_en": "Yellow land weather alert: Taroudant and Tata",
-      "title_ro": "Avertizare meteorologică terestră galbenă: Taroudant și Tata",
-      "summary_pl": "Biuletyn DGM z 1 stycznia, godz. 08:09, obejmuje 45 prowincji, w tym Taroudant i Tata. W skali kraju ostrzeżenia dotyczą silnego wiatru i fali chłodu; nie ustalono przypisania zjawisk do poszczególnych prowincji. Agadir-Ida-Ou-Tanane nie figuruje na tej liście. Odrębny alert morski pozostaje aktualny.",
-      "summary_en": "The DGM bulletin of 1 January at 08:09 covers 45 provinces, including Taroudant and Tata. Nationwide warnings concern strong winds and a cold spell; the hazards for individual provinces have not been established. Agadir-Ida-Ou-Tanane is not on this list. The separate marine alert remains current.",
-      "summary_ro": "Buletinul DGM din 1 ianuarie, ora 08:09, acoperă 45 de provincii, inclusiv Taroudant și Tata. La nivel național, avertizările vizează vântul puternic și un val de frig; fenomenele pentru fiecare provincie nu au fost stabilite. Agadir-Ida-Ou-Tanane nu figurează pe această listă. Avertizarea maritimă separată rămâne valabilă."
-    },
     {
       "date": "2026-12-31",
       "source": "NARSA / MAP / SNRTnews",
@@ -30,9 +8,20 @@
       "title_pl": "NARSA apeluje o ostrożność podczas podróży noworocznych",
       "title_en": "NARSA urges caution during New Year travel",
       "title_ro": "NARSA recomandă prudență în călătoriile de Anul Nou",
-      "summary_pl": "31 grudnia agencja ostrzegła przed zwiększonym ruchem w kraju. Zaleca planowanie podróży, kontrolę pojazdu i dostosowanie prędkości do warunków. Komunikat nie potwierdza konkretnych korków ani zamknięć w Agadirze. W przeglądzie z 1 stycznia nie potwierdzono nowych zamknięć; nie wyklucza to utrudnień.",
-      "summary_en": "On 31 December the agency warned of increased nationwide traffic. It recommends planning journeys, checking vehicles and adjusting speed to conditions. The statement does not confirm specific congestion or closures in Agadir. The 1 January review did not confirm new closures; this does not rule out disruptions.",
-      "summary_ro": "Pe 31 decembrie, agenția a avertizat asupra intensificării traficului la nivel național. Recomandă planificarea călătoriilor, verificarea vehiculelor și adaptarea vitezei la condiții. Comunicatul nu confirmă ambuteiaje sau închideri concrete în Agadir. Verificarea din 1 ianuarie nu a confirmat noi închideri; aceasta nu exclude perturbările."
+      "summary_pl": "31 grudnia agencja ostrzegła przed zwiększonym ruchem w kraju. Zaleca planowanie podróży, kontrolę pojazdu i dostosowanie prędkości do warunków. Komunikat nie potwierdza konkretnych korków ani zamknięć w Agadirze. W przeglądzie z 2 stycznia nie potwierdzono nowych zamknięć; nie wyklucza to utrudnień.",
+      "summary_en": "On 31 December the agency warned of increased nationwide traffic. It recommends planning journeys, checking vehicles and adjusting speed to conditions. The statement does not confirm specific congestion or closures in Agadir. The 2 January review did not confirm new closures; this does not rule out disruptions.",
+      "summary_ro": "Pe 31 decembrie, agenția a avertizat asupra intensificării traficului la nivel național. Recomandă planificarea călătoriilor, verificarea vehiculelor și adaptarea vitezei la condiții. Comunicatul nu confirmă ambuteiaje sau închideri concrete în Agadir. Verificarea din 2 ianuarie nu a confirmat noi închideri; aceasta nu exclude perturbările."
+    },
+    {
+      "date": "2027-01-02",
+      "source": "DGM",
+      "url": "https://www.marocmeteo.ma/fr/vigilance/marine",
+      "title_pl": "Ostrzeżenia pogodowe: aktualny poziom niepotwierdzony",
+      "title_en": "Weather alerts: current level unconfirmed",
+      "title_ro": "Avertizări meteo: nivelul actual neconfirmat",
+      "summary_pl": "Nie potwierdzono przedłużenia alertów z 1 stycznia. Mapy DGM wymagają JavaScript; nie udało się odczytać aktualnych poziomów. Sprawdź oficjalną mapę przed wyjazdem nad ocean.",
+      "summary_en": "Extension of the 1 January alerts has not been confirmed. DGM maps require JavaScript; current levels could not be read. Check the official map before visiting the coast.",
+      "summary_ro": "Prelungirea avertizărilor din 1 ianuarie nu a fost confirmată. Hărțile DGM necesită JavaScript; nivelurile actuale nu au putut fi citite. Consultați harta oficială înainte de a merge pe coastă."
     },
     {
       "date": "2026-12-30",
@@ -66,6 +55,17 @@
       "summary_pl": "Związek zawodowy z Taroudant zapowiedział pokojowy protest 2 stycznia 2027 przed regionalną akademią edukacji w Agadirze. Nie potwierdzono zamknięć dróg.",
       "summary_en": "A Taroudant union announced a peaceful protest on 2 January 2027 outside the regional education academy in Agadir. Road closures have not been confirmed.",
       "summary_ro": "Un sindicat din Taroudant a anunțat un protest pașnic pe 2 ianuarie 2027 în fața academiei regionale de educație din Agadir. Nu au fost confirmate închideri de drumuri."
+    },
+    {
+      "date": "2027-01-01",
+      "source": "Zbda / Agadir Today / Maroc Diplomatique",
+      "url": "https://zbda.ma/fr/s/AgadirChessQualifierrq39",
+      "title_pl": "Kwalifikacje szachowe kobiet w Agadirze",
+      "title_en": "Women's chess qualifiers in Agadir",
+      "title_ro": "Calificări feminine la șah în Agadir",
+      "summary_pl": "2–3 stycznia 2027 odbędzie się drugi etap kwalifikacji krajowych mistrzostw klubowych pierwszej ligi kobiet, grupa południowa. Organizatorem jest Najah Souss Agadir.",
+      "summary_en": "On 2–3 January 2027 the second qualifying stage of the national first-division women's club championship, southern group, is scheduled. Najah Souss Agadir is the organiser.",
+      "summary_ro": "Pe 2–3 ianuarie 2027 este programată a doua etapă de calificare a campionatului național feminin de cluburi, prima divizie, grupa Sud. Organizatorul este Najah Souss Agadir."
     },
     {
       "date": "2027-01-01",
