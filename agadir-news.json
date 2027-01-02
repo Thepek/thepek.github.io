@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T17:55:55Z",
+  "updated": "2027-01-02T19:57:39Z",
   "items": [
     {
       "date": "2027-01-02",
@@ -19,9 +19,9 @@
       "title_pl": "Ostatni znany żółty alert lądowy",
       "title_en": "Last known yellow land alert",
       "title_ro": "Ultima alertă terestră galbenă cunoscută",
-      "summary_pl": "Biuletyn z 2 stycznia, godz. 09:36, obejmuje m.in. Agadir-Ida-Ou-Tanane, Chtouka-Ait Baha, Inezgane-Ait Melloul i Taroudant. W skali kraju dotyczy silnego wiatru i fali chłodu; przypisania zjawisk do poszczególnych prowincji nie potwierdzono. Podczas wieczornej kontroli nie udało się odczytać aktualnej mapy DGM; poziom nie został ponownie potwierdzony.",
-      "summary_en": "The 2 January bulletin issued at 09:36 covers Agadir-Ida-Ou-Tanane, Chtouka-Ait Baha, Inezgane-Ait Melloul and Taroudant, among others. Nationwide hazards are strong winds and a cold spell; the specific hazards for each province have not been confirmed. The evening check could not read the current DGM map; the level has not been reconfirmed.",
-      "summary_ro": "Buletinul din 2 ianuarie, emis la ora 09:36, include, printre altele, Agadir-Ida-Ou-Tanane, Chtouka-Ait Baha, Inezgane-Ait Melloul și Taroudant. La nivel național, fenomenele vizate sunt vântul puternic și valul de frig; fenomenele specifice fiecărei provincii nu au fost confirmate. La verificarea de seară, harta DGM actuală nu a putut fi citită; nivelul nu a fost reconfirmat."
+      "summary_pl": "Biuletyn z 2 stycznia, godz. 09:36, obejmuje m.in. Agadir-Ida-Ou-Tanane, Chtouka-Ait Baha, Inezgane-Ait Melloul i Taroudant. W skali kraju dotyczy silnego wiatru i fali chłodu; przypisania zjawisk do poszczególnych prowincji nie potwierdzono. Odczyt tekstowy DGM potwierdza biuletyn z 09:36; dynamiczna mapa nie pozwoliła sprawdzić późniejszych zmian.",
+      "summary_en": "The 2 January bulletin issued at 09:36 covers Agadir-Ida-Ou-Tanane, Chtouka-Ait Baha, Inezgane-Ait Melloul and Taroudant, among others. Nationwide hazards are strong winds and a cold spell; the specific hazards for each province have not been confirmed. The DGM text listing confirms the 09:36 bulletin; the dynamic map did not allow later changes to be checked.",
+      "summary_ro": "Buletinul din 2 ianuarie, emis la ora 09:36, include, printre altele, Agadir-Ida-Ou-Tanane, Chtouka-Ait Baha, Inezgane-Ait Melloul și Taroudant. La nivel național, fenomenele vizate sunt vântul puternic și valul de frig; fenomenele specifice fiecărei provincii nu au fost confirmate. Lista textuală DGM confirmă buletinul de la ora 09:36; harta dinamică nu a permis verificarea modificărilor ulterioare."
     },
     {
       "date": "2027-01-02",
@@ -35,15 +35,15 @@
       "summary_ro": "Presa locală relatează plângeri privind agresiuni și furturi cu violență noaptea, mai ales după miezul nopții. Călătorii solicită patrule suplimentare. Sunt relatări de presă, nu o alertă oficială a poliției."
     },
     {
-      "date": "2026-12-31",
-      "source": "NARSA / MAP / SNRTnews",
-      "url": "https://snrtnews.com/fr/article/vacances-du-nouvel-an-la-narsa-appelle-les-usagers-de-la-route-a-faire-preuve-de-la-plus",
-      "title_pl": "NARSA apeluje o ostrożność podczas podróży noworocznych",
-      "title_en": "NARSA urges caution during New Year travel",
-      "title_ro": "NARSA recomandă prudență în călătoriile de Anul Nou",
-      "summary_pl": "31 grudnia agencja ostrzegła przed zwiększonym ruchem w kraju. Zaleca planowanie podróży, kontrolę pojazdu i dostosowanie prędkości do warunków. Komunikat nie potwierdza konkretnych korków ani zamknięć w Agadirze. W przeglądzie z 2 stycznia nie potwierdzono nowych zamknięć; nie wyklucza to utrudnień. Mapa pogodowa autostrad ADM nie udostępniła szczegółów tekstowych.",
-      "summary_en": "On 31 December the agency warned of increased nationwide traffic. It recommends planning journeys, checking vehicles and adjusting speed to conditions. The statement does not confirm specific congestion or closures in Agadir. The 2 January review did not confirm new closures; this does not rule out disruptions. The ADM motorway weather map did not provide textual details.",
-      "summary_ro": "Pe 31 decembrie, agenția a avertizat asupra intensificării traficului la nivel național. Recomandă planificarea călătoriilor, verificarea vehiculelor și adaptarea vitezei la condiții. Comunicatul nu confirmă ambuteiaje sau închideri concrete în Agadir. Verificarea din 2 ianuarie nu a confirmat noi închideri; aceasta nu exclude perturbările. Harta meteo a autostrăzilor ADM nu a furnizat detalii textuale."
+      "date": "2027-01-02",
+      "source": "Le12 / La Vie éco",
+      "url": "https://le12.ma/%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D8%B1-%D8%AA%D8%B9%D8%AA%D9%85%D8%AF-%D8%AA%D8%AF%D8%A8%D9%8A%D8%B1%D8%A7%D9%8B-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A7%D9%8B-%D9%84%D9%85%D9%88%D8%A7%D9%82%D9%81-%D8%A7%D9%84/",
+      "title_pl": "Agadir: nowe zasady parkowania",
+      "title_en": "Agadir: new parking arrangements",
+      "title_ro": "Agadir: noi reguli de parcare",
+      "summary_pl": "Rada miasta 30 grudnia zatwierdziła projekt zarządzania 13 parkingami płatnymi, m.in. przy plaży i Souk El Had. Parkowanie na ulicach pozostaje bezpłatne. Według Le12 proponowana pierwsza godzina kosztuje 2 MAD od października do kwietnia i 4 MAD od maja do września. Termin wdrożenia niepotwierdzony. Nie potwierdzono nowych zamknięć dróg; nie wyklucza to utrudnień.",
+      "summary_en": "On 30 December the city council approved a plan to manage 13 paid car parks, including near the beach and Souk El Had. Street parking remains free. According to Le12, the proposed first-hour fee is MAD 2 from October to April and MAD 4 from May to September. Implementation date unconfirmed. No new road closures were confirmed; this does not rule out disruptions.",
+      "summary_ro": "Pe 30 decembrie, consiliul municipal a aprobat un proiect de administrare a 13 parcări cu plată, inclusiv lângă plajă și Souk El Had. Parcarea pe străzi rămâne gratuită. Potrivit Le12, tariful propus pentru prima oră este de 2 MAD din octombrie până în aprilie și 4 MAD din mai până în septembrie. Data aplicării nu este confirmată. Nu au fost confirmate noi închideri de drumuri; aceasta nu exclude perturbările."
     },
     {
       "date": "2027-01-02",
