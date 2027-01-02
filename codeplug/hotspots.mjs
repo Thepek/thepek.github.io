@@ -82,7 +82,7 @@ export function mountHotspots(t,changed,remember=()=>{}){
   const filters=el('div','hotspot-grid');filters.append(searchLabel,scopeLabel);
   const status=el('p','hint');status.setAttribute('role','status');const results=el('div','bm-results');
   const actions=el('div','hotspot-actions');const prev=button('‹ Poprzednie','‹ Previous',()=>{page--;render();}),next=button('Następne ›','Next ›',()=>{page++;render();}),update=button('Odśwież katalog','Refresh directory',load);
-  const link=el('a');link.href='https://brandmeister.network/?page=talkgroups';link.target='_blank';link.rel='noopener noreferrer';local(link,'Katalog źródłowy','Source directory');
+  const link=el('a');link.href='https://brandmeister.network/?page=talkgroups';link.target='_self';link.rel='noopener noreferrer';local(link,'Katalog źródłowy','Source directory');
   actions.append(prev,next,update,link);panel.append(title,filters,status,results,actions);content.append(panel);
   let data={rows:[],kind:'idle'},page=0,loading=false;const size=16;
   const groupRows=()=>[mandatoryGroup,...[...groups.children].map(read)];

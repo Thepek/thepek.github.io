@@ -1,6 +1,6 @@
 import {decorateCountryUI} from './country-flags.mjs?v=1';
 import { t, languageControls } from './i18n.mjs?v=rx-airports1';
-import {mountHotspots} from './hotspots.mjs?v=form-memory1';
+import {mountHotspots} from './hotspots.mjs?v=nav2';
 import {collectFields,restoreFields,loadSaved,saveSaved,forgetSaved,validSavedCities} from './form-memory.mjs?v=1';
 import {readSectorData} from './local-acc.mjs';
 import {assemble,asBIN,asCSV,fmText,parseHotspotGroups,MAX_HOTSPOT_GROUPS,channelLimit,isCapsule,planRxGroups} from './engine.mjs?v=rx-airports1';
@@ -182,7 +182,7 @@ async function data(o){
 function appendStationControls(container,r,db){
  const url=typeof r.source==='string'&&r.source.startsWith('https://')?r.source:'';
  if(url){
-  const a=el('a',r.ukRow?'ETCC ↗':t('Źródło ↗','Source ↗'));a.href=url;a.target='_blank';a.rel='noopener noreferrer';container.append(' · ',a);
+  const a=el('a',r.ukRow?'ETCC ↗':t('Źródło ↗','Source ↗'));a.href=url;a.target='_self';a.rel='noopener noreferrer';container.append(' · ',a);
  }
  const u=r.ukRow;
  if(!r.lock||r.m!=='FM'||!u||u.okDir||u.toneUnknown||!url.startsWith('https://ukrepeater.net/'))return;

@@ -13,7 +13,7 @@ function sync(){
  const phrases=v.phrases?'<dl class="etq-phrases">'+v.phrases.map(([w,p])=>'<div><dt>'+esc(w)+'</dt><dd>'+esc(p)+'</dd></div>').join('')+'</dl>':'';
  const steps=v.steps?'<ol>'+v.steps.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ol>':'';
  return '<section class="etq-part" aria-labelledby="etq-'+i+'"><h3 id="etq-'+i+'">'+esc(v.h)+'</h3>'+para(v.pre)+items+phrases+steps+(v.example?'<p class="etq-example">'+esc(v.example)+'</p>':'')+para(v.foot)+'<figure>'+img.outerHTML+'<figcaption>'+esc(v.cap)+'</figcaption></figure></section>';
- }).join('')+'<details class="etq-sources"><summary>'+esc(c.sources)+'</summary><ul>'+urls.map((u,i)=>'<li><a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(c.labels[i])+'</a></li>').join('')+'</ul></details><small class="etq-credit">'+esc(c.credit)+'</small>';
+ }).join('')+'<details class="etq-sources"><summary>'+esc(c.sources)+'</summary><ul>'+urls.map((u,i)=>'<li><a href="'+esc(u)+'" target="_self" rel="noopener noreferrer">'+esc(c.labels[i])+'</a></li>').join('')+'</ul></details><small class="etq-credit">'+esc(c.credit)+'</small>';
 }
 const main=document.querySelector('main');if(main){new MutationObserver(sync).observe(main,{childList:true,subtree:true});new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});sync();}
 })();

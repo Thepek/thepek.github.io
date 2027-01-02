@@ -13,7 +13,7 @@ const maps=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURICompon
 const publicRoot='https://thepek.github.io/maroko/';
 const detail=(d,l,standalone)=>(standalone?publicRoot+'?lang='+l:'')+'#'+d.route;
 const per=a=>[Math.floor(a[0]/f.group),Math.ceil(a[1]/f.group)];
-const link=(url,label)=>'<a href="'+url+'" target="_blank" rel="noopener">'+label+'</a>';
+const link=(url,label)=>'<a href="'+url+'" target="_self" rel="noopener">'+label+'</a>';
 const cost=d=>d.groupMad?mad(per(d.groupMad)):'≈ '+Math.round(f.taxi.mad/f.group)+' MAD';
 const planRange=d=>((d.id==='arrival'?f.flights.out.arr:d.start)+'–'+(d.id==='return'?f.flights.back.dep:d.end));
 const checkDate=(s,l)=>new Intl.DateTimeFormat(l,{dateStyle:'medium',timeZone:'UTC'}).format(new Date(s+'T12:00Z'));

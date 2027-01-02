@@ -97,7 +97,7 @@
   }
   function link(url, label) {
     const node = e('a', label);
-    node.href = url; node.target = '_blank'; node.rel = 'noopener noreferrer';
+    node.href = url; node.target = '_self'; node.rel = 'noopener noreferrer';
     return node;
   }
   function render() {

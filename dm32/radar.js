@@ -34,7 +34,7 @@ const snapshot=typeof bundledReleases!=="undefined"?bundledReleases:{values:{}};
 
 const $=s=>document.querySelector(s);
 const el=(name,cls,value)=>{const e=document.createElement(name);if(cls)e.className=cls;if(value)e.textContent=value;return e};
-function link(url,label){const a=el("a","",label);const u=new URL(url);if(!["http:","https:"].includes(u.protocol))throw Error("URL");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";return a}
+function link(url,label){const a=el("a","",label);const u=new URL(url);if(!["http:","https:"].includes(u.protocol))throw Error("URL");a.href=u.href;a.target="_self";a.rel="noopener noreferrer";return a}
 const isoDate=d=>typeof d==="string" && /^\d{4}-\d{2}-\d{2}(?:$|T)/.test(d) && !Number.isNaN(Date.parse(d));
 const format=d=>new Intl.DateTimeFormat(lang==="en"?"en-GB":"pl-PL",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"}).format(new Date(d));
 const when=d=>new Intl.DateTimeFormat(lang==="en"?"en-GB":"pl-PL",{dateStyle:"short",timeStyle:"short"}).format(new Date(d));
