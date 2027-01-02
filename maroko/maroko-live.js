@@ -18,6 +18,8 @@
     if(!lib)lib=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
       script.src='./vendor/hls-1.7.5.light.min.js';
+      script.integrity='sha384-/BeMujhYypqhHfF/9NoUd/mu4azOqthJxhAorPzxz/v+J/NBslwnsuXAKDjKNGMv';
+      script.crossOrigin='anonymous';
       script.onload=()=>window.Hls?resolve(window.Hls):reject(new Error('HLS unavailable'));
       script.onerror=()=>{script.remove();reject(new Error('HLS download failed'))};
       document.head.append(script);

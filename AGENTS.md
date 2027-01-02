@@ -1,0 +1,2 @@
+# Repository maintenance
+Preserve security policies and existing functionality. After changing an HTML file, run `python3 security/csp.py --write PATH` and `python3 security/csp.py --check` before publication, or compute the equivalent SHA-256 hashes of the exact inline script text in the same commit. Do not remove CSP, lower security, expose tokens, or overwrite unrelated concurrent edits. The Morocco guide has a compatibility policy; preserve it and the three languages. Keep the PWA/client offline allowlists in sync. See SECURITY.md.

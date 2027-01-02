@@ -1,6 +1,6 @@
 "use strict";
 const ROOT=new URL("./",self.registration.scope);
-const CACHE="dm32-radar-offline-v21";
+const CACHE="dm32-radar-offline-v22";
 const assets=[
   "./","index.html","radar.css?v=12","catalog.js?v=12","english.js?v=12","cps-info.js?v=9","screens.js?v=1","radar.js?v=19","pwa.js?v=1",
   "mark.svg","baofeng-dm32-portrait.webp","manifest.webmanifest","dm32-icon-192.png","dm32-icon-512.png","dm32-icon-180.png",
