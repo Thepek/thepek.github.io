@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T10:03:22Z",
+  "updated": "2027-01-02T14:02:29Z",
   "items": [
     {
       "date": "2027-01-02",
@@ -8,9 +8,20 @@
       "title_pl": "Pomarańczowy alert morski na 2 stycznia",
       "title_en": "Orange marine alert for 2 January",
       "title_ro": "Alertă maritimă portocalie pentru 2 ianuarie",
-      "summary_pl": "Biuletyn DGM wydany 1 stycznia o 19:21 na 2 stycznia obejmuje pomarańczowym poziomem m.in. Cap Tafelney–Cap Ghir, Cap Ghir–Agadir, Agadir–Aglou i Aglou–Cap Draa. Zagrożenia w biuletynie to silny wiatr i niebezpieczne falowanie. Unikaj odsłoniętych miejsc nad wodą. AEMET prognozuje na otwartym morzu w rejonie Agadiru falowanie z NW 3–4 m od 2 stycznia 08:00 UTC do 3 stycznia 08:00 UTC, słabnące na początku okresu. Nowszego biuletynu DGM ani poziomu alertu lądowego nie potwierdzono.",
-      "summary_en": "The DGM bulletin issued on 1 January at 19:21 for 2 January places, among others, Cap Tafelney–Cap Ghir, Cap Ghir–Agadir, Agadir–Aglou and Aglou–Cap Draa under orange vigilance. Bulletin hazards include strong winds and dangerous swell. Avoid exposed waterfront areas. AEMET forecasts NW swell of 3–4 m offshore Agadir from 2 January 08:00 UTC to 3 January 08:00 UTC, decreasing early in the period. No newer DGM bulletin or land alert level was confirmed.",
-      "summary_ro": "Buletinul DGM emis pe 1 ianuarie la ora 19:21 pentru 2 ianuarie include la nivelul portocaliu, printre altele, Cap Tafelney–Cap Ghir, Cap Ghir–Agadir, Agadir–Aglou și Aglou–Cap Draa. Pericolele din buletin includ vânt puternic și valuri periculoase. Evitați zonele expuse de lângă apă. AEMET prognozează în largul Agadirului valuri de hulă din NV de 3–4 m între 2 ianuarie, ora 08:00 UTC, și 3 ianuarie, ora 08:00 UTC, în scădere la începutul intervalului. Nu a fost confirmat un buletin DGM mai nou sau nivelul alertei terestre."
+      "summary_pl": "Biuletyn DGM wydany 1 stycznia o 19:21 na 2 stycznia obejmuje pomarańczowym poziomem m.in. Cap Tafelney–Cap Ghir, Cap Ghir–Agadir, Agadir–Aglou i Aglou–Cap Draa. Zagrożenia w biuletynie to silny wiatr i niebezpieczne falowanie. Unikaj odsłoniętych miejsc nad wodą. AEMET prognozuje na otwartym morzu w rejonie Agadiru falowanie z NW 3–4 m od 2 stycznia 08:00 UTC do 3 stycznia 08:00 UTC, słabnące na początku okresu. Francuska wersja DGM nadal pokazuje poziom pomarańczowy; wersja arabska pokazuje żółty dla Agadir–Aglou i Aglou–Cap Draa. Z uwagi na rozbieżność zachowaj ostrożność.",
+      "summary_en": "The DGM bulletin issued on 1 January at 19:21 for 2 January places, among others, Cap Tafelney–Cap Ghir, Cap Ghir–Agadir, Agadir–Aglou and Aglou–Cap Draa under orange vigilance. Bulletin hazards include strong winds and dangerous swell. Avoid exposed waterfront areas. AEMET forecasts NW swell of 3–4 m offshore Agadir from 2 January 08:00 UTC to 3 January 08:00 UTC, decreasing early in the period. The French DGM page still shows orange; the Arabic page shows yellow for Agadir–Aglou and Aglou–Cap Draa. Exercise caution given the discrepancy.",
+      "summary_ro": "Buletinul DGM emis pe 1 ianuarie la ora 19:21 pentru 2 ianuarie include la nivelul portocaliu, printre altele, Cap Tafelney–Cap Ghir, Cap Ghir–Agadir, Agadir–Aglou și Aglou–Cap Draa. Pericolele din buletin includ vânt puternic și valuri periculoase. Evitați zonele expuse de lângă apă. AEMET prognozează în largul Agadirului valuri de hulă din NV de 3–4 m între 2 ianuarie, ora 08:00 UTC, și 3 ianuarie, ora 08:00 UTC, în scădere la începutul intervalului. Pagina DGM în franceză indică în continuare nivelul portocaliu; pagina în arabă indică nivelul galben pentru Agadir–Aglou și Aglou–Cap Draa. Din cauza discrepanței, manifestați prudență."
+    },
+    {
+      "date": "2027-01-02",
+      "source": "DGM",
+      "url": "https://www.marocmeteo.ma/fr/vigilance/generale",
+      "title_pl": "Żółty alert lądowy dla Agadiru i okolic",
+      "title_en": "Yellow land weather alert for Agadir and surrounding areas",
+      "title_ro": "Alertă meteo terestră galbenă pentru Agadir și împrejurimi",
+      "summary_pl": "Biuletyn z 2 stycznia, godz. 09:36, obejmuje m.in. Agadir-Ida-Ou-Tanane, Chtouka-Ait Baha, Inezgane-Ait Melloul i Taroudant. W skali kraju dotyczy silnego wiatru i fali chłodu; przypisania zjawisk do poszczególnych prowincji nie potwierdzono.",
+      "summary_en": "The 2 January bulletin issued at 09:36 covers Agadir-Ida-Ou-Tanane, Chtouka-Ait Baha, Inezgane-Ait Melloul and Taroudant, among others. Nationwide hazards are strong winds and a cold spell; the specific hazards for each province have not been confirmed.",
+      "summary_ro": "Buletinul din 2 ianuarie, emis la ora 09:36, include, printre altele, Agadir-Ida-Ou-Tanane, Chtouka-Ait Baha, Inezgane-Ait Melloul și Taroudant. La nivel național, fenomenele vizate sunt vântul puternic și valul de frig; fenomenele specifice fiecărei provincii nu au fost confirmate."
     },
     {
       "date": "2026-12-31",
@@ -44,17 +55,6 @@
       "summary_pl": "Sahha.ma publikuje wykaz aptek dyżurnych na 2 stycznia 2027, m.in. Abousaid, Adoha i Al Fath. Wykazy różnych portali różnią się; przed wyjazdem zadzwoń do apteki.",
       "summary_en": "Sahha.ma lists duty pharmacies for 2 January 2027, including Abousaid, Adoha and Al Fath. Lists differ between websites; call the pharmacy before travelling.",
       "summary_ro": "Sahha.ma publică lista farmaciilor de gardă pentru 2 ianuarie 2027, inclusiv Abousaid, Adoha și Al Fath. Listele diferă între site-uri; sunați la farmacie înainte de deplasare."
-    },
-    {
-      "date": "2026-12-31",
-      "source": "ChoufTV / Agadir News",
-      "url": "https://chouftv.net/press/799575.html",
-      "title_pl": "Agadir: zapowiedziany protest pracowników przedszkoli 2 stycznia",
-      "title_en": "Agadir: preschool workers announce protest on 2 January",
-      "title_ro": "Agadir: angajații din învățământul preșcolar anunță un protest pe 2 ianuarie",
-      "summary_pl": "Związek zawodowy z Taroudant zapowiedział pokojowy protest 2 stycznia 2027 przed regionalną akademią edukacji w Agadirze. Nie potwierdzono zamknięć dróg.",
-      "summary_en": "A Taroudant union announced a peaceful protest on 2 January 2027 outside the regional education academy in Agadir. Road closures have not been confirmed.",
-      "summary_ro": "Un sindicat din Taroudant a anunțat un protest pașnic pe 2 ianuarie 2027 în fața academiei regionale de educație din Agadir. Nu au fost confirmate închideri de drumuri."
     },
     {
       "date": "2027-01-01",
