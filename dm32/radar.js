@@ -43,7 +43,7 @@ function getCache(){try{return JSON.parse(localStorage.getItem(cacheKey)||"{}")|
 function putCache(){try{localStorage.setItem(cacheKey,JSON.stringify(cache))}catch{}}
 let cache=getCache();if(!cache.values||typeof cache.values!=="object")cache.values={};
 let active="all";
-const live=catalog.filter(x=>x[1]&&!["external","repo","multi"].includes(x[8]));
+const live=catalog.filter(x=>x[1]&&!["external","repo","multi","unavailable"].includes(x[8]));
 const fallback={commit:"commitEmpty",external:"external",repo:"repo",multi:"multi",source:"source"};
 const catalogueIndex=new Map(catalog.map((x,i)=>[x,i]));
 const norm=s=>s.toLocaleLowerCase(lang).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l").replace(/[‐‑–—]/g,"-");
@@ -165,10 +165,11 @@ function draw(){
   }
   addDescription(details,lang==="en"?englishDescriptions[idx]:desc);
   addScreens(details,repo,name);
-  if(gh)links.append(link(gh,tr("repoLink")));
+  if(gh&&kind!=="unavailable")links.append(link(gh,tr("repoLink")));
   if(web)links.append(link(web,(lang==="en"?enLinks[webLabel]:webLabel)||tr("site")));
   if(flasher)links.append(link(flasher,lang==="en"?"Web flasher":"Flasher WWW"));
-  if(gh&&web!==gh+"/releases"&&!["source","repo","manifest"].includes(kind))links.append(link(gh+"/releases",tr("releases")));
+  if(gh&&kind!=="unavailable"&&web!==gh+"/releases"&&!["source","repo","manifest"].includes(kind))links.append(link(gh+"/releases",tr("releases")));
+  if(repo==="einsteine77/n2ugs-cps")links.append(link(gh+"/releases/tag/v2027.01.02-desktop-0.4.0","Desktop CPS 0.4.0"));
   details.append(links);
   const cps=cpsInfo[name];
   if(cps){
@@ -181,7 +182,9 @@ function draw(){
     details.append(panel);
   }
   const item=itemFor(repo,tag,date,kind);
-  if(item&&isoDate(item.date)){
+  if(kind==="unavailable"){
+   rel.append(el("strong","ver",lang==="en"?"Unavailable · 404":"Niedostępne · 404"),el("small","",lang==="en"?"Checked 2 Jan 2027":"Sprawdzono 02.01.2027"));
+  }else if(item&&isoDate(item.date)){
    const time=el("time","date",format(item.date));time.dateTime=item.date;
    rel.append(time);
    if(item.tag)rel.append(el("span","ver",safe(item.tag)));
@@ -215,6 +218,7 @@ for(const b of document.querySelectorAll("[data-lang]"))b.addEventListener("clic
 function github(path){return fetch("https://api.github.com/repos/"+path,{headers:{Accept:"application/vnd.github+json"},signal:AbortSignal.timeout(8000)}).then(async r=>{if(!r.ok){const e=Error(String(r.status));e.rateLimited=r.status===429||(r.status===403&&r.headers.get("x-ratelimit-remaining")==="0");throw e;}return r.json()})}
 const releaseForModel=(repo,tag)=>{
  const t=tag??"";
+ if(repo==="einsteine77/n2ugs-cps")return !/desktop|editor/i.test(t);
  if(repo==="windgust1960-sys/n2ugs-cps")return t==="windgust1960";
  if(repo==="w5adh/CAPSULE-PLUS")return /^CapsulePlus_v\d/i.test(t);
  if(repo==="SillySmoll/WTDW-CPS-Android")return t==="app-latest";
@@ -241,7 +245,7 @@ async function check(x){
   return {kind:"siteRelease",date:info.built,tag:safe(info.release)};
  }
  const newest=chooseRelease(await github(repo+"/releases?per_page=20"),repo);
- if(newest)return {kind:(newest.prerelease||repo==="VK2Fox/FrankenFox"||repo==="KB5ELV/RadioFoundry-Eyes-Free")?"preview":"release",date:newest.published_at,tag:safe(newest.tag_name||newest.name)};
+ if(newest)return {kind:(newest.prerelease||["amills9/RFCPS","oe3gas/RadioFoundry","javiermartinezseguros-prog/opendmr-equipo","RoplayWX/WX-32"].includes(repo)||repo==="VK2Fox/FrankenFox"||repo==="KB5ELV/RadioFoundry-Eyes-Free")?"preview":"release",date:newest.published_at,tag:safe(newest.tag_name||newest.name)};
  if(kind==="commit"){
   const c=(await github(repo+"/commits?per_page=1"))[0];
   if(isoDate(c?.commit?.committer?.date))return {kind:"commit",date:c.commit.committer.date,tag:safe(c.sha).slice(0,8)};
