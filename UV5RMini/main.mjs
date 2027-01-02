@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-import {plan,supported,exportMini,validTx} from './profile.mjs?v=2';
+import {plan,supported,exportMini,validTx} from './profile.mjs?v=3';
 import {packs as source} from '../rt950pro/m1hax-data.mjs?v=1';
 import {TX_TONES} from '../rt950pro/ferrite.mjs?v=6';
 const packs=source.filter(p=>['Emcomm','Ham_Activity','Air_Common','Swanwick_Mil','BR_Suppliers','Search_Rescue','Fireground'].includes(p.id)).map(p=>({...p,rows:p.rows.filter(supported)})).filter(p=>p.rows.length);
@@ -171,9 +171,9 @@ function downloadBlob(blob,name){
 }
 const pending=r=>r?.emergency?r.rows.filter(x=>x.m==='FM'&&!validTx(r.channels[x.idx].tx)):[];
 function baseStatus(){
- if(pending(report).length){
- $('download-native').disabled=true;$('base-status').textContent=t('Uzupełnij TX w podglądzie: ','Enter missing TX in preview: ')+pending(report).length;return;
- }
+ const ids=[...new Set(pending(report).map(x=>x.idx+1))];
+ const warning=$('tx-warning');
+ if(warning)warning.textContent=ids.length?t('Brak prawidłowego TX. Możesz pobrać plik i uzupełnić te kanały w WaveX CPS. Tylko RX: ','Missing or invalid TX. Download now and edit these channels in WaveX CPS. RX only: ')+ids.join(', '):'';
 
  const file=$('base-file').files[0],ok=report&&report.channels.length<=999&&report.banks.length<=24;
  $('download-native').disabled=!ok||!file;
@@ -182,37 +182,37 @@ function baseStatus(){
 $('base-file').onchange=baseStatus;
 $('download-native').onclick=async()=>{
  const r=report,file=$('base-file').files[0];$('download-native').disabled=true;
- try{const json=await exportMini(file,r);if(report!==r||pending(r).length||file!==$('base-file').files[0])return;
+ try{const json=await exportMini(file,r);if(report!==r||file!==$('base-file').files[0])return;
  downloadBlob(new Blob([json],{type:'application/json'}),fileStem()+'.json');
  $('base-status').textContent=t('Sprawdzono kanały, strefy i zachowanie ustawień.','Channels, zones and preserved settings verified.');
  }catch(e){$('base-status').textContent=t('Eksport wstrzymany. Sprawdź pełny JSON WaveX Mini CPS 1.0.7.','Export stopped. Check your full WaveX Mini CPS 1.0.7 JSON.')+' ('+e.message.slice(0,80)+')'}
- finally{$('download-native').disabled=!report||pending(report).length>0||report.channels.length>999||report.banks.length>24}
+ finally{$('download-native').disabled=!report||report.channels.length>999||report.banks.length>24}
 };
 function render(r){
  const {banks,rows,channels,omitted,missingAirports,notes}=r;
+ const title=t('Przemienniki','Repeaters');
+ for(const b of banks)if(b.group==='UK FM')b.name=title;
+ for(const row of rows)if(row.group==='UK FM')row.zone=title;
  $('counts').textContent=channels.length+'/999 '+t('kanałów','channels')+' · '+banks.length+'/24 '+t('stref','zones');
  $('banks').replaceChildren(...banks.map(b=>add('span',b.name+' · '+b.ids.size)));
- const missing=pending(r);
+
  const review=$('tx-review');
  review.replaceChildren();
  if(r.emergency){
   review.append(add('p',t('Awaryjny · Airband pozostaje RX only. Moc LOW. Sprawdź zakres TX w radiu.','Emergency · Airband stays RX only. LOW power. Check the TX range on the radio.')));
-  if(missing.length){
-   review.append(add('p',t('W bazie jest tylko RX. Wpisz potwierdzony TX w MHz albo odznacz strefę.','Source lists RX only. Enter verified TX in MHz or deselect the zone.')));
-   $('rows').closest('details').open=true;
-  }
+  const warning=add('p');warning.id='tx-warning';review.append(warning);
  }
  baseStatus();
  $('rows').replaceChildren(...rows.map(r=>{
   const tr=add('tr'),mode=r.originalMode??(r.m==='WFM'?'WFM':r.m==='AM'?(r.air833?'NAM':'AM'):(r.bw>=20?'FM':'NFM'));
   for(const s of [r.zone,r.name,fmtMHz(r.rx),r.lock?'RX only':fmtMHz(r.tx),mode+(r.tone?' · '+r.tone:''),r.description?t(...r.description):r.loc||''])tr.append(add('td',s));
   if(report.emergency&&r.m==='FM'&&r.lock){
-   const field=add('input');field.inputMode='decimal';field.style.width='9rem';field.placeholder='TX MHz';
+   const field=add('input');field.inputMode='decimal';field.style.width='9rem';field.placeholder='RX only';
    field.setAttribute('aria-label',r.name+' TX MHz');
    const channel=report.channels[r.idx];if(channel.tx)field.value=fmtMHz(channel.tx);
    field.oninput=()=>{const value=field.value.trim().replace(',','.'),hz=Math.round(Number(value)*1e6);
     channel.tx=/^\d{3}(?:\.\d{1,5})?$/.test(value)&&validTx(hz)?hz:0;
-    field.setAttribute('aria-invalid',String(!channel.tx));baseStatus()};
+    field.setAttribute('aria-invalid',String(!!value&&!channel.tx));baseStatus()};
    tr.cells[3].replaceChildren(field);
   }
   return tr;

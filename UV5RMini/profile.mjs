@@ -31,7 +31,7 @@ export function plan(q,emergency=false){
    slots.set(id,channels.length);channels.push({rx,tx,txTone,rxTone:0,low:true,scan:true,pttId:0,narrow,name});
   }
   const idx=slots.get(id);
-  if(!groups.has(r.group))groups.set(r.group,{name:unique(r.group,labels),ids:new Set()});
+  if(!groups.has(r.group))groups.set(r.group,{group:r.group,name:unique(r.group,labels),ids:new Set()});
   const bank=groups.get(r.group);
   if(bank.ids.has(idx))continue;
   bank.ids.add(idx);
@@ -44,7 +44,7 @@ export async function exportMini(file,report){
  for(const row of report.rows){
   const ch=report.channels[row.idx];
   if(row.m==='AM'||WX.airband(ch.rx)){if(ch.tx)throw Error('Airband RX only')}
-  else if(report.emergency&&!validTx(ch.tx))throw Error('TX: '+ch.name);
+  else if(!validTx(ch.tx)){ch.tx=0;ch.txTone=0;}
  }
  const obj=JSON.parse(await file.text());
  if(obj.format!=='wavex-mini-codeplug'||obj.version!==1||!obj.x||obj.partial)throw Error('format');
