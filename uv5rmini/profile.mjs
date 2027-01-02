@@ -48,16 +48,42 @@ export async function exportMini(file,report){
  }
  const obj=JSON.parse(await file.text());
  if(obj.format!=='wavex-mini-codeplug'||obj.version!==1||!obj.x||obj.partial)throw Error('format');
- const {regions:r}=await WX.store.openFile(obj);
+ const {regions:base}=await WX.store.openFile(obj);
+ const r=WX.edit.fromRegions(base);
  r.ch.fill(255,0,999*32);
  report.channels.forEach((c,i)=>r.ch.set(WX.chEncode(c),32*i));
  const Z=WX.zones;
  r.x.zones=Z.build({sets:false,zones:report.banks.map(b=>Z.make(b.name,[...b.ids]))});
+ return finish(obj,r,report);
+}
+export async function mergeMini(backup,generated){
+ if(!backup||!generated||backup.size>4000000||generated.size>4000000)throw Error('JSON');
+ const [obj,src]=await Promise.all([backup,generated].map(async f=>JSON.parse(await f.text())));
+ if([obj,src].some(o=>o.format!=='wavex-mini-codeplug'||o.version!==1||!o.x||o.partial)||!obj.radio?.cal||!src.note?.startsWith('Mini · G0MMM'))throw Error('CPS / Mini');
+ const {regions:base}=await WX.store.openFile(obj),{regions:data}=await WX.store.openFile(src);
+ const r=WX.edit.fromRegions(base);
+ r.ch.set(data.ch.subarray(0,999*32));
+ r.x.zones=data.x.zones.slice();
+ return finish(obj,r,null);
+}
+async function finish(obj,r,report){
+ const Z=WX.zones;
  const out=await WX.store.makeFile(r,{radio:obj.radio,kind:'codeplug',note:'Mini · G0MMM'});
  const {regions:v}=await WX.store.openFile(out),z=Z.parse(v.x.zones).zones;
+ if(!z.length||z.length>24||Z.parse(v.x.zones).state!=='table')throw Error('zones');
+ const used=new Set(z.flatMap(b=>Z.members(b)));
+ if(!used.size||z.some(b=>!Z.members(b).length))throw Error('empty zone');
+ for(let i=0;i<999;i++){
+   const rec=v.ch.slice(i*32,i*32+32),c=WX.chDecode(rec);
+   if(used.has(i)!==!!c||(!c&&!rec.every(x=>x===255)))throw Error('slot '+(i+1));
+   if(c&&((WX.airband(c.rx)&&c.tx)||WX.chProblems(c,obj.radio?.bands||[]).some(x=>x.lvl==='err')))throw Error('CPS '+(i+1));
+ }
+ if(!WX.edit.sameBytes(v.ch,r.ch)||!WX.edit.sameBytes(v.x.zones,r.x.zones))throw Error('readback');
+ if(report){
  if(z.length!==report.banks.length)throw Error('zones');
  for(const [i,b] of report.banks.entries())if(z[i].name!==b.name||Z.members(z[i]).length!==b.ids.size||Z.members(z[i]).some(x=>!b.ids.has(x)))throw Error('members');
  report.channels.forEach((c,i)=>{const d=WX.chDecode(v.ch.subarray(i*32,i*32+32));if(!d||Object.keys(c).some(k=>c[k]!==d[k]))throw Error('channel')});
+  }
  for(const k of ['cal','dtmf','vfo','set'])if(obj.regions[k]!==out.regions[k])throw Error(k);
  for(const k of ['gx','text','aprs','boot','pics'])if(JSON.stringify(obj.x[k])!==JSON.stringify(out.x[k]))throw Error(k);
  return JSON.stringify(out);

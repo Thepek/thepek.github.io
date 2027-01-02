@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-import {plan,supported,exportMini,validTx} from './profile.mjs?v=4';
+import {plan,supported,exportMini,mergeMini,validTx} from './profile.mjs?v=6';
 import {packs as source} from '../rt950pro/m1hax-data.mjs?v=1';
 import {TX_TONES} from '../rt950pro/ferrite.mjs?v=6';
 const packs=source.filter(p=>['Emcomm','Ham_Activity','Air_Common','Swanwick_Mil','BR_Suppliers','Search_Rescue','Fireground'].includes(p.id)).map(p=>({...p,rows:p.rows.filter(supported)})).filter(p=>p.rows.length);
@@ -110,7 +110,7 @@ function localize(){
  }
  for(const e of document.querySelectorAll('[data-pl][data-en]'))e.textContent=e.dataset[lang];
  $('credits').textContent=packs.map(p=>p[lang]).join(' · ');
- if(status)showStatus(...status); if(report)render(report);decorateCountryUI();
+ if(status)showStatus(...status); if(report)render(report);backupInfo();decorateCountryUI();
 }
 for(const k of ['pl','en'])$('lang-'+k).onclick=()=>{lang=k;try{localStorage.setItem('mini-language',k);}catch{}localize();};
 visible();
@@ -180,7 +180,42 @@ function baseStatus(){
  $('download-csv').disabled=!report||!report.channels.length||report.channels.length>999;
  $('base-status').textContent=!ok?t('Limit 999 kanałów lub 24 stref przekroczony. Zmniejsz wybór.','Over 999 channels or 24 zones. Reduce selection.'):file?file.name:t('Bez kopii: nowy codeplug z domyślnymi ustawieniami CPS. Przed zapisem do radia zrób kopię i sprawdź ustawienia.','No backup selected: new codeplug with CPS defaults. Back up your radio and review settings before writing.');
 }
-$('base-file').onchange=()=>{$('clear-base').hidden=!$('base-file').files.length;baseStatus()};
+async function checkBackup(f){
+ if(!f||f.size>4000000)throw Error('JSON');
+ const o=JSON.parse(await f.text());
+ if(!o.radio?.cal||o.partial||!o.x||o.format!=='wavex-mini-codeplug')throw Error('CPS');
+ return (await WX.store.openFile(o)).regions;
+}
+const badBackup=()=>t('Wybierz pełny odczyt radia z CPS, nie plik domyślny ani same strefy.','Select a full radio read from CPS, not defaults or zones alone.');
+async function backupInfo(){
+ const f=$('base-file').files[0],info=$('backup-info');
+ $('clear-base').hidden=!f;
+ $('merge-status').textContent='';
+ if(!f){info.textContent=t('Bez kopii: ustawienia domyślne CPS.','No backup: CPS defaults.');return}
+ info.textContent='…';
+ try{const r=await checkBackup(f);
+ if(f!==$('base-file').files[0])return;
+ const n=Array.from({length:999},(_,i)=>WX.chDecode(r.ch.slice(i*32,i*32+32))).filter(Boolean).length;
+ info.textContent=t('Odczyt CPS: ','CPS backup: ')+n+t(' kanałów · strefy: ',' channels · zones: ')+WX.zones.parse(r.x.zones).zones.length;
+ }catch{if(f===$('base-file').files[0])info.textContent=badBackup()}
+}
+$('base-file').onchange=()=>{backupInfo();if(report)baseStatus()};
+$('old-plan').onchange=()=>{$('merge-status').textContent=''};
+$('merge-old').onclick=async()=>{
+ const f=$('base-file').files[0],src=$('old-plan').files[0],msg=$('merge-status');
+ if(!f){msg.textContent=badBackup();return}
+ if(!src){msg.textContent=t('Wybierz JSON z generatora.','Choose a generated JSON.');return}
+ $('merge-old').disabled=true;
+ try{
+ const json=await mergeMini(f,src);
+ const r=(await WX.store.openFile(JSON.parse(json))).regions,z=WX.zones.parse(r.x.zones).zones;
+ if(f!==$('base-file').files[0]||src!==$('old-plan').files[0])return;
+ const n=new Set(z.flatMap(x=>WX.zones.members(x))).size;
+ downloadBlob(new Blob([json],{type:'application/json'}),fileStem()+'-'+n+'-'+z.length+'.json');
+ msg.textContent=t('Sprawdzono kanały: ','Verified channels: ')+n+t(' · strefy: ',' · zones: ')+z.length+t('. Zachowano ustawienia radia. Otwórz JSON przez Files → Open a saved file.','. Radio settings preserved. Use Files → Open a saved file.');
+ }catch{msg.textContent=t('Nie połączono. Sprawdź kolejność plików i czy oba to pełne pliki JSON.','Merge failed. Check the file order and use two full JSON files.')}
+ finally{$('merge-old').disabled=false}
+};
 $('clear-base').onclick=()=>{$('base-file').value='';$('base-file').onchange()};
 $('download-csv').onclick=()=>{
  if(!report||!report.channels.length||report.channels.length>999)return;
@@ -193,11 +228,11 @@ $('download-csv').onclick=()=>{
 };
 $('download-native').onclick=async()=>{
  const r=report,file=$('base-file').files[0];$('download-native').disabled=true;
- try{const baseFile=file||new Blob([JSON.stringify(await WX.store.makeFile(WX.edit.emptyEditor(),{note:'WaveX Mini CPS defaults'}))]);
+ try{if(file)await checkBackup(file);const baseFile=file||new Blob([JSON.stringify(await WX.store.makeFile(WX.edit.emptyEditor(),{note:'WaveX Mini CPS defaults'}))]);
  const json=await exportMini(baseFile,r);if(report!==r||file!==$('base-file').files[0])return;
  downloadBlob(new Blob([json],{type:'application/json'}),fileStem()+'.json');
- $('base-status').textContent=!file?t('Nowy JSON: sprawdzono kanały i strefy. Ustawienia domyślne CPS, nie kopia radia.','New JSON: channels and zones verified. CPS defaults, not a radio backup.'):t('Sprawdzono kanały, strefy i zachowanie ustawień.','Channels, zones and preserved settings verified.');
- }catch(e){$('base-status').textContent=t('Sprawdź JSON z CPS lub usuń wybrany plik, by użyć ustawień domyślnych.','Export stopped. Check your CPS JSON or clear the file to use defaults.')+' ('+e.message.slice(0,80)+')'}
+ $('base-status').textContent=!file?t('Nowy JSON: sprawdzono kanały i strefy. Ustawienia domyślne CPS, nie kopia radia.','New JSON: channels and zones verified. CPS defaults, not a radio backup.'):t('Zachowano ustawienia. Otwórz JSON w CPS: Files → Open a saved file.','Settings preserved. In CPS choose Files → Open a saved file.');
+ }catch(e){$('base-status').textContent=t('Sprawdź pełny odczyt CPS i przypisania stref.','Check your full CPS backup and zone assignments.')+' ('+e.message.slice(0,80)+')'}
  finally{$('download-native').disabled=!report||report.channels.length>999||report.banks.length>24}
 };
 function render(r){
