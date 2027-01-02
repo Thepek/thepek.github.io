@@ -1,27 +1,38 @@
 {
-  "updated": "2027-01-02T14:02:29Z",
+  "updated": "2027-01-02T17:55:55Z",
   "items": [
     {
       "date": "2027-01-02",
       "source": "DGM",
       "url": "https://www.marocmeteo.ma/fr/vigilance/marine",
-      "title_pl": "Pomarańczowy alert morski na 2 stycznia",
-      "title_en": "Orange marine alert for 2 January",
-      "title_ro": "Alertă maritimă portocalie pentru 2 ianuarie",
-      "summary_pl": "Biuletyn DGM wydany 1 stycznia o 19:21 na 2 stycznia obejmuje pomarańczowym poziomem m.in. Cap Tafelney–Cap Ghir, Cap Ghir–Agadir, Agadir–Aglou i Aglou–Cap Draa. Zagrożenia w biuletynie to silny wiatr i niebezpieczne falowanie. Unikaj odsłoniętych miejsc nad wodą. AEMET prognozuje na otwartym morzu w rejonie Agadiru falowanie z NW 3–4 m od 2 stycznia 08:00 UTC do 3 stycznia 08:00 UTC, słabnące na początku okresu. Francuska wersja DGM nadal pokazuje poziom pomarańczowy; wersja arabska pokazuje żółty dla Agadir–Aglou i Aglou–Cap Draa. Z uwagi na rozbieżność zachowaj ostrożność.",
-      "summary_en": "The DGM bulletin issued on 1 January at 19:21 for 2 January places, among others, Cap Tafelney–Cap Ghir, Cap Ghir–Agadir, Agadir–Aglou and Aglou–Cap Draa under orange vigilance. Bulletin hazards include strong winds and dangerous swell. Avoid exposed waterfront areas. AEMET forecasts NW swell of 3–4 m offshore Agadir from 2 January 08:00 UTC to 3 January 08:00 UTC, decreasing early in the period. The French DGM page still shows orange; the Arabic page shows yellow for Agadir–Aglou and Aglou–Cap Draa. Exercise caution given the discrepancy.",
-      "summary_ro": "Buletinul DGM emis pe 1 ianuarie la ora 19:21 pentru 2 ianuarie include la nivelul portocaliu, printre altele, Cap Tafelney–Cap Ghir, Cap Ghir–Agadir, Agadir–Aglou și Aglou–Cap Draa. Pericolele din buletin includ vânt puternic și valuri periculoase. Evitați zonele expuse de lângă apă. AEMET prognozează în largul Agadirului valuri de hulă din NV de 3–4 m între 2 ianuarie, ora 08:00 UTC, și 3 ianuarie, ora 08:00 UTC, în scădere la începutul intervalului. Pagina DGM în franceză indică în continuare nivelul portocaliu; pagina în arabă indică nivelul galben pentru Agadir–Aglou și Aglou–Cap Draa. Din cauza discrepanței, manifestați prudență."
+      "title_pl": "Ostatni znany alert morski na 2 stycznia",
+      "title_en": "Last known marine alert for 2 January",
+      "title_ro": "Ultima alertă maritimă cunoscută pentru 2 ianuarie",
+      "summary_pl": "Biuletyn DGM wydany 1 stycznia o 19:21 na 2 stycznia obejmuje pomarańczowym poziomem m.in. Cap Tafelney–Cap Ghir, Cap Ghir–Agadir, Agadir–Aglou i Aglou–Cap Draa. Zagrożenia w biuletynie to silny wiatr i niebezpieczne falowanie. Unikaj odsłoniętych miejsc nad wodą. AEMET prognozuje na otwartym morzu w rejonie Agadiru falowanie z NW 3–4 m od 2 stycznia 08:00 UTC do 3 stycznia 08:00 UTC, słabnące na początku okresu. Francuska wersja DGM nadal pokazuje poziom pomarańczowy; wersja arabska pokazuje żółty dla Agadir–Aglou i Aglou–Cap Draa. Z uwagi na rozbieżność zachowaj ostrożność. Podczas wieczornej kontroli nie udało się odczytać aktualnej mapy DGM; poziom nie został ponownie potwierdzony.",
+      "summary_en": "The DGM bulletin issued on 1 January at 19:21 for 2 January places, among others, Cap Tafelney–Cap Ghir, Cap Ghir–Agadir, Agadir–Aglou and Aglou–Cap Draa under orange vigilance. Bulletin hazards include strong winds and dangerous swell. Avoid exposed waterfront areas. AEMET forecasts NW swell of 3–4 m offshore Agadir from 2 January 08:00 UTC to 3 January 08:00 UTC, decreasing early in the period. The French DGM page still shows orange; the Arabic page shows yellow for Agadir–Aglou and Aglou–Cap Draa. Exercise caution given the discrepancy. The evening check could not read the current DGM map; the level has not been reconfirmed.",
+      "summary_ro": "Buletinul DGM emis pe 1 ianuarie la ora 19:21 pentru 2 ianuarie include la nivelul portocaliu, printre altele, Cap Tafelney–Cap Ghir, Cap Ghir–Agadir, Agadir–Aglou și Aglou–Cap Draa. Pericolele din buletin includ vânt puternic și valuri periculoase. Evitați zonele expuse de lângă apă. AEMET prognozează în largul Agadirului valuri de hulă din NV de 3–4 m între 2 ianuarie, ora 08:00 UTC, și 3 ianuarie, ora 08:00 UTC, în scădere la începutul intervalului. Pagina DGM în franceză indică în continuare nivelul portocaliu; pagina în arabă indică nivelul galben pentru Agadir–Aglou și Aglou–Cap Draa. Din cauza discrepanței, manifestați prudență. La verificarea de seară, harta DGM actuală nu a putut fi citită; nivelul nu a fost reconfirmat."
     },
     {
       "date": "2027-01-02",
       "source": "DGM",
       "url": "https://www.marocmeteo.ma/fr/vigilance/generale",
-      "title_pl": "Żółty alert lądowy dla Agadiru i okolic",
-      "title_en": "Yellow land weather alert for Agadir and surrounding areas",
-      "title_ro": "Alertă meteo terestră galbenă pentru Agadir și împrejurimi",
-      "summary_pl": "Biuletyn z 2 stycznia, godz. 09:36, obejmuje m.in. Agadir-Ida-Ou-Tanane, Chtouka-Ait Baha, Inezgane-Ait Melloul i Taroudant. W skali kraju dotyczy silnego wiatru i fali chłodu; przypisania zjawisk do poszczególnych prowincji nie potwierdzono.",
-      "summary_en": "The 2 January bulletin issued at 09:36 covers Agadir-Ida-Ou-Tanane, Chtouka-Ait Baha, Inezgane-Ait Melloul and Taroudant, among others. Nationwide hazards are strong winds and a cold spell; the specific hazards for each province have not been confirmed.",
-      "summary_ro": "Buletinul din 2 ianuarie, emis la ora 09:36, include, printre altele, Agadir-Ida-Ou-Tanane, Chtouka-Ait Baha, Inezgane-Ait Melloul și Taroudant. La nivel național, fenomenele vizate sunt vântul puternic și valul de frig; fenomenele specifice fiecărei provincii nu au fost confirmate."
+      "title_pl": "Ostatni znany żółty alert lądowy",
+      "title_en": "Last known yellow land alert",
+      "title_ro": "Ultima alertă terestră galbenă cunoscută",
+      "summary_pl": "Biuletyn z 2 stycznia, godz. 09:36, obejmuje m.in. Agadir-Ida-Ou-Tanane, Chtouka-Ait Baha, Inezgane-Ait Melloul i Taroudant. W skali kraju dotyczy silnego wiatru i fali chłodu; przypisania zjawisk do poszczególnych prowincji nie potwierdzono. Podczas wieczornej kontroli nie udało się odczytać aktualnej mapy DGM; poziom nie został ponownie potwierdzony.",
+      "summary_en": "The 2 January bulletin issued at 09:36 covers Agadir-Ida-Ou-Tanane, Chtouka-Ait Baha, Inezgane-Ait Melloul and Taroudant, among others. Nationwide hazards are strong winds and a cold spell; the specific hazards for each province have not been confirmed. The evening check could not read the current DGM map; the level has not been reconfirmed.",
+      "summary_ro": "Buletinul din 2 ianuarie, emis la ora 09:36, include, printre altele, Agadir-Ida-Ou-Tanane, Chtouka-Ait Baha, Inezgane-Ait Melloul și Taroudant. La nivel național, fenomenele vizate sunt vântul puternic și valul de frig; fenomenele specifice fiecărei provincii nu au fost confirmate. La verificarea de seară, harta DGM actuală nu a putut fi citită; nivelul nu a fost reconfirmat."
+    },
+    {
+      "date": "2027-01-02",
+      "source": "Agadir24",
+      "url": "https://agadir24.info/%D8%A5%D9%86%D8%B2%D9%83%D8%A7%D9%86-%D9%85%D8%B7%D8%A7%D9%84%D8%A8-%D8%A8%D8%AA%D8%B9%D8%B2%D9%8A%D8%B2-%D8%A7%D9%84%D8%A3%D9%85%D9%86-%D8%A8%D9%85%D8%AD%D8%B7%D8%A9-%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7.html",
+      "title_pl": "Inezgane: apel o bezpieczeństwo na dworcu taksówek",
+      "title_en": "Inezgane: calls for improved taxi station security",
+      "title_ro": "Inezgane: apel pentru sporirea securității în stația de taxiuri",
+      "summary_pl": "Lokalne media opisują skargi na nocne napaści i kradzieże z użyciem przemocy, zwłaszcza po północy. Podróżni apelują o dodatkowe patrole. To doniesienia prasowe, nie oficjalny alert policji.",
+      "summary_en": "Local media report complaints of night-time assaults and violent theft, especially after midnight. Travellers call for additional patrols. These are press reports, not an official police alert.",
+      "summary_ro": "Presa locală relatează plângeri privind agresiuni și furturi cu violență noaptea, mai ales după miezul nopții. Călătorii solicită patrule suplimentare. Sunt relatări de presă, nu o alertă oficială a poliției."
     },
     {
       "date": "2026-12-31",
@@ -35,26 +46,15 @@
       "summary_ro": "Pe 31 decembrie, agenția a avertizat asupra intensificării traficului la nivel național. Recomandă planificarea călătoriilor, verificarea vehiculelor și adaptarea vitezei la condiții. Comunicatul nu confirmă ambuteiaje sau închideri concrete în Agadir. Verificarea din 2 ianuarie nu a confirmat noi închideri; aceasta nu exclude perturbările. Harta meteo a autostrăzilor ADM nu a furnizat detalii textuale."
     },
     {
-      "date": "2026-12-30",
-      "source": "Agadir24",
-      "url": "https://agadir24.info/%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D8%B1-%D8%AA%D8%B9%D9%8A%D8%AF-%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D8%A8%D8%A7%D9%84%D8%A3%D8%AF%D8%A7%D8%A1-%D9%81%D9%8A-%D8%B9%D8%AF%D8%AF-%D9%85%D9%86-%D9%85%D9%88%D8%A7.html",
-      "title_pl": "Agadir: powrót opłat na wybranych parkingach",
-      "title_en": "Agadir: paid parking to return at selected car parks",
-      "title_ro": "Agadir: reintroducerea taxelor în anumite parcări",
-      "summary_pl": "30 grudnia rada miasta zatwierdziła zarządzanie wybranymi parkingami przez Agadir Mobilité. Proponowane stawki za pierwszą godzinę: 2 MAD od października do kwietnia, 4 MAD od maja do września; maksymalnie 10 MAD za bilet. Pozostałe ulice i parkingi mają pozostać bezpłatne. Termin wdrożenia i ostateczne stawki wymagają potwierdzenia.",
-      "summary_en": "On 30 December the city council approved management of selected car parks by Agadir Mobilité. Proposed first-hour rates: MAD 2 from October to April, MAD 4 from May to September; maximum MAD 10 per ticket. Other streets and car parks are to remain free. Implementation date and final rates remain unconfirmed.",
-      "summary_ro": "Pe 30 decembrie, consiliul municipal a aprobat administrarea anumitor parcări de către Agadir Mobilité. Tarife propuse pentru prima oră: 2 MAD din octombrie până în aprilie, 4 MAD din mai până în septembrie; maximum 10 MAD pe tichet. Celelalte străzi și parcări vor rămâne gratuite. Data implementării și tarifele finale necesită confirmare."
-    },
-    {
       "date": "2027-01-02",
-      "source": "Sahha.ma",
-      "url": "https://sahha.ma/pharmacie-de-garde/agadir",
-      "title_pl": "Apteki dyżurne w Agadirze – 2 stycznia",
-      "title_en": "Duty pharmacies in Agadir – 2 January",
-      "title_ro": "Farmacii de gardă în Agadir – 2 ianuarie",
-      "summary_pl": "Sahha.ma publikuje wykaz aptek dyżurnych na 2 stycznia 2027, m.in. Abousaid, Adoha i Al Fath. Wykazy różnych portali różnią się; przed wyjazdem zadzwoń do apteki.",
-      "summary_en": "Sahha.ma lists duty pharmacies for 2 January 2027, including Abousaid, Adoha and Al Fath. Lists differ between websites; call the pharmacy before travelling.",
-      "summary_ro": "Sahha.ma publică lista farmaciilor de gardă pentru 2 ianuarie 2027, inclusiv Abousaid, Adoha și Al Fath. Listele diferă între site-uri; sunați la farmacie înainte de deplasare."
+      "source": "Agadir24",
+      "url": "https://agadir24.info/%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D8%B3%D8%A9-%D8%A8%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D8%B1-%D9%88%D8%A7%D9%84%D9%86%D9%88%D8%A7%D8%AD%D9%8A-%D9%85%D9%86-%D8%A7-14.html",
+      "title_pl": "Apteki dyżurne 2–9 stycznia",
+      "title_en": "Duty pharmacies 2–9 January",
+      "title_ro": "Farmacii de gardă 2–9 ianuarie",
+      "summary_pl": "Opublikowano wykaz 20 aptek w Agadirze i okolicach, w tym Inezgane i Aït Melloul. W Agadirze dyżur tygodniowy trwa od 2 stycznia 13:00 do 9 stycznia 09:00. Przed wyjazdem zadzwoń do apteki.",
+      "summary_en": "A list of 20 pharmacies in Agadir and surrounding areas, including Inezgane and Aït Melloul, has been published. In Agadir the weekly duty runs from 2 January 13:00 to 9 January 09:00. Call before travelling.",
+      "summary_ro": "A fost publicată lista a 20 de farmacii din Agadir și împrejurimi, inclusiv Inezgane și Aït Melloul. În Agadir, garda săptămânală durează din 2 ianuarie, ora 13:00, până în 9 ianuarie, ora 09:00. Sunați înainte de deplasare."
     },
     {
       "date": "2027-01-01",
@@ -68,26 +68,15 @@
       "summary_ro": "Pe 2–3 ianuarie 2027 este programată a doua etapă de calificare a campionatului național feminin de cluburi, prima divizie, grupa Sud. Organizatorul este Najah Souss Agadir."
     },
     {
-      "date": "2027-01-01",
-      "source": "Sport7 / komunikat klubu",
-      "url": "https://www.sport7.ma/%D8%A7%D9%84%D8%AF%D9%8A%D8%B1%D8%A8%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D8%B3%D9%8A-%D8%A8%D8%A7%D9%84%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1-%D9%88%D8%A8%D8%AF%D9%88%D9%86-%D8%AC/",
-      "title_pl": "Derby Souss w Casablance bez kibiców gości",
-      "title_en": "Souss derby in Casablanca without away fans",
-      "title_ro": "Derby-ul Souss la Casablanca fără suporteri oaspeți",
-      "summary_pl": "Według komunikatu klubu cytowanego przez Sport7 mecz Hassania Agadir – Amal Tiznit odbędzie się 2 stycznia 2027 o 16:00 czasu lokalnego na stadionie Moulay Rachid w Casablance. Bilety wyłącznie online; decyzją ligi kibice gości nie zostaną wpuszczeni. Sport7 ponownie potwierdził lokalizację 2 stycznia; inne źródło podaje 16:00 GMT, dlatego strefa czasowa wymaga sprawdzenia.",
-      "summary_en": "According to the club statement reported by Sport7, Hassania Agadir versus Amal Tiznit will take place on 2 January 2027 at 16:00 local time at Moulay Rachid stadium in Casablanca. Tickets are online only; away fans will not be admitted under a league decision. Sport7 reconfirmed the venue on 2 January; another source lists 16:00 GMT, so the time zone needs checking.",
-      "summary_ro": "Potrivit comunicatului clubului citat de Sport7, meciul Hassania Agadir – Amal Tiznit va avea loc pe 2 ianuarie 2027 la ora 16:00, ora locală, pe stadionul Moulay Rachid din Casablanca. Biletele se vând exclusiv online; suporterii oaspeți nu vor avea acces, conform deciziei ligii. Sport7 a reconfirmat locul pe 2 ianuarie; o altă sursă indică ora 16:00 GMT, astfel că fusul orar trebuie verificat."
-    },
-    {
-      "date": "2027-01-01",
-      "source": "AGADIRNA",
-      "url": "https://agadirna.ma/evenement/atelier-decouverte-de-la-calligraphie-arabe-avec-khalid-sbissi-a-cultura-founty",
-      "title_pl": "Bezpłatne warsztaty kaligrafii arabskiej w Founty",
-      "title_en": "Free Arabic calligraphy workshops in Founty",
-      "title_ro": "Ateliere gratuite de caligrafie arabă în Founty",
-      "summary_pl": "2 stycznia 2027 od 16:00 Khalid Sbissi prowadzi warsztaty w Tadlsa Café culturel – Cultura Founty. Wstęp bezpłatny, wymagana wcześniejsza rezerwacja: +212 668 556 729.",
-      "summary_en": "On 2 January 2027 from 16:00, Khalid Sbissi leads workshops at Tadlsa Café culturel – Cultura Founty. Admission is free; advance booking required: +212 668 556 729.",
-      "summary_ro": "Pe 2 ianuarie 2027, de la ora 16:00, Khalid Sbissi conduce ateliere la Tadlsa Café culturel – Cultura Founty. Intrarea este gratuită; rezervare prealabilă obligatorie: +212 668 556 729."
+      "date": "2027-01-02",
+      "source": "Azul Agadir",
+      "url": "https://azul-agadir.com/evenements",
+      "title_pl": "Film w Cinéma Sahara 3 stycznia",
+      "title_en": "Film screening at Cinéma Sahara on 3 January",
+      "title_ro": "Proiecție la Cinéma Sahara pe 3 ianuarie",
+      "summary_pl": "Film Tehami Moul Lbaraka zapowiedziano na 3 stycznia o 17:00 w Talborjt. Cena niepotwierdzona.",
+      "summary_en": "Tehami Moul Lbaraka is scheduled for 3 January at 17:00 in Talborjt. Price unconfirmed.",
+      "summary_ro": "Filmul Tehami Moul Lbaraka este programat pe 3 ianuarie la ora 17:00 în Talborjt. Preț neconfirmat."
     },
     {
       "date": "2026-12-18",
@@ -99,6 +88,17 @@
       "summary_pl": "Od 15 grudnia 2026 do 15 stycznia 2027 klub fotografii Agadiru organizuje wystawy, spotkania i warsztaty w ośmiu miastach regionu: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout i Tata. W centrum informacji turystycznej na Corniche trwa wystawa Houcine’a Boumayla od 21 grudnia do 15 stycznia.",
       "summary_en": "From 15 December 2026 to 15 January 2027, the Agadir photography club organises exhibitions, meetings and workshops in eight regional towns: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout and Tata. Houcine Boumayla’s exhibition runs at the Corniche Tourist Information Centre from 21 December to 15 January.",
       "summary_ro": "Între 15 decembrie 2026 și 15 ianuarie 2027, clubul de fotografie din Agadir organizează expoziții, întâlniri și ateliere în opt orașe din regiune: Agadir, Inezgane, Aït Melloul, Taroudant, Massa, Tiznit, Tafraout și Tata. Expoziția lui Houcine Boumayla are loc la Centrul de Informare Turistică de pe Corniche, între 21 decembrie și 15 ianuarie."
+    },
+    {
+      "date": "2027-01-02",
+      "source": "AMSS",
+      "url": "https://10kmdcheira.com/",
+      "title_pl": "Bieg 10 km w Dcheira 17 stycznia",
+      "title_en": "Dcheira 10 km race on 17 January",
+      "title_ro": "Cursa de 10 km din Dcheira pe 17 ianuarie",
+      "summary_pl": "Start o 10:00. Rejestracja do 10 stycznia 21:00; 80 MAD bez koszulki lub 150 MAD z koszulką.",
+      "summary_en": "Start at 10:00. Registration closes on 10 January at 21:00; MAD 80 without a shirt or MAD 150 with a shirt.",
+      "summary_ro": "Start la ora 10:00. Înscrierile se închid pe 10 ianuarie la ora 21:00; 80 MAD fără tricou sau 150 MAD cu tricou."
     },
     {
       "date": "2027-01-01",
