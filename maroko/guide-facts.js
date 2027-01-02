@@ -7,7 +7,7 @@ const busGroups=[
   [[...airportHours,...hourly(7,17),17.5,18,19,19.5,20],[0,4,6,...hourly(8,18),18.5,19,20,20.5]],
   [[...airportHours,...hourly(7,18),18.5,...hourly(19,23)],[0,4,6,...hourly(8,23)]]
 ];
-const rows={Hire:[432,432],Fuel:[219,219],Lunch:[410,610],Dinner:[340,550],AirportTaxi:[100,100],CityTaxi:[111,111],Extras:[160,310],Fees:[143,143]};
+const rows={Hire:[443,443],Fuel:[219,219],Lunch:[410,610],Dinner:[340,550],AirportTaxi:[100,100],CityTaxi:[111,111],Extras:[160,310],Fees:[143,143]};
 const totals=[0,1].map(i=>Object.values(rows).reduce((sum,values)=>sum+values[i],0));
 const facts={
  group:4, tripStart:'2027-03-12',tripEnd:'2027-03-17',timeZone:'Africa/Casablanca',
@@ -15,7 +15,7 @@ const facts={
  flights:{out:{flight:'EZY2285',dep:'07:15',arr:'11:15'},back:{flight:'EZY2286',dep:'18:35',arr:'22:40'},status:'booking', source:'https://www.easyjet.com/en/flight-tracker'},
  airline:{bag:[45,36,20],weight:15,opens:30,closes:2,checked:'2026-12-24',bags:'https://www.easyjet.com/en/help/baggage/cabin-bags',checkin:'https://www.easyjet.com/en/help/booking-and-check-in/check-in',pass:'https://www.easyjet.com/en/help-centre/search?q=boarding+pass'},
  bus:{single:50,return:80,validDays:15,minutes:50,checked:'2026-12-24',source:'https://www.alsa.ma/fr/navette-aeroport',groups:busGroups},
- finance:{rows,mad:totals,gbp:totals.map(n=>Math.round(n/13.225)),attractions:325,cushionGbp:400,asOf:'2026-12-31',status:'estimate'},
+ finance:{rows,mad:totals,gbp:totals.map(n=>Math.round(n/13.225)),attractions:325,cushionGbp:400,asOf:'2027-01-02',status:'estimate'},
  taxi:{mad:200,status:'estimate'},
  days:[
   {id:'arrival',start:'11:15',end:'20:30',point:'30.40057,-9.59562',route:'logistyka',groupMad:[1130,1580],kind:'city'},
