@@ -115,7 +115,7 @@ function localize(){
 for(const k of ['pl','en'])$('lang-'+k).onclick=()=>{lang=k;try{localStorage.setItem('mini-language',k);}catch{}localize();};
 visible();
 function changed(){
- epoch++;visible();if(report){report=null;$('result').hidden=true;showStatus(pair('Wybór zmieniony. Wygeneruj ponownie.','Selection changed. Generate again.'));}
+ epoch++;$('download-csv').disabled=true;visible();if(report){report=null;$('result').hidden=true;showStatus(pair('Wybór zmieniony. Wygeneruj ponownie.','Selection changed. Generate again.'));}
 }
 $('generator').addEventListener('input',changed);
 async function point(k, descriptor){
@@ -271,7 +271,7 @@ function render(r){
 }
 localize();
 $('generator').addEventListener('submit',async e=>{
- e.preventDefault();const ticket=++epoch;report=null;$('result').hidden=true;$('generate').disabled=true;
+ e.preventDefault();const ticket=++epoch;report=null;$('download-csv').disabled=true;$('result').hidden=true;$('generate').disabled=true;
  showStatus(pair('Pobieram dane…','Loading data…'));
  try{
   const {o,file}=await collect(),{db,notes}=await load(o,file);
