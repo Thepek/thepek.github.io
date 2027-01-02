@@ -1,7 +1,50 @@
 <!DOCTYPE html><html lang="pl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WaveX Mini · Codeplug Generator</title>
 <link rel="stylesheet" href="../rt950pro/style.css?v=11"><link rel="stylesheet" href="../codeplug/country-flags.css?v=1">
-<style>:root{--cyan:#69f3cc;--blue:#66d8ff}body{background:radial-gradient(ellipse at 60% 0,#093138,transparent 32rem),#04070d}.hero{display:block;background:linear-gradient(105deg,#071520ee,#062423cc),url(../rt950pro/head-ham.webp) center/cover}.hero h1{font-size:clamp(2rem,6vw,4.6rem)}.hero em{color:var(--cyan)}.hero-copy{max-width:780px}#banks{display:flex;flex-wrap:wrap;gap:7px}#banks span{border-radius:8px;background:#142f41;padding:6px 10px}#base-status{overflow-wrap:anywhere;color:var(--cyan)}input[type=file]{max-width:100%}.muted a{color:var(--cyan)}#result{scroll-margin-top:1rem}</style>
+<meta name="theme-color" content="#070707"><style>
+/* Mini / Amber */
+.ham-heading{--mini-banner:url(../rt950pro/head-ham.webp)}
+.marine-heading{--mini-banner:url(../rt950pro/head-marine.webp)}
+.air-heading{--mini-banner:url(../rt950pro/head-air.webp)}
+.service-heading{--mini-banner:url(../rt950pro/head-service.webp)}
+.personal-heading{--mini-banner:url(../rt950pro/head-personal.webp)}
+:root{--ink:#fff8f0;--muted:#c7bab0;--bg:#050505;--panel:#121110;--line:#433327;--blue:#ffac58;--cyan:#ff922b;--glow:#ff780022;accent-color:#ff8519}
+body{background:radial-gradient(ellipse at 66% 0,#381905,transparent 34rem),#050505}
+body>header{background:#070707ef;border-color:#49301b}
+.brand,.hero h1{color:#fff8ef}
+.brand b,a,.kicker,.hero em,.muted a,.help summary,summary,#base-status,#counts,.ferrite-footer strong,.ferrite-footer .amateur-note strong{color:#ff9c3a}
+.hero{display:block;background:linear-gradient(100deg,#080808 10%,#100a05ee 48%,#70320085),url(../rt950pro/head-ham.webp) center/cover;background-blend-mode:normal,luminosity;background-color:#482108;border-color:#884411;box-shadow:0 10px 36px #0008}
+.hero:before{background-image:linear-gradient(#ff92131c 1px,transparent 1px),linear-gradient(90deg,#ff92131c 1px,transparent 1px)}
+.hero:after{background:#ff871a;box-shadow:0 0 16px #ff7700}
+.hero h1{font-size:clamp(2rem,6vw,4.6rem)}
+.hero em{text-shadow:0 0 32px #ff780025}
+.hero-copy{max-width:780px}
+.hero p,.family-heading p{color:#e8dcd1}
+.pills span,#banks span{background:#221609;border:1px solid #673b18;color:#ffc181}
+.panel,.help,body .panel.module{background:#121110;border-color:#403227;box-shadow:none}
+body .module.ham-module{background:linear-gradient(115deg,#1d140e,#100f0e)}
+body .module.air-module{background:linear-gradient(115deg,#191715,#0e0e0e)}
+.panel h2,body .panel.module h2,body .panel.module h3{color:#ffad59}
+body .panel.module>.kicker,.panel>.kicker{color:#ffb365;background:#321b08;border-color:#784016}
+body .family-heading{--banner-accent:#ff8c21;background-color:#522904;background-image:linear-gradient(90deg,#070605 3%,#100a05ee 33%,#411c0080 84%),var(--mini-banner);background-blend-mode:normal,luminosity;border-color:#74401c;box-shadow:inset 3px 0 #ff8418}
+body .family-heading h2{color:#ff9c38;text-shadow:0 2px 5px black}
+body .panel.module .check,body .panel.module .hotspot-row,body .panel.module .subpanel,.subpanel{background:#191816;border-color:#4a3729}
+body .panel.module .check:hover,body .panel.module .check:has(input:checked){background:#2e1b0b;border-color:#cc6c1d}
+body .panel.module input[type=checkbox]{accent-color:#ff902e}
+body .panel input:not([type=checkbox]),body .panel.module input:not([type=checkbox]),body .panel.module select,select{background:#080808;border-color:#65482e;color:#fff6eb}
+input::placeholder{color:#b09f90}
+body button,body .module.ham-module #add-hotspot,input::file-selector-button{background:#251708;color:#ffb871;border:1px solid #875124;border-radius:9px}
+input::file-selector-button{padding:10px;margin-right:8px}
+body button:hover,body button[aria-pressed=true],body .actions button:first-child{background:linear-gradient(115deg,#ff7910,#ffad47);border-color:#ffa02b;color:#140a02;box-shadow:0 0 16px #ff780020}
+body button:disabled{opacity:.52;box-shadow:none}
+body :focus-visible{outline:2px solid #ffad58;outline-offset:3px}
+th{background:#251707;color:#ffb360}
+tbody tr:nth-child(even){background:#ffffff05}
+#banks{display:flex;flex-wrap:wrap;gap:7px}#banks span{border-radius:8px;padding:6px 10px}
+#base-status{overflow-wrap:anywhere}input[type=file]{max-width:100%}#result{scroll-margin-top:1rem}
+::selection{background:#ff982b;color:black}
+.m1-credit{background:#21170f;border-color:#684120}
+</style>
 <script defer src="mini.js"></script><script defer src="zones.js"></script><script defer src="proto.js"></script><script defer src="ext.js"></script><script defer src="pics.js"></script><script defer src="store.js"></script><script type="module" src="main.mjs?v=1"></script></head><body>
 <header><div class="wrap bar"><span class="brand">G0MMM <b> / MINI</b></span><nav><a href="https://wavexradio.com/uv5rmini/cps/" target="_blank" rel="noopener">WaveX CPS ↗</a></nav><div class="languages"><button id="lang-pl">PL</button><button id="lang-en">EN</button></div></div></header>
 <main class="wrap"><section class="hero"><div class="hero-copy"><div class="kicker">BAOFENG UV-5R MINI / WAVEX 1.0.7 · BETA</div><h1>WaveX Mini <em>Codeplug Generator</em></h1><p><span data-pl="Kanały analogowe i strefy dla Twojego Mini. Plik pozostaje w przeglądarce." data-en="Analogue channels and zones for your Mini. Your file stays in the browser.">Kanały analogowe i strefy dla Twojego Mini. Plik pozostaje w przeglądarce.</span></p><div class="pills"><span>999 CH</span><span>24 ZONES</span><span>FM / NFM / AM RX</span><span>UK + PL</span></div></div></section>
