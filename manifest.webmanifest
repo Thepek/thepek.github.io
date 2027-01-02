@@ -1,1 +1,23 @@
-{"id":"/","name":"Oko na Maroko 2 – 2027","short_name":"Oko na Maroko","start_url":"/maroko/","scope":"/maroko/","display":"standalone","background_color":"#09090b","theme_color":"#09090b","lang":"pl","icons":[{"src":"pwa-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{
+  "id": "/",
+  "name": "Maniek „ThePesH” G0MMM | Radio i podróże",
+  "short_name": "Maniek G0MMM",
+  "scope": "/",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#050a12",
+  "theme_color": "#08182b",
+  "lang": "pl",
+  "icons": [
+    {
+      "src": "/g0mmm-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/g0mmm-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}
