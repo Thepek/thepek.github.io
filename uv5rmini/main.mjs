@@ -177,10 +177,20 @@ function baseStatus(){
 
  const file=$('base-file').files[0],ok=report&&report.channels.length<=999&&report.banks.length<=24;
  $('download-native').disabled=!ok;
+ $('download-csv').disabled=!report||!report.channels.length||report.channels.length>999;
  $('base-status').textContent=!ok?t('Limit 999 kanałów lub 24 stref przekroczony. Zmniejsz wybór.','Over 999 channels or 24 zones. Reduce selection.'):file?file.name:t('Bez kopii: nowy codeplug z domyślnymi ustawieniami CPS. Przed zapisem do radia zrób kopię i sprawdź ustawienia.','No backup selected: new codeplug with CPS defaults. Back up your radio and review settings before writing.');
 }
 $('base-file').onchange=()=>{$('clear-base').hidden=!$('base-file').files.length;baseStatus()};
 $('clear-base').onclick=()=>{$('base-file').value='';$('base-file').onchange()};
+$('download-csv').onclick=()=>{
+ if(!report||!report.channels.length||report.channels.length>999)return;
+ const list=report.channels.map((ch,slot)=>({
+   slot,ch:{...ch,tx:WX.airband(ch.rx)||!validTx(ch.tx)?0:ch.tx},
+   comment:'Zones: '+report.banks.filter(b=>b.ids.has(slot)).map(b=>b.name).join(' | ')
+ }));
+ const csv=WX.csv.writeChirp(list);
+ downloadBlob(new Blob([csv],{type:'text/csv;charset=utf-8'}),fileStem()+'.csv');
+};
 $('download-native').onclick=async()=>{
  const r=report,file=$('base-file').files[0];$('download-native').disabled=true;
  try{const baseFile=file||new Blob([JSON.stringify(await WX.store.makeFile(WX.edit.emptyEditor(),{note:'WaveX Mini CPS defaults'}))]);
@@ -243,4 +253,3 @@ $('generator').addEventListener('submit',async e=>{
  }catch(e){console.error(e);if(ticket===epoch)showStatus(e.labels||pair('Nie można wygenerować listy.','Could not generate the list.'),true)}
  finally{$('generate').disabled=false;if(ticket!==epoch)showStatus('')}
 });
-
