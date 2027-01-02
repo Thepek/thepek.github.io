@@ -14,17 +14,18 @@ function unique(label,used){
  while(used.has(n.toUpperCase())){const suffix=' '+(++i);n=raw.slice(0,12-suffix.length).trimEnd()+suffix;}
  used.add(n.toUpperCase());return n;
 }
-export function plan(q){
+export function validTx(f){return Number.isInteger(f)&&f%10===0&&((f>=136e6&&f<=174e6)||(f>=400e6&&f<=470e6))}
+export function plan(q,emergency=false){
  const omitted=[...q.omitted],groups=new Map(),names=new Set(),labels=new Set(),channels=[],slots=new Map(),rows=[];
  for(const r of q.rows){
   if(!supported(r)){omitted.push({...r,reason:r.burst?'burst':'band'});continue;}
   const rx=Math.round(r.rx/10)*10;
-  const tx=!r.lock&&ham(rx)&&ham(r.tx)&&r.tx%10===0&&WX.hamGmrsTx(r.tx,r.bw<20)?r.tx:0;
+  const tx=emergency&&r.m==="FM"&&!r.lock&&validTx(r.tx)?r.tx:!r.lock&&ham(rx)&&ham(r.tx)&&r.tx%10===0&&WX.hamGmrsTx(r.tx,r.bw<20)?r.tx:0;
   let txTone=0;
   try{if(tx&&r.tone)txTone=WX.toneParse(r.tone);if(!WX.toneStandard(txTone))throw Error()}
   catch{omitted.push({...r,reason:'tone'});continue;}
   const narrow=r.bw<20||r.m==='AM';
-  const id=[rx,tx,txTone,narrow,ascii(r.name||r.n).toUpperCase().split(' ')[0]].join('|');
+  const id=[emergency&&!tx?r.group+" "+r.name:"",rx,tx,txTone,narrow,ascii(r.name||r.n).toUpperCase().split(' ')[0]].join('|');
   if(!slots.has(id)){
    const name=unique(r.name||r.n,names);
    slots.set(id,channels.length);channels.push({rx,tx,txTone,rxTone:0,low:true,scan:true,pttId:0,narrow,name});
@@ -34,12 +35,17 @@ export function plan(q){
   const bank=groups.get(r.group);
   if(bank.ids.has(idx))continue;
   bank.ids.add(idx);
-  rows.push({...r,zone:bank.name,name:channels[idx].name,rx,tx,lock:!tx,tone:tx?r.tone:'',originalMode:r.m==='AM'?'AM':narrow?'NFM':'FM'});
+  rows.push({...r,idx,zone:bank.name,name:channels[idx].name,rx,tx,lock:!tx,tone:tx?r.tone:'',originalMode:r.m==='AM'?'AM':narrow?'NFM':'FM'});
  }
- return {channels,rows,banks:[...groups.values()],omitted,missingAirports:q.missingAirports||[]};
+ return {emergency,channels,rows,banks:[...groups.values()],omitted,missingAirports:q.missingAirports||[]};
 }
 export async function exportMini(file,report){
  if(!file||file.size>4000000||report.channels.length>999||report.banks.length>24||!report.channels.length)throw Error('limits');
+ for(const row of report.rows){
+  const ch=report.channels[row.idx];
+  if(row.m==='AM'||WX.airband(ch.rx)){if(ch.tx)throw Error('Airband RX only')}
+  else if(report.emergency&&!validTx(ch.tx))throw Error('TX: '+ch.name);
+ }
  const obj=JSON.parse(await file.text());
  if(obj.format!=='wavex-mini-codeplug'||obj.version!==1||!obj.x||obj.partial)throw Error('format');
  const {regions:r}=await WX.store.openFile(obj);
